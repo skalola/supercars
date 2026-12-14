@@ -12,10 +12,10 @@ const profiles = [
   { name: "door", pattern: "(?:(?:blend|mode|air mix|recirculation|temperature) door|(?:air|intake) flap)(?: actuator)?",
     response: "travel or position of the door or flap itself", effect: "airflow at the selected outlet", signals: /\b(?:opens?|opened|closes?|closed|travel|motion|movement|moves?|moved|position|stayed still)\b/,
     motion: "travel of the door or flap itself", input: "the actuator’s delivered control signal and supply under load" },
-  { name: "valve", pattern: "(?:(?:purge|bypass|egr|coolant|boost-control|oil-control) )?(?:valve|solenoid)",
+  { name: "valve", pattern: "(?:(?:exhaust|air|coolant|fluid) )?(?:(?:purge|bypass|egr|coolant|boost-control|oil-control) )?(?:valve|solenoid|diverter)",
     response: "valve travel or the controlled pressure or flow", effect: "pressure or flow in the controlled path", signals: /\b(?:opens?|opened|closes?|closed|travel|motion|movement|moves?|moved|position|flow|pressure)\b/,
     motion: "travel of the valve mechanism", input: "the delivered control signal and coil current at the component" },
-  { name: "actuator", pattern: "(?:(?:leveling|levelling|wastegate|turbo|shutter|throttle) )?actuator",
+  { name: "actuator", pattern: "(?:(?:leveling|levelling|wastegate|turbo|shutter|throttle) )?actuator|(?:shift|positioning|adjustment) motor",
     response: "actual travel or position at the driven mechanism", effect: "the measured output at the driven mechanism", signals: /\b(?:opens?|opened|closes?|closed|travel|motion|movement|moves?|moved|position|stayed still)\b/,
     motion: "actual travel or position at the driven mechanism", input: "the actuation input at the component under load" },
 ] as const;
@@ -39,9 +39,12 @@ const components = (text: string): Component[] => [...text.matchAll(componentPat
   return profile ? [{profile, id: ((side ?? "") + noun.replace(/^(?:electric |cooling )(?=fan$)/, "").replace(/ actuator$/, "") +
     (number ? " " + number : "")).trim()}] : [];
 });
-const requested = /\b(?:commanded|requested|commands|requests)\b|\b(?:scanner|scan tool|controller|display|pid)\b[^.!?;]*\b(?:command|setpoint|desired (?:state|position|speed))\b/;
+const requested = /\b(?:commanded|requested|commands|requests|command (?:stepped|changed|switched|rose|fell))\b|\b(?:scanner|scan[- ]tool|controller|display|pid)\b[^.!?;]*\b(?:command|setpoint|desired (?:state|position|speed))\b/;
+const reportedActuationEvent = /\b(?:was|were) (?:run|exercised|cycled|actuated) (?:on|in|during|under)\b[^.;!?]{0,65}\b(?:bench|fixture|test|rig)\b/;
+const reportedTarget = /\b(?:desired|requested|target) (?:position|angle|travel|speed)\b/;
 const unobserved = /\b(?:not (?:command(?:ed)?|request(?:ed)?|measured|checked|recorded|logged|observed|tested|captured|known)|never (?:command(?:ed)?|request(?:ed)?|measured|checked|recorded|logged|observed)|no (?:command|measurement|reading|record|test|independent observation)|wasn't (?:measured|logged|recorded)|unmeasured|unverified|unknown)\b/;
-const feedback = /\b(?:scanner|scan tool|display|screen|pid|setpoint|feedback channel|command status)\b/;
+const feedback = /\b(?:scanner|scan[- ]tool|scan readout|display|screen|handset|readout|pid|setpoint|(?:feedback|position) (?:channel|trace)|command status|reported target)\b/;
+const witness = /\b(?:witness mark|mechanical pointer|physical indicator|travel indicator|position marker|(?:fixed|external|side|high[- ]speed) camera|(?:technician|operator|observer) (?:saw|watched)|(?:mechanical |external |calibrated )?(?:scale|ruler) (?:next to|by|beside|against))\b/;
 const independent = /\b(?:independent (?:measurement|observation|gauge|instrument|video|camera)|physically (?:measured|observed)|directly (?:measured|observed|visible)|external (?:gauge|meter|camera))\b/;
 const observed = /\b(?:measured|observed|recorded|read|checked|confirmed|showed|watched|saw)\b/;
 const physical = /\b(?:(?:did|does) not )?(?:spun|spin|rotated|rotate|turned|turn|ran|run|moved|move|opened|open|closed|close)\b|\b(?:stayed|remained) (?:still|stationary|closed|open)\b/;
@@ -51,7 +54,7 @@ const movement = /\b(?:rotat\w*|spins?|spun|turns?|turned|rotor speed|impeller s
 const effect = /\b(?:deliver(?:ed|y|s)?|flow|airflow|pressure|pumping)\b/;
 const separateEpisode = /\b(?:later|yesterday|separate clock|different clock|after that)\b/;
 const episode = /\b(?:during |in |on )?(first|second|third|previous|initial|repeat|another|different|separate) (?:run|test|sweep|cycle|event)\b/;
-const simultaneous = /\b(?:same (?:run|test|event|sweep|cycle|capture)|simultaneous(?:ly)?|while (?:it was |being )?commanded|during (?:the |that )?command|at the same time|time[- ]aligned)\b/;
+const simultaneous = /\b(?:same (?:run|test|event|sweep|cycle|capture|step)|simultaneous(?:ly)?|while (?:it was |being )?commanded|during (?:the |that )?command|throughout (?:that(?: same)?|the same) (?:stroke|travel|movement|lift|sweep)|at the same time|time[- ]aligned)\b/;
 
 function snippets(turns: readonly string[]) {
   const reports: ScopedStatement[] = [];
@@ -67,34 +70,69 @@ function snippets(turns: readonly string[]) {
   return {reports, questions};
 }
 
-function observations(turns: readonly string[], reports: ScopedStatement[]) {
+function observations(turns: readonly string[], reports: ScopedStatement[], linkSameTurn = false) {
   const typed = workshopObservations(turns).facts;
+  const comparisonRequest = (text: string) => linkSameTurn && (reportedActuationEvent.test(text) ||
+    reportedTarget.test(text) && /\b(?:controller|command|request|test (?:log|sheet))\b/.test(text));
+  const commandReports = linkSameTurn
+    ? reports.filter(report => (requested.test(report.text) || comparisonRequest(report.text)) && !unobserved.test(report.text)) : [];
+  const reportedComponents = linkSameTurn
+    ? new Map(reports.flatMap(report => components(report.text)).map(component => [component.id, component])) : new Map<string, Component>();
+  const anonymous: Component = { id: "commanded mechanism", profile: profiles[4] };
   return reports.flatMap(({text, source}) => {
     if (unobserved.test(text) || /\b(?:expected|hypothetical|assumed|supposed to|intended to)\b/.test(text)) return [];
-    const identified = new Map(components(text).map(component => [component.id, component]));
+    const localNames = linkSameTurn
+      ? reports.filter(report => report.source.turn === source.turn).flatMap(report => components(report.text)) : [];
+    const canonical = (component: Component) => {
+      if (component.id !== component.profile.name) return component;
+      const specific = new Map(localNames.filter(other => other.profile === component.profile && other.id !== component.id)
+        .map(other => [other.id, other]));
+      return specific.size === 1 ? [...specific.values()][0] : component;
+    };
+    const named = components(text).map(canonical);
+    // A physical witness or scanner report can omit the component name in
+    // the same report turn. Bind it only when that turn names a single target.
+    const roleMentioned = witness.test(text) || feedback.test(text);
+    const linkedToOnlyCommand = commandReports.length === 1 && (commandReports[0].source.turn === source.turn || simultaneous.test(text));
+    const feedbackTarget = /\b([a-z-]+) position channel\b/.exec(text)?.[1];
+    const anonymousTargetMatches = !feedbackTarget || feedbackTarget === "the" || feedbackTarget === "its" ||
+      Boolean(commandReports[0]?.text.split(/[^a-z-]+/).includes(feedbackTarget));
+    const contextual = linkSameTurn && !named.length && (roleMentioned || requested.test(text) || comparisonRequest(text)) &&
+      !/\b(?:another|separate|unrelated)\s+[a-z]|\bdifferent (?:assembly|vehicle|motor|valve|actuator|component|test|run|system|unit)\b/.test(text)
+      ? (localNames.length ? localNames.map(canonical) : linkedToOnlyCommand && reportedComponents.size <= 1
+        ? (reportedComponents.size ? [...reportedComponents.values()] : anonymousTargetMatches ? [anonymous] : []) : []) : [];
+    const identified = new Map([...named, ...contextual].map(component => [component.id, component]));
     if (identified.size !== 1) return [];
     const [component] = identified.values();
     const typedFact = typed.find(fact => fact.source.turn === source.turn && fact.source.start === source.start);
     const mainClause = text.replace(/\b(?:while|when|during) (?:it was |being |the )?command(?:ed)?\b[^,;]*/g, "");
-    const explicitRequest = typedFact?.test === "command" ? typedFact.status === "observed" : requested.test(mainClause);
+    const explicitRequest = comparisonRequest(mainClause) ||
+      (typedFact?.test === "command" ? typedFact.status === "observed" : requested.test(mainClause));
     const conditions = operatingConditions(text.replace(/\b(?:(?:did|does) not|never) (?=(?:move|spin|run|turn|rotate|open|close)\b)/g, ""));
-    const scope = {component: component.id, source, conditions, event:episode.exec(text)?.[1] ?? (separateEpisode.test(text) ? "separate" : undefined), concurrent:simultaneous.test(text)};
+    const scope = {component: component.id, source, conditions, event:episode.exec(text)?.[1] ?? (separateEpisode.test(text) ? "separate" : undefined),
+      concurrent:simultaneous.test(text) || linkSameTurn && (localNames.length > 0 || linkedToOnlyCommand) &&
+        (contextual.length > 0 || /\b(?:same|this|that) (?:valve|actuator|motor|component)\b/.test(text)) &&
+        /\b(?:still|remains?|continues?|stays?|through (?:the |a )?hold|also|moves? to|complete(?:d|s)? (?:its )?(?:normal |full )?stroke|during (?:the|that) (?:test|lift|run)|shows? \d+(?:\.\d+)? (?:percent|%) (?:travel|position))\b/.test(text)};
     const evidence: Observation[] = [];
     const reportedDrive = drive.test(text) && inputLocation.test(text) && observed.test(text) &&
       (!feedback.test(text) || independent.test(text));
-    const directlySeen = (!feedback.test(text) || independent.test(text)) &&
-      (independent.test(text) || typedFact?.test === "motion" || (!explicitRequest && (observed.test(text) || physical.test(text))));
-    const moved = directlySeen && (typedFact?.test === "motion" || movement.test(text));
+    const directlySeen = (!feedback.test(text) || independent.test(text) || witness.test(text)) &&
+      (independent.test(text) || witness.test(text) || typedFact?.test === "motion" || (!explicitRequest && (observed.test(text) || physical.test(text))));
+    const moved = directlySeen && (typedFact?.test === "motion" || movement.test(text) ||
+      witness.test(text) && /\b(?:remains?|stays?|held|reads?|points?|never left|(?:full|complete) lift|complete(?:d|s)? (?:its )?(?:normal |full )?stroke)\b/.test(text));
     const output = directlySeen && component.profile.signals.test(text) &&
       (component.profile.name !== "pump" || effect.test(text)) &&
       (!reportedDrive || /\b(?:outlet|delivered|flow|actual travel|rotation)\b/.test(text));
     if (explicitRequest) evidence.push({...scope, kind:"request"});
+    if (linkSameTurn && explicitRequest && /\b(?:reported target|scan readout)\b/.test(text)) evidence.push({...scope, kind:"feedback"});
     if (reportedDrive) evidence.push({...scope, kind:"drive"});
     const delivered = directlySeen && effect.test(text) && !reportedDrive;
     if (moved) evidence.push({...scope, kind:"motion"});
     if (output) evidence.push({...scope, kind:"response"});
     if (delivered) evidence.push({...scope, kind:"effect"});
-    if (!moved && !output && !delivered && feedback.test(text) && /\b(?:feedback|position|speed|state|shows?|displayed|reports?)\b/.test(text)) evidence.push({...scope, kind:"feedback"});
+    if ((!linkSameTurn || !explicitRequest) && !moved && !output && !delivered && feedback.test(text) &&
+        /\b(?:feedback|position|travel|speed|state|shows?|displayed|reports?|continues? to report|target)\b/.test(text) &&
+        !/\b(?:blank|missing|unrecorded)\b/.test(text)) evidence.push({...scope, kind:"feedback"});
     return evidence;
   });
 }
@@ -118,7 +156,7 @@ export function comparableActuationEvidence(turns: readonly string[]) {
   const question = questions.filter(item => item.source.turn === turns.length - 1)
     .map(item => item.text).join(" ");
   if (!question || /\b(?:safe|drive home|drive it|tow|smoke|fire|injur\w*|high[- ]voltage|procedure|jumper|bypass|replace)\b/i.test(latest)) return;
-  const evidence = observations(turns, reports);
+  const evidence = observations(turns, reports, true);
   const commands = evidence.filter(item => item.kind === "request");
   if (commands.length !== 1) return;
   const [command] = commands;
@@ -126,8 +164,10 @@ export function comparableActuationEvidence(turns: readonly string[]) {
   const reportedComponents = reports.flatMap(report => components(report.text));
   const target = reportedComponents.find(component => component.id === command.component);
   if (named.some(item => item.id !== command.component &&
+      !(item.id === "actuator" && target?.profile.name === "valve" && /\b(?:replacing|replacement)\b/.test(question) &&
+        !reportedComponents.some(component => component.profile.name === "actuator")) &&
       (item.id !== item.profile.name || item.profile !== target?.profile || reportedComponents.some(component =>
-        component.profile === item.profile && component.id !== command.component)))) return;
+        component.profile === item.profile && component.id !== command.component && component.id !== item.id)))) return;
   const textAt = (item: Observation) => reports.find(({ source }) => source.turn === item.source.turn &&
     source.start === item.source.start)?.text ?? "";
   const paired = evidence.filter(item => {
@@ -140,8 +180,15 @@ export function comparableActuationEvidence(turns: readonly string[]) {
   return {
     question,
     component: command.component,
+    request: textAt(command),
     motion: paired.filter(item => item.kind === "motion").map(textAt),
     feedback: paired.filter(item => item.kind === "feedback").map(textAt),
+    missingIndependentObservation: reports.some(report => report.source.turn === command.source.turn &&
+      (/\b(?:no independent|not (?:independently )?(?:measured|observed|recorded|captured))\b/.test(report.text) &&
+        /\b(?:position|travel|motion|movement)\b/.test(report.text) ||
+       (/\bmeasured[- ]position\b[^.;!?]{0,35}\b(?:blank|missing|unrecorded)\b/.test(report.text) ||
+        /\bno measured (?:[a-z-]+ ){0,2}(?:angle|position|travel|motion|movement)\b/.test(report.text)) &&
+        /\b(?:no one|nobody) (?:watched|observed|checked|saw)\b/.test(report.text))),
   };
 }
 

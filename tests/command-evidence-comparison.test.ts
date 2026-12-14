@@ -86,3 +86,83 @@ test("negated signal change does not become affirmative feedback movement", () =
   ]);
   assert.match(result?.title ?? "", /both stayed unchanged/);
 });
+
+test("reports agreed physical position and scanner feedback separately from the requested target", () => {
+  const request = "On the bench the oil bypass valve receives a scan-tool command of 72%. Its mechanical pointer remains at 35%. The feedback PID also reads 35% through the hold.";
+  const objective = "Does the position sensor read incorrectly?";
+  assert.match(commandEvidenceComparison([request, objective])?.detail ?? "", /requested 72%.*both show 35%/);
+  for (const report of [
+    request.replace("command of", "command with duty cycle of"),
+    request.replace("feedback PID also", "feedback PID from another unit also"),
+    request.replace("Its mechanical pointer", "The unrelated actuator mechanical pointer"),
+  ]) assert.doesNotMatch(commandEvidenceComparison([report, objective])?.title ?? "", /agrees with feedback/i);
+});
+
+test("displayed target and command do not substitute for a physical observation", () => {
+  const result = commandEvidenceComparison([
+    "The positioning motor command stepped from 10% to 45%, and its reported target changed with it. No independent travel was recorded.",
+    "Does that prove the motor actually moved?",
+  ]);
+  assert.match(result?.detail ?? "", /without an independent observation/i);
+});
+
+test("a mechanism witness and a fixed named feedback position support investigation, not replacement", () => {
+  const result = commandEvidenceComparison([
+    "The controller commands the air bypass valve in a guarded jig. The witness mark moves to partly open. The scanner continues to report fully shut for the same valve.",
+    "What disagreement is established and is replacing the actuator supported?",
+  ]);
+  assert.match(result?.detail ?? "", /partly open.*fully shut/);
+  assert.match(result?.detail ?? "", /justify replacing/);
+});
+
+test("a camera linked to the same command step can contradict a changing readout", () => {
+  const request = "The bench actuator was in its fixture. At one command step the requested position and scan readout climbed from 15% to 45%.";
+  const report = "On that same step a fixed camera showed the arm never left its initial position.";
+  const objective = "What does this show about movement and a sensor fault?";
+  const result = commandEvidenceComparison([request, report, objective]);
+  assert.match(result?.detail ?? "", /readout changes.*mechanism stays still/i);
+  assert.match(result?.nextChecks.join(" ") ?? "", /verify the delivered actuation.*same command and load/i);
+  assert.equal(commandEvidenceComparison([request, report.replace("that same step", "another test"), objective]), undefined);
+});
+
+test("an anonymous command target can be checked against a witness and same-target feedback, without joining another channel", () => {
+  const report = "During a detent bench test the command switched to release. The operator saw the same detent lever complete its full stroke.";
+  const feedback = "The detent position channel stayed at its closed value throughout that stroke.";
+  const objective = "What disagreement is established, and is a failed part identified?";
+  assert.match(commandEvidenceComparison([report, feedback, objective])?.detail ?? "", /shows movement.*feedback stays fixed/);
+  assert.equal(commandEvidenceComparison([report, feedback.replace("detent position", "ratchet position"), objective]), undefined);
+});
+
+test("a blank measured channel and no physical observation cannot confirm an accepted request", () => {
+  const result = commandEvidenceComparison([
+    "The vent flap log has a requested position of 55% and records it as accepted. The measured-position field is blank and nobody watched the flap.",
+    "Can the operator say the flap actually moved?",
+  ]);
+  assert.match(result?.nextChecks[0] ?? "", /independent physical travel.*actual-position feedback.*command/);
+});
+
+test("a handheld travel display is distinct from camera evidence of a stationary witness mark", () => {
+  const report = "The lab commanded a sliding shield to open on a guarded fixture. The handset shows 65 percent travel, but the side camera shows the link did not move from its witness mark during that command.";
+  const objective = "Does that establish the position sensor failed?";
+  const result = commandEvidenceComparison([report, objective]);
+  assert.match(result?.detail ?? "", /display reports travel.*witness shows.*starting point/i);
+  assert.match(result?.nextChecks.join(" ") ?? "", /delivered actuation/);
+  assert.equal(commandEvidenceComparison([report.replace("during that command", "on another fixture on the previous run"), objective]), undefined);
+});
+
+test("measured travel and fixed feedback can disagree during a bench event without a numerical command", () => {
+  const report = "The panel mechanism was exercised on a guarded bench fixture. A ruler against the guide showed a full lift during the test.";
+  const signal = "Its travel feedback trace stayed at the bottom value throughout that same lift.";
+  const objective = "Does this disagreement establish which part is faulty?";
+  assert.match(commandEvidenceComparison([report, signal, objective])?.detail ?? "", /shows movement.*feedback stays fixed/);
+  assert.equal(commandEvidenceComparison([report, signal.replace("throughout that same lift", "in a different run"), objective]), undefined);
+});
+
+test("reported acceptance and missing measured angle leave physical response unresolved", () => {
+  const result = commandEvidenceComparison([
+    "The lift link test sheet shows desired angle went from 2 to 28 degrees and the controller accepted the request. No measured linkage angle appears and nobody observed the shaft.",
+    "What do we know about actual movement?",
+  ]);
+  assert.match(result?.detail ?? "", /accepted command.*cannot establish true position or movement/);
+  assert.match(result?.nextChecks.join(" ") ?? "", /measured angle.*actual-position feedback/);
+});

@@ -254,3 +254,25 @@ test("unlabeled reciprocal exchange preserves conflicting same-run testimony wit
     "There is a buzz in the new clip, but neither opening is labeled. Can we say it followed an insert?"]);
   assert.match(unlabeled?.detail ?? "", /other site/);
 });
+
+test("a bounded whole-assembly observation cannot isolate a subcomponent after an extra adjustment", () => {
+  const result = substitutionComparison([
+    "The rattle was at the left side. The technicians moved the two assemblies to opposite sides and adjusted both supports.",
+    "The rattle now follows the original left assembly. Can that distinguish its bushing from its mount?",
+  ]);
+  assert.match(result?.detail ?? "", /cannot distinguish individual parts/);
+  assert.match(result?.detail ?? "", /additional adjustment/);
+});
+
+test("matched cross-channel operation needs two explicit sites and a completed reciprocal change", () => {
+  const baseline = "Station 2 had the whine and station 6 sounded clean at the same frequency and level.";
+  const matched = "Station 2 is clean now and station 6 showed the whine at that same frequency and level. Does it track the component?";
+  assert.match(substitutionComparison([baseline, "The units traded stations.", matched])?.title ?? "", /followed/);
+  assert.doesNotMatch(substitutionComparison([baseline, "The units would swap stations.", matched])?.title ?? "", /followed/);
+  assert.doesNotMatch(substitutionComparison([baseline, "The units traded stations.", matched.replace("Station 2 is clean now and ", "")])?.title ?? "", /followed/);
+  const anonymous = substitutionComparison([
+    "The bench held two identical indicators. One was dim. The indicators were swapped.",
+    "The clip shows one is still dim. What observation would establish whether that followed an indicator?",
+  ]);
+  assert.match(anonymous?.detail ?? "", /other site/);
+});

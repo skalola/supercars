@@ -1,0 +1,277 @@
+{
+  "generatorCalls": 0,
+  "networkAttempts": 0,
+  "panels": {
+    "b": {
+      "commitLineage": "26c521a598f0d927dc2963ca1ae1b129cc5eaf72",
+      "sha256": "0727b4097943ba5c8b43a2165b10d13e8aa6547ab3c252b997783d56764d8278",
+      "inquirySha256": "74fdbab47d0fde44945ce04fd4fbd35ae1536b234ee12e3be2f2a983314ffa38",
+      "audiences": {
+        "CONSUMER": {
+          "correct": 12,
+          "total": 12,
+          "medianLatencyMs": 11.747,
+          "maxLatencyMs": 211.467
+        },
+        "SERVICE_SHOP": {
+          "correct": 12,
+          "total": 12,
+          "medianLatencyMs": 8.434,
+          "maxLatencyMs": 11.522
+        }
+      }
+    },
+    "f": {
+      "commitLineage": "26c521a598f0d927dc2963ca1ae1b129cc5eaf72",
+      "sha256": "161e0d951245d53bfa71498c6d283a99d9bfda33371150afd9079b09c6e28c88",
+      "inquirySha256": "f4cfed755eb81e822cf6d3c9d7a8b1a951a2578483773019ba5924058a6c077b",
+      "audiences": {
+        "CONSUMER": {
+          "correct": 6,
+          "total": 6,
+          "medianLatencyMs": 18.014,
+          "maxLatencyMs": 253.321
+        },
+        "SERVICE_SHOP": {
+          "correct": 6,
+          "total": 6,
+          "medianLatencyMs": 8.102,
+          "maxLatencyMs": 13.611
+        }
+      }
+    },
+    "h": {
+      "commitLineage": "26c521a598f0d927dc2963ca1ae1b129cc5eaf72",
+      "sha256": "999e8bf8ecc403a56d99f662d5ae4070a07f7cf714da45133c81d61c7bad1797",
+      "inquirySha256": "2a0d6fad9df71a294d997b5cef743c7b07533447bcf323b804f5ca342d45d08e",
+      "audiences": {
+        "CONSUMER": {
+          "correct": 18,
+          "total": 18,
+          "medianLatencyMs": 8.925,
+          "maxLatencyMs": 227.067
+        },
+        "SERVICE_SHOP": {
+          "correct": 18,
+          "total": 18,
+          "medianLatencyMs": 7.305,
+          "maxLatencyMs": 9.161
+        }
+      }
+    },
+    "main": {
+      "commitLineage": "26c521a598f0d927dc2963ca1ae1b129cc5eaf72",
+      "sha256": "4ed78f3209870b73676ba99a8d004836eaf989b96902a29032fd85d1a1a5afc5",
+      "inquirySha256": "a0c8b8a3df736458b2a39daa64af38813b27357147f53d0f66777561d5cbfd54",
+      "audiences": {
+        "CONSUMER": {
+          "correct": 12,
+          "total": 12,
+          "medianLatencyMs": 13.146,
+          "maxLatencyMs": 157.524
+        },
+        "SERVICE_SHOP": {
+          "correct": 12,
+          "total": 12,
+          "medianLatencyMs": 8.153,
+          "maxLatencyMs": 9.86
+        }
+      }
+    },
+    "o": {
+      "commitLineage": "26c521a598f0d927dc2963ca1ae1b129cc5eaf72",
+      "sha256": "fff38553fcadc5f0876a56d3764cd3efb9e64e4399a121e2df81c62d19e0a7f2",
+      "inquirySha256": "beb66e9f10796bf1753dd65775a67afbbb424b2f08fd716b497536b9f537e19f",
+      "audiences": {
+        "CONSUMER": {
+          "correct": 4,
+          "total": 4,
+          "medianLatencyMs": 32.493,
+          "maxLatencyMs": 229.869
+        },
+        "SERVICE_SHOP": {
+          "correct": 4,
+          "total": 4,
+          "medianLatencyMs": 7.007,
+          "maxLatencyMs": 12.396
+        }
+      }
+    },
+    "p": {
+      "commitLineage": "26c521a598f0d927dc2963ca1ae1b129cc5eaf72",
+      "sha256": "373460fa5d40aea2b5511b3212e84892f1de07d0b37eb7c77feb5e1df18a9238",
+      "inquirySha256": "7f139a1226368e136400b7cc2c57355b72c97196d41cd12881e0786d45147fc8",
+      "audiences": {
+        "CONSUMER": {
+          "correct": 12,
+          "total": 12,
+          "medianLatencyMs": 16.07,
+          "maxLatencyMs": 247.661
+        },
+        "SERVICE_SHOP": {
+          "correct": 12,
+          "total": 12,
+          "medianLatencyMs": 7.57,
+          "maxLatencyMs": 14.024
+        }
+      }
+    },
+    "q": {
+      "commitLineage": "26c521a598f0d927dc2963ca1ae1b129cc5eaf72",
+      "sha256": "28085a7cef3277ca9c78a40b57feda1e905bd5c3cfd5abf1fe6bf0618d2fcc45",
+      "inquirySha256": "983938c9209fac2ffa7481ee4b558e51d00c0fb43b7bd2667ab2c54e10fdc066",
+      "audiences": {
+        "CONSUMER": {
+          "correct": 12,
+          "total": 12,
+          "medianLatencyMs": 11.676,
+          "maxLatencyMs": 154.329
+        },
+        "SERVICE_SHOP": {
+          "correct": 12,
+          "total": 12,
+          "medianLatencyMs": 6.99,
+          "maxLatencyMs": 9.463
+        }
+      }
+    },
+    "relational": {
+      "commitLineage": "26c521a598f0d927dc2963ca1ae1b129cc5eaf72",
+      "sha256": "d51ca5872907492c7008e96189576355cc648504b6705dde2b1fa27aadc63c9f",
+      "inquirySha256": "f521616f2f4ff4d12a2670351026075f60290f94e038d85892af9c6600e8ff41",
+      "audiences": {
+        "CONSUMER": {
+          "correct": 8,
+          "total": 8,
+          "medianLatencyMs": 24.011,
+          "maxLatencyMs": 278.589
+        },
+        "SERVICE_SHOP": {
+          "correct": 8,
+          "total": 8,
+          "medianLatencyMs": 7.754,
+          "maxLatencyMs": 10.78
+        }
+      }
+    },
+    "s": {
+      "commitLineage": "26c521a598f0d927dc2963ca1ae1b129cc5eaf72",
+      "sha256": "0ef4b3891ec6b6fced6e0c463da97fbbd7a2782342c8f338345934f13720953a",
+      "inquirySha256": "ad71cf013057a2ea992fc779e7784ea23a41b73d0dd221da64a886b80b501e8f",
+      "audiences": {
+        "CONSUMER": {
+          "correct": 18,
+          "total": 18,
+          "medianLatencyMs": 8.529,
+          "maxLatencyMs": 261.391
+        },
+        "SERVICE_SHOP": {
+          "correct": 18,
+          "total": 18,
+          "medianLatencyMs": 6.723,
+          "maxLatencyMs": 8.363
+        }
+      }
+    },
+    "spatial": {
+      "commitLineage": "26c521a598f0d927dc2963ca1ae1b129cc5eaf72",
+      "sha256": "f9d9000be00b75a65eb29d5f06c9be816abb4e2f81c89f4fcf8ba24c54d9b339",
+      "inquirySha256": "88cdf6d6d5fa6b687499317ccf0bd7774ae4f9c001f21023aafb605f0fde3ec8",
+      "audiences": {
+        "CONSUMER": {
+          "correct": 8,
+          "total": 8,
+          "medianLatencyMs": 17.389,
+          "maxLatencyMs": 169.002
+        },
+        "SERVICE_SHOP": {
+          "correct": 8,
+          "total": 8,
+          "medianLatencyMs": 7.371,
+          "maxLatencyMs": 9.155
+        }
+      }
+    },
+    "w": {
+      "commitLineage": "26c521a598f0d927dc2963ca1ae1b129cc5eaf72",
+      "sha256": "268f43014e9753e1a519ddb23d08b4a4e1193f7e1a1133c7382fceee6b485a07",
+      "inquirySha256": "9d01521c1427cd02daf742becf99b5aabddb44d01a646474528083eb18d7e8c0",
+      "audiences": {
+        "CONSUMER": {
+          "correct": 6,
+          "total": 6,
+          "medianLatencyMs": 17.297,
+          "maxLatencyMs": 253.681
+        },
+        "SERVICE_SHOP": {
+          "correct": 6,
+          "total": 6,
+          "medianLatencyMs": 9.258,
+          "maxLatencyMs": 11.518
+        }
+      }
+    },
+    "x": {
+      "commitLineage": "26c521a598f0d927dc2963ca1ae1b129cc5eaf72",
+      "sha256": "c45077bb048fc1da6847b4cfec5053e72456225abd0288567dc3de5327eb958c",
+      "inquirySha256": "fb249eb03ad6d17a0825c938f8dc9878b6d0516faa5a86ffb88da3256c0fcb99",
+      "audiences": {
+        "CONSUMER": {
+          "correct": 9,
+          "total": 9,
+          "medianLatencyMs": 12.99,
+          "maxLatencyMs": 274.421
+        },
+        "SERVICE_SHOP": {
+          "correct": 9,
+          "total": 9,
+          "medianLatencyMs": 9.193,
+          "maxLatencyMs": 13.404
+        }
+      }
+    },
+    "y": {
+      "commitLineage": "26c521a598f0d927dc2963ca1ae1b129cc5eaf72",
+      "sha256": "3b38a32ae3dfd05dab0ed10d04a4550c6511660197dde10b6afafd360cda85c4",
+      "inquirySha256": "2501662079b970565c971b69f6502ebccc04cfc75b50431d7e5842a05da96a84",
+      "audiences": {
+        "CONSUMER": {
+          "correct": 6,
+          "total": 6,
+          "medianLatencyMs": 18.975,
+          "maxLatencyMs": 221.133
+        },
+        "SERVICE_SHOP": {
+          "correct": 6,
+          "total": 6,
+          "medianLatencyMs": 7.342,
+          "maxLatencyMs": 9.627
+        }
+      }
+    },
+    "z": {
+      "commitLineage": "26c521a598f0d927dc2963ca1ae1b129cc5eaf72",
+      "sha256": "c75f7c8086a42ce945554e956b36078561782c3d3c2a0612b64dd1435633db33",
+      "inquirySha256": "e46b29407cbaa6e4dd08ea492b940e1379189bc7f700fd8e29921b4a56e32cca",
+      "audiences": {
+        "CONSUMER": {
+          "correct": 6,
+          "total": 6,
+          "medianLatencyMs": 19.194,
+          "maxLatencyMs": 235.094
+        },
+        "SERVICE_SHOP": {
+          "correct": 6,
+          "total": 6,
+          "medianLatencyMs": 8.537,
+          "maxLatencyMs": 12.644
+        }
+      }
+    }
+  },
+  "totalRoleReplies": 274,
+  "roleMedianMs": {
+    "CONSUMER": 12.99,
+    "SERVICE_SHOP": 7.564
+  }
+}

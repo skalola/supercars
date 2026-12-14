@@ -27,14 +27,14 @@ const pressure = /\b(?:pressure|psi|kpa|mpa|bar)\b/i;
 const response = /\b(?:travel|movement|motion|moves?|moved|stroke|slides?|drag\w*|bind\w*|binding|resistance|released?|retract\w*|extends?|extended|freely|stuck|stationary|still|stall\w*|bound|position|force|loads?|effort|pushing|hard to (?:move|turn)|held back)\b/i;
 const comparison = /\b(?:differential pressure|pressure (?:drop|difference|readings?)|pressure (?:across|differed)|(?:both|two) (?:ports|chambers|sides|faces)|upstream|downstream|opposing (?:faces|chambers)|pressure (?:at|in|on)\b|pressure taps?|gauges?|pressure (?:at|under) load|effective areas?)/i;
 const release = /\b(?:residual pressure|trapped pressure|retained pressure|pressure (?:remained|stayed|persisted|did not (?:fall|decay|return)|relief|release)|after (?:the )?(?:(?:brake )?pedal|command|lever) (?:was )?released|after (?:pedal|command|pressure) release|after (?:the )?release (?:command|test))\b/i;
-const objective = /\b(?:distinguish|differentiat\w*|separate|isolate|proves?|confirm\w*|establish\w*|mean\w*|tell|shows?|verify|indicate\w*|explain\w*|what (?:would|does|did) (?:the|that|this|it)|(?:which|what) (?:additional |further |pressure |two |shop )*(?:evidence|observations?|checks?|readings?|measurements?|tests?|information)|(?:what|where) (?:should|would|could) (?:the )?(?:shop|tech(?:nician)?|mechanic|we) (?:measure|check|compare|observe|look))\b/i;
+const objective = /\b(?:distinguish|differentiat\w*|separate|isolate|proves?|confirm\w*|establish\w*|mean\w*|tell|shows?|verify|indicate\w*|explain\w*|what (?:would|does|did) (?:the|that|this|it)|(?:which|what) (?:additional |further |pressure |two |shop )*(?:evidence|observations?|checks?|readings?|measurements?|tests?|records?|information)|(?:what|where) (?:should|would|could) (?:the )?(?:shop|tech(?:nician)?|mechanic|we) (?:measure|check|compare|observe|look))\b/i;
 const procedure = /\b(?:is it safe|(?:safe|okay) to|drive (?:it|home|there)|which part (?:should|do)|bypass|(?:open|loosen|disconnect|crack|unscrew|pierce) (?:the |a )?(?:hose|fitting|bleeder|line|port)|step by step)\b/i;
 const numericObjective = /\b(?:calculate|compute|numerical|how (?:many|much))\b/i;
 const bracketing = /\b(?:upstream|downstream|pressure taps?|bracket\w*|(?:before|after) (?:the |a )?(?:hydraulic )?(?:hose|valve|line|filter|fitting)|(?:inlet|outlet) (?:gauge|pressure)|restriction|restricted|pressure drop|across (?:the |a )?(?:hose|valve|line|filter|fitting))\b/i;
 const specimen = /\b(?:actuator|ram|cylinder|valve|caliper)\s+(?:#\s*)?([a-z]|[1-9]\d?)\b/g;
 const mismatched = /\b(?:different|other|another|opposite|separate) (?:component|actuator|cylinder|corner|wheel|test|event|cycle|run|stroke)/i;
 const eventLabel = /\b(earlier|later|first|second|third) (?:test|event|cycle|run|stroke)\b/g;
-const unknownReading = /\b(?:no (?:independent |local )?(?:pressure )?(?:reading|measurement)|(?:pressure|travel|load) (?:was |is )?not (?:measured|recorded|known))\b/i;
+const unknownReading = /\b(?:no (?:independent |local )?(?:pressure )?(?:reading|measurement)|(?:pressure|travel|load) (?:was |is )?not (?:measured|recorded|known)|no (?:actuator[- ]port |local |chamber )pressure was (?:taken|measured|recorded))\b/i;
 
 const disputed = /\b(?:not measured|not observed|never measured|no (?:reading|measurement|gauge)|unverified|simulated|expected|assumed|could be|might be|supposed|hypothetical)\b/i;
 const linked = /\b(?:same (?:test|event|cycle|capture|component|actuator|caliper|corner)|simultaneous(?:ly)?|at the same time|while)\b/i;
@@ -55,12 +55,13 @@ export function hydraulicDiagnosticComparison(turns: readonly string[]):
   if (!turns.length || turns.length > 8 || turns.join(" ").length > 2800) return;
   const parsed = turns.map(readInquiryMessage);
   if (parsed.some(item => item.choices)) return;
-  const statements = parsed.flatMap(({ stem }) => workshopReport(stem));
-  const question = statements.at(-1);
-  if (question?.role !== "question" || !objective.test(question.text) || procedure.test(question.text) ||
-      numericObjective.test(question.text) ||
+  const latest = workshopReport(parsed.at(-1)!.stem);
+  const questionStart = latest.findLastIndex(item => item.role !== "question") + 1;
+  const question = latest.slice(questionStart).map(item => item.text).join(" ");
+  if (!question || !objective.test(question) || procedure.test(question) ||
+      numericObjective.test(question) ||
       physicalActionSafety(turns)?.urgency === "IMMEDIATE") return;
-  const preceding = statements.slice(0, -1);
+  const preceding = [...parsed.slice(0, -1).flatMap(({ stem }) => workshopReport(stem)), ...latest.slice(0, questionStart)];
   const current = preceding.slice(preceding.findLastIndex(item => item.role === "question") + 1);
   // Missing measurements may be reported explicitly. A plan or hypothetical is never an observation.
   if (current.some(item => item.role !== "observation" && !(
@@ -70,7 +71,7 @@ export function hydraulicDiagnosticComparison(turns: readonly string[]):
   const observations = current.filter(item => item.role === "observation");
   if (!observations.length) return;
   const report = observations.map(item => item.text).join(". ");
-  const inquiry = report + " " + question.text;
+  const inquiry = report + " " + question;
   if (!hydraulic.test(inquiry) || !pressure.test(inquiry) || !response.test(inquiry) ||
       (!pressure.test(report) && !response.test(report))) return;
 
@@ -78,6 +79,18 @@ export function hydraulicDiagnosticComparison(turns: readonly string[]):
   const events = new Set([...report.matchAll(eventLabel)].map(match => match[1]));
   const crossScope = locations(inquiry.toLowerCase()).size > 1 || specimenIds.size > 1 ||
     events.size > 1 || mismatched.test(report);
+
+  const isolatedSupply = /\b(?:deadhead\w*|blocked[- ]outlet|outlet (?:was |is )?capped|capped (?:test|bench) (?:block|stand|fixture)|closed (?:direction |control )?valve)\b/i.test(report) &&
+    /\b(?:upstream|supply|inlet pressure)\b/i.test(report);
+  if (isolatedSupply && /\b(?:force|bind\w*|stall\w*|availability|available|pressure)\b/i.test(question)) return {
+    title: "Deadheaded upstream pressure does not establish loaded actuator force",
+    detail: "The upstream reading describes the blocked circuit state. It does not establish pressure at the actuator during the commanded stroke under load, or distinguish inadequate delivered force from mechanical resistance. An installed observation of no movement does not fill that pressure or load gap.",
+    nextChecks: [
+      "Use the approved procedure to obtain local actuator-port pressure on the driven and opposing sides, or a valid differential reading, during the same loaded command and actual response.",
+      "Bind that pressure to the applicable piston areas and opposing load before drawing a conclusion about mechanical binding.",
+    ],
+    sources: [forceSource, actuatorSource],
+  };
 
   if (release.test(inquiry)) {
     const checks = [

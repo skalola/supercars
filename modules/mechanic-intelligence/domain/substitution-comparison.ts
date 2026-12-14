@@ -7,14 +7,14 @@ const signalLoss = "(?:dropouts?|signal (?:loss|dropouts?|dropped out|cut out|cu
 const audibleSymptom = "rattle|knock|noise|whine|chirp|squeal|buzz|hum|click(?:ing)?";
 const interruption = "cut[- ]?outs?|cuts? out|interruptions?|quits?|stopped (?:working|responding|running)";
 const variation = "fluctuat(?:ion|ions|ed|es|ing)|oscillat(?:ion|ions|ed|es|ing)|jump(?:ed|s) up and down";
-const symptom = "(misfire|vibration|" + audibleSymptom + "|rattled|hummed|buzzed|squealed|chirped|fault|symptom|pull|roughness|pulsation|pulses?|hesitat(?:ed|es|ion)|" + signalLoss + "|" + interruption + "|" + variation + ")";
+const symptom = "(misfire|vibration|" + audibleSymptom + "|rattled|hummed|buzz(?:ed|es)|squealed|chirped|dim(?:med|ming)?|dark|fault|symptom|pull|roughness|pulsation|pulses?|hesitat(?:ed|es|ion)|" + signalLoss + "|" + interruption + "|" + variation + ")";
 const numberedSite = "cylinders?|injector ports?|sensor ports?|test ports?|ports?|banks?|channels?|positions?|stations?|wheels?|sockets?|bays?|slots?|fixtures?";
 const sideSite = "(?:(?:front|rear)[ -])?(?:left|right)(?:[ -](?:front|rear))?(?: (?:wheel|corner|side|position))?|LF|RF|LR|RR";
 const site = "(?:" + numberedSite.split("|").map(name => name + " #?\\d{1,2}").join("|") + "|" + sideSite + ")";
 const location = new RegExp("\\b" + site + "\\b", "gi");
-const exchange = /\b(?:swapped|exchanged|interchanged|switched|moved|after (?:swapping|exchanging|interchanging|moving))\b/i;
+const exchange = /\b(?:swapped|exchanged|interchanged|switched|traded|moved|after (?:swapping|exchanging|interchanging|moving))\b/i;
 const observationName = new RegExp("\\b" + symptom + "\\b", "i");
-const present = new RegExp("\\b(?:logged|produced|made|contains?|captured|there(?: is| was|['’]s)|registers?|registered|recorded|records?|counts?|counted|rises?|rose|increases?|increased|reports?|reported|shows?|showed|present|appeared|occurred|was at|was on|is at|is on|now at|now on|came from|had|misfired|stayed|remained|moved|shifted|followed|persisted|heard|audible|hesitated|dropped|stopped reporting|lost|rattled|hummed|buzzed|squealed|chirped|" + interruption + "|" + variation + ")\\b", "i");
+const present = new RegExp("\\b(?:logged|produced|made|contains?|captured|there(?: is| was|['’]s)|registers?|registered|recorded|records?|counts?|counted|rises?|rose|increases?|increased|reports?|reported|shows?|showed|present|appeared|occurred|was at|was on|is at|is on|now at|now on|came from|had|misfired|stayed|remained|moved|shifted|follows?|followed|persisted|heard|audible|hesitated|dropped|stopped reporting|lost|rattled|hummed|buzz(?:ed|es)|squealed|chirped|(?:was|is) (?:still )?(?:dim|dark)|" + interruption + "|" + variation + ")\\b", "i");
 const observationLocation = new RegExp("\\b" + symptom + " (?:at|in|on|from)\\b", "i");
 const absent = new RegExp("\\b(?:absent|gone|disappeared|vanished|no longer|no " + symptom +
   "|did(?: not|n't|n’t) (?:misfire|recur|return|drop out|cut out)|could(?: not|n't|n’t) reproduce|clear of)\\b", "i");
@@ -43,6 +43,8 @@ function symptomKind(text: string) {
   if (/^pulses?$/.test(match)) return "pulse";
   if (new RegExp("^" + interruption + "$", "i").test(match)) return "interruption";
   if (new RegExp("^" + variation + "$", "i").test(match)) return "variation";
+  if (/^dim/.test(match)) return "dim";
+  if (match === "buzzes") return "buzz";
   const verb = /^(rattl|humm|buzz|squeal|chirp)ed$/.exec(match)?.[1];
   if (verb) return verb === "rattl" ? "rattle" : verb === "humm" ? "hum" : verb;
   return match === "clicking" ? "click" : match;
@@ -53,7 +55,7 @@ function absentAtSite(text: string, named: string) {
     /\b(?:record(?:ed|s)|log(?:ged|s)|show(?:ed|s)|report(?:ed|s)|observed|captured|had) none\b|\b(?:stayed|remained|was) clear\b/i.test(text) ||
     /\b(?:did(?: not|n't|n’t)|never) (?:show|record|observe|report|have) it\b/i.test(text) ||
     new RegExp("^(?:" + audibleSymptom + ")$", "i").test(named) &&
-      /\b(?:(?:stayed|remained|was|is) (?:quiet|silent)|(?:not|never) (?:audible|heard))\b/i.test(text) ||
+      /\b(?:(?:stayed|remained|was|is|sounded) (?:quiet|silent|smooth|clean)|(?:not|never) (?:audible|heard))\b/i.test(text) ||
     named === "signal loss" && /\bsignal (?:held|remained (?:present|steady)|stayed (?:present|steady))\b/i.test(text) ||
     named === "interruption" && /\b(?:ran|operated|responded) (?:through|throughout|for) (?:the )?(?:full |entire )?(?:test|run|cycle)\b|\b(?:ran|operated) without interruption\b/i.test(text) ||
     named === "variation" && /\b(?:recorded|showed|observed|had) (?:a )?steady (?:reading|signal|value)|\b(?:reading|signal|value) (?:stayed|remained) steady\b/i.test(text);
@@ -158,7 +160,7 @@ function coordinatedSites(clause: string, resolve = locations) {
 }
 
 const comparableCheck = "Have the shop record the same symptom at both locations during an approved retest under the original operating conditions.";
-const conditionAxes = "pressure|temperature|load|speed|rpm|gear|flow|voltage|setpoint|duty cycle|frequency|command";
+const conditionAxes = "pressure|temperature|load|speed|rpm|gear|flow|voltage|setpoint|duty cycle|frequency|command|level";
 const referredAxes = new RegExp("\\b(?:same|identical|matched|original|that) (?:[a-z-]+ ){0,2}?(" +
   conditionAxes + ")(?: and (?:[a-z-]+ ){0,2}?(" + conditionAxes + "))?\\b", "gi");
 const unrecordedAxes = new RegExp("\\b(" + conditionAxes +
@@ -193,9 +195,16 @@ export function substitutionComparison(turns: readonly string[]): { title: strin
       plannedExchange.test(text)) return;
   const clauses = reportClauses(text);
   const question = clauses.at(-1) ?? "";
-  if (!question.endsWith("?") || !/\b(?:identif\w*|implicat\w*|cause|support\w*|evidence|mean|indicate|suggest|show|tell|infer|imply|follow\w*|stayed|isolat\w*|localiz\w*|locat\w*|conclu\w*|establish|confirm|prove|rule out|point(?:s|ed)? (?:to|at|toward)|which|what|why)\b/i.test(question) ||
+  if (!question.endsWith("?") || !/\b(?:identif\w*|implicat\w*|distinguish\w*|cause|support\w*|evidence|mean|indicate|suggest|show|tell|infer|imply|follow\w*|track\w*|stayed|isolat\w*|localiz\w*|locat\w*|conclu\w*|establish|confirm|prove|rule out|point(?:s|ed)? (?:to|at|toward)|which|what|why)\b/i.test(question) ||
       /\b(?:safe to|how (?:do|can|should) (?:i|we) (?:swap|move|remove|install)|torque|buy|part number)\b/i.test(question)) return;
   const reports = clauses.filter(clause => !clause.endsWith("?"));
+  if (reports.some(clause => /\bdonor (?:[a-z-]+ ){0,3}(?:assembly|fixture|rig|unit)\b/i.test(clause) &&
+      /\b(?:put|placed|installed|tested|transferred|moved)\b/i.test(clause) &&
+      /\b(?:unrelated|different (?:load|travel|stops?|control|calibration|configuration|operating)|not comparable)\b/i.test(clause))) return {
+    title: "The donor test does not establish performance in the installed assembly",
+    detail: "The response was observed in the donor setup. Different geometry, loads, travel or control settings can change the response. Success there cannot rule out a fault in the component under its original conditions.",
+    nextChecks: ["Compare actual travel and delivered input in the original or independently established equivalent assembly under its required test conditions."],
+  };
   const roles = [...new Set(reports.flatMap(clause => locations(clause))
     .filter(site => /:\d+$/.test(site)).map(site => site.split(":")[0]))];
   const aliases = new Map<string, string>();
@@ -224,6 +233,10 @@ export function substitutionComparison(turns: readonly string[]): { title: strin
     const match = exchange.exec(clause);
     if (match && describesSymptomMovement(clause, match)) return [];
     const pair = resolve(clause);
+    if (match && pair.length === 0 && /\b(?:traded|exchanged|swapped) (?:their )?(?:channels|positions|stations|ports|sites|locations)\b/i.test(clause)) {
+      const previous = resolve(reports[index - 1] ?? "");
+      if (previous.length === 2) pair.push(...previous);
+    }
     // A possessive transfer may have a single explicit destination. Resolve
     // its source only against a unique, immediately preceding observation.
     if (match && pair.length === 1 && index > 0 &&
@@ -234,16 +247,21 @@ export function substitutionComparison(turns: readonly string[]): { title: strin
           !absent.test(prior) && !/\b(?:another|other|different)\b/i.test(clause))
         pair.unshift(source[0]);
     }
-    const sideToSide = pair.length === 0 && /\bside[- ]to[- ]side\b/i.test(clause);
+    const sideToSide = pair.length === 0 && /\b(?:side[- ]to[- ]side|to (?:the )?opposite sides)\b/i.test(clause);
     return match && (pair.length === 2 || sideToSide) ? [{ clause, index, match, pair }] : [];
   });
   if (!changes.length) {
     const index = reports.findIndex(clause => /\b(?:exchanged|swapped|interchanged|switched)\b/i.test(clause) &&
       /\b(?:between (?:\w+ )?(?:channels|positions|stations|ports|sites|locations|stops)|(?:exchanged|swapped|interchanged|switched) (?:both|(?:the )?two)\s+[\w-]+)\b/i.test(clause));
-    if (index < 1) return;
-    const before = reports.slice(0, index).find(clause => symptomKind(clause) && present.test(clause));
+    const passiveIndex = reports.findIndex((clause, i) => {
+      const item = /\b([a-z-]+s) were (?:exchanged|swapped|interchanged|switched)\b/i.exec(clause)?.[1];
+      return item && new RegExp("\\btwo (?:[a-z-]+ ){0,4}" + item + "\\b", "i").test(reports.slice(Math.max(0, i - 2), i).join(" "));
+    });
+    const reciprocalIndex = index < 0 ? passiveIndex : index;
+    if (reciprocalIndex < 1) return;
+    const before = reports.slice(0, reciprocalIndex).find(clause => symptomKind(clause) && present.test(clause));
     if (!before || absent.test(before)) return;
-    const retest = reports.slice(index + 1);
+    const retest = reports.slice(reciprocalIndex + 1);
     const after = retest.find(clause => symptomKind(clause) === symptomKind(before) &&
       present.test(clause) && !/\b(?:might|could|expected|assumed)\b/i.test(clause));
     if (!after) return;
@@ -269,6 +287,18 @@ export function substitutionComparison(turns: readonly string[]): { title: strin
   }
   const [change] = changes;
   const { pair } = change;
+  const coordinatedChange = /\b(?:also|and|then) (?:repaired|adjusted|corrected|replaced|realigned|cleaned|reprogrammed)\b/i.test(change.clause);
+  if (coordinatedChange && reports.slice(change.index + 1).some(clause =>
+      /\bfollows? (?:the |its )?(?:original |moved |exchanged |transferred )?[^.;!?]{0,50}\b(?:assembly|unit|module)\b/i.test(clause))) return {
+    title: "The symptom was reported at the moved assembly",
+    detail: "The observation favors the moved assembly over its original mounting location in this test. The additional adjustment limits attribution, and the comparison cannot distinguish individual parts within the assembly.",
+    nextChecks: ["Review independent inspections or an approved repeat that preserves the same conditions and changes only one factor."],
+  };
+  if (coordinatedChange) return {
+    title: "The exchange does not isolate an individual change",
+    detail: "The exchange and another intervention were completed before the same retest. An improved result cannot tell which change, or whether both together, restored function.",
+    nextChecks: ["Look for an intermediate observation or compare one change at a time in an approved, matched test."],
+  };
   const baseline = reports.slice(0, change.index).flatMap(clause => coordinatedSites(clause, resolve) ?? [clause]).flatMap(clause => {
     const named = symptomKind(clause);
     const sites = resolve(clause);

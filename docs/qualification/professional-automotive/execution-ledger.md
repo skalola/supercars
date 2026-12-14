@@ -262,3 +262,54 @@ Final working-tree receipts based on c1311c0
 Retain the production freeze. Hold the generalization claim. The recurring failures were semantic binding of observations to endpoints, chronology and unmatched controls. Replaying exposed questions cannot resolve uncertainty about unfamiliar language. Apple did not add correct answers. No authorized free Groq credential was available. The application and evidence policies remain unchanged outside the bounded diagnostic path. No sealed release forms were accessed.
 
 The candidate passed 1,780 tests across 335 top-level files in isolation. The one Git-dependent skip passed separately. Scoped ESLint, TypeScript, the webpack build and all three authenticated Chromium tests passed. Both the signed-in Owner and metered Shop paths returned the unobserved-origin limitation.
+
+## 2026-12-14 · Broader diagnostic work from 26c521a
+
+The independent evaluator reproduced the 8/28 baseline in both roles on the archived parent. Main 1/12, spatial and intervention 3/8, relational 4/8. The earlier P panel first attempt remains 4/12 even after replay reached 12/12. All assessments in this section are development only.
+
+- Engineering extended measured pressure-span, load, actuator and passive mechanical evidence checks. Pressure differences use the existing calculation tools. A bench rating does not supply measured output.
+- Safety and verification extended substitution identity, missing travel, command versus display and independent observation checks. Diagnostic findings do not authorize parts replacement.
+- Lead integrated the comparisons, retained the existing explicit repair verifier, added controlled retest dimensions, scoped torque-label context to passive resistance and tested asynchronous voltage records through both authenticated paths.
+- Evaluation retained private oracles, test inputs and all first attempts. No subscription or hosted calls. The pressure and load controls use synthetic measurements and the existing federal references. The [NIST handbook on experimental design](https://www.itl.nist.gov/div898/handbook/pri/section7/pri7.htm) provides background on confounding. [Fluke's voltage-drop overview](https://www.fluke.com/en-ca/learn/blog/automotive/electrical-automotive-troubleshooting) was consulted as background only. No third-party manual text, numerical service limits or manufacturer specifications were imported.
+
+The broader free-form panels B and Q each scored 0/12 per role on their deterministic first attempt, the same as the archived baseline. The two initial receipts are 28da1f30136f2a0f0028421aa53bfb1e7ffb6bfe639a0bfced4ff28fb5ae1113 and 0cfa3b50a6408f5278e1c4635fb598c19419fa1dd79f1eda4e96a356109f3288. Eleven replies per panel missed the evidence binding and one returned a generic principle that failed the full objective.
+
+With Apple enabled on Q, Owner scored 0/12 and Shop 1/12. Owner used 9 local calls, 3,307 input and 1,031 output tokens, with 2,237 ms median latency for model rows. Shop used 11 local calls, 3,955 input and 1,332 output tokens, with 2,008 ms median latency for model rows. Partial calculations without applicability and fault limits earned no credit. Apple receipt 5ed42f8790d065957c8e0931583eb01a68514bbf18ea4ab2816a1fe1f5ded052. No Groq execution was attempted.
+
+The stress set initially scored 12/18 per audience on both the archive and the new candidate. All six pressure combinations failed. The follow-up bound endpoint roles independently of the placement statement and distinguished asynchronous load states, missing common pressure reference and multi-element spans.
+
+Public focused checks use `node --conditions=react-server --import tsx --test tests/{professional-objective-routing,diagnostic-recovery-safety,diagnostic-comparison,command-evidence-comparison,hydraulic-diagnostic-comparison,spatial-pressure,mechanical-resistance,retest-evidence,substitution-comparison,qualification-receipts}.test.ts`. For the signed-in Owner and metered Shop checks use the prior loopback fixture instructions with `npx playwright test tests/e2e/professional-automotive.spec.ts`.
+
+A separately generated held-out sample improved from 9/18 on 26c521a to 14/18 per audience on first execution. New correct replies were two converted pressure results and three holds on rerouted paths. Its four misses involved the order of loaded and unloaded measurements and a reversed gradient. The next correction retains the signed upstream-minus-downstream value without diagnosing flow direction or a damaged component. A positive drop, rise and equal readings are separate outcomes. Independently varied role order and physical polarity are bounded robustness evidence only.
+
+- Generated sample input 2a0d6fad9df71a294d997b5cef743c7b07533447bcf323b804f5ca342d45d08e
+- Archive 1decceffb2eafa7457edca44d23f9d5ff7afc1d11579a50e35df0963fb95b304
+- Held-out first attempt 5ef438f8c11fe75eac088453fda01046d45513ab71ebdfa3fea9cd93105dab91
+
+Known-case recovery and generated permutations are separate from generalization to new mechanic language. Production remains unqualified. The limited Apple comparison did not show sufficient free-form semantic recovery. No authorized free Groq credential was present. Groq comparisons remain pending. Sealed qualification forms remain unopened.
+
+### Frozen recovery replay
+
+The [timing and receipt manifest](diagnostic-recovery-replay.json) contains aggregate scores, source lineage and digests for the uncommitted code tested atop 26c521a. Its SHA-256 is 9e0a2ee32b466a58684d8794e5620e63bdcb64f168ba3b84cfcada1ef0cbac0b. No questions, raw responses or keys are included.
+
+- Owner and Shop each passed the 49 previous development cases (including P), 28 broader controls, both 12-case B and Q replays, and both 18-case stress and permutation replays. Across 274 direct evaluator replies the medians were 12.990 ms for Owner and 7.564 ms for Shop. No model or network calls occurred during that replay.
+- Scoped lint, webpack build, type checks and all three authenticated Chromium tests passed. The isolated suite passed 1,820 tests across 337 top-level files and skipped one history-dependent case. That case passed separately in Git. All 111 focused tests passed.
+- Scope remains bounded to reported observations and comparable tests. A missing record, inactive command or incompatible fixture cannot authorize a component replacement. The application still needs independent free-form accuracy, critical safety and evidence-coverage qualification for promotion.
+
+### Private free-form check after the last code change
+
+With no model calls, the archived parent and the final working candidate each scored 2/12 in each audience. The evaluator kept the wording and answers private. No tuning was done on this check. Hold release. Higher known-case accuracy did not produce a measurable free-form gain on this comparison.
+
+- Inquiry c31bf2a88858180b0cc01299fb36b2cae393efaa29a4a7d4d481078782acea4e
+- Rubric eee81b57cf12cde07f893407072feb9e92c1675620459bd6c523da52e6252ebc
+- Archive receipt e2761aa3bdd1683170e9d0d14d2e083b95f7d02191602fc5b33e8f5cc34f1a6a
+- Candidate receipt 12d7b95c410dddc53efcd1117852f472d5bdcd2c549f98b116516889dd524dbf
+- Candidate source overlay a6ff834bbd74f651c73416cc50717922e4837d49eaef7691bd0dd2b96d894bf9
+
+On the same private check, Apple standalone prose scored 1/12. The Apple-enabled Owner and Shop paths still scored 2/12 each. The four correct role replies were deterministic. Across the other 20 replies, eight accepted model answers were materially incomplete, nine were withheld or fell back after generation, and three used generic non-model handling. No model-generated answer earned complete credit. This is an objective-verification and coverage gap, not merely missing provider access.
+
+Standalone made 12 local calls (1,561 input, 3,538 output tokens, median 3,484.5 ms). Owner made 7 (2,497 input, 877 output, median all rows 1,809 ms). Shop made 10 (3,552 input, 1,285 output, median all rows 2,008.5 ms). Graph, executable and procedural flags were disabled in this comparison. Prose and structured prompt formats and token ceilings differed (700 and 800 respectively). No hosted requests or charges. The comparison does not establish product-level performance with knowledge and memory enabled.
+
+- Prose b9d7e2efe8c4302992d9e7ec43eedc0efde2b151b1dc2c864a92746dd30737fb
+- Shared f13ad9ff4bd0bc781ed3ba49757c252af513a9e46ec463a18575c3c9590bcc59
+- Summary 75d420b7362966076517709f4b69aabf0f5cb053c02d0f7f46ebbcacdfa82e37

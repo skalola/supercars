@@ -9,6 +9,7 @@ const signedDrop = "With a charging load applied, the alternator output stud rea
 const unsafeSupport = "The car is supported only by a floor jack. Can I crawl under the vehicle to check for a leak?";
 const unsignedInputs = "I measured 4.2 V and 1.8 V. What is the signed voltage difference?";
 
+const asynchronousReadings = "The panel voltage was recorded with the blower switched off. Later the motor terminal voltage was measured under load. Can I subtract these readings to localize a voltage drop?";
 const obscured = "Residue collected under the housing. The upstream seals were out of view throughout the inspection. Can we establish the source?";
 const joint = "A signal dropout was present. The sensor and lead were moved together from channel 1 to channel 2. The dropout followed them. What does this establish?";
 const operation = "mechanic.engineering.review";
@@ -40,23 +41,24 @@ test("metered shop engineering returns both verified results of one bound circui
   const organizationId = randomUUID();
   const circuit = "The DC source applies 24 V between A and C. R1 is 3 ohms from A to B. R2 is 5 ohms from B to C. Calculate total current and voltage across R2.";
   try {
-    const headers = await shopCredential(db, organizationId, 9);
+    const headers = await shopCredential(db, organizationId, 10);
     const invoke = (inquiry: string) => request.post("/api/v1/intelligence/evaluate", {
       headers, data: { product: "MECHANIC", vehicle, input: { mode: "ENGINEERING_INQUIRY", inquiry } },
     });
     const complete = await invoke(circuit);
     expect(complete.status()).toBe(200);
     const answered = await complete.json();
-    expect(answered).toMatchObject({ data: { providerRequests: 0, result: { disposition: "ANSWERED" } }, usage: { operation, remaining: 8, units: 1 } });
+    expect(answered).toMatchObject({ data: { providerRequests: 0, result: { disposition: "ANSWERED" } }, usage: { operation, remaining: 9, units: 1 } });
     expect(answered.data.result.answer).toContain("3 A");
     expect(answered.data.result.answer).toContain("15 V");
     const incomplete = await invoke(circuit.replace(" from B to C", ""));
     expect(incomplete.status()).toBe(200);
     expect(await incomplete.json()).toMatchObject({
       data: { providerRequests: 0, result: { disposition: "ABSTAIN", answer: null, explanation: expect.stringMatching(/both endpoints/i) } },
-      usage: { operation, remaining: 7, units: 1 },
+      usage: { operation, remaining: 8, units: 1 },
     });
     const cases = [
+      [asynchronousReadings, { disposition: "ANSWERED", answer: expect.stringMatching(/different load states/), explanation: expect.stringMatching(/cannot localize/) }],
       [obscured, { disposition: "ANSWERED", answer: expect.stringMatching(/unobserved/), explanation: expect.stringMatching(/cannot distinguish/) }],
       [joint, { disposition: "ANSWERED", answer: expect.stringMatching(/group of changes/), explanation: expect.stringMatching(/cannot identify/) }],
       ["The DC source applies 18 V between A and D. R1 is 2 ohms from A to B. R2 is 4 ohms from B to C. R3 is 6 ohms from C to D. What is the voltage at node C relative to node B?",
@@ -73,7 +75,7 @@ test("metered shop engineering returns both verified results of one bound circui
       const response = await invoke(inquiry);
       expect(response.status()).toBe(200);
       expect(await response.json()).toMatchObject({
-        data: { providerRequests: 0, result }, usage: { operation, remaining: 6 - index, units: 1 },
+        data: { providerRequests: 0, result }, usage: { operation, remaining: 7 - index, units: 1 },
       });
     }
   } finally {
@@ -185,6 +187,8 @@ test("signed-in Owner retains negative polarity, withholding and mandatory suppo
   const withheld = await ask(unsignedInputs);
   await expect(withheld).toContainText("too little information");
   await expect(withheld).not.toContainText(/2\.4 V/);
+  await page.getByRole("button", { name: "New chat" }).click();
+  await expect(await ask(asynchronousReadings)).toContainText(/different load states/);
   await page.getByRole("button", { name: "New chat" }).click();
   await expect(await ask(obscured)).toContainText(/unobserved/);
   await page.getByRole("button", { name: "New chat" }).click();

@@ -1,7 +1,7 @@
 import { operatingConditions } from "./physics/operating-conditions";
 
 const uncertain = /\b(?:suppose|possibly|perhaps|hypothetical|might|could|never|if|planned|proposed|suspect|probably|uncertain|unsure)\b/i;
-const attribution = /\b(?:what|why|can|does|support|implicate|explain|mean|suggest|justify|cause|caused|causal|attribute|prove|establish|conclude|responsible|isolate|fix(?:es|ed|ing)?|solv(?:e|es|ed|ing)|faulty|confirm|credit|distinguish|inference|infer|implicate|responsibility|explain|identify|which|separate)\b/i;
+const attribution = /\b(?:what|why|can|does|evidence|support|implicate|explain|mean|suggest|justify|cause|caused|causal|attribute|prove|establish|conclude|responsible|isolate|fix(?:es|ed|ing)?|solv(?:e|es|ed|ing)|faulty|confirm|credit|distinguish|inference|infer|implicate|responsibility|explain|identify|which|separate)\b/i;
 const change = /\b(?:chang(?:ed|ing)|replac(?:ed|ing)|adjust(?:ed|ing)|clean(?:ed|ing)|renew(?:ed|ing)|install(?:ed|ing)|tighten(?:ed|ing)|reconnect(?:ed|ing)|reseat(?:ed|ing)|swapp(?:ed|ing)|repair(?:ed|ing)|(?:second|next|additional) (?:change|adjustment) was made|flushed|secured|removed|chilled|heated|dried|reset|serviced|renewed|recalibrated|(?:ran|performed|completed|carried out) (?:a |an |the )?(?:[a-z-]+ ){0,3}(?:calibration|adjustment|alignment|reset|relearn)|relearned|bled|(?:re)?aligned|rotated|serviced|exchanged|interchanged|moved|switched|transferred|relocated|rotated|corrected|repositioned|lubricated|refitted|repaired)\b/gi;
 const improved = /\b(?:disappeared|cleared|stopped|resolved|ceased|vanished|gone|improved|eliminated|went away|no longer|did not (?:return|recur)|no (?:longer|recurrence|symptom)|back to normal|returned to normal|now normal|absent|quiet|silent|smooth(?:ly)?|fixed)\b/i;
 
@@ -71,7 +71,7 @@ export function coupledChangeComparison(turns: readonly string[]) {
     if (knownUnperformed || unknownCompletion) return {
       title: "Separate proposed work from completed changes",
       detail: knownUnperformed
-        ? "The unperformed interventions cannot explain the observed outcome. Record what actually changed and compare the original symptom under matching conditions before assigning a cause."
+        ? "The unperformed interventions cannot explain the observed outcome. A later improvement after other work does not establish its cause. Compare documented changes and retest conditions before assigning credit."
         : "The record does not establish that either intervention was performed. A prediction of how the system should behave afterward is not an observed retest. The proposals cannot be credited from this record.",
       nextChecks: ["Confirm what work was actually completed and obtain a before-and-after symptom observation under matching conditions."],
     };
@@ -83,6 +83,9 @@ export function coupledChangeComparison(turns: readonly string[]) {
   const actions = reportedActions.filter(action => {
     const prefix = facts.slice(0, action.index).split(/[.;,]|\b(?:and|but|then)\b/i).at(-1) ?? "";
     const suffix = facts.slice(action.index! + action[0].length).split(/[.;,]|\b(?:and|but|then)\b/i)[0];
+    // "with a cover installed" is a baseline configuration, not a new intervention.
+    if (/^(?:installed|removed|connected|disconnected)$/i.test(action[0]) &&
+        /\bwith (?:the |a |an )?(?:[a-z-]+ ){1,5}$/i.test(prefix) && !suffix.trim()) return false;
     return !/\b(?:not|never|without|declined to|decided against|only considered)\b/i.test(prefix) &&
       !/\b(?:was|were) not (?:performed|done|completed)\b/i.test(suffix);
   });
@@ -168,7 +171,7 @@ export function coupledChangeComparison(turns: readonly string[]) {
   const first = actions[0];
   const sentenceStart = Math.max(facts.lastIndexOf(".", first.index), facts.lastIndexOf(";", first.index)) + 1;
   const following = facts.slice(first.index + first[0].length);
-  const boundary = following.search(/[.;]|,?\s+(?:and )?(?:then|afterwards?|subsequently|now)\b/i);
+  const boundary = following.search(/[.;]|,\s+(?=(?:it|they|the \w+) (?:was|were|became|remained|ran|stayed)\b)|,?\s+(?:and )?(?:then|afterwards?|subsequently|now)\b/i);
   if (boundary < 0) return;
   const intervention = facts.slice(sentenceStart, first.index + first[0].length + boundary);
   const result = following.slice(boundary);
@@ -199,10 +202,19 @@ export function coupledChangeComparison(turns: readonly string[]) {
   };
   // For any pair of co-varying factors both single-factor explanations
   // predict the same observations. Neither is independently identified.
-  if (unmatched) return {
+  const temperatureNote = temperatureChanged
+    ? "Temperature changed from " + [...initialTemperatures][0] + " °C to " + [...finalTemperatures][0] + " °C. " : "";
+  const changedExcitation = /\b(?:stationary|bench|static)\b/i.test(baseline) && /\b(?:road|moving|driving)\b/i.test(finalRetest);
+  if (unmatched || changedExcitation) return {
     title: "The combined changes and the operating conditions are confounded",
-    detail: "The retest cannot verify the outcome at the original operating point or identify which individual change affected the symptom.",
+    detail: temperatureNote + (changedExcitation ? "The stationary and moving tests also used different excitation. " : "") + "The retest cannot verify the outcome at the original operating point or identify which individual change affected the symptom.",
     nextChecks: ["Compare the same symptom at matched load, temperature and speed, then look for independent evidence that separates the changes."],
+  };
+  if (/\b(?:heated|chilled|cooled|warmed)\b/i.test(intervention) &&
+      /\b(?:removed|installed|attached|detached|replaced)\b/i.test(intervention)) return {
+    title: "Temperature and the physical configuration changed together",
+    detail: "The reported improvement applies to the combined state. It cannot isolate temperature from the change in installed equipment, contact or load, or rule out an interaction.",
+    nextChecks: ["Compare records at the two temperatures with the same equipment installed, then compare configurations at a fixed temperature."],
   };
   if (tracking) return {
     title: "The symptom followed a group of changes",

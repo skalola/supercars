@@ -92,3 +92,21 @@ test("requests bracketing taps and preserves different component or event as a g
   assert.doesNotMatch(same.detail, /do not provide a matched/);
   assert.match(same.nextChecks.join(" "), /same suspect component/);
 });
+
+test("an upstream deadhead reading cannot establish available force under a different loaded command", () => {
+  const finding = hydraulicDiagnosticComparison([
+    "A guarded hydraulic linkage stalled on its bench. The upstream gauge was read with the control valve deadheaded. No chamber pressure was taken during the command.",
+    "Does the reading establish force at the ram? Which records can distinguish hydraulic supply from binding?",
+  ]);
+  assert.match(finding?.detail ?? "", /does not establish pressure at the actuator during the command/);
+  assert.match(finding?.nextChecks.join(" ") ?? "", /local actuator-port pressure.*same loaded command/);
+});
+
+test("a capped-outlet bench recording cannot establish why the installed mechanism did not move", () => {
+  const answer = hydraulicDiagnosticComparison([
+    "A hydraulic actuator test reports inlet pressure with the outlet capped on a guarded test block. The installed actuator did not move. No actuator-port pressure was measured during a loaded command.",
+    "Does that isolate binding in the installed actuator? Which record distinguishes insufficient hydraulic force from binding?",
+  ]);
+  assert.match(answer?.detail ?? "", /installed observation of no movement does not fill/);
+  assert.match(answer?.nextChecks.join(" ") ?? "", /local actuator-port pressure.*opposing load/);
+});

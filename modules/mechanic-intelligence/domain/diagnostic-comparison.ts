@@ -1,3 +1,5 @@
+import { retestEvidence } from "./retest-evidence";
+import { mechanicalResistance } from "./mechanical-resistance";
 import { pressureBalance } from "./pressure-balance";
 import { spatialPressure } from "./spatial-pressure";
 import { commandEvidenceComparison } from "./command-evidence-comparison";
@@ -8,6 +10,8 @@ import { substitutionComparison } from "./substitution-comparison";
 import type { ConsumerGuidance } from "./consumer-guidance";
 
 const comparisons = {
+  RETEST_EVIDENCE: retestEvidence,
+  MECHANICAL_RESISTANCE: mechanicalResistance,
   PRESSURE_BALANCE: pressureBalance,
   SPATIAL_PRESSURE: spatialPressure,
   SUBSTITUTION: substitutionComparison,
@@ -21,11 +25,18 @@ const comparisons = {
 /** Only a single applicable comparison can supply a bounded diagnostic finding. */
 export function diagnosticComparison(turns: readonly string[]): ConsumerGuidance | undefined {
   if (!turns.length || turns.length > 8 || turns.join(" ").length > 1800 ||
-      !turns.at(-1)?.includes("?") || /\b(?:torque|part number|safe to|can I drive|how (?:do|can) I (?:repair|replace|remove)|new topic)\b/i.test(turns.join(" "))) return;
+      !turns.at(-1)?.includes("?") || /\b(?:part number|safe to|can I drive|how (?:do|can) I (?:repair|replace|remove)|new topic)\b/i.test(turns.join(" "))) return;
+  // A torque label is evidence about a rating, never authority to issue
+  // a fastener specification. Only the passive-resistance comparison may
+  // use this context, and no question may request a torque value.
+  const torqueContext = turns.some(turn => /\btorque\b/i.test(turn));
+  if (torqueContext && turns.some(turn => turn.split(/(?<=[.!?])\s+/)
+      .some(sentence => sentence.includes("?") && /\btorque\b/i.test(sentence)))) return;
   // Incompatible records can support an evidence limitation only.
   const reports = turns.join(" ").split("?")[0];
   const incompatible = /\b(?:different|another|other|separate) (?:vehicle|car|truck|assembly|unit)\b/i.test(reports);
   if (incompatible) {
+    if (torqueContext) return;
     if (/\b(?:not|never|no) (?:from |for |on )?(?:a )?(?:different|another|separate)\b/i.test(reports) ||
         !/\b(?:swaps?|swapped|exchanges?|exchanged|interchanged|transferred|moved)\b/i.test(reports) ||
         !/\b(?:cause|support|comparison|compare|locali[sz]\w*|locate|establish\w*|together|infer|evidence|prove)\b/i.test(turns.at(-1)!)) return;
@@ -38,6 +49,7 @@ export function diagnosticComparison(turns: readonly string[]): ConsumerGuidance
   }
   let guidance: ConsumerGuidance | undefined;
   for (const [method, compare] of Object.entries(comparisons)) {
+    if (torqueContext && compare !== mechanicalResistance) continue;
     const finding = compare(turns);
     if (!finding) continue;
     if (guidance) return;
