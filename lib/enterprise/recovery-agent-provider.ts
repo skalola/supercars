@@ -129,12 +129,18 @@ export async function selectMechanicCheck(checks: readonly string[], execution: 
   });
 }
 
-export async function planCognitiveInquiry(input: MechanicReasoningInput, execution: ProviderReservation, mode: "PLAN" | "EXPLAIN" = "PLAN", allowRecovery = true) {
+export async function planCognitiveInquiry(input: MechanicReasoningInput, execution: ProviderReservation, mode: "PLAN" | "EXPLAIN" | "INVESTIGATE" = "PLAN", allowRecovery = true, objectives?: import("@/modules/mechanic-intelligence/domain/physics/mechanical-tool-session").MechanicalToolSession["objectives"]) {
   const audience = input.cognitive;
   if (!audience || typeof execution?.reserve !== "function") throw new RecoveryAgentProviderError("MECHANIC_SELECTION_INVALID");
   const {prepareCognitiveSelection, reviewCognitiveSelection} = await import("@/modules/mechanic-intelligence/domain/cognitive-investigation");
   let passages = input.passages ?? [];
-  const selection = mode === "PLAN" ? prepareCognitiveSelection(input.observations, passages, audience, allowRecovery && !!input.retrieveEvidence) : undefined;
+  const investigation = mode === "INVESTIGATE";
+  const { investigationPrompt, readInvestigationEnvelope } = await import("@/modules/mechanic-intelligence/domain/model-investigation");
+  const prepare = (evidence: typeof passages, enableEvidenceRequest = false) => {
+    const selection = prepareCognitiveSelection(input.observations, evidence, audience, enableEvidenceRequest);
+    return investigation ? investigationPrompt(selection, objectives) : selection;
+  };
+  const selection = mode !== "EXPLAIN" ? prepare(passages, allowRecovery && !!input.retrieveEvidence) : undefined;
   const prompt = selection ?? (await import("@/modules/mechanic-intelligence/domain/general-engineering-explanation")).generalExplanationPrompt(input.observations, audience);
   const budget = boundedNumber(process.env.MECHANIC_COGNITIVE_MAX_TOKENS, 4900, 2000, 6500);
   return withGroqRun(budget, execution, async ({call, model, usage, startedAt}) => {
@@ -152,32 +158,43 @@ export async function planCognitiveInquiry(input: MechanicReasoningInput, execut
       try { return JSON.parse(content); } catch { throw new RecoveryAgentProviderError("PROVIDER_JSON_INVALID"); }
     }
     let plan = await propose();
-    const verify = () => reviewCognitiveSelection(input.observations, plan, passages, audience);
+    const reviewPlan = (proposal: unknown, evidence: typeof passages) =>
+      reviewCognitiveSelection(input.observations, investigation ? readInvestigationEnvelope(proposal)?.selection : proposal, evidence, audience);
+    const verify = () => reviewPlan(plan, passages);
+    const selectionOf = () => investigation ? readInvestigationEnvelope(plan)?.selection : plan;
     let review = selection ? verify() : undefined;
     let recovery;
     let evidenceRetry = false;
-    if (selection && allowRecovery && input.retrieveEvidence && isRecord(plan) &&
-        typeof plan.evidenceRequest === "string" && plan.contradiction === "none") {
-      const requested = plan.evidenceRequest;
+    let objectiveEvidence: Awaited<ReturnType<NonNullable<typeof input.retrieveObjectiveEvidence>>> | undefined;
+    const nomination = selectionOf();
+    if (selection && allowRecovery && input.retrieveEvidence && isRecord(nomination) &&
+        typeof nomination.evidenceRequest === "string" && nomination.contradiction === "none") {
+      const requested = nomination.evidenceRequest;
       const span = selection.spans.find(candidate => candidate.id === requested);
       if (span && budget - usage.totalTokens >= Buffer.byteLength(JSON.stringify(body), "utf8") + 256) {
-        const extra = await input.retrieveEvidence(span.text);
+        objectiveEvidence = investigation ? await input.retrieveObjectiveEvidence?.(span) : undefined;
+        const extra = objectiveEvidence
+          ? objectiveEvidence.status === "UNRESOLVED" ? [] : objectiveEvidence.evidence.map(item => item.passage)
+          : await input.retrieveEvidence(span.text);
         const existingIds = new Set(passages.flatMap(passage => passage.assertionIds ?? []));
         const additions = extra.filter(passage => passage.assertionIds?.some(id => !existingIds.has(id))).slice(0, 2);
         if (additions.length) {
           const expanded = [...passages, ...additions];
-          const next = prepareCognitiveSelection(input.observations, expanded, audience);
+          const next = prepare(expanded);
           const nextBody = {...body, messages:[{role:"system",content:next.system},{role:"user",content:next.user}],
             response_format:{...body.response_format, json_schema:{...body.response_format.json_schema,schema:next.schema}}};
           if (budget - usage.totalTokens >= Buffer.byteLength(JSON.stringify(nextBody), "utf8") + 256) {
             Object.assign(body, nextBody);
             const revisedPlan = await propose();
-            const revised = reviewCognitiveSelection(input.observations, revisedPlan, expanded, audience);
+            const revised = reviewPlan(revisedPlan, expanded);
             evidenceRetry = true;
             if (revised.status === "VALIDATED") {
               plan = revisedPlan;
               passages = expanded;
               review = revised;
+            } else if (investigation && review?.status !== "VALIDATED") {
+              // Independently bound sources remain available even when the revised tool nomination fails.
+              passages = expanded;
             }
           }
         }
@@ -199,7 +216,7 @@ export async function planCognitiveInquiry(input: MechanicReasoningInput, execut
           instruction:"Revise the selection using only eligible options supported by the original observations. Select none where prerequisites are missing."})});
         // Leave the original verifier disposition intact if the optional retry cannot fit.
         if (budget - usage.totalTokens >= Buffer.byteLength(JSON.stringify(body), "utf8") + 128 + 128) {
-          const original = plan;
+          const original = selectionOf();
           plan = await propose();
           review = verify();
           // An empty revision cannot erase an independently verifiable finding.
@@ -211,7 +228,7 @@ export async function planCognitiveInquiry(input: MechanicReasoningInput, execut
             const candidate = { ...original, calculation:"none" };
             const retained = reviewCognitiveSelection(input.observations, candidate, passages, audience);
             if (retained.status === "VALIDATED" && retained.result?.method === original.method) {
-              plan = candidate;
+              plan = investigation && isRecord(plan) ? {...plan, ...candidate} : candidate;
               review = retained;
               retainedMethod = true;
             }
@@ -220,7 +237,8 @@ export async function planCognitiveInquiry(input: MechanicReasoningInput, execut
         }
       }
     }
-    return { plan, review, recovery, evidenceRetry, passages, usage:{...usage,durationMs:Date.now()-startedAt} };
+    const proposed = investigation ? readInvestigationEnvelope(plan, selection?.spans) : undefined;
+    return { plan, proposed, review, recovery, evidenceRetry, objectiveEvidence, passages, usage:{...usage,durationMs:Date.now()-startedAt} };
   });
 }
 

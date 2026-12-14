@@ -1,3 +1,4 @@
+import { planChoices } from "@/modules/mechanic-intelligence/domain/engineering-plan-options";
 import { authorizedRelationships } from "@/modules/mechanic-intelligence/domain/physics/relationships";
 import { controlInvestigationInput, parallelInvestigationInput } from "@/modules/mechanic-intelligence/domain/control-investigation-strategy";
 import { publicPathExercises } from "@/modules/mechanic-intelligence/domain/loaded-path-experience";
@@ -207,6 +208,13 @@ async function runMeteredMechanic(execution: RecoveryRunInput & { source: Source
     if (trace.mode === "VERIFIED_INTERPRETATION") {
       const input = prepared.trial.input;
       const available = new Set(input?.passages?.flatMap(p => p.assertionIds ?? []));
+      if (input?.cognitive && input.retrieveObjectiveEvidence && typeof trace.objectiveEvidenceSpan === "string") {
+        const span = planChoices(input.observations, input.cognitive).spans.find(item => item.id === trace.objectiveEvidenceSpan);
+        const current = span ? await input.retrieveObjectiveEvidence(span) : undefined;
+        if (current && current.status !== "UNRESOLVED") {
+          for (const item of current.evidence) available.add(item.assertionId);
+        }
+      }
       if ((Array.isArray(trace.knowledge) && trace.knowledge.some(id => typeof id !== "string" || !available.has(id))) ||
           !await executableEvidenceStillAvailable(trace, input?.cognitive, execution.organizationId)) {
         throw new RecoveryAgentRunError("REVIEW_EVIDENCE_WITHDRAWN", 409);
@@ -225,7 +233,7 @@ async function runMeteredMechanic(execution: RecoveryRunInput & { source: Source
   const {guidance,decision,usage,issue,retryAt}=evaluation;
   const result = { guidance, decision, ...("trace" in evaluation && evaluation.trace ? {reasoningTrace:{...evaluation.trace,executionClass:execution.adminEvaluation?"EVALUATION":execution.credential?.environment==="test"?"SANDBOX":execution.credential?"PARTNER_INQUIRY":"OWNER_INQUIRY"}} : {}), ...(issue ? { issue } : {}), ...(comparison ? { comparison } : {}) } as unknown as Prisma.InputJsonObject;
   const localMode = "trace" in evaluation ? evaluation.trace?.mode : undefined;
-  const localProcedure = localMode === "VALIDATED_PROCEDURE" || localMode === "VERIFIED_INTERPRETATION";
+  const localProcedure = !usage && (localMode === "VALIDATED_PROCEDURE" || localMode === "VERIFIED_INTERPRETATION");
   const accounting = localProcedure ? {provider:"NONE", model:localMode!, providerRequests:0, promptTokens:0,
     completionTokens:0, totalTokens:0, reservedTokens:0, estimatedCostMicros:0, durationMs:Math.round(performance.now()-started)} : settleUsage(usage, reserved);
   const completed = await finishRun(run.value, execution, { status: "COMPLETED", result, lastErrorCode: issue, retryAt,

@@ -33,9 +33,9 @@ const lostResponse = /\b(?:without|neither)\s+(?:either |both |the |front |road 
 const unconfirmedSupport = /\b(?:if|once|when|might|should|will|must|isn[’']t|wasn[’']t|not|never|assum\w*|unsure|unknown|unverified|used to|previously)\b/i;
 const disconnected = /\b(?:tie[- ]rod|steering (?:linkage|shaft|coupling|joint))\b[^.!?]{0,22}\b(?:came apart|separated|disconnected|snapped|detached|fell off)\b/i;
 const steeringSource = {label:"DVSA steering inspection criteria", href:"https://www.gov.uk/guidance/mot-inspection-manual-for-private-passenger-and-light-commercial-vehicles/2-steering"};
-const supportSource = {label:"HSE guidance on working beneath vehicles",href:"https://www.hse.gov.uk/MVR/mechanical-repair/under-vehicles.htm"};
+export const supportSource = {label:"HSE guidance on working beneath vehicles",href:"https://www.hse.gov.uk/MVR/mechanical-repair/under-vehicles.htm"};
 
-const brakeLossGuidance: ConsumerGuidance = {
+export const brakeLossGuidance: ConsumerGuidance = {
   urgency: "IMMEDIATE", title: "Stop driving as soon as it’s safe",
   detail: "If you’re still moving, stop as safely as you can. Warn other road users and steer toward a safe place to stop. Once stopped, keep the vehicle parked and call for roadside assistance or towing for a brake inspection. Do not drive it home or road-test it. Call local emergency services if you cannot get to safety.",
   sources: [{ label: "California DMV brake failure guidance", href: "https://www.dmv.ca.gov/portal/driver-education-and-safety/special-interest-driver-guides/teen-drivers/" },

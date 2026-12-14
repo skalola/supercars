@@ -1,3 +1,5 @@
+import type { Span } from "@/modules/mechanic-intelligence/domain/engineering-plan-options";
+import type { ObjectiveEvidenceReceipt } from "@/modules/mechanic-intelligence/infrastructure/knowledge/objective-evidence";
 import { generalExplanationKind } from "@/modules/mechanic-intelligence/domain/general-engineering-explanation";
 import { inquiryWindow } from "@/modules/mechanic-intelligence/domain/inquiry-window";
 import { cognitiveEligible } from "@/modules/mechanic-intelligence/domain/engineering-perception";
@@ -46,7 +48,7 @@ function redactObservation(text: string) {
     .replace(/https?:\/\/\S+/gi, "[link]");
 }
 
-export type MechanicReasoningInput = { retrieveOutcome?: (claim:string) => Promise<KnowledgePassage | undefined>; retrieveEvidence?: (sourceSpan: string) => Promise<readonly KnowledgePassage[]>; retrievalOperations?: number; cognitive?: "OWNER" | "SHOP"; passages?: readonly KnowledgePassage[]; manualBackground?: { text: string; citation: string }; symptomFirst?: true; observations: readonly string[]; systems: typeof choices; engineeringEvidence?: readonly EngineeringReasoningEvidence[] };
+export type MechanicReasoningInput = { retrieveOutcome?: (claim:string) => Promise<KnowledgePassage | undefined>; retrieveEvidence?: (sourceSpan: string) => Promise<readonly KnowledgePassage[]>; retrieveObjectiveEvidence?: (objective: Span) => Promise<ObjectiveEvidenceReceipt>; retrievalOperations?: number; cognitive?: "OWNER" | "SHOP"; passages?: readonly KnowledgePassage[]; manualBackground?: { text: string; citation: string }; symptomFirst?: true; observations: readonly string[]; systems: typeof choices; engineeringEvidence?: readonly EngineeringReasoningEvidence[] };
 
 function needsReasoning(guidance: ConsumerGuidance) {
   return guidance.urgency !== "IMMEDIATE" && !guidance.electricalPathFinding && !guidance.showParts && !guidance.topic && !guidance.nextTest && !guidance.nextChecks?.length
