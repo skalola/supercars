@@ -32,6 +32,10 @@ export function operatingConditions(text: string) {
     if (matched.length > 1) return;
     if (matched.length === 1) result[dimension] = matched[0][0];
   }
+  const speed = new Set([...text.matchAll(/\b(\d+(?:\.\d+)?)\s*(mph|km\/h|kph)\b/gi)]
+    .map(match => String(Number(match[1])) + (match[2].toLowerCase() === "mph" ? " mph" : " km/h")));
+  if (speed.size > 1) return;
+  for (const value of speed) result.roadSpeed = value;
   const rpm = new Set([...text.matchAll(/\bat (\d+(?:\.\d+)?)\s*rpm\b/gi)].map(match => String(Number(match[1]))));
   if (rpm.size > 1) return;
   for (const value of rpm) result.engineSpeed = value + " rpm";

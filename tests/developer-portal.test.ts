@@ -77,6 +77,8 @@ test("pricing signup enters organization setup with an allowlisted client guide"
   const signup = readFileSync(resolve("app/developers/plans/start-workspace.ts"), "utf8");
   assert.match(signup, /redirect\(workspaceSetupPath\(workspace\.id, findSetupProfile\(formData\.get\("partner"\)\)\)\)/);
   const page = readFileSync(resolve("app/developers/setup/page.tsx"), "utf8");
-  assert.match(page, /where: \{ userId, organizationId: query\.organizationId, status: "ACTIVE", organization: \{ status: "ACTIVE" \} \}/);
+  assert.match(page, /activeWorkspaceMembership\(userId, query\.organizationId,/);
+  const access = readFileSync(resolve("lib/enterprise/workspace-membership.ts"), "utf8");
+  assert.match(access, /where: \{ userId, organizationId, status: "ACTIVE", organization: \{ status: "ACTIVE" \} \}/);
   assert.match(page, /if \(!member\) notFound\(\)/);
 });

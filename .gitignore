@@ -60,3 +60,6 @@ next-env.d.ts
 /reports/model-catalog/
 
 /app/generated/prisma
+
+# Private qualification receipts, independent keys and sealed comparisons
+/.qualification-resume-local/

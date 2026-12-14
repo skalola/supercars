@@ -33,3 +33,13 @@ test("an unmatched observation retains its specific retest requirement across bo
     assert.equal(reply.usage, undefined);
   }
 });
+
+test("a retest at a different road speed cannot demonstrate a matched outcome", async () => {
+  const { repairVerification } = await import("../modules/mechanic-intelligence/domain/physics/operating-conditions");
+  const report = ["Before repair, the vibration was present at 48 mph.", "After repair, the vibration was absent at 30 mph."];
+  const objective = "Does that verify the repair?";
+  const changed = repairVerification([...report, objective]);
+  assert.equal(changed?.status, "MISSING_EVIDENCE");
+  assert.match(changed.detail, /48 mph/);
+  assert.equal(repairVerification([report[0], report[1].replace("30", "48"), objective])?.status, "VALIDATED");
+});

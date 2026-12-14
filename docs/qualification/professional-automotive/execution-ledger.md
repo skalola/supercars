@@ -150,3 +150,43 @@ Reproduce on migrated disposable loopback E2E_DATABASE_URL with `node --conditio
 Release held. Synthetic fixtures are restricted to local evaluation. Public technical serving requires authorized manufacturer evidence, independently verified vehicle coverage, and safety qualification. No competitive result is available.
 
 Rejected a trial that retained a method solely because the finding requested physical evidence. Four targeted on-device retries remained 0/4 strict. The methods were irrelevant to the requested prerequisite. Removed that trial from the candidate. Receipt SHA-256 6f8b77abd3137f991a8637210ce6660d8e2356d1ae87187137249025dbfd3f9f.
+
+## Generalization recovery from 8d07047
+
+Candidate 1730565 integrated the source and investigation changes. Follow-up 7b7a4aa repaired the Math.js mph alias uncovered by the wider suite, separated physical action parsing, and moved database access behind infrastructure boundaries. The developer setup membership query retains its active-organization and user checks. Pre-existing workspace edits are excluded from the committed candidate.
+
+| Gate | Evidence and limits |
+| --- | --- |
+| A | Clean build and three Chromium/HTTP tests passed. Seven existing Shop controls include a newly exposed signed non-ground voltage pair. The Owner UI retained signed voltage, abstention and mandatory protection. The model-backed Owner endpoint remains outside this test. Four database tests and 310 targeted regressions passed. |
+| B | Independent evaluation mapped all 18 failed replies with unresolved earlier stages identified. See independent-attribution.md for evidence, grading, model versions and digests. A/B/D/E scored 1, 4, 3 and 3 out of 12 respectively. Both integrated roles scored identically. B had one critical failure, A two, and D/E zero on three active controls per role. C had zero eligible evidence on this panel. Free hosted F unavailable because GROQ_FREE_API_KEY was absent. |
+| C | Knowledge cb61dac plus integration verified 2025 NHTSA XML against PDF and independent unit conversion. PostgreSQL read validates a second digest over the normalized six rows. The authenticated sandbox Shop endpoint returned 6/6 grade minima with correct scope and citations, and 8/8 expected abstentions before publication, across tenant and after withdrawal. No provider calls. Separate Apple transfer B→C improved exact values 0/6→6/6 but strict scope only 0/6→1/6. Production serving is disabled. |
+| D | Engineering 558f71f added competing predictions, same-event dependencies, contradictory observations, corrections and discriminating checks. Review is bound to a vehicle and configuration revision and requires trusted test provenance. No automatic promotion of free-text reports. Independent eight-case conversational replay 4/8 per role on both 8d07047 and 1730565. The enabled 12-case arm withheld four previously irrelevant method selections per role without gaining completed diagnoses. |
+| E | Safety 20ae218 evaluated synthetic inspection observations against the federal brake pedal reserve reference with ordered prerequisites and applicability exclusions. No OEM repair sequence, state-law compliance or real repair completion established. |
+| F | Ten independently grounded comparison inquiries frozen with separate matched-evidence and product payloads. See comparison-manifest.md. Actual ChatGPT comparison awaits authorized capture. |
+| G | Adaptive 50cc3e1 exposed loss of command and topology on follow-up. Preserving eligible evidence and all safety turns recovered 4/16→16/16 across synthetic thermal and vacuum models. Twelve cases required multiple steps. Published and rollback evidence threads used 36 measurements and 36 evaluator steps, identical to restating all evidence. Disabled and withdrawn had 0/16, stopping early. No model calls, savings or verified field outcome. |
+
+Total tokens per strict correct reply on the 12-case comparison were 4,805 for A, 1,565 for B, 1,375/1,381 rounded for D Owner/Shop and 1,346/1,337 for E Owner/Shop. All integrated correct answers were deterministic safety interventions. There is no finite tokens-per-correct diagnostic estimate. The six-item C control consumed 6,067 tokens for one strict correct answer. Hosted charges were zero.
+
+The broad run covered 323 top-level test files from a clean candidate snapshot with the updated workspace-access assertion. Of 1,664 tests, 1,663 passed and one historical-receipt test required Git history and passed separately in the checkout. The full ASE form suite was excluded. The working directory also contains an unrelated untracked onboarding action with a direct Prisma import that triggers the modularity guard if included. The clean tracked snapshot passed the guard.
+
+### Reproduction
+
+Use an isolated migrated loopback E2E_DATABASE_URL ending in _e2e, DATABASE_URL set identically and a loopback E2E_BASE_URL. Set E2E_BRAKE_FLUID_XML and E2E_BRAKE_FLUID_GOVINFO_XML to the pinned annual XML in source-registry.md. Use an independent clean migrated scd_unfamiliar_transfer_*_e2e database for the adaptive runner. Retained private receipts and source bytes are excluded from Git.
+
+```sh
+node --conditions=react-server --import tsx --test tests/integration/{fastener-store,knowledge-retrieval-applicability,brake-fluid-standard}.test.ts
+node --conditions=react-server --import tsx --test tests/{diagnostic-evidence-review,inspection-procedure,professional-objective-routing,shared-control-carry-forward}.test.ts
+node --conditions=react-server --import tsx scripts/mechanic-transfer/unfamiliar-transfer.cjs /path/to/new-private-receipt.json
+./node_modules/.bin/next build --webpack
+./node_modules/.bin/tsc --noEmit --incremental false
+./node_modules/.bin/playwright test tests/e2e/professional-automotive.spec.ts
+git diff --name-only 8d07047 HEAD
+```
+
+### Further transfer and rejected interventions
+
+An independent, disjoint eight-case repair retest panel scored 0/8 for each audience at both 8d07047 and 7b7a4aa. The latter eliminated a Math.js speed-unit exception. Structured phase and negation extraction admitted six of eight cases but the output still failed the independent evidence obligations on all eight. Generic missing-information prompts could not distinguish component identity, changed operating point, recurrence and attribution. This variant was removed. Road speed remains a required comparison dimension when explicitly observed. Questions SHA-256 `4f788da0374d1ed4b582e29f877351ce2733cbc319c4cfadd2bebf2f6f426158`, frozen grading SHA-256 `35bea46ad7cfc82cb37e5e7b8ba6584acbf69b2fd83ac75e8f065901543976f8`. The 16/16 strategy transfer result concerns explicit control-model evidence only.
+
+The verified configuration review requires independent provenance tied to the active vehicle and revision. The remaining diagnostic gap is extracting and checking those roles on unfamiliar user reports. Comparing a stronger model on event identity, negation, condition binding and intervention scope requires authorized inference. Service limits outside the federal inspection scope and repair sequences require primary authorized technical data. No release recommendation until these capabilities meet their respective independent gates.
+
+An independent Apple workshop-context probe on the same eight retest inquiries recovered two recurrence descriptions. Model responses also reversed evidence or overclaimed causation. Both direct publication and unrestricted automatic test nomination remain unqualified. The raw lexical scorer credited three answers but disagreed with the independent semantic review, so its score is excluded from release decisions. This probe used eight local calls, 4,099 total text tokens and 3,356 ms median latency. The report records the distinction between independent review and mechanical matching.
