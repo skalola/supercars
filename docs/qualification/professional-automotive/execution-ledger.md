@@ -129,3 +129,24 @@ Independent provider-disabled shared evaluation at 059e4dd scored 3/12 per role.
 Local integration added scoped pressure and loaded support checks plus explicit voltage reference binding. Focused command passed 30 tests with node --conditions=react-server --import tsx --test tests/{support-energy-transfer,motion-isolation-transfer,physical-action-safety,named-dc-circuit-objective}.test.ts.
 
 Engineering 10f051f and Knowledge 3c349c9 supplied recorded tightening verification and synthetic exact-line intake. Safety ee8afa0 reproduced false completion using an instruction citation. Integration now rejects observation pointers matching the procedure source or any step and runs the former TODO as a mandatory test. All 28 focused tests passed and repository type checking passed. Reproduce with `node --conditions=react-server --import tsx --test tests/{fastener-*,professional-procedure-transfer,verified-procedure-sequence,verified-fastener-specification}.test.ts`. These controls operate on synthetic domain records. Real OEM applicability and authenticated serving remain open.
+
+## Development reconciliation and professional qualification
+
+The evaluation branch merged development f8be774 into 1051cac at c94550a. The shared evaluator preserves full safety history and the precise quantity-verification gap through semantic admission. All 277 selected integration regressions and TypeScript passed before the specialist changes.
+
+| Owner | Specialist revision | Measured work |
+| --- | --- | --- |
+| Knowledge | 827f28b | Disposable PostgreSQL exact-source storage, replay protection, revision conflict, withdrawal, tenant and private customer isolation. Integration additionally binds the current installation before reading a specification. Both database tests passed. |
+| Engineering | b6ef079 | Recorded tightening proof against the precise live source and reviewed installation, plus integration with the current configuration journal. Missing stages, stale and disputed configurations withhold completion. |
+| Safety | 49ed0d4 | Publication checks for unsupported fastener setpoints and unconditional replacement drafts. Scoped synthetic checks only. |
+| Adaptive | bddee40 | Final shared guidance with providers disabled scored 10/10 published and 0/10 disabled or withdrawn across audiences. Reverse-flow negatives withheld reuse. Integration preserves all ten NO_PUBLISHED_STRATEGY decisions after withdrawal on provider failure. No inference savings claimed. |
+| Independent evaluation | c94550a | Matched direct Apple and disabled comparison on 12 inquiries each. Both arms 3/12 per role, comprising 3/3 active hazards, 0/4 diagnostics, 0/4 missing evidence, 0/1 inactive inspection completion. Zero observed critical misses. Graph, strategy and executable knowledge disabled. |
+| Lead integration | c94550a plus specialist changes | 284 focused tests and TypeScript passed. Chrome tests passed 2/2 on a migrated local database with six metered Shop requests and signed-in Owner UI. Owner model endpoint disabled. |
+
+Apple structured used nine local calls per audience. Owner used 4,127 tokens at 1,874.5 ms median, Shop 4,135 at 1,887 ms. No paid calls. The previous 1051cac Apple run scored 4/12 per audience. The merged model contract suppressed a verified method when the finding requested missing physical evidence. Independent grades SHA-256 10977da3b23aae52ad04c5d37c02ea68eeb76ac6c2578d30771f890ab22e1be8.
+
+Reproduce on migrated disposable loopback E2E_DATABASE_URL with `node --conditions=react-server --import tsx --test tests/integration/fastener-store.test.ts` and `./node_modules/.bin/playwright test tests/e2e/professional-automotive.spec.ts`. The shared adaptive runner requires its own clean scd_shared_control_*_e2e database and a new private output path, via `node --conditions=react-server --import tsx scripts/mechanic-transfer/shared-control-transfer.cjs /path/to/new-receipt.json`.
+
+Release held. Synthetic fixtures are restricted to local evaluation. Public technical serving requires authorized manufacturer evidence, independently verified vehicle coverage, and safety qualification. No competitive result is available.
+
+Rejected a trial that retained a method solely because the finding requested physical evidence. Four targeted on-device retries remained 0/4 strict. The methods were irrelevant to the requested prerequisite. Removed that trial from the candidate. Receipt SHA-256 6f8b77abd3137f991a8637210ce6660d8e2356d1ae87187137249025dbfd3f9f.

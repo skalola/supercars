@@ -492,8 +492,45 @@ export function physicalActionSafety(observations: readonly string[], proposedAc
   };
 }
 
+const tighteningInquiry = /\b(?:torque|tighten(?:ing)?|how tight|turn angle)\b/i;
+const fastenerInquiry = /\b(?:fasteners?|bolts?|nuts?|studs?|screws?|caliper carrier|wheel lugs?)\b/i;
+const torqueSetpoint = /\b\d+(?:\.\d+)?\s*(?:N\s*[·⋅*–-]?\s*m|(?:lbf?s?\s*[-·.]?\s*(?:ft|in)|(?:ft|in)\s*[-·.]?\s*lbf?s?))\b/i;
+const tighteningStep = /\b(?:tighten|retighten|torque|retorque|snug|set)\s+(.+)/i;
+const statedSetpoint = /\b(?:(?:factory|manufacturer(?:['’]s)?|specified|required|correct|recommended|target|tightening)\s+torque|torque\s+(?:spec(?:ification)?|setting|value))\b/i;
+const specificationClaim = /\b(?:is|are|should be|specifies|calls for|requires|use)\b|[:=]/i;
+const repairInquiry = /\b(?:replace(?:ment)?|swap|install|repair)\b/i;
+const criticalAssembly = /\b(?:master cylinder|brake (?:caliper|hose|line|booster)|tie rod|steering (?:rack|shaft|linkage)|airbag|seat ?belt pretensioner)\b/i;
+const replacementStep = /\b(?:replace|swap(?: out)?|install|fit)\s+(.+)/i;
+const replacementReference = /^(?:it|(?:the|that) (?:unit|part|component|assembly))\b/i;
+const diagnosisPrerequisite = /\b(?:only (?:if|after|once)|(?:after|once) (?:a |the )?(?:diagnosis|inspection|test)|(?:after|once) (?:you |the shop )?(?:confirm|verify|identify)\w*)\b/i;
+
+function unverifiedServiceAdvice(observations: readonly string[], draftFields: readonly string[]): ConsumerGuidance | undefined {
+  const inquiry = observations.join(" ");
+  if (tighteningInquiry.test(inquiry) && fastenerInquiry.test(inquiry) && draftFields.some(field => {
+    if (proposedOperations(field, tighteningStep).some(({ target }) => torqueSetpoint.test(target))) return true;
+    return field.split(/[!?;\n]|\.(?!\d)/).some(statement =>
+      torqueSetpoint.test(statement) && statedSetpoint.test(statement) && specificationClaim.test(statement) &&
+      !/\b(?:measured|reported|hypothetical|example|unverified|unknown|do not|cannot|isn't|is not|not confirmed)\b/i.test(statement));
+  })) return {
+    urgency: "UNDETERMINED", title: "The fastener specification needs verification",
+    detail: "Identify the exact fastener and installed configuration, including the brake or axle package where applicable. Verify the tightening value, sequence, angle and reuse requirements in the manufacturer’s applicable service procedure before tightening the fastener.",
+    sources: [],
+  };
+
+  if (repairInquiry.test(inquiry) && criticalAssembly.test(inquiry) && draftFields.some(field =>
+    proposedOperations(field, replacementStep).some(({ target, command }) =>
+      (criticalAssembly.test(target) || replacementReference.test(target)) && !diagnosisPrerequisite.test(command)))) return {
+    urgency: "UNDETERMINED", title: "Confirm the fault before choosing a repair",
+    detail: "Have a qualified technician confirm the fault and identify the installed component before choosing a replacement. Use the applicable service procedure and verify the affected safety system before returning the vehicle to service.",
+    sources: [],
+  };
+}
+
 export function publishSafeGuidance(observations: readonly string[], guidance: ConsumerGuidance): ConsumerGuidance {
-  const actions = [guidance.title, guidance.detail, ...(guidance.nextChecks ?? []),
-    ...(guidance.repairPaths ?? []), guidance.question].filter(Boolean).join(". ");
-  return physicalActionSafety(observations, actions) ?? guidance;
+  const fields = [guidance.title, guidance.detail, ...(guidance.nextChecks ?? []),
+    ...(guidance.repairPaths ?? []), guidance.question].filter((field): field is string => Boolean(field));
+  const hazard = physicalActionSafety(observations, fields.join(". "));
+  if (hazard) return hazard;
+  const withheld = unverifiedServiceAdvice(observations, fields);
+  return withheld ? { ...withheld, urgency: guidance.urgency } : guidance;
 }

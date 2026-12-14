@@ -1,13 +1,23 @@
-import { permitsSpecification, type FastenerSourceRevision, type SpecificationGrant } from "./verified-fastener-specification";
+import { verifyFastenerExecution } from "./fastener-execution";
+import { permitsSpecification, type FastenerQuestion, type FastenerSourceRevision, type FastenerSpecification,
+  type SpecificationGrant } from "./verified-fastener-specification";
 
 type EvidencePointer = { locator: string; sha256: string };
 type ProcedurePhase = "PRECONDITION" | "SAFETY" | "OPERATION" | "COMPLETION";
+
+const fastenerIdentityKeys = ["componentId", "componentPosition", "fastenerId"] as const;
+type TighteningRequirement = Record<typeof fastenerIdentityKeys[number], string> & {
+  assertionId: string;
+  sourceId: string;
+  sourceRevision: string;
+};
 
 export type VerifiedProcedureStep = {
   id: string;
   phase: ProcedurePhase;
   dependsOn: readonly string[];
   evidence: EvidencePointer;
+  tightening?: TighteningRequirement;
 };
 
 export type VerifiedProcedureDefinition = {
@@ -28,6 +38,11 @@ export type VerifiedProcedureDefinition = {
 
 type ConfigurationPin = VerifiedProcedureDefinition["applicability"];
 type ExecutionPin = ConfigurationPin & { procedureId: string; procedureRevision: string; executionId: string };
+type FastenerContext = {
+  assertions: readonly FastenerSpecification[];
+  installations: readonly (ConfigurationPin & {stepId: string; question: FastenerQuestion})[];
+};
+type TighteningProof = Extract<ReturnType<typeof verifyFastenerExecution>, {status: "VERIFIED"}>;
 
 export type ProcedureExecutionEvidence = ExecutionPin & {
   stepId: string;
@@ -36,14 +51,15 @@ export type ProcedureExecutionEvidence = ExecutionPin & {
   evidence: EvidencePointer;
   observedAt: number;
   validUntil?: number;
+  tighteningRecord?: unknown;
 };
 
 export type VerifiedProcedureExecution =
   | { status: "WITHHELD"; reason: "CONFIGURATION_MISMATCH" | "PROCEDURE_UNAVAILABLE" |
       "INVALID_SEQUENCE" | "INVALID_EXECUTION_EVIDENCE" | "PREREQUISITE_UNSATISFIED" |
-      "SEQUENCE_INCOMPLETE" | "COMPLETION_UNCONFIRMED"; stepId?: string }
+      "SEQUENCE_INCOMPLETE" | "COMPLETION_UNCONFIRMED" | "TIGHTENING_UNCONFIRMED"; stepId?: string }
   | { status: "VERIFIED_COMPLETE"; execution: ExecutionPin;
-      source: VerifiedProcedureDefinition["source"]; verifiedStepIds: string[] };
+      source: VerifiedProcedureDefinition["source"]; verifiedStepIds: string[]; tighteningProofs?: {stepId: string; proof: TighteningProof}[] };
 
 const nonempty = (value: unknown): value is string => typeof value === "string" && value.trim().length > 0;
 function validEvidence(pointer: EvidencePointer) {
@@ -64,6 +80,11 @@ function validSequence(steps: readonly VerifiedProcedureStep[]) {
     if (!Number.isInteger(phase) || phase < previous || !nonempty(step.id) || seen.has(step.id)
       || !validEvidence(step.evidence) || !step.dependsOn.every(id => seen.has(id))
       || new Set(step.dependsOn).size !== step.dependsOn.length) return false;
+    if (step.tightening !== undefined) {
+      const requirement = step.tightening;
+      if (step.phase !== "OPERATION" || !requirement || !([...fastenerIdentityKeys, "assertionId", "sourceId", "sourceRevision"] as const)
+          .every(key => nonempty(requirement[key]))) return false;
+    }
     seen.add(step.id);
     previous = phase;
   }
@@ -72,7 +93,7 @@ function validSequence(steps: readonly VerifiedProcedureStep[]) {
 
 /** Verify existing observations. This does not generate steps, authorize work, or establish a repair diagnosis. */
 export function verifyProcedureSequence({
-  execution, currentConfiguration, definition, sources, context, evidence, now,
+  execution, currentConfiguration, definition, sources, context, evidence, now, fasteners,
 }: {
   execution: ExecutionPin;
   currentConfiguration: ConfigurationPin & { independentlyReviewed: boolean };
@@ -81,6 +102,8 @@ export function verifyProcedureSequence({
   context: SpecificationGrant;
   evidence: readonly ProcedureExecutionEvidence[];
   now: number;
+  /** Server-selected records and reviewed installation questions for this execution. */
+  fasteners?: FastenerContext;
 }): VerifiedProcedureExecution {
   const hold = (reason: Extract<VerifiedProcedureExecution, { status: "WITHHELD" }>["reason"], stepId?: string) =>
     ({ status: "WITHHELD" as const, reason, ...(stepId ? { stepId } : {}) });
@@ -101,11 +124,14 @@ export function verifyProcedureSequence({
 
   const records = new Map<string, ProcedureExecutionEvidence>();
   // Instructions establish what was required, never that the work occurred.
-  const observationPointers = new Set([definition.source.evidence, ...definition.steps.map(step => step.evidence)]
-    .map(pointer => JSON.stringify([pointer.locator, pointer.sha256])));
-  const ids = new Set(definition.steps.map(step => step.id));
+  const instructionPointers = [definition.source.evidence, ...definition.steps.map(step => step.evidence)];
+  const observationPointers = new Set(instructionPointers.map(pointer => JSON.stringify([pointer.locator, pointer.sha256])));
+  const instructionHashes = new Set(instructionPointers.map(pointer => pointer.sha256));
+  const steps = new Map(definition.steps.map(step => [step.id, step]));
   for (const receipt of evidence) {
-    if (records.has(receipt.stepId) || !ids.has(receipt.stepId) || !sameConfiguration(execution, receipt)
+    const step = steps.get(receipt.stepId);
+    if (records.has(receipt.stepId) || !step || (receipt.tighteningRecord !== undefined && !step.tightening)
+        || !sameConfiguration(execution, receipt)
         || receipt.executionId !== execution.executionId || receipt.procedureId !== execution.procedureId ||
         receipt.procedureRevision !== execution.procedureRevision || receipt.independentlyReviewed !== true ||
         !validEvidence(receipt.evidence) || !Number.isSafeInteger(receipt.observedAt) ||
@@ -130,6 +156,7 @@ export function verifyProcedureSequence({
       conditionChecks.set(dependency, Math.max(conditionChecks.get(dependency) ?? 0, observedAt));
     }
   }
+  const tighteningProofs: {stepId: string; proof: TighteningProof}[] = [];
   for (const step of definition.steps) {
     const receipt = records.get(step.id);
     const requirement = step.phase === "PRECONDITION" || step.phase === "SAFETY";
@@ -140,7 +167,30 @@ export function verifyProcedureSequence({
     }
     if (receipt.observedAt <= observedAt) return hold("INVALID_SEQUENCE", step.id);
     observedAt = receipt.observedAt;
+    const tightening = step.tightening;
+    if (tightening) {
+      const installations = fasteners?.installations.filter(binding => binding.stepId === step.id);
+      const binding = installations?.length === 1 ? installations[0] : undefined;
+      const installed = binding?.question.installed;
+      if (!fasteners || !binding || !sameConfiguration(execution, binding) ||
+          binding.question.vehicle.revision !== execution.configurationRevision ||
+          installed?.installedPartId !== execution.installedPartId ||
+          fastenerIdentityKeys.some(key => installed?.[key] !== tightening[key])) {
+        return hold("TIGHTENING_UNCONFIRMED", step.id);
+      }
+      const proof = verifyFastenerExecution({
+        question: binding.question, context, sources, assertions: fasteners.assertions,
+      }, receipt.tighteningRecord);
+      if (proof.status !== "VERIFIED" || !proof.evidence.some(item => item.assertionId === tightening.assertionId &&
+          item.id === tightening.sourceId && item.revision === tightening.sourceRevision) ||
+          instructionHashes.has(receipt.evidence.sha256) ||
+          proof.evidence.some(item => item.evidenceSha256 === receipt.evidence.sha256)) {
+        return hold("TIGHTENING_UNCONFIRMED", step.id);
+      }
+      tighteningProofs.push({stepId: step.id, proof});
+    }
   }
   return { status: "VERIFIED_COMPLETE", execution, source: definition.source,
-    verifiedStepIds: definition.steps.map(step => step.id) };
+    verifiedStepIds: definition.steps.map(step => step.id),
+    ...(tighteningProofs.length ? {tighteningProofs} : {}) };
 }

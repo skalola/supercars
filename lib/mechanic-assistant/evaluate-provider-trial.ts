@@ -97,6 +97,7 @@ function publishReasoningResult<T extends {guidance: ConsumerGuidance}>(observat
 async function evaluateGuardedMechanicReasoningTrial(trial: ReturnType<typeof prepareMechanicReasoningTrial>, execution: ProviderReservation,
   controlledComparison = false, retrieval?: { configuration?: FactoryDiagnosticConfiguration }, tenant?: string) {
   const { guidance, input } = trial;
+  const adaptiveDecisions: {family:"CONTROL" | "OBJECTIVE"; decision:string}[] = [];
   if (guidance.informationalObjective) return {guidance, decision:"REASONED" as const, usage:undefined, issue:undefined, retryAt:undefined, trace:{mode:"VERIFIED_INTERPRETATION" as const,status:"VALIDATED" as const,reason:"INFORMATIONAL_OBJECTIVE",calculations:[]}};
   if (!input) return { guidance, decision: "DETERMINISTIC" as const, usage: undefined, issue: undefined, retryAt: undefined };
   try {
@@ -105,7 +106,6 @@ async function evaluateGuardedMechanicReasoningTrial(trial: ReturnType<typeof pr
       const retrieved = (input.passages ?? []).flatMap(p=>(p.assertionIds ?? []).map(id=>({id,revision:p.sourceRevision})));
       const state = engineeringObservationState(input.observations);
       const observations = engineeringObservationTrace(input.observations, state);
-      const adaptiveDecisions: {family:"CONTROL" | "OBJECTIVE"; decision:string}[] = [];
       const context = {retrieved,retrievalOperations,observations,turnCount:input.observations.length,adaptiveDecisions};
       if (state.unresolved.size) return {guidance:{...guidance, title:"Confirm the corrected measurement",
         detail:"The correction does not identify a single earlier reading to replace.",
@@ -329,7 +329,8 @@ async function evaluateGuardedMechanicReasoningTrial(trial: ReturnType<typeof pr
       : { guidance, trace:comparisonFallback(input.observations), decision: "FALLBACK" as const, usage, issue: "PROVIDER_OUTPUT_INVALID", retryAt: undefined };
   } catch (error) {
     if (!(error instanceof RecoveryAgentProviderError)) throw error;
-    return { guidance, trace:{mode:"PROVIDER_FAILURE",status:"EXECUTION_FAILURE",reason:error.code}, decision: "FALLBACK" as const, usage: error.usage, issue: error.code, retryAt: error.retryAt };
+    return { guidance, trace:{mode:"PROVIDER_FAILURE",status:"EXECUTION_FAILURE",reason:error.code,
+      ...(adaptiveDecisions.length && { adaptiveDecisions })}, decision: "FALLBACK" as const, usage: error.usage, issue: error.code, retryAt: error.retryAt };
   }
 }
 
