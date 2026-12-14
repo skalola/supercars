@@ -17,6 +17,7 @@ const mathUnit: Record<string, string> = {
   "m³/s": "m^3/s",
   "J/(kg·K)": "J/(kg K)",
   lb: "lbm",
+  mph: "mi/h",
   ΔK: "K",
   "Δ°C": "degC",
   "Δ°F": "degF",

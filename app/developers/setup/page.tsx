@@ -5,7 +5,7 @@ import { auth } from "@/auth";
 import { EnquiryPilotKey } from "@/components/developers/EnquiryPilotKey";
 import { isDeveloperHostname } from "@/lib/developer-host";
 import { enquiryPilotSlug } from "@/lib/enterprise/parts-enquiries";
-import { prisma } from "@/lib/prisma";
+import { activeWorkspaceMembership } from "@/lib/enterprise/workspace-membership";
 import { SITE_URL } from "@/lib/seo";
 import { findAgentPilotPlan } from "@/modules/enterprise-billing/domain/agent-pilot-plans";
 import { WorkspaceSetupForm } from "./WorkspaceSetupForm";
@@ -46,9 +46,8 @@ export default async function DeveloperSetupPage({ searchParams }: Props) {
 
   const pilotKeyName = profile.key === "service" ? SERVICE_SHOP_SANDBOX.credentialName : "Parts pilot test key";
   const now = new Date();
-  const member = await prisma.enterpriseOrganizationMembership.findFirst({
-    where: { userId, organizationId: query.organizationId, status: "ACTIVE", organization: { status: "ACTIVE" } },
-    select: { organization: { select: {
+  const member = await activeWorkspaceMembership(userId, query.organizationId, {
+    organization: { select: {
       id: true, name: true, slug: true, credentials: {
         where: {
           environment: "test", status: "ACTIVE", scopes: { has: profile.scope },
@@ -56,7 +55,7 @@ export default async function DeveloperSetupPage({ searchParams }: Props) {
         },
         select: { name: true, expiresAt: true },
       },
-    } } },
+    } },
   });
   if (!member) notFound();
   const { organization } = member;

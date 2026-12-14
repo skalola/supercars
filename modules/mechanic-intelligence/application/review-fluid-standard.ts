@@ -1,5 +1,4 @@
-import { prisma } from "@/lib/prisma";
-import { createDisposableBrakeFluidStore } from "../infrastructure/knowledge/brake-fluid-standard";
+import { readTenantFluidStandard } from "../infrastructure/knowledge/brake-fluid-standard";
 
 // Accept only single-property standard lookups. A grade minimum cannot determine
 // the installed fluid, a service interval, or suitability for a particular vehicle.
@@ -16,7 +15,7 @@ export async function reviewFluidStandard(inquiry: string, tenantId: string) {
   if (!url || url !== process.env.DATABASE_URL || !/^postgres(?:ql)?:\/\/[^/]*@127\.0\.0\.1:\d+\/\w+_e2e$/.test(url)) return;
   const objective = fluidStandardObjective(inquiry);
   if (!objective) return;
-  const row = await createDisposableBrakeFluidStore(prisma).read(objective, { use: "TENANT_AUTHORIZED", tenantId });
+  const row = await readTenantFluidStandard(objective, tenantId);
   const base = { mode: "ENGINEERING_INQUIRY", providerRequests: 0 } as const;
   if (!row) return { ...base, result: { disposition: "ABSTAIN" as const, answer: null,
     explanation: "An active authorized edition of the brake fluid standard is required." } };

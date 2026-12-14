@@ -161,3 +161,8 @@ export function createDisposableBrakeFluidStore(db: Pick<PrismaClient, "$transac
     },
   };
 }
+
+export async function readTenantFluidStandard(request: BrakeFluidQuery, tenantId: string) {
+  const { prisma } = await import("@/lib/prisma");
+  return createDisposableBrakeFluidStore(prisma).read(request, { use: "TENANT_AUTHORIZED", tenantId });
+}
