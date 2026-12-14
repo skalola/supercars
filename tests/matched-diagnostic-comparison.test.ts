@@ -75,3 +75,55 @@ test("changing one versus two qualifiers preserves the same disposition across g
     }
   }
 });
+
+test("retains an unchanged inherited quantity while naming the held and perturbed axes", t => {
+  const panels = [
+    [
+      "At 45 mph and 1500 rpm the console vibration amplitude measured 0.32 g. At 45 mph and 2300 rpm it stayed at 0.32 g.",
+      /engine RPM changed from 1500 rpm to 2300 rpm.*Held in the record: road speed \(45 mph\)/,
+    ],
+    [
+      "Engine speed was held at 1800 rpm. At 25 mph, the cabin drone frequency measured 90 Hz. At 42 mph, it read 0.09 kHz.",
+      /road speed changed from 25 mph to 42 mph.*Held in the record: engine RPM \(1800 rpm\)/,
+    ],
+    [
+      "Under light load at 2200 rpm, the feeder pressure was 280 kPa. Under heavy load at 2200 rpm, it stayed the same.",
+      /load changed from light load to heavy load.*Held in the record: engine RPM \(2200 rpm\)/,
+    ],
+    [
+      "Engine speed went from 1250 to 2400 rpm while road speed was held at 37 mph. The tunnel hum amplitude was unchanged.",
+      /engine RPM changed from 1250 rpm to 2400 rpm.*Held in the record: road speed \(37 mph\)/,
+    ],
+    [
+      "In third gear at 55 mph, the panel vibration was present. In fourth gear at 55 mph, it remained present.",
+      /gear changed from gear 3 to gear 4.*Held in the record: road speed \(55 mph\)/,
+    ],
+  ] as const;
+  for (const [report, expected] of panels) {
+    const result = run(report);
+    assert.match(result?.title ?? "", /stayed the same/, report);
+    assert.match(result?.detail ?? "", expected, report);
+    t.diagnostic(JSON.stringify(result));
+  }
+});
+
+test("elapsed time and response magnitude are separate observables", t => {
+  const timing = run("At 1200 rpm under load, the valve buzz started after 250 ms. At 1900 rpm under load, it started after 0.25 s.");
+  assert.match(timing?.detail ?? "", /valve buzz onset showed no observed change.*elapsed time/);
+  assert.match(timing?.detail ?? "", /250 ms and 0.25 s/);
+  assert.equal(run("At 1200 rpm under load, the valve buzz started after 250 ms. At 1900 rpm under load, the valve buzz lasted 0.25 s."), undefined);
+  assert.equal(run("At 1200 rpm under load, the valve buzz measured 45 dB. At 1900 rpm under load, it measured 45 ms."), undefined);
+  assert.equal(run("At 1200 rpm under load, the valve buzz measured 45 dB. At 1900 rpm under load, it measured 45 dBA."), undefined);
+  const changed = run("At 1200 rpm under load, the valve buzz measured 45 dB. At 1900 rpm under load, it measured 51 dB.");
+  assert.match(changed?.detail ?? "", /sound level.*45 dB and 51 dB/);
+  t.diagnostic(JSON.stringify([timing,changed]));
+});
+
+test("does not infer a held axis from an omitted value or accept a conflicting held declaration", () => {
+  const missing = run("At 1200 rpm and 30 mph, the frame hum measured 51 dB. At 1900 rpm, it measured 51 dB.");
+  assert.match(missing?.title ?? "", /do not isolate a single condition/);
+  assert.equal(run("Road speed stayed fixed at 30 mph. At 1200 rpm and 30 mph, the frame hum measured 51 dB. At 1900 rpm and 35 mph, it measured 51 dB."), undefined);
+  assert.equal(run("Engine speed went from 1200 to 1900 rpm while road speed stayed fixed at 37 mph. Load also changed. The frame hum was unchanged."), undefined);
+  assert.equal(run("At 1200 rpm and 30 mph, it measured 51 dB. At 1900 rpm and 30 mph, it measured 51 dB."), undefined);
+  assert.equal(run("At 1200 rpm and 30 mph, the left frame hum measured 51 dB. At 1900 rpm and 30 mph, the right frame hum measured 51 dB."), undefined);
+});
