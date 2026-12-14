@@ -104,7 +104,8 @@ test("model-nominated arithmetic reaches objective verification before approval"
     assert.equal(review.status, "MISSING_EVIDENCE");
     assert.equal(review.reason, "REQUESTED_RESULT_WITHHELD");
     assert.equal(review.result, null);
-    assert.match(review.verificationGap?.detail ?? "", /R1 and across R2/);
+    assert.ok("verificationGap" in review && review.verificationGap);
+    assert.match(review.verificationGap.detail, /R1 and across R2/);
   }
 });
 
@@ -115,7 +116,8 @@ test("voltage and current support one operating result only when bound to the sa
       { ...base, calculation: "power q0 q1" }, [], audience,
     );
     assert.equal(mismatch.status, "MISSING_EVIDENCE");
-    assert.match(mismatch.verificationGap?.detail ?? "", /same component/);
+    assert.ok("verificationGap" in mismatch && mismatch.verificationGap);
+    assert.match(mismatch.verificationGap.detail, /same component/);
     const sameLoad = reviewCognitiveSelection(
       ["The heater has 12 V across the heater and 4 A through the heater. Calculate the resistance."],
       { ...base, calculation: "resistance q0 q1" }, [], audience,

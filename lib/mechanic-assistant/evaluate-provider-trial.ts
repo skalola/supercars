@@ -230,7 +230,7 @@ async function evaluateGuardedMechanicReasoningTrial(trial: ReturnType<typeof pr
       if (!review) throw new RecoveryAgentProviderError("PROVIDER_OUTPUT_INVALID");
       const investigation = { ...(recovery ? {recovery} : {}), ...(evidenceRetry ? {evidenceRetry} : {}) };
       const result = review.result;
-      if (!result && review.verificationGap) {
+      if (!result && "verificationGap" in review && review.verificationGap) {
         const { target, detail } = review.verificationGap;
         const verifiedGap: ConsumerGuidance = { urgency: guidance.urgency, title: "The requested " + target + " is undetermined", detail, sources: [] };
         return { guidance: combineEngineeringCheck(verifiedGap, guidance),

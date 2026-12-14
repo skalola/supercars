@@ -359,5 +359,5 @@ export function reviewCognitiveSelection(turns: readonly string[], raw: unknown,
     selected.contradiction === "none" && (!selected.prediction || selected.prediction === "none") && (!selected.link || selected.link === "none");
   return {result:null,status:empty ? "MISSING_EVIDENCE" as const : "INVALID_ENGINEERING" as const,
     reason:empty ? "NO_APPLICABLE_FINDING" : nominated.calculation === "invalid" ? "TOOL_NOT_APPLICABLE"
-      : nominated.passage === "invalid" ? "EVIDENCE_NOT_ELIGIBLE" : "ENGINEERING_PREREQUISITES_NOT_MET",nominated};
+      : nominated.passage === "invalid" ? "EVIDENCE_NOT_ELIGIBLE" : "ENGINEERING_PREREQUISITES_NOT_MET",nominated,verificationGap:undefined};
 }
