@@ -1,4 +1,4 @@
-import { operandComponent, requestedComponent } from "./component-binding";
+import { componentBindings, operandComponent, requestedComponent } from "./component-binding";
 import { compareEvidence, statisticOf, type EvidenceRequirement } from "./evidence-compatibility";
 import type { PhysicsProblem } from "./problem";
 
@@ -23,6 +23,26 @@ export function incompatibleObjectiveOperands(problem: PhysicsProblem, reference
   if (!problem.explicitRequest || !problem.target || !references.length) return;
   const used = problem.observations.filter(observation => references.includes(observation.id));
   const component = requestedComponent(problem.ask);
+  if ((problem.target === "power" || problem.target === "resistance") && used.length === 2 &&
+      used.some(observation => observation.dimension === "voltage") &&
+      used.some(observation => observation.dimension === "current")) {
+    const identify = (text: string) => [...new Set(componentBindings(text)
+      .filter(binding => !["branch"].includes(binding.kind)).map(binding => binding.id))];
+    const subjects = used.map(observation => identify(observation.fragment));
+    const sentenceSubjects = identify(used[0].sentence);
+    const sameSubject = subjects.every(ids => ids.length === 1) && subjects[0][0] === subjects[1][0];
+    const singleLoadCapture = used[0].sentence === used[1].sentence && sentenceSubjects.length === 1 &&
+      subjects.every(ids => !ids.length || ids.every(id => id === sentenceSubjects[0]));
+    const distinctSubjects = subjects.every(ids => ids.length === 1) && subjects[0][0] !== subjects[1][0];
+    const explicitSameLoad = used.some(observation =>
+      /\b(?:across and through|across|through|under load on) (?:the )?same (?:component|load)\b/i.test(observation.sentence));
+    if (distinctSubjects || (problem.target === "resistance" && !sameSubject && !singleLoadCapture && !explicitSameLoad)) {
+      const detail = "Obtain the voltage across and current through the same component under the same operating condition. The selected readings do not establish that relationship.";
+      return { target: problem.target, detail, issues: used.map(observation => ({
+        observation: observation.id, outcome: "INCOMPARABLE", reason: "ELECTRICAL_COMPONENT_UNBOUND", detail,
+      })) };
+    }
+  }
   const asksForActual = measuredObjective.test(problem.ask) && !premises.test(problem.ask);
   const issues = used.flatMap(observation => {
     const invalid = problem.unresolved.includes(observation.id) || Object.hasOwn(problem.revisions, observation.id);

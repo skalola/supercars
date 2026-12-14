@@ -230,6 +230,14 @@ async function evaluateGuardedMechanicReasoningTrial(trial: ReturnType<typeof pr
       if (!review) throw new RecoveryAgentProviderError("PROVIDER_OUTPUT_INVALID");
       const investigation = { ...(recovery ? {recovery} : {}), ...(evidenceRetry ? {evidenceRetry} : {}) };
       const result = review.result;
+      if (!result && review.verificationGap) {
+        const { target, detail } = review.verificationGap;
+        const verifiedGap: ConsumerGuidance = { urgency: guidance.urgency, title: "The requested " + target + " is undetermined", detail, sources: [] };
+        return { guidance: combineEngineeringCheck(verifiedGap, guidance),
+          trace: { ...context, ...investigation, mode: "UNRESOLVED_COMPARISON", status: "MISSING_EVIDENCE",
+            reason: "REQUESTED_RESULT_WITHHELD", target, calculations: [], nominated: review.nominated },
+          decision: "REASONED" as const, usage, issue: undefined, retryAt: undefined };
+      }
       if(!result)return {guidance,trace:{...comparisonFallback(input.observations),...context,status:review.status,
         ...investigation,reason:review.reason,nominated:review.nominated},decision:"FALLBACK" as const,usage,
         issue:review.status === "EXECUTION_FAILURE" ? "PROVIDER_OUTPUT_INVALID" : undefined,retryAt:undefined};

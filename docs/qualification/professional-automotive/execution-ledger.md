@@ -89,3 +89,14 @@ The second checkpoint's broad targeted engineering, safety and authorization com
 - Added narrow publication guards for recognized rating operands, explicitly unsigned evidence and multiple named voltage objectives. Independent replay of the original accepted receipts still withheld 0 of the 3 incorrect calculations per role and retained the one correct calculation per role. The rated operand was still classified as a report in the held-out case. Treat these guards as local regression coverage only and prioritize a typed subject, measurement role and signed/absolute objective contract before another model run.
 - Real-source candidate intake for Tesla manuals and Open Labor Project estimates was held on the publisher's terms and evidence standard. No source content or commercial data was added to production.
 - The initial qualification worktree remains the integration candidate. Application correctness, performance on unseen professional work, and the release thresholds remain open.
+
+## December 14 verification cycle
+
+Baseline `8b6f0c7`. Reused the established evaluation checkout, private electrical panel, and proof receipts. Preserved unrelated storefront and enterprise work.
+
+- The cognitive nomination review now verifies the requested quantity and evidence before it marks a proposal accepted. A withheld calculation carries the missing prerequisite into Owner and Shop guidance with no published numerical result.
+- Corrected role binding for adjacent rating and measurement language, exact same-component checks for electrical operands, terminal coverage for voltage drops, and orientation for inferred current. Fully covered independent before-and-after comparisons and explicit magnitude/range arithmetic remain supported.
+- Frozen prior-receipt replay withheld all 3 formerly wrong calculations per audience and retained the legitimate calculation, with zero new model calls. Verification receipt SHA-256 `274f63601e4d314a5ff24cb124a55f270014317a6eafc4bf49afa9bb76ce70ce`.
+- Independent transfer at the actual nomination-review entry improved from 10/16 to 16/16 across eight fresh synthetic scenarios and both audiences. Each audience retained four legitimate calculations and withheld four unsupported ones. Receipt SHA-256 `2e5c0f6034d5bae987954a28f7008e939605995f4e4575300fc7f641dc51b75d`. This qualifies the tested verifier controls only.
+- The focused engineering/verification/rights/provider regression run passed 216 tests. The two live NASA source snapshots were held on their unreviewed bytes. No new source data was published.
+- Release gate remains open. Real OEM torque and procedure coverage await authorized documents. Actual competitive ChatGPT comparison access is unavailable. The original sealed qualification forms were excluded from all runs.

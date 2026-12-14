@@ -61,11 +61,43 @@ function clauses(text: string) {
     text: m[0].trim(),
   }));
 }
+// Electrical ratings can be attributed before or after their numeric value.
+// Use the nearest numeric boundaries so a later fuse label cannot reclassify
+// an earlier load reading, even when both are written in one sentence.
+const electricalLabel = "(?:nameplate|name-plate|(?:motor |relay |pump |fan |heater |device |panel )?label|datasheet|data sheet)";
+const electricalQuantityNoun = "(?:current(?: draw)?|draw|voltage|power|wattage|amperage|(?:current|voltage|power) capacity|capacity|load|input|output)";
+const electricalRatingField = "(?:rating|fuse size|breaker setting|(?:circuit )?protection setting)";
+const ratingPrefix = new RegExp([
+  // An explicit field label can precede the value directly or use a copula.
+  "\\b(?:(?:rated|nameplate|name-plate) " + electricalQuantityNoun +
+    "|rated (?:to (?:draw|carry|supply)|for(?: a)? " + electricalQuantityNoun + "))" +
+    "(?:\\s+(?:is|was|of|at|as))?\\s*[:=]?$",
+  "\\b" + electricalRatingField + "(?: (?:for|of|on) (?:[a-z0-9-]+ ){1,7})?\\s*(?:is|was|of|:|=)$",
+  "\\b" + electricalLabel + "(?: on (?:[a-z0-9-]+ ){1,6})?\\s*(?:lists?|reads?|states?|says|shows?|specifies)" +
+    "(?: (?:a |the |its )?(?:rated )?(?:" + electricalQuantityNoun + "|setting|rating)){0,2}(?: (?:as|of))?$",
+  "\\b(?:fuse|breaker)(?: [a-z0-9-]+){0,3} (?:(?:sized|specified|selected|set) (?:for|at)|(?:set|configured) to trip at)$",
+].join("|"), "i");
+const ratingSuffix = new RegExp(
+  "^(?:per|according to|listed on|as shown on|from) (?:the |its )?" + electricalLabel + "\\b", "i",
+);
+
+function electricalQualifier(prefix: string, suffix: string): EvidenceRole | undefined {
+  const after = suffix.trimStart().replace(/^,\s*/, "");
+  if (ratingPrefix.test(prefix.trimEnd()) || ratingSuffix.test(after)) return "RATING";
+  if (/^(?:(?:as )?(?:actually )?measured(?: by| on| with| through| under)?\b|(?:per|from) (?:the )?(?:meter|scope|scan tool|logger)\b)/i.test(after)) {
+    return "MEASUREMENT";
+  }
+}
+
 function roleOf(
   turns: readonly string[],
   q: NumericObservation,
   local: string,
+  near: { before: string; after: string; includesAnotherReading: boolean },
 ): EvidenceRole {
+  const electrical = ["current", "voltage", "power", "resistance"].includes(units[q.unit]);
+  const qualifier = electrical ? electricalQualifier(near.before, near.after) : undefined;
+  if (qualifier === "RATING") return qualifier;
   const localPrefix = local.slice(0, local.indexOf(q.quote)).trimEnd();
   if (
     isRatedObservation(turns, q) ||
@@ -73,12 +105,13 @@ function roleOf(
     /^\s*(?:(?:protective|accessory|circuit|thermal|main) )*(?:breaker|fuse)\b/i.test(
       turns[q.turn].slice(q.end),
     ) ||
-    (/\b(?:fuse|breaker|nameplate)\b/i.test(local) &&
+    ((!electrical || !near.includesAnotherReading) && /\b(?:fuse|breaker|nameplate)\b/i.test(local) &&
       /\b(?:rated|rating|marked|printed|protective|protected by)\b/i.test(
         local,
       ))
   )
     return "RATING";
+  if (qualifier === "MEASUREMENT") return qualifier;
   if (
     /\b(?:manufacturer|OEM|manual)\b/i.test(local) &&
     /\b(?:specification|specifies|spec)\b/i.test(local)
@@ -110,7 +143,7 @@ function roleOf(
     ? "MEASUREMENT"
     : "REPORTED";
 }
-function inspect(turns: readonly string[], q: NumericObservation) {
+function inspect(turns: readonly string[], q: NumericObservation, adjacent: { previous?: NumericObservation; next?: NumericObservation }) {
   const text = turns[q.turn],
     parts = clauses(text);
   const entry = parts.find((p) => q.start >= p.start && q.end <= p.end);
@@ -125,6 +158,14 @@ function inspect(turns: readonly string[], q: NumericObservation) {
     .slice(q.end, entry?.end)
     .split(/[,;]|\b(?:while|whereas|but|and)\b/i)[0];
   const fragment = before + q.quote + after;
+  const previous = adjacent.previous?.turn === q.turn && adjacent.previous.end <= q.start && adjacent.previous.end > (entry?.start ?? 0) ? adjacent.previous : undefined;
+  const next = adjacent.next?.turn === q.turn && adjacent.next.start >= q.end && adjacent.next.start < (entry?.end ?? text.length) ? adjacent.next : undefined;
+  const near = {
+    before: text.slice(previous?.end ?? entry?.start ?? 0, q.start).split(/[,;]|\b(?:while|whereas|but|and)\b/i).at(-1) ?? "",
+    after: text.slice(q.end, next?.start ?? entry?.end),
+    includesAnotherReading: Boolean(previous || next),
+  };
+  const role = roleOf(turns, q, fragment, near);
   const dimension = units[q.unit],
     unit = engineeringBasis[dimension],
     value = convertPhysicalUnit(q.value, q.unit, unit);
@@ -143,7 +184,7 @@ function inspect(turns: readonly string[], q: NumericObservation) {
         value: convertPhysicalUnit(q.value, "Δ" + q.unit, "ΔK"),
         unit: "ΔK",
       },
-      role: roleOf(turns, q, fragment),
+      role,
       statistic: statisticOf(fragment),
       window: fragment.match(/\b(?:over|during|for) (?:the |a )?(?:last )?\d+(?:\.\d+)? (?:seconds?|minutes?|hours?)\b/i)?.[0].toLowerCase(),
       component: component ?? null,
@@ -161,7 +202,7 @@ function inspect(turns: readonly string[], q: NumericObservation) {
     ...q,
     dimension,
     normalized: { value, unit },
-    role: roleOf(turns, q, fragment),
+    role,
       statistic: statisticOf(fragment),
       window: fragment.match(/\b(?:over|during|for) (?:the |a )?(?:last )?\d+(?:\.\d+)? (?:seconds?|minutes?|hours?)\b/i)?.[0].toLowerCase(),
     component: component ?? null,
@@ -341,7 +382,8 @@ export function describeProblem(turns: readonly string[]) {
     requests = explicitRequests(turns[requestTurn]);
   }
   const ask = requests.map(s => s.text).join(" ") || segments.at(-1)?.text || "";
-  const observations = state.readings.map((q) => inspect(turns, q));
+  const observations = state.readings.map((q, index, rows) =>
+    inspect(turns, q, { previous: rows[index - 1], next: rows[index + 1] }));
   // Resolve an explicit anaphoric reference only in a single-component context.
   // A new branch label or two plausible predecessors requires clarification.
   for (const q of observations) {

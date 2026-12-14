@@ -1,3 +1,4 @@
+import { incompatiblePublishedQuantity } from "./physics/verify-published-quantity";
 import { branchOptions, hasDeliveryContext, reportedResponseMismatch } from "./diagnostic-branches";
 import { workshopObservations } from "./workshop-observations";
 import { z } from "zod";
@@ -342,11 +343,17 @@ export function reviewCognitiveSelection(turns: readonly string[], raw: unknown,
     factCount: selected.facts.length,
   };
   const repaired = {...selected, facts:validFacts};
+  const verify = (result: NonNullable<ReturnType<typeof applyCognitiveSelection>>, reason: string) => {
+    const verificationGap = incompatiblePublishedQuantity(turns, result.calculations);
+    if (verificationGap) return { result: null, status: "MISSING_EVIDENCE" as const,
+      reason: "REQUESTED_RESULT_WITHHELD", nominated, verificationGap };
+    return { result, status: "VALIDATED" as const, reason, nominated };
+  };
   const full = applyCognitiveSelection(turns, repaired, passages, audience);
-  if (full) return {result:full, status:"VALIDATED" as const, reason:validFacts.length === selected.facts.length ? "ACCEPTED" : "INVALID_FACT_SPANS_REMOVED", nominated};
+  if (full) return verify(full, validFacts.length === selected.facts.length ? "ACCEPTED" : "INVALID_FACT_SPANS_REMOVED");
   if (selected.contradiction === "none" && choices.includes(selected.calculation)) {
     const isolated = applyCognitiveSelection(turns,{...repaired, method:"none", passage:"none", link:"none",prediction:"none"},passages,audience);
-    if (isolated?.calculations.length) return {result:isolated,status:"VALIDATED" as const,reason:"INDEPENDENT_CALCULATION_RETAINED",nominated};
+    if (isolated?.calculations.length) return verify(isolated, "INDEPENDENT_CALCULATION_RETAINED");
   }
   const empty = !selected.additionalCalculations?.length && selected.calculation === "none" && selected.method === "none" && selected.passage === "none" &&
     selected.contradiction === "none" && (!selected.prediction || selected.prediction === "none") && (!selected.link || selected.link === "none");

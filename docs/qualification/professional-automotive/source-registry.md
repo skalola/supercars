@@ -14,3 +14,7 @@
 | Independently generated synthetic fixtures | Local engineering development and independent test use. Keep scoring and assessment keys isolated. | Fixture evidence cannot support public claims about real vehicles, fastener specifications or exact manufacturer procedures. |
 
 Existing PostgreSQL publication requires source and assertion grants, published status, active source revision and authorized tenant or global scope. Evaluation and internal-only material must stay out of public and commercial retrieval. A specific technical release needs a source record with original locator, rights reference, digest and use grants. This registry records decisions and holds. It does not authorize new publication by itself.
+
+### December 14 source recheck
+
+The two NASA Glenn pages remain publicly accessible and carry the relevant equations and applicability context. Both fetched HTML snapshots differed from the approved byte-level hashes. Subsequent fetches also had different raw hashes. The existing publication adapter rejected both unreviewed inputs before writing a source. No new NASA revision was imported. Refresh requires an archive of exact reviewed bytes or a separately reviewed canonical extraction contract, with original provenance preserved. [Conservation of mass](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/conservation-of-mass/) · [Work](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/work/)

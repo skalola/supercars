@@ -13,6 +13,94 @@ const namedBranch = "R[0-9]+";
 const nodeLabel = "(?:[A-Z][A-Z0-9_]{0,7}|[0-9]{1,2})";
 const roleLabel = "(?:(?:node|terminal|pin|point)\\s+)?";
 const directedPair = `(?:from ${roleLabel}(${nodeLabel}) to ${roleLabel}(${nodeLabel})|between ${roleLabel}(${nodeLabel}) and ${roleLabel}(${nodeLabel}))`;
+const namedCurrentAxis = new RegExp(`\\bfrom ${roleLabel}(${nodeLabel}) to ${roleLabel}(${nodeLabel})\\b`, "i");
+const flowDirection = /\b(?:flows?|flowed|flowing|travels?|travelled|going)\b/i;
+const declaredPositive = /\b(?:positive|reference) (?:direction|sense)\b|\b(?:positive|defined positive|positive current)\s+(?:is\s+|means\s+)?from\b/i;
+const signedCurrent = /\bsigned\b|\b(?:direction|polarity|sign) of (?:the )?(?:[a-z-]+ )?current\b|\bwhich (?:way|direction) (?:does|is) (?:the )?current\b/i;
+const magnitudeComparison = /\b(?:compare|difference between|subtract|larger|smaller)\b[^?!.]{0,65}\b(?:magnitudes?|absolute values?)\b|\b(?:magnitudes?|absolute values?)\b[^?!.]{0,45}\b(?:difference|comparison)\b/i;
+const electricalDifference = /^(?:subtract|difference|signed_difference|absolute_difference)$/;
+
+function currentAxis(statement: string) {
+  const match = namedCurrentAxis.exec(statement);
+  if (!match || match[1].toUpperCase() === match[2].toUpperCase()) return;
+  return `${match[1].toUpperCase()}:${match[2].toUpperCase()}`;
+}
+
+function missingCurrentDirection(
+  problem: ReturnType<typeof describeProblem>, references: readonly unknown[], operation: string, resultValue: unknown,
+) {
+  if (!problem.explicitRequest) return;
+  const requestedAxis = currentAxis(problem.ask);
+  const used = problem.observations.filter(row => references.includes(row.id) && row.dimension === "current");
+  const asksDirection = Boolean(requestedAxis) || signedCurrent.test(problem.ask);
+  const arithmeticWidth = /\b(?:width|span|spread|how wide)\b[^?!.]{0,55}\b(?:range|interval|limits|bounds)\b/i.test(problem.ask);
+  const inferredFlow = electricalDifference.test(operation) &&
+    (asksDirection || (!magnitudeComparison.test(problem.ask) && !arithmeticWidth));
+  if (!asksDirection && !inferredFlow) return;
+  const compatiblePath = !inferredFlow || /\b(?:same (?:branch|conductor|path)|only two (?:outgoing )?branches|kirchhoff(?:['’]s)? current law)\b/i.test(problem.turns.join(" "));
+  const axes = used.map(row => {
+    if (unsignedEvidence.test(row.sentence)) return;
+    const declared = declaredPositive.test(row.fragment) && /^[+\-−]/.test(row.quote);
+    if (!declared && !flowDirection.test(row.fragment)) return;
+    return currentAxis(row.fragment);
+  });
+  const signAgrees = used.length !== 1 || references.length !== 1 ||
+    (typeof resultValue === "number" && Math.sign(resultValue) === Math.sign(used[0].normalized.value));
+  if (compatiblePath && signAgrees && axes.length &&
+      axes.every(axis => axis && axis === (requestedAxis ?? axes[0]))) return;
+  return {
+    target: "current direction",
+    detail: "The calculation does not establish a current direction. Supply the observed direction or signed current readings with a shared positive direction and the named terminals. A difference also needs a common path or a verified current-balance boundary.",
+  };
+}
+
+function missingVoltageOperands(
+  problem: ReturnType<typeof describeProblem>, references: readonly unknown[], operation: string,
+  calculations: readonly unknown[],
+) {
+  if (!problem.explicitRequest || !electricalDifference.test(operation)) return;
+  const observations = problem.active.filter(row => row.dimension === "voltage" &&
+    (row.role === "MEASUREMENT" || row.role === "REPORTED"));
+  const used = observations.filter(row => references.includes(row.id));
+  if (observations.length < 3 || used.length >= observations.length) return;
+  // An explicit request for several arithmetic changes may be fulfilled by
+  // independent before/after pairs. Every reading must be used exactly once.
+  if (/\b(?:both|each|all|the two) (?:of the )?(?:differences|changes)\b/i.test(problem.ask) &&
+      calculations.length >= 2 && calculations.length * 2 === observations.length) {
+    const seen = new Set<string>();
+    const complete = calculations.every(row => {
+      if (!row || typeof row !== "object" || !("op" in row) || row.op !== "difference" ||
+          !("unit" in row) || typeof row.unit !== "string" || units[row.unit] !== "voltage" ||
+          !("args" in row) || !Array.isArray(row.args) || row.args.length !== 2 ||
+          !("value" in row) || typeof row.value !== "number" || !Number.isFinite(row.value)) return false;
+      const [first, second] = row.args.map(id => observations.find(item => item.id === id));
+      if (!first || !second || first.id === second.id || seen.has(first.id) || seen.has(second.id) ||
+          first.turn !== second.turn || first.fragment !== second.fragment || first.start >= second.start ||
+          !/\b(?:fell|dropped|rose|increased|decreased|changed|went)\s+from\b/i.test(first.fragment) ||
+          !/\bto\b/i.test(first.fragment.slice(first.fragment.indexOf(first.quote) + first.quote.length))) return false;
+      seen.add(first.id);
+      seen.add(second.id);
+      return true;
+    });
+    if (complete && seen.size === observations.length) return;
+  }
+  const endpoints = new RegExp(directedPair, "i").exec(problem.ask);
+  if (endpoints && used.length === 2) {
+    const [near, far] = endpoints.slice(1).filter(Boolean).map(endpoint => endpoint.toUpperCase());
+    const labels = used.map(row => {
+      const at = /\bat (?:the )?(?:(?:node|terminal|pin|point)\s+)?([A-Z][A-Z0-9_]{0,7})\b/.exec(row.fragment)?.[1];
+      const named = /\b(?:node|terminal|pin|point)\s+([A-Z][A-Z0-9_]{0,7})\b/.exec(row.fragment)?.[1];
+      return at ?? named;
+    });
+    const commonReference = used[0].sentence === used[1].sentence &&
+      /\b(?:same|common) (?:voltage )?(?:reference|return|ground)\b/i.test(used[0].sentence);
+    if (commonReference && labels[0] === near && labels[1] === far) return;
+  }
+  return {
+    target: "voltage drop",
+    detail: "Identify the two requested terminals and match their readings to one operating point and a common voltage reference. Several reported readings could belong to this calculation.",
+  };
+}
 
 function missingVoltageObjectives(problem: ReturnType<typeof describeProblem>, calculations: readonly unknown[]) {
   if (!problem.explicitRequest || !new RegExp(voltageObjective, "i").test(problem.ask)) return;
@@ -147,14 +235,27 @@ export function incompatiblePublishedQuantity(
   const p = describeProblem(turns);
   const missingVoltages = missingVoltageObjectives(p, calculations);
   if (missingVoltages) return { ...missingVoltages, returned: units[terminal.unit] };
+  const operation = "op" in terminal && typeof terminal.op === "string" ? terminal.op : "";
+  const references = "args" in terminal && Array.isArray(terminal.args) ? terminal.args : [];
+  const roles = invalidElectricalEvidence(p, references, units[terminal.unit]);
+  if (roles) return { ...roles, returned: units[terminal.unit] };
+  const statisticGap = measuredMeanGap(p);
+  if (statisticGap) return statisticGap;
+  if (units[terminal.unit] === "current") {
+    const directionGap = missingCurrentDirection(p, references, operation, "value" in terminal ? terminal.value : undefined);
+    if (directionGap) return { ...directionGap, returned: units[terminal.unit] };
+  }
+  if (units[terminal.unit] === "voltage") {
+    const operandGap = missingVoltageOperands(p, references, operation, calculations);
+    if (operandGap) return { ...operandGap, returned: units[terminal.unit] };
+  }
   const workGap = linearWorkEvidenceGap(p);
   if (workGap) return {target: "linear work", returned: units[terminal.unit], detail: workGap.detail};
   if (p.explicitRequest && p.target === "energy" && /\bwork\b/i.test(p.ask) &&
       (units[terminal.unit] === "torque" || ("op" in terminal && terminal.op === "torque")))
     return {target: "work", returned: "torque", detail: "Establish work from force along the displacement or torque over angular displacement, as applicable. A torque value alone does not establish transferred energy."};
   if ("args" in terminal && Array.isArray(terminal.args)) {
-    const incompatible = incompatibleObjectiveOperands(p, terminal.args) ?? incompatibleOperatingOperands(p, terminal.args) ??
-      invalidElectricalEvidence(p, terminal.args, units[terminal.unit]);
+    const incompatible = incompatibleObjectiveOperands(p, terminal.args) ?? incompatibleOperatingOperands(p, terminal.args);
     if (incompatible) return {...incompatible, returned: units[terminal.unit]};
   }
   // A correct intermediate value cannot satisfy a request for multiple
@@ -181,8 +282,6 @@ export function incompatiblePublishedQuantity(
     return {target: "ratio", returned: units[terminal.unit],
       detail: "The available result is a " + units[terminal.unit] + ". A ratio requires the applicable numerator and denominator on a common basis."};
   }
-  const statisticGap = measuredMeanGap(p);
-  if (statisticGap) return statisticGap;
   if (
     !p.explicitRequest ||
     !p.target ||

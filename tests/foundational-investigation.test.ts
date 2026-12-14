@@ -96,3 +96,31 @@ test("reported observations bind to every requested qualifier across long contex
   assert.equal(recall([lines,"What cylinder compression did I report?"]),undefined);
   assert.equal(recall(["The fan measured 3 A.","Correction: the fan actually measured 4 A. What current was measured?"])?.title,"Reported measurement: 4 A");
 });
+
+test("model-nominated arithmetic reaches objective verification before approval", () => {
+  const turns = ["R1 measured 15 V and then 8 V. R2 measured 10 V and then 6 V. What are the voltage drops across R1 and R2?"];
+  for (const audience of ["OWNER", "SHOP"] as const) {
+    const review = reviewCognitiveSelection(turns, { ...base, calculation: "difference q0 q1" }, [], audience);
+    assert.equal(review.status, "MISSING_EVIDENCE");
+    assert.equal(review.reason, "REQUESTED_RESULT_WITHHELD");
+    assert.equal(review.result, null);
+    assert.match(review.verificationGap?.detail ?? "", /R1 and across R2/);
+  }
+});
+
+test("voltage and current support one operating result only when bound to the same component", () => {
+  for (const audience of ["OWNER", "SHOP"] as const) {
+    const mismatch = reviewCognitiveSelection(
+      ["The voltage across the left lamp is 12 V. The right lamp draws 4 A. Calculate electrical power."],
+      { ...base, calculation: "power q0 q1" }, [], audience,
+    );
+    assert.equal(mismatch.status, "MISSING_EVIDENCE");
+    assert.match(mismatch.verificationGap?.detail ?? "", /same component/);
+    const sameLoad = reviewCognitiveSelection(
+      ["The heater has 12 V across the heater and 4 A through the heater. Calculate the resistance."],
+      { ...base, calculation: "resistance q0 q1" }, [], audience,
+    );
+    assert.equal(sameLoad.status, "VALIDATED");
+    assert.equal(sameLoad.result?.calculations[0].value, 3);
+  }
+});
