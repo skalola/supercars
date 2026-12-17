@@ -19,7 +19,7 @@ test("the developer workflows fit mobile and show both service outcomes without 
   await expect(page.getByRole("heading", { name: "Synthetic inspection due" })).toBeVisible();
   await page.getByRole("link", { name: /Acura NSX.*Missing service history/ }).click();
   await expect(page.getByRole("heading", { name: "Service history needed" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Manufacturer Enterprise" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Best", exact: true })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(321);
 });
 
@@ -157,7 +157,7 @@ test("mechanic provider evaluation enforces admin, workspace, and idempotency bo
   }
 });
 
-test("a signed-in shop can issue, use, and revoke a bounded maintenance-only sandbox key", async ({ page, baseURL }) => {
+test("all five client types can run their guided API quickstart with scoped sandbox keys", async ({ page, request, baseURL }) => {
   const db = fixtureDatabase();
   const endpoint = "/api/account/service-shop-sandbox-key";
   const origin = new URL(baseURL!).origin;
@@ -176,34 +176,106 @@ test("a signed-in shop can issue, use, and revoke a bounded maintenance-only san
     await page.getByLabel("Password", { exact: true }).fill(PASSWORD);
     await page.getByRole("button", { name: "Sign in", exact: true }).click();
     await expect(page).not.toHaveURL(/\/login(?:\?|$)/);
-    await page.goto("/developers/console?workflow=service-shop");
-    const panel = page.locator(".developer-panel").filter({ has: page.getByRole("heading", { name: "Service Shop test key" }) });
+    await page.goto("/developers/setup?plan=better");
+    await page.getByLabel("What type of client are you setting up?").selectOption("service-platforms");
+    await page.getByRole("button", { name: "Set up my workspace" }).click();
+    const panel = page.getByRole("region", { name: "Test your API connection" });
+    await expect(panel.getByRole("heading", { name: "Service Shop test key" })).toBeVisible();
+    await expect(panel.getByRole("button", { name: "Run sample request" })).toHaveCount(0);
     expect((await page.request.post(endpoint, { data: "issue", headers: { origin: "https://other.example" } })).status()).toBe(403);
     await panel.getByRole("button", { name: "Create test key" }).click();
     await expect(panel.getByLabel("Test key", { exact: true })).toBeVisible();
     const key = await panel.getByLabel("Test key", { exact: true }).inputValue();
     expect(key.startsWith("scd_test.")).toBe(true);
     expect((await page.request.post(endpoint, { data: "issue", headers: { origin } })).status()).toBe(409);
-    const evaluate = (product: string, year = 2008) => page.request.post("/api/v1/intelligence/evaluate", {
-      headers: { Authorization: `Bearer ${key}` },
+    await panel.getByRole("button", { name: "Run sample request" }).click();
+    await expect(panel.getByRole("status").filter({ hasText: "Test passed" })).toContainText("MAINTENANCE_DUE");
+    await panel.getByText("Run from your server", { exact: true }).click();
+    const snippet = panel.getByLabel("cURL sample request");
+    await expect(snippet).toContainText("SCD_TEST_KEY");
+    await expect(snippet).not.toContainText(key);
+    await page.setViewportSize({ width: 320, height: 740 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(321);
+
+    await expect(snippet).toContainText("X-Request-ID");
+    const checkReceipt = async (id: string, text: string) => {
+      await panel.getByLabel("Server request ID").fill(id);
+      await panel.getByRole("button", { name: "Verify server connection" }).click();
+      await expect(panel.getByRole("status").filter({ hasText: text })).toBeVisible();
+    };
+    const requestId = `scd-connect-${randomUUID()}`;
+    const evaluate = (product: string, year = 2008, id?: string) => request.post("/api/v1/intelligence/evaluate", {
+      headers: { Authorization: `Bearer ${key}`, ...(id ? { "X-Request-ID": id } : {}) },
       data: { product, vehicle: { mode: "MODEL", make: "Ferrari", model: "F430", year }, mileage: 32000,
         serviceRecords: [{ mileage: 20000, description: "[Synthetic scheduled inspection]" }] },
     });
-    const valid = await evaluate("SERVICE");
+    await checkReceipt(requestId, "No successful request found");
+    const valid = await evaluate("SERVICE", 2008, requestId);
     expect(valid.status()).toBe(200);
     expect((await valid.json()).data.codes).toEqual(["MAINTENANCE_DUE"]);
+    await checkReceipt(requestId, "Connection verified");
     const wrongScope = await evaluate("MECHANIC");
     expect(wrongScope.status()).toBe(403);
     expect((await wrongScope.json()).error.code).toBe("INSUFFICIENT_SCOPE");
     expect((await evaluate("SERVICE", 2025)).status()).toBe(403);
-    for (let i = 0; i < 3; i++) expect((await evaluate("SERVICE")).status()).toBe(200);
+    for (let i = 0; i < 2; i++) expect((await evaluate("SERVICE")).status()).toBe(200);
     expect((await evaluate("SERVICE")).status()).toBe(429);
 
     await page.reload();
     await expect(panel.getByLabel("Test key", { exact: true })).toHaveCount(0);
+    const savedKey = panel.getByLabel("Existing test key");
+    await savedKey.fill("scd_live.not-a-test-key");
+    await expect(panel.getByRole("button", { name: "Run sample request" })).toBeDisabled();
+    await savedKey.fill(key);
+    await panel.getByRole("button", { name: "Run sample request" }).click();
+    await expect(panel.getByRole("status")).toContainText("HTTP 429");
     await panel.getByRole("button", { name: "Revoke test key" }).click();
     await expect(panel.getByRole("button", { name: "Create test key" })).toBeVisible();
     expect((await evaluate("SERVICE")).status()).toBe(401);
+    await panel.getByText("Run from your server", { exact: true }).click();
+    await checkReceipt(requestId, "No successful request found");
+
+    for (const [label, expected, endpoint] of [
+      ["Vehicle manufacturers", "RESOLVED", "/api/v1/vehicles/resolve"],
+      ["Dealers", "RESOLVED", "/api/v1/vehicles/resolve"],
+      ["Parts suppliers", "VERIFIED_COMPATIBLE", "/api/v1/fitment/evaluate"],
+      ["Parts retailers", "NEEDS_CLARIFICATION", "/api/v1/parts/enquiries"],
+    ] as const) {
+      await page.getByRole("navigation", { name: "Setup guides" }).getByRole("link", { name: label, exact: true }).click();
+      await page.getByRole("button", { name: "Set up my workspace" }).click();
+      await panel.getByRole("button", { name: "Create test key" }).click();
+      const shownKey = panel.getByLabel("Test key", { exact: true });
+      await expect(shownKey).toBeVisible();
+      const credential = await shownKey.inputValue();
+      const actualCall = page.waitForResponse(response =>
+        new URL(response.url()).pathname === endpoint && response.request().method() === "POST");
+      await panel.getByRole("button", { name: "Run sample request" }).click();
+      const sampleResponse = await actualCall;
+      expect(sampleResponse.ok()).toBe(true);
+      await panel.getByText("Run from your server", { exact: true }).click();
+      await checkReceipt(requestId, "No successful request found");
+      const serverId = `scd-connect-${randomUUID()}`;
+      const serverResponse = await request.post(endpoint, {
+        headers: { Authorization: `Bearer ${credential}`, "X-Request-ID": serverId, "Idempotency-Key": randomUUID() },
+        data: sampleResponse.request().postDataJSON(),
+      });
+      expect(serverResponse.ok()).toBe(true);
+      expect((await serverResponse.json()).requestId).toBe(serverId);
+      await checkReceipt(serverId, "Connection verified");
+      await expect(panel.getByRole("status").filter({ hasText: "Test passed" })).toContainText(expected);
+      expect((await page.request.post("/api/v1/intelligence/evaluate", {
+        headers: { Authorization: `Bearer ${credential}` },
+        data: { product: "SERVICE", vehicle: { mode: "MODEL", make: "Ferrari", model: "F430", year: 2008 }, mileage: 32000 },
+      })).status()).toBe(403);
+      if (label === "Parts retailers") {
+        await page.reload();
+        await panel.getByLabel("Existing test key").fill(credential);
+        await panel.getByRole("button", { name: "Run sample request" }).click();
+        await expect(panel.getByRole("status").filter({ hasText: "Test passed" })).toContainText(expected);
+      }
+      await panel.getByRole("button", { name: "Revoke test key" }).click();
+      await expect(panel.getByRole("button", { name: "Create test key" })).toBeVisible();
+    }
   } finally {
     await db.enterpriseOrganization.deleteMany({ where: { memberships: { some: { userId: shop.id } } } });
     await db.user.deleteMany({ where: { id: shop.id } });
@@ -246,7 +318,7 @@ for (const width of [320, 1280]) {
   test(`reseller fitment preview works at ${width}px`, async ({ page, context, baseURL }) => {
     await page.setViewportSize({ width, height: 800 });
     await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: new URL(baseURL!).origin });
-    await page.goto("/developers");
+    await page.goto("/developers/api");
     await page.getByRole("link", { name: "Test a fitment inquiry" }).click();
     const preview = page.getByRole("region", { name: "Test a fitment inquiry" });
     await expect(preview).toContainText("dataset supports fitment");

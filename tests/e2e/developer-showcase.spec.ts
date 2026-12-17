@@ -233,14 +233,24 @@ test("an enterprise pilot signup returns to the selected plan and opens a worksp
     await expect(page.getByRole("heading", { name: "Embed SupercarDash" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Connect your agent" })).toBeVisible();
     const workspaceUrl = page.url();
-    for (const [label, scope] of [
-      ["Dealers & vehicle manufacturers", "vehicle:resolve"],
+    await page.getByRole("link", { name: "Open Integration Center" }).click();
+    await expect(page.getByRole("region", { name: "Client connection sandbox" })
+      .getByRole("link", { name: "Open sandbox integrations" })).toHaveAttribute("href", "http://127.0.0.1:4180/integrations");
+    await page.goto(workspaceUrl);
+    for (const [label] of [
+      ["Vehicle manufacturers", "vehicle:resolve"],
+      ["Dealers", "vehicle:resolve"],
       ["Parts suppliers", "fitment:evaluate"],
       ["Repair shops", "maintenance:read"],
       ["Parts retailers", "parts:enquiry:execute"],
     ]) {
       await page.getByRole("navigation", { name: "Setup guides" }).getByRole("link", { name: label, exact: true }).click();
-      await expect(page.getByRole("region", { name: "Connect your agent" })).toContainText(scope);
+      if (label !== "Parts retailers") {
+        await expect(page.getByLabel("What type of client are you setting up?")).toHaveValue(
+          ({"Vehicle manufacturers":"vehicle-manufacturers",Dealers:"dealers","Parts suppliers":"parts-manufacturers","Repair shops":"service-platforms"} as Record<string,string>)[label]);
+        await page.goto(workspaceUrl);
+      }
+      await expect(page.getByRole("region", { name: "Connect your agent" })).toContainText("parts:enquiry:execute");
     }
     const anonymous = await page.context().browser()!.newContext();
     try {

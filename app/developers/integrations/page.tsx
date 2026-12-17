@@ -1,3 +1,6 @@
+import { headers } from "next/headers";
+import { isDeveloperHostname } from "@/lib/developer-host";
+import { SITE_URL } from "@/lib/seo";
 import Link from "next/link";
 import { auth } from "@/auth";
 import { getIntegrationConsole } from "@/lib/enterprise/integration-console";
@@ -5,16 +8,36 @@ import { PartnerImportPreview } from "@/components/developers/PartnerImportPrevi
 import { RecoveryPilotProtocol } from "@/components/developers/RecoveryPilotProtocol";
 import { canApproveRecoveryCase } from "@/modules/demand-recovery/domain/recovery-approval-policy";
 
+import { findSetupProfile, workspaceSetupProfiles } from "@/modules/enterprise/domain/workspace-setup";
+
+const sandboxProfiles = {
+  "vehicle-manufacturers": "automaker", dealers: "dealer", "parts-manufacturers": "supplier",
+  "parts-retailers": "retailer", "service-platforms": "shop",
+} as const;
+
 export const dynamic = "force-dynamic";
 
 export default async function IntegrationCenterPage() {
   const session = await auth();
-  if (!session?.user?.id) return <main className="developer-main"><section className="developer-heading"><p className="developer-kicker">Integration center</p><h1>Sign in to inspect integrations.</h1><a className="developer-primary" href="https://supercardash.com/login">Sign in on SupercarDash</a></section></main>;
+  const loginOrigin = isDeveloperHostname((await headers()).get("host") ?? "") ? SITE_URL : "";
+  if (!session?.user?.id) return <main className="developer-main"><section className="developer-heading"><p className="developer-kicker">Integration center</p><h1>Sign in to inspect integrations.</h1><a className="developer-primary" href={`${loginOrigin}/login?returnTo=%2Fdevelopers%2Fintegrations`}>Sign in on SupercarDash</a></section></main>;
   const memberships = await getIntegrationConsole(session.user.id);
   if (!memberships.length) return <main className="developer-main"><section className="developer-heading"><p className="developer-kicker">Integration center</p><h1>No developer organization is assigned.</h1><p>Integration adapters are administrator-configured and stay disabled until validated.</p><Link href="/developers/docs">Read the integration contract</Link></section></main>;
   return (
     <main className="developer-main">
-      <section className="developer-heading"><h1>Integration center</h1><p>Test parts enquiries, validate partner data, and review pilot activity.</p></section>
+      <section className="developer-heading"><h1>Integrations</h1><p>Install a widget or pair an agent, then verify the connection.</p></section>
+      <section className="developer-card" aria-labelledby="sandbox-connections">
+        <h2 id="sandbox-connections">Client connection sandbox</h2>
+        <p>Test your specialist on synthetic records. Dealers and vehicle manufacturers share a mock site with one active profile at a time. The local sandbox saves the approved origin, pairing settings, and latest test results.</p>
+        {memberships.map(({ organization }) => {
+          const profile = findSetupProfile(organization.pilotProfile);
+          return profile && <p key={organization.id}><a href={`http://127.0.0.1:4180/integrations/${sandboxProfiles[profile]}`}>
+            {organization.name} · Connect {workspaceSetupProfiles[profile].label} agent
+          </a></p>;
+        })}
+        <a href="http://127.0.0.1:4180/integrations">Open sandbox integrations</a>
+        <details><summary>Start the local sandbox</summary><p>From the reference checkout, run <code>node --import tsx examples/client-sandbox/server.mjs --integrations</code>.</p></details>
+      </section>
       {memberships.map(({ role, organization }) => <section className="developer-console" key={organization.id}>
         <header><div><p className="developer-kicker">{role}</p><h2>{organization.name}</h2></div><span>{organization.integrationAdapters.length} adapters</span></header>
         <div className="developer-card-grid developer-integration-grid">

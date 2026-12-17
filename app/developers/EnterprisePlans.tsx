@@ -1,8 +1,8 @@
+"use client";
+
 import Link from "next/link";
-import { headers } from "next/headers";
-import { auth } from "@/auth";
-import { isDeveloperHostname } from "@/lib/developer-host";
-import { SITE_URL } from "@/lib/seo";
+import { usePilotAudience } from "@/components/developers/showcase/PilotAudience";
+import { workspaceSetupProfiles } from "@/modules/enterprise/domain/workspace-setup";
 import {
   agentPilotPlans,
   enterprisePilotPath,
@@ -10,19 +10,19 @@ import {
 } from "@/modules/enterprise-billing/domain/agent-pilot-plans";
 import { WorkspaceSetupForm } from "./setup/WorkspaceSetupForm";
 
-export async function EnterprisePlans({ plan }: { plan?: string | string[] }) {
+export function EnterprisePlans({ plan, signedIn, loginOrigin }: { plan?: string; signedIn: boolean; loginOrigin: string }) {
+  const { partner } = usePilotAudience();
   const selected = findAgentPilotPlan(plan);
-  const requestHeaders = await headers();
-  const developerHost = isDeveloperHostname(requestHeaders.get("host") ?? "");
-  const session = selected ? await auth() : null;
-  const loginOrigin = developerHost ? SITE_URL : "";
-  const loginPath = `${loginOrigin}/login?${new URLSearchParams({ returnTo: selected ? `/developers/setup?plan=${selected.id}` : enterprisePilotPath(selected) })}`;
+  const setup = new URLSearchParams();
+  if (selected) setup.set("plan", selected.id);
+  if (partner) setup.set("partner", partner);
+  const loginPath = `${loginOrigin}/login?${new URLSearchParams({ returnTo: `/developers/setup?${setup}` })}`;
 
   return (
     <section id="enterprise-plans" className="agent-plans" aria-labelledby="enterprise-plans-title">
       <div className="agent-plans-heading">
         <h3 id="enterprise-plans-title">Enterprise plans</h3>
-        <p>Proposed monthly model fees plus metered token usage per workspace.</p>
+        <p>Start a free sandbox pilot{partner ? ` for ${workspaceSetupProfiles[partner].label.toLowerCase()}` : ""}. Selecting a plan does not start billing.</p>
       </div>
       <div className="agent-plan-grid">
         {agentPilotPlans.map((tier) => (
@@ -43,7 +43,7 @@ export async function EnterprisePlans({ plan }: { plan?: string | string[] }) {
             </ul>
             <Link
               className="developer-primary"
-              href={enterprisePilotPath(tier, developerHost ? "/" : "/developers")}
+              href={enterprisePilotPath(tier, loginOrigin ? "/" : "/developers", partner)}
               aria-current={selected?.id === tier.id ? "true" : undefined}
             >
               Select {tier.name}
@@ -51,13 +51,13 @@ export async function EnterprisePlans({ plan }: { plan?: string | string[] }) {
           </article>
         ))}
       </div>
-      <p className="agent-plans-note">The monthly fee is per workspace. Usage counts input and output tokens across all model passes. Pilot signup is free.</p>
+      <p className="agent-plans-note">Proposed production rates are per workspace. Usage includes input and output tokens across all model passes. Paid access requires a separate agreement.</p>
       {selected && (
         <div className="agent-plans-signup" id="enterprise-signup">
           <h3>{selected.name} pilot signup</h3>
           <div className="developer-actions">
-            {session?.user?.id ? (
-              <WorkspaceSetupForm plan={selected.id} />
+            {signedIn ? (
+              <WorkspaceSetupForm key={partner} plan={selected.id} partner={partner} />
             ) : (
               <>
                 <a className="developer-primary" href={`${loginPath}&mode=register`}>Create an account</a>

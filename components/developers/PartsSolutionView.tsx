@@ -1,5 +1,6 @@
 "use client";
 
+import { AgentActions, AgentCards } from "@/components/agent-experience/AgentReply";
 import type { PartsSolution } from "@/modules/demand-recovery/domain/parts-solution";
 
 export const fitmentLabels = {
@@ -20,17 +21,23 @@ export function PartsSolutionView({ solution, onReply }: { solution: PartsSoluti
         {requirement.relationship === "OPTIONAL" && <p>Optional companion part</p>}
         {!requirement.candidates.length && <p>No application evidence in the selected catalog.</p>}
         <ul className="assistant-result-products">{requirement.candidates.map((candidate) => <li key={candidate.reference}>
-          <div><strong>{candidate.name ?? candidate.reference}</strong> {candidate.name && <span>· {candidate.reference}</span>} {candidate.brand && <span>· {candidate.brand}</span>} {candidate.productType && <span>· {candidate.productType}</span>}
-            <p>{fitmentLabels[candidate.fitment.status]}{candidate.fitment.conditions.length ? ` · ${candidate.fitment.conditions.join(", ")}` : ""}</p>
-            {candidate.commerce.availability === "RECORDED" ? <p>
-              {candidate.commerce.packagesAvailable} packages recorded
-              {candidate.commerce.unitsPerPackage && ` · ${candidate.commerce.unitsPerPackage} units/package`}
-              {candidate.commerce.packagePriceMinor !== null && candidate.commerce.currency && ` · ${price(candidate.commerce.packagePriceMinor, candidate.commerce.currency)} per package`}
-            </p> : <p>{candidate.commerce.availability === "STALE" ? "Stock record is stale" : candidate.commerce.availability === "INSUFFICIENT"
-              ? "Insufficient recorded stock" : candidate.commerce.availability === "CONFLICTING" ? "Stock records conflict" : "Stock unknown"}</p>}
-          </div>
+          <AgentCards cards={[{
+            title: candidate.name ?? candidate.reference,
+            detail: [candidate.name ? candidate.reference : null, candidate.brand, candidate.productType].filter(Boolean).join(" · "),
+            facts: [
+              { label: "Fitment", value: [fitmentLabels[candidate.fitment.status], ...candidate.fitment.conditions].join(" · ") },
+              { label: "Stock", value: candidate.commerce.availability === "RECORDED"
+                ? `${candidate.commerce.packagesAvailable} packages recorded`
+                : { STALE: "Stock record is stale", INSUFFICIENT: "Insufficient recorded stock", CONFLICTING: "Stock records conflict", UNKNOWN: "Stock unknown" }[candidate.commerce.availability] },
+              ...(candidate.commerce.availability === "RECORDED" && candidate.commerce.packagePriceMinor !== null && candidate.commerce.currency
+                ? [{ label: "Package price", value: price(candidate.commerce.packagePriceMinor, candidate.commerce.currency) }] : []),
+              ...(candidate.commerce.availability === "RECORDED" && candidate.commerce.unitsPerPackage
+                ? [{ label: "Units per package", value: String(candidate.commerce.unitsPerPackage) }] : []),
+            ],
+          }]} />
           {candidate.reference === requirement.selected ? <span>Selected</span>
-            : candidate.fitment.status === "SUPPORTED" && onReply && <button type="button" className="assistant-secondary" onClick={() => onReply(`Use ${candidate.reference}`)}>Select {candidate.reference}</button>}
+            : candidate.fitment.status === "SUPPORTED" && onReply && <AgentActions
+              actions={[{ label: `Select ${candidate.reference}`, message: `Use ${candidate.reference}` }]} onAction={onReply} />}
         </li>)}</ul>
       </>}
     </section>)}
@@ -46,9 +53,8 @@ export function PartsSolutionView({ solution, onReply }: { solution: PartsSoluti
         <button type="button" className="assistant-secondary" onClick={() => void navigator.clipboard.writeText(solution.draftQuote!.text)}>Copy draft</button>
       </details>}
     </section>}
-    {solution.clarification && onReply && <div className="assistant-quick-replies">
-      {solution.clarification.choices.map((choice) => <button key={choice} type="button" className="assistant-secondary" onClick={() => onReply(choice)}>{choice}</button>)}
-      <button type="button" className="assistant-secondary" onClick={() => onReply("Not sure")}>Not sure</button>
-    </div>}
+    {solution.clarification && onReply && <AgentActions
+      actions={[...solution.clarification.choices, "Not sure"].map(choice => ({ label: choice, message: choice }))}
+      onAction={onReply} />}
   </div>;
 }

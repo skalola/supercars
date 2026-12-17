@@ -1,3 +1,11 @@
+import { headers } from "next/headers";
+import { auth } from "@/auth";
+import { isDeveloperHostname } from "@/lib/developer-host";
+import { SITE_URL } from "@/lib/seo";
+import { findSetupProfile } from "@/modules/enterprise/domain/workspace-setup";
+import { findAgentPilotPlan } from "@/modules/enterprise-billing/domain/agent-pilot-plans";
+import { PilotAudience } from "@/components/developers/showcase/PilotAudience";
+import { getLocalAgentScenario, LocalAgentRehearsal } from "@/components/agent-experience/LocalAgentRehearsal";
 import Image from "next/image";
 import { ChapterNav } from "@/components/developers/showcase/ChapterNav";
 import { IntelligenceLayers } from "@/components/developers/showcase/IntelligenceLayers";
@@ -6,14 +14,20 @@ import { AdaptiveStudy, ApplicationsStudy, PilotOffer } from "@/components/devel
 import { brakeWalkthroughAlternative, brakeWalkthroughFields, componentStudy } from "@/components/developers/showcase/vehicle-lab";
 import { EnterprisePlans } from "./EnterprisePlans";
 
-export default async function DeveloperLandingPage({ searchParams }: { searchParams: Promise<{ plan?: string | string[]; sample?: string | string[] }> }) {
-  const { plan, sample } = await searchParams;
+export default async function DeveloperLandingPage({ searchParams }: { searchParams: Promise<{ partner?: string | string[]; plan?: string | string[]; sample?: string | string[]; scenario?: string | string[] }> }) {
+  const { plan, sample, scenario, partner } = await searchParams;
+  const selected = findAgentPilotPlan(plan);
+  const profile = findSetupProfile(partner);
+  const developerHost = isDeveloperHostname((await headers()).get("host") ?? "");
+  const session = selected ? await auth() : null;
+  const rehearsal = await getLocalAgentScenario(scenario);
   const [before] = componentStudy("Brake pads", false);
   const [after] = componentStudy("Brake pads", true);
   const [vehicle, , brakePackage] = brakeWalkthroughFields;
 
   return (
     <main className="showcase editorial executive-pilot">
+      <PilotAudience initial={profile} key={profile ?? "unselected"}>
       <section id="overview" className="editorial-hero pilot-proof-hero">
         <div className="editorial-lead">
           <p className="show-tag">SupercarDash Intelligence</p>
@@ -79,10 +93,11 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
         </div>
         <PilotOffer />
         <div id="pilot-demo" className="executive-pilot-demo">
-          <EmbeddedPlayground sample={typeof sample === "string" ? sample : undefined} />
+          {rehearsal ? <LocalAgentRehearsal src={rehearsal} /> : <EmbeddedPlayground sample={typeof sample === "string" ? sample : undefined} />}
         </div>
-        <EnterprisePlans plan={plan} />
+        <EnterprisePlans plan={selected?.id} signedIn={Boolean(session?.user?.id)} loginOrigin={developerHost ? SITE_URL : ""} />
       </section>
+      </PilotAudience>
     </main>
   );
 }

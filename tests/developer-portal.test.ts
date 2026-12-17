@@ -28,8 +28,8 @@ test("developer subdomain URLs remove the redundant developers prefix", () => {
 });
 
 test("partner experiences are configurable definitions rather than separate applications", () => {
-  assert.equal(PARTNER_EXPERIENCES.length, 4);
-  assert.equal(new Set(PARTNER_EXPERIENCES.map((item) => item.slug)).size, 4);
+  assert.equal(PARTNER_EXPERIENCES.length, 5);
+  assert.equal(new Set(PARTNER_EXPERIENCES.map((item) => item.slug)).size, 5);
   assert.equal(getPartnerExperience("parts-manufacturers").name, "Parts manufacturers");
   assert.equal(getPartnerExperience("unknown"), PARTNER_EXPERIENCES[0]);
 });
@@ -66,16 +66,27 @@ test("playground calls the actual commercial endpoint without persisting the key
 test("pricing signup enters organization setup with an allowlisted client guide", async () => {
   const { findSetupProfile, workspaceSetupPath, workspaceSetupProfiles } =
     await import("../modules/enterprise/domain/workspace-setup");
-  assert.equal(Object.keys(workspaceSetupProfiles).length, 4);
+  assert.equal(Object.keys(workspaceSetupProfiles).length, 5);
   assert.equal(findSetupProfile("service-platforms"), "service-platforms");
   assert.equal(findSetupProfile("constructor"), undefined);
   assert.equal(findSetupProfile(["parts-retailers"]), undefined);
   const path = workspaceSetupPath("org&other=value", "service-platforms");
   assert.equal(path, "/developers/setup?organizationId=org%26other%3Dvalue&partner=service-platforms");
-  const pricing = readFileSync(resolve("app/developers/EnterprisePlans.tsx"), "utf8");
-  assert.match(pricing, /returnTo: selected \? `\/developers\/setup\?plan=/);
-  const signup = readFileSync(resolve("app/developers/plans/start-workspace.ts"), "utf8");
-  assert.match(signup, /redirect\(workspaceSetupPath\(workspace\.id, findSetupProfile\(formData\.get\("partner"\)\)\)\)/);
+  const { agentPilotPlans, enterprisePilotPath } = await import("../modules/enterprise-billing/domain/agent-pilot-plans");
+  const { DEVELOPER_WORKSPACE_OFFERS } = await import("../modules/enterprise/domain/workspace-offers");
+  assert.equal(DEVELOPER_WORKSPACE_OFFERS, agentPilotPlans);
+  assert.equal(new Set(Object.values(workspaceSetupProfiles).map(profile => profile.partnerType)).size, 5);
+  for (const {slug} of PARTNER_EXPERIENCES) {
+    for (const plan of agentPilotPlans) {
+      for (const base of ["/developers","/"]) {
+        const url = new URL(enterprisePilotPath(plan,base,slug), "https://example.org");
+        assert.equal(url.pathname,base);
+        assert.equal(url.searchParams.get("plan"),plan.id);
+        assert.equal(url.searchParams.get("partner"),slug);
+        assert.equal(url.hash,"#enterprise-signup");
+      }
+    }
+  }
   const page = readFileSync(resolve("app/developers/setup/page.tsx"), "utf8");
   assert.match(page, /activeWorkspaceMembership\(userId, query\.organizationId,/);
   const access = readFileSync(resolve("lib/enterprise/workspace-membership.ts"), "utf8");

@@ -2,6 +2,9 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { WorkspaceFirstTest } from "./WorkspaceFirstTest";
+import type { QuickstartWorkflow } from "@/modules/enterprise/domain/workspace-connection";
+import { WORKSPACE_QUICKSTART_KEYS } from "@/modules/enterprise/domain/workspace-offers";
 
 const keys = {
   parts: {
@@ -11,14 +14,28 @@ const keys = {
     issueAction: "issue-ferrari",
   },
   service: {
-    title: "Service Shop test key",
+    title: WORKSPACE_QUICKSTART_KEYS.service.credentialName,
     help: "Test the Ferrari and Acura maintenance fixtures with up to five requests per hour. The key expires in seven days.",
     endpoint: "/api/account/service-shop-sandbox-key",
     issueAction: "issue",
   },
-} as const;
+  vehicle: {
+    title: WORKSPACE_QUICKSTART_KEYS.vehicle.credentialName,
+    help: "Resolve Ferrari sandbox vehicles. Up to five requests per hour. The key expires in seven days.",
+    endpoint: "/api/account/workspace-quickstart-key/vehicle",
+    issueAction: "issue",
+  },
+  fitment: {
+    title: WORKSPACE_QUICKSTART_KEYS.fitment.credentialName,
+    help: "Check synthetic Ferrari part fitment. Up to five requests per hour. The key expires in seven days.",
+    endpoint: "/api/account/workspace-quickstart-key/fitment",
+    issueAction: "issue",
+  },
+} as const satisfies Record<QuickstartWorkflow, { title: string; help: string; endpoint: string; issueAction: string }>;
 
-export function EnquiryPilotKey({ initiallyActive, workflow = "parts" }: { initiallyActive: boolean; workflow?: keyof typeof keys }) {
+export function EnquiryPilotKey({ initiallyActive, workflow = "parts", guidedOrganizationId, datasetRevisionId }: {
+  initiallyActive: boolean; workflow?: QuickstartWorkflow; guidedOrganizationId?: string; datasetRevisionId?: string;
+}) {
   const router = useRouter();
   const { title, help, endpoint, issueAction } = keys[workflow];
   const [active, setActive] = useState(initiallyActive);
@@ -30,7 +47,7 @@ export function EnquiryPilotKey({ initiallyActive, workflow = "parts" }: { initi
     setBusy(true);
     setNotice("");
     try {
-      const response = await fetch(endpoint, { method: "POST", body: revoke ? "revoke" : issueAction });
+      const response = await fetch(endpoint, { method: "POST", headers: guidedOrganizationId ? { "X-Workspace-Id": guidedOrganizationId } : undefined, body: revoke ? "revoke" : issueAction });
       const result = await response.json();
       if (!response.ok) {
         if (result.error === "PILOT_KEY_ALREADY_ACTIVE") setActive(true);
@@ -41,7 +58,7 @@ export function EnquiryPilotKey({ initiallyActive, workflow = "parts" }: { initi
       if (revoke) setNotice("Pilot key revoked.");
       // On first issuance in the Service Shop, show the secret before any refresh
       // that could move this form into the newly created workspace.
-      if (revoke || workflow === "parts") router.refresh();
+      if (revoke || (workflow === "parts" && !guidedOrganizationId)) router.refresh();
     } catch {
       setNotice("Could not confirm the key update. Refresh the Console to check its status.");
     } finally { setBusy(false); }
@@ -57,5 +74,9 @@ export function EnquiryPilotKey({ initiallyActive, workflow = "parts" }: { initi
       <label>Test key<input readOnly value={issued.credential} autoComplete="off" spellCheck={false} /></label>
       {issued.datasetRevisionId && <label>Sample dataset revision<input readOnly value={issued.datasetRevisionId} /></label>}
     </>}
+    {guidedOrganizationId && <WorkspaceFirstTest organizationId={guidedOrganizationId}
+      workflow={workflow} datasetRevisionId={issued?.datasetRevisionId ?? datasetRevisionId}
+      key={issued?.credential ? "issued" : active ? "existing" : "inactive"}
+      issuedKey={issued?.credential} ready={active && !busy} /> }
   </div>;
 }

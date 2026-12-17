@@ -10,8 +10,10 @@ import { findSetupProfile, workspaceSetupPath } from "@/modules/enterprise/domai
 export async function startEnterpriseWorkspace(formData: FormData) {
   const plan = findAgentPilotPlan(formData.get("plan"));
   if (!plan) redirect(enterprisePilotPath(undefined));
+  const profile = findSetupProfile(formData.get("partner"));
+  if (!profile) redirect(`/developers/setup?plan=${plan.id}`);
   const session = await auth();
-  if (!session?.user?.id) redirect(enterprisePilotPath(plan));
-  const workspace = await startEnquiryPilot(session.user.id);
-  redirect(workspaceSetupPath(workspace.id, findSetupProfile(formData.get("partner"))));
+  if (!session?.user?.id) redirect(`/developers/setup?plan=${plan.id}&partner=${profile}`);
+  const workspace = await startEnquiryPilot(session.user.id, {profile, planId:plan.id});
+  redirect(workspaceSetupPath(workspace.id, profile));
 }

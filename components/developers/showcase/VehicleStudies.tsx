@@ -5,6 +5,7 @@ import type { identityStudies } from "./identity-study";
 import type { componentStudy, verificationStudies, LabComponent } from "./vehicle-lab";
 import { EvidenceDetails } from "./EvidenceDetails";
 
+import { usePilotAudience } from "./PilotAudience";
 import { Choices } from "./Choices";
 export function VehicleStudy({ studies }: { studies: Awaited<ReturnType<typeof identityStudies>> }) {
   const [i, set] = useState(0);
@@ -295,6 +296,7 @@ const businessWorkflows = [
   {
     id: "maintenance",
     audience: "Automakers",
+    partner: "vehicle-manufacturers" as const,
     title: "Certified used vehicles",
     stages: [
       { label: "CPO inventory", detail: "VIN roster and current odometer readings", artifact: [["Inventory unit", "CPO-02"], ["Odometer", "41,300 mi"]] },
@@ -311,6 +313,7 @@ const businessWorkflows = [
   {
     id: "catalog",
     audience: "Parts manufacturers",
+    partner: "parts-manufacturers" as const,
     title: "Catalog validation",
     stages: [
       { label: "Application file", detail: "SKU, vehicle configuration, and fitment rules", artifact: [["Part", "DEMO-458-PAD-A"], ["Vehicle", "2014 Ferrari 458 Italia"]] },
@@ -327,6 +330,7 @@ const businessWorkflows = [
   {
     id: "retailer",
     audience: "Parts retailers",
+    partner: "parts-retailers" as const,
     title: "Parts counter",
     stages: [
       { label: "Parts inquiry", detail: "Vehicle context, installed equipment, and requested part", artifact: [["Vehicle", "2014 Ferrari 458 Italia"], ["Requested part", "Front brake pads"]] },
@@ -340,19 +344,64 @@ const businessWorkflows = [
       metric: "Median time to an evidence-backed cart.",
     },
   },
+  {
+    id: "maintenance",
+    audience: "Dealers",
+    partner: "dealers" as const,
+    title: "Pre-sale inspection",
+    stages: [
+      { label: "Inventory", detail: "Resolve an inventory VIN against its factory build", artifact: [["Unit", "D-24"], ["Source", "Vehicle record"]] },
+      { label: "Review history", detail: "Check documented service against the current odometer", artifact: [["Odometer", "34,200 mi"], ["Last service", "Unknown"]] },
+      { label: "Assign follow-up", detail: "Request missing evidence before approving work", artifact: [["Status", "Needs review"], ["Action", "Request service history"]] },
+    ],
+    pilot: {
+      title: "Review one dealership inventory list",
+      inputs: "A sample inventory list, VINs and available service records.",
+      result: "Vehicles ready for review and missing service history.",
+      metric: "Share of inventory with a documented next step.",
+    },
+  },
+  {
+    id: "maintenance",
+    audience: "Service shops",
+    partner: "service-platforms" as const,
+    title: "Service intake",
+    stages: [
+      { label: "Intake", detail: "Check the service request against vehicle history", artifact: [["Odometer", "38,200 mi"], ["Last service", "32,000 mi"]] },
+      { label: "Review schedule", detail: "Apply the documented interval for this configuration", artifact: [["Interval", "6,000 mi"], ["Status", "Service due"]] },
+      { label: "Request approval", detail: "Prepare the service request for the advisor", artifact: [["Next step", "Confirm appointment"], ["Booking", "Pending"]] },
+    ],
+    pilot: {
+      title: "Review a service request before booking",
+      inputs: "A sample VIN, service interval and maintenance history.",
+      result: "A due service or the records needed to assess it.",
+      metric: "Share of requests ready for advisor review.",
+    },
+  },
 ];
 
+function useWorkflow() {
+  const { partner, selectPartner } = usePilotAudience();
+  const index = Math.max(0, businessWorkflows.findIndex(row => row.partner === partner));
+  const select = (i: number) => selectPartner(businessWorkflows[i].partner);
+  return { index, select, workflow: businessWorkflows[index] };
+}
+
 export function ApplicationsStudy() {
-  const [index, setIndex] = useState(0);
+  const { index, select, workflow } = useWorkflow();
+  return <ApplicationSteps key={workflow.partner} index={index} select={select} workflow={workflow} />;
+}
+
+function ApplicationSteps({ index, select, workflow }: ReturnType<typeof useWorkflow>) {
   const [stage, setStage] = useState(0);
-  const workflow = businessWorkflows[index];
+
   return (
     <figure className="pilot-diagram application-circuit">
       <Choices
         name="Explore an application"
         labels={businessWorkflows.map(({ audience }) => audience)}
         value={index}
-        change={(value) => { setIndex(value); setStage(0); }}
+        change={select}
       />
       <div className="application-circuit-body">
         <div className="application-circuit-path" role="group" aria-label="Workflow steps">
@@ -375,18 +424,17 @@ export function ApplicationsStudy() {
           )}
         </div>
       </div>
-      <figcaption><a href={`?sample=${workflow.id}#pilot-demo`}>Try this document sample →</a></figcaption>
+      <figcaption><a href={`?sample=${workflow.id}&partner=${workflow.partner}#pilot-demo`}>Try this document sample →</a></figcaption>
     </figure>
   );
 }
 
 export function PilotOffer() {
-  const [index, setIndex] = useState(0);
-  const { pilot } = businessWorkflows[index];
+  const { index, select, workflow: { pilot } } = useWorkflow();
 
   return (
     <div className="pilot-offer">
-      <Choices name="Choose your pilot audience" labels={businessWorkflows.map(({ audience }) => audience)} value={index} change={setIndex} />
+      <Choices name="Choose your pilot audience" labels={businessWorkflows.map(({ audience }) => audience)} value={index} change={select} />
       <div aria-live="polite">
         <h3>{pilot.title}</h3>
         <dl>

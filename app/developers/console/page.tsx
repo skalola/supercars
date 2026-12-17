@@ -1,11 +1,15 @@
+import { headers } from "next/headers";
+import { isDeveloperHostname } from "@/lib/developer-host";
+import { SITE_URL } from "@/lib/seo";
 import Link from "next/link";
 import { auth } from "@/auth";
 import { getDeveloperConsole } from "@/lib/enterprise/developer-console";
 import { enquiryPilotSlug } from "@/lib/enterprise/parts-enquiries";
 import { EnquiryPilotKey } from "@/components/developers/EnquiryPilotKey";
+import { findAgentPilotPlan } from "@/modules/enterprise-billing/domain/agent-pilot-plans";
 import { SERVICE_SHOP_SANDBOX } from "@/modules/enterprise/domain/workspace-offers";
 
-import { workspaceSetupPath } from "@/modules/enterprise/domain/workspace-setup";
+import { findSetupProfile, workspaceSetupPath } from "@/modules/enterprise/domain/workspace-setup";
 
 export const dynamic = "force-dynamic";
 
@@ -13,12 +17,15 @@ export default async function DeveloperConsolePage({ searchParams }: { searchPar
   const [session, { workflow }] = await Promise.all([auth(), searchParams]);
   const userId = session?.user?.id;
   const serviceShop = workflow === "service-shop";
-  const signIn = serviceShop ? "https://supercardash.com/login?returnTo=%2Fdevelopers%2Fconsole%3Fworkflow%3Dservice-shop" : "https://supercardash.com/login";
+  const signIn = `${isDeveloperHostname((await headers()).get("host") ?? "") ? SITE_URL : ""}/login?${new URLSearchParams({returnTo: serviceShop ? "/developers/console?workflow=service-shop" : "/developers/console"})}`;
   if (!userId) return (
     <main className="developer-main"><section className="developer-heading"><p className="developer-kicker">Developer console</p><h1>Sign in to view your organization.</h1><p>Developer access uses the same secure SupercarDash account and shared subdomain session.</p><a className="developer-primary" href={signIn}>Sign in on SupercarDash</a></section></main>
   );
   const memberships = await getDeveloperConsole(userId);
-  const personalSlug = enquiryPilotSlug(userId);
+  const shopSlug = enquiryPilotSlug(userId, "service-platforms");
+  const legacyShop = !memberships.some(({ organization }) => organization.slug === shopSlug) &&
+    memberships.some(({ organization }) => organization.slug === enquiryPilotSlug(userId) && !organization.pilotProfile);
+  const personalSlug = serviceShop && !legacyShop ? shopSlug : enquiryPilotSlug(userId);
   const hasPersonalWorkspace = memberships.some(({ organization }) => organization.slug === personalSlug);
   const now = new Date();
   if (memberships.length === 0 && !serviceShop) return (
@@ -32,6 +39,7 @@ export default async function DeveloperConsolePage({ searchParams }: { searchPar
       {memberships.map(({ role, organization }) => (
         <section className="developer-console" key={organization.id}>
           <header><div><p className="developer-kicker">{organization.partnerType}</p><h2>{organization.name}</h2></div><span>{role}</span></header>
+          {organization.pilotPlanId && <p>Free sandbox · {findAgentPilotPlan(organization.pilotPlanId)?.name} pilot</p>}
           {organization.slug === personalSlug && <EnquiryPilotKey
             key={serviceShop ? "service" : "parts"}
             workflow={serviceShop ? "service" : "parts"}
@@ -39,7 +47,7 @@ export default async function DeveloperConsolePage({ searchParams }: { searchPar
               credential.name === (serviceShop ? SERVICE_SHOP_SANDBOX.credentialName : "Parts pilot test key") &&
               credential.environment === "test" && credential.status === "ACTIVE" && Boolean(credential.expiresAt && credential.expiresAt > now))}
           />}
-          <div className="developer-actions"><Link href={workspaceSetupPath(organization.id, serviceShop ? "service-platforms" : undefined)}>Set up workspace</Link><Link href={`/developers/billing?${new URLSearchParams({ organizationId: organization.id })}`}>Parts Inquiries usage and billing</Link></div>
+          <div className="developer-actions"><Link href={workspaceSetupPath(organization.id, findSetupProfile(organization.pilotProfile))}>Set up workspace</Link>{(!organization.pilotProfile || organization.pilotProfile === "parts-retailers") && <Link href={`/developers/billing?${new URLSearchParams({ organizationId: organization.id })}`}>Parts Inquiries usage and billing</Link>}</div>
           <div className="developer-card-grid">
             <article className="developer-card"><h3>Credentials</h3>{organization.credentials.length ? organization.credentials.map((credential) => <div className="developer-row" key={credential.id}><span><strong>{credential.name}</strong><small>{credential.environment} · …{credential.keyId.slice(-4)}</small></span><em>{credential.status}</em></div>) : <p className="developer-muted">No credentials provisioned.</p>}</article>
             <article className="developer-card"><h3>Entitlements & quotas</h3>{organization.entitlements.map((entitlement) => { const quota = organization.quotaPolicies.find((item) => item.operation === entitlement.operation && item.environment === entitlement.environment); return <div className="developer-row" key={`${entitlement.environment}:${entitlement.operation}`}><span><strong>{entitlement.operation}</strong><small>{entitlement.environment}</small></span><em>{quota ? `${quota.requestLimit} / ${quota.windowSeconds}s` : "No quota"}</em></div>; })}</article>

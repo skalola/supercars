@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ServiceShopPreview } from "@/components/developers/ServiceShopPreview";
 import { ServiceShopDiagnosticPreview } from "@/components/developers/ServiceShopDiagnosticPreview";
 import { ServiceShopRepairPreview } from "@/components/developers/ServiceShopRepairPreview";
+import { enterprisePilotPath } from "@/modules/enterprise-billing/domain/agent-pilot-plans";
 import { DEVELOPER_WORKSPACE_OFFERS } from "@/modules/enterprise/domain/workspace-offers";
 
 export default async function WorkflowsPage({ searchParams }: { searchParams: Promise<{ workflow?: string; preview?: string; scenario?: string; trim?: string }> }) {
@@ -38,13 +39,14 @@ export default async function WorkflowsPage({ searchParams }: { searchParams: Pr
     <section aria-labelledby="developer-plan-heading" className="developer-workflow-plans">
       <header>
         <h2 id="developer-plan-heading">B2B plans</h2>
-        <p className="developer-muted">Sandbox access is available now. Paid plans require a signed agreement and verified billing controls.</p>
+        <p className="developer-muted">Sandbox pilots are free. The following production rates are proposed. Paid plans require a signed agreement and verified billing controls.</p>
       </header>
       <div className="developer-workflow-plan-grid">
         {DEVELOPER_WORKSPACE_OFFERS.map((offer) => <article className="developer-card" key={offer.id}>
           <h3>{offer.name}</h3>
-          <p className="developer-muted">{offer.audience}</p>
-          <ul>{offer.includes.map((feature) => <li key={feature}>{feature}</li>)}</ul>
+          <p className="developer-muted">${offer.monthlyFeeUsd} USD / month + ${(offer.tokenRateCentsPerMillion / 100).toFixed(2)} per 1M tokens</p>
+          <ul>{offer.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
+          <Link href={enterprisePilotPath(offer, "/developers", service ? "service-platforms" : "parts-manufacturers")}>Select {offer.name}</Link>
         </article>)}
       </div>
     </section>

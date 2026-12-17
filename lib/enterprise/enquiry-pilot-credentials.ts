@@ -9,12 +9,12 @@ import { RecoveryAgentRunError } from "./recovery-agent-runs";
 const scope = "parts:enquiry:execute";
 const credentialName = "Parts pilot test key";
 
-export async function issueEnquiryPilotKey(userId: string, demo: "civic" | "ferrari" = "civic") {
+export async function issueEnquiryPilotKey(userId: string, demo: "civic" | "ferrari" = "civic", id?: string) {
   return prisma.$transaction(async (tx) => {
     const slug = enquiryPilotSlug(userId);
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${slug}))`;
     const organization = await tx.enterpriseOrganization.findFirst({
-      where: { slug, status: "ACTIVE", memberships: { some: { userId, status: "ACTIVE" } }, enquiryDatasetRevisions: { some: { classification: "SAMPLE" } } },
+      where: { id, slug, status: "ACTIVE", memberships: { some: { userId, status: "ACTIVE" } }, enquiryDatasetRevisions: { some: { classification: "SAMPLE" } } },
       select: { id: true, enquiryDatasetRevisions: { where: { classification: "SAMPLE", sourceReference: "SupercarDash synthetic walkthrough" }, orderBy: { importedAt: "desc" }, take: 1, select: { id: true } } },
     });
     if (!organization) throw new RecoveryAgentRunError("PILOT_WORKSPACE_REQUIRED", 403);
@@ -41,11 +41,11 @@ export async function issueEnquiryPilotKey(userId: string, demo: "civic" | "ferr
   });
 }
 
-export async function revokeEnquiryPilotKey(userId: string) {
+export async function revokeEnquiryPilotKey(userId: string, id?: string) {
   const result = await prisma.enterpriseApiCredential.updateMany({
     where: {
       createdById: userId, name: credentialName, environment: "test", status: "ACTIVE",
-      organization: { slug: enquiryPilotSlug(userId), status: "ACTIVE", memberships: { some: { userId, status: "ACTIVE" } } },
+      organization: { id, slug: enquiryPilotSlug(userId), status: "ACTIVE", memberships: { some: { userId, status: "ACTIVE" } } },
     },
     data: { status: "REVOKED", revokedAt: new Date() },
   });

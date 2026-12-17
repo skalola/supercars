@@ -1,3 +1,5 @@
+import type { PartnerExperienceSlug } from "@/modules/enterprise/domain/partner-experiences";
+
 export const agentPilotPlans = [
   {
     id: "good",
@@ -29,6 +31,9 @@ export function findAgentPilotPlan(id: unknown) {
   return agentPilotPlans.find((plan) => plan.id === id);
 }
 
-export function enterprisePilotPath(plan: ReturnType<typeof findAgentPilotPlan>, basePath = "/developers") {
-  return plan ? `${basePath}?plan=${plan.id}#enterprise-signup` : `${basePath}#enterprise-plans`;
+export function enterprisePilotPath(plan: ReturnType<typeof findAgentPilotPlan>, basePath = "/developers", partner?: PartnerExperienceSlug) {
+  const params = new URLSearchParams();
+  if (plan) params.set("plan", plan.id);
+  if (partner) params.set("partner", partner);
+  return `${basePath}${params.size ? "?" + params : ""}#${plan ? "enterprise-signup" : "enterprise-plans"}`;
 }

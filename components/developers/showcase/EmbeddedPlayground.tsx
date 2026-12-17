@@ -2,12 +2,14 @@
 import { useEffect, useRef, useState } from "react";
 import examples from "@/examples/parts-pilot/fitment-preview.json";
 import { openSampleWorkspace } from "@/app/developers/demo-workspace";
+import { AgentReply } from "@/components/agent-experience/AgentReply";
 import { Choices } from "./Choices";
 import { DocumentPlayground } from "./DocumentPlayground";
 
 type Workspace = NonNullable<Awaited<ReturnType<typeof openSampleWorkspace>>>;
 type Answer = {
   summary?: string;
+  productReference?: string;
   executionState?: string;
   decisionState?: string;
   runId?: string;
@@ -207,7 +209,10 @@ export function EmbeddedPlayground({ sample }: { sample?: string }) {
             </>
           ) : reply ? (
             <>
-              <h3>{reply.summary || reply.decisionState || reply.executionState}</h3>
+              <AgentReply reply={{
+                text: reply.summary || reply.decisionState || reply.executionState || "Inquiry complete",
+                cards: reply.productReference ? [{ title: reply.productReference }] : [],
+              }} />
               {reply.questions?.map((q) => (
                 <p key={q}>{q}</p>
               ))}

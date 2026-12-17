@@ -338,3 +338,9 @@
   background: var(--dev-panel);
   color: var(--dev-text);
 }
+
+.developer-guided-test { margin-top: 2rem; max-width: 760px; }
+.developer-first-test { border-top: 1px solid var(--dev-line); margin-top: 1.25rem; padding-top: 1rem; }
+.developer-test-result { border-left: 2px solid var(--dev-line); margin-top: 1rem; padding: .5rem .75rem; }
+.developer-test-request { margin-top: 1.25rem; }
+.developer-test-request summary { cursor: pointer; }
