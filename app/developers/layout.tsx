@@ -32,6 +32,9 @@ export default function DeveloperLayout({ children }: { children: ReactNode }) {
               {" "}<a href="/developers/playground/fitment">Try the sample fitment check</a>
             </p>
           )}
+          {process.env.SCD_INTERACTIVE_PILOT === "1" && (
+            <p className="developer-warning" role="status">Pilot sandbox. Use sample data only. Live payments and external delivery are disabled.</p>
+          )}
           {children}
           <SiteFooter year={new Date().getFullYear()} developer />
         </div>
