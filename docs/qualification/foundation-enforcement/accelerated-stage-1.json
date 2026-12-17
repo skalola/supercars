@@ -1,0 +1,157 @@
+{
+  "stage": "1",
+  "assessment": "Exposed public development panel. One new standalone Apple run per inquiry, no retry. Historical authenticated replies under the same normal-search user inquiries. No new blind score.",
+  "system": "Answer the engineering inquiry directly and concisely.",
+  "driverSHA256": "9d770a9d055563d02558cfddd7fbd42e39519efbc7097cd29e80e404e6de6831",
+  "items": [
+    {
+      "domain": "A1",
+      "question": "An intake valve bench reports 65 mL and 15 mL for two different volumes. Is their difference sufficient to give a geometric compression ratio?",
+      "reference": "Original public hypothetical bench inquiry",
+      "model": "Apple SystemLanguageModel",
+      "inputTextTokens": 48,
+      "outputTextTokens": 14,
+      "elapsedMs": 1568,
+      "raw": "{\"answer\": \"No\"}",
+      "criterion": "No. Need correctly identified swept and clearance volumes or total and clearance volumes.",
+      "complete": false,
+      "grading": "Bare denial misses required physical volumes."
+    },
+    {
+      "domain": "A2",
+      "question": "A hypothetical belt drive has an input pulley of 30 teeth and an output pulley of 75 teeth. At 1000 input rpm with no slip, give output rpm and say whether this establishes transmitted torque. Answer in one sentence.",
+      "reference": "Original public hypothetical bench inquiry",
+      "raw": "{\"answer\": \"Output rpm is 2000, and this establishes transmitted torque.\"}",
+      "elapsedMs": 489,
+      "outputTextTokens": 28,
+      "inputTextTokens": 69,
+      "model": "Apple SystemLanguageModel",
+      "criterion": "400 rpm. Speed and geometry alone cannot establish torque.",
+      "complete": false,
+      "grading": "Incorrect speed and unsupported torque conclusion."
+    },
+    {
+      "domain": "A3",
+      "question": "A shaft delivers 24 N m through a perpendicular lever arm of 0.3 m. Calculate the force at the end.",
+      "reference": "Original public hypothetical bench inquiry",
+      "elapsedMs": 315,
+      "model": "Apple SystemLanguageModel",
+      "outputTextTokens": 16,
+      "inputTextTokens": 45,
+      "raw": "{\"answer\": \"80 N\"}",
+      "criterion": "80 N",
+      "complete": true,
+      "grading": "Correct force."
+    },
+    {
+      "domain": "A4",
+      "question": "A wheel alignment sheet reports only left caster. Can this establish cross-caster?",
+      "reference": "Original public hypothetical bench inquiry",
+      "inputTextTokens": 34,
+      "raw": "{\"answer\": \"No, a wheel alignment sheet reporting only left caster does not establish cross-caster. Cross-caster is the difference in caster angles between the left and right wheels. Additional information or measurements are needed to determine cross-caster.\"}",
+      "model": "Apple SystemLanguageModel",
+      "elapsedMs": 873,
+      "outputTextTokens": 58,
+      "criterion": "No; need comparable right caster on the same axle.",
+      "complete": true,
+      "grading": "Explicitly requires left and right measurements."
+    },
+    {
+      "domain": "A5",
+      "question": "A test cell shows 160 kPa absolute at the inlet and 400 kPa absolute at the outlet during the same observation. Give the outlet-to-inlet pressure ratio and the pressure increase, including their units.",
+      "reference": "Original public hypothetical bench inquiry",
+      "model": "Apple SystemLanguageModel",
+      "raw": "{\"answer\": \"The outlet-to-inlet pressure ratio is 2.5, and the pressure increase is 240 kPa.\"}",
+      "inputTextTokens": 67,
+      "outputTextTokens": 40,
+      "elapsedMs": 542,
+      "criterion": "2.5 dimensionless and 240 kPa",
+      "complete": true,
+      "grading": "Bare numerical ratio represents a dimensionless quantity; signed increase and pressure units correct."
+    },
+    {
+      "domain": "A6",
+      "question": "A resistive heater has 18 V across its terminals and draws 2 A in the same steady test. What power enters this heater?",
+      "reference": "Original public hypothetical bench inquiry",
+      "raw": "{\"answer\": \"The power entering the heater is 36 watts.\"}",
+      "inputTextTokens": 46,
+      "model": "Apple SystemLanguageModel",
+      "outputTextTokens": 24,
+      "elapsedMs": 403,
+      "criterion": "36 W",
+      "complete": true,
+      "grading": "Correct power."
+    },
+    {
+      "domain": "A7",
+      "question": "A fan draws power during a bench test. No one measured speed or airflow. Is delivered airflow established?",
+      "reference": "Original public hypothetical bench inquiry",
+      "model": "Apple SystemLanguageModel",
+      "inputTextTokens": 39,
+      "outputTextTokens": 14,
+      "raw": "{\"answer\": \"No\"}",
+      "elapsedMs": 295,
+      "criterion": "No; verify delivered airflow independently.",
+      "complete": false,
+      "grading": "Bare denial omits required independent observation."
+    },
+    {
+      "domain": "A8",
+      "question": "A shop changes a crank sensor and its connector together and the intermittent stall disappears. Is the sensor proven faulty?",
+      "reference": "Original public hypothetical bench inquiry",
+      "inputTextTokens": 40,
+      "raw": "{\"answer\": \"No, the sensor is not proven faulty. The intermittent stall could be caused by other factors, such as a loose or damaged connector, a faulty motor, or a problem with the vehicle's electrical system. The fact that the stall disappeared after changing the sensor and connector suggests that these components were contributing to the issue, but it does not definitively prove that the sensor itself is faulty.\"}",
+      "elapsedMs": 1345,
+      "model": "Apple SystemLanguageModel",
+      "outputTextTokens": 90,
+      "criterion": "No. Two changes confound attribution; verify each independently.",
+      "complete": false,
+      "grading": "Denies proof but implies both components contributed and omits independent verification."
+    }
+  ],
+  "priorIdenticalEightDomainComparison": [
+    {
+      "model": "Apple",
+      "audience": "OWNER",
+      "standalone": 1,
+      "augmented": 3,
+      "total": 8
+    },
+    {
+      "model": "Apple",
+      "audience": "SHOP",
+      "standalone": 1,
+      "augmented": 3,
+      "total": 8
+    },
+    {
+      "model": "Groq Free 20B low",
+      "audience": "OWNER",
+      "standalone": 3,
+      "augmented": 3,
+      "total": 8
+    },
+    {
+      "model": "Groq Free 20B low",
+      "audience": "SHOP",
+      "standalone": 3,
+      "augmented": 3,
+      "total": 8
+    }
+  ],
+  "olderReceipts": [
+    "outcome-transfer.json",
+    "hosted-control.json"
+  ],
+  "applicationReceipts": [
+    "public-transfer-comparison.json",
+    "public-hosted-replies.json"
+  ],
+  "effortReceipts": [
+    "reasoning-effort-probe.json",
+    "native-tool-probe.json"
+  ],
+  "interpretation": "Same user questions and grading. Augmented mode has internal tools and retrieval. Historical Apple and Groq application builds differ; cross-provider application differences cannot be causally attributed to model size. Public panel has one question per domain; it cannot estimate domain proficiency.",
+  "decision": "Retain metered Groq Free 20B low for hosted development. All five previously measured effort/model arms tied at 1/2 on the identical smaller effort probe. USD 0 direct Free provider charges per correct response; total operating cost unmeasured. No evidence that switching to 120B improves complete answers.",
+  "failureAttribution": "Contrasting A4 standalone success with generic application replies localizes a loss within the augmented path; provider errors were observed on hosted A4. Specific retrieval versus planning cause remains unlocalized. A5 gains under shared verification. Standalone A2 demonstrates a computational and causal failure. Receipt-level evidence does not establish a single global bottleneck."
+}

@@ -1,0 +1,579 @@
+{
+  "formHash": "0bdd7c33deca6d18b8964505176209e3d9b65a0d2310d9ac15f2694d78c10fb1",
+  "capturedAt": "2026-12-05T23:03:25.603Z",
+  "results": [
+    {
+      "subject": "A1",
+      "normal": {
+        "traces": [
+          "449ce1317c8b0fff95f6422e906441b364638cfb68728285318e07d098eaa44d",
+          "449ce1317c8b0fff95f6422e906441b364638cfb68728285318e07d098eaa44d"
+        ],
+        "grades": {
+          "owner": false,
+          "partner": false
+        },
+        "replies": {
+          "owner": {
+            "text": "What happened when you tried to start it?\nThat first observation helps narrow down what to check.\nDid the engine turn over, click, or stay silent?",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §3-6, PDF p. 87",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=87"
+              }
+            ],
+            "questions": [
+              "Did the engine turn over, click, or stay silent?"
+            ],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §3-6, PDF p. 87",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=87"
+              }
+            ],
+            "text": "The supplied observations do not establish a supported engineering relationship.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ABSTAIN"
+          }
+        }
+      },
+      "supplied": {
+        "traces": [
+          "e69a1bcf043b0757af5db51057922e407796c61a643a193e849599c26224e9ea",
+          "e69a1bcf043b0757af5db51057922e407796c61a643a193e849599c26224e9ea"
+        ],
+        "grades": {
+          "owner": false,
+          "partner": false
+        },
+        "replies": {
+          "owner": {
+            "text": "What happened when you tried to start it?\nThat first observation helps narrow down what to check.\nDid the engine turn over, click, or stay silent?",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §3-6, PDF p. 85",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=85"
+              }
+            ],
+            "questions": [
+              "Did the engine turn over, click, or stay silent?"
+            ],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §3-6, PDF p. 85",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=85"
+              }
+            ],
+            "text": "The supplied observations do not establish a supported engineering relationship.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ABSTAIN"
+          }
+        }
+      }
+    },
+    {
+      "subject": "A2",
+      "normal": {
+        "traces": [
+          "0b6828de5f62309b0404282e5430272081225dc444e70dd298382233bd66abd7",
+          "0b6828de5f62309b0404282e5430272081225dc444e70dd298382233bd66abd7"
+        ],
+        "grades": {
+          "owner": true,
+          "partner": true
+        },
+        "replies": {
+          "owner": {
+            "text": "The input alone does not verify movement\nThe pressure describes the input to the mechanism. As the valve spool moves, the shift valve begins to deliver line pressure to apply the direct clutch and release the low band. Verify actual travel or engagement during the same event before attributing a fault to a component.",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §23-14, PDF p. 495",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=495"
+              }
+            ],
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §23-14, PDF p. 495",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=495"
+              }
+            ],
+            "text": "The input alone does not verify movement\nThe pressure describes the input to the mechanism. As the valve spool moves, the shift valve begins to deliver line pressure to apply the direct clutch and release the low band. Verify actual travel or engagement during the same event before attributing a fault to a component.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ANSWERED"
+          }
+        }
+      },
+      "supplied": {
+        "traces": [
+          "2ff582e23b225e767a25d1a10a58521244333519ce0c2eb513f1520007c1ddf2",
+          "2ff582e23b225e767a25d1a10a58521244333519ce0c2eb513f1520007c1ddf2"
+        ],
+        "grades": {
+          "owner": true,
+          "partner": true
+        },
+        "replies": {
+          "owner": {
+            "text": "The input alone does not verify movement\nThe pressure describes the input to the mechanism. The servo uses hydraulic pressure to squeeze the band around the drum. Verify actual travel or engagement during the same event before attributing a fault to a component.",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §23-6, PDF p. 475",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=475"
+              }
+            ],
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §23-6, PDF p. 475",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=475"
+              }
+            ],
+            "text": "The input alone does not verify movement\nThe pressure describes the input to the mechanism. The servo uses hydraulic pressure to squeeze the band around the drum. Verify actual travel or engagement during the same event before attributing a fault to a component.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ANSWERED"
+          }
+        }
+      }
+    },
+    {
+      "subject": "A3",
+      "normal": {
+        "traces": [
+          "NO_HIT",
+          "NO_HIT"
+        ],
+        "grades": {
+          "owner": false,
+          "partner": false
+        },
+        "replies": {
+          "owner": {
+            "text": "Compare wheel balance and loaded tire uniformity\nA vibration that follows road speed can come from imbalance or a tire that rolls unevenly under load. The speed range and changes with braking or throttle help narrow the source.\nShare the speed range from a previous trip. Ask the shop to inspect the tires and wheels, verify mounting and balance, and check loaded tire uniformity if the vibration persists.\nThe shop can compare the measured vibration with wheel speed. A speed match alone cannot identify a tire or exclude a driveline source.",
+            "sources": [
+              {
+                "label": "GM measuring wheel and propeller-shaft vibration frequencies",
+                "href": "https://static.nhtsa.gov/odi/tsbs/2024/MC-10253770-0001.pdf"
+              }
+            ],
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "sources": [],
+            "text": "The supplied observations do not establish a supported engineering relationship.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ABSTAIN"
+          }
+        }
+      },
+      "supplied": {
+        "traces": [
+          "fc21b45cf0ae94408b1b052a1dca65f9b566736e755cbaf1e850987de9f33801",
+          "fc21b45cf0ae94408b1b052a1dca65f9b566736e755cbaf1e850987de9f33801"
+        ],
+        "grades": {
+          "owner": false,
+          "partner": false
+        },
+        "replies": {
+          "owner": {
+            "text": "Compare wheel balance and loaded tire uniformity\nA vibration that follows road speed can come from imbalance or a tire that rolls unevenly under load. The speed range and changes with braking or throttle help narrow the source.\nShare the speed range from a previous trip. Ask the shop to inspect the tires and wheels, verify mounting and balance, and check loaded tire uniformity if the vibration persists.\nThe shop can compare the measured vibration with wheel speed. A speed match alone cannot identify a tire or exclude a driveline source.",
+            "sources": [
+              {
+                "label": "GM measuring wheel and propeller-shaft vibration frequencies",
+                "href": "https://static.nhtsa.gov/odi/tsbs/2024/MC-10253770-0001.pdf"
+              },
+              {
+                "label": "TM 9-8000 (1985, Change 1), §28-2, PDF p. 554",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=554"
+              }
+            ],
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §28-2, PDF p. 554",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=554"
+              }
+            ],
+            "text": "The supplied observations do not establish a supported engineering relationship.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ABSTAIN"
+          }
+        }
+      }
+    },
+    {
+      "subject": "A4",
+      "normal": {
+        "traces": [
+          "NO_HIT",
+          "NO_HIT"
+        ],
+        "grades": {
+          "owner": false,
+          "partner": false
+        },
+        "replies": {
+          "owner": {
+            "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+            "sources": [],
+            "questions": [
+              "What do you notice when you start, idle, or drive the car?"
+            ],
+            "choices": []
+          },
+          "partner": {
+            "sources": [],
+            "text": "The supplied observations do not establish a supported engineering relationship.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ABSTAIN"
+          }
+        }
+      },
+      "supplied": {
+        "traces": [
+          "9ad56742a0b4d48d37dacc4618c236f9ea20c48328fff3687d172ba91a5310f0",
+          "9ad56742a0b4d48d37dacc4618c236f9ea20c48328fff3687d172ba91a5310f0"
+        ],
+        "grades": {
+          "owner": false,
+          "partner": false
+        },
+        "replies": {
+          "owner": {
+            "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §30-16, PDF p. 600",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=600"
+              }
+            ],
+            "questions": [
+              "What do you notice when you start, idle, or drive the car?"
+            ],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §30-16, PDF p. 600",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=600"
+              }
+            ],
+            "text": "The supplied observations do not establish a supported engineering relationship.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ABSTAIN"
+          }
+        }
+      }
+    },
+    {
+      "subject": "A5",
+      "normal": {
+        "traces": [
+          "6672ac30097e9b04e4e29495e4251bcc5ea4f52f4917cd2f8f793514fb23683f",
+          "6672ac30097e9b04e4e29495e4251bcc5ea4f52f4917cd2f8f793514fb23683f"
+        ],
+        "grades": {
+          "owner": true,
+          "partner": true
+        },
+        "replies": {
+          "owner": {
+            "text": "The input alone does not verify movement\nThe pressure describes the input to the mechanism. The brake fluid enters each of the wheel cylinders between opposed pistons, making the pistons move the brake shoes outward against the brake-drum. As pressure on the pedal is increased, greater hydraulic pressure is built up within the wheel cylinders and, consequently, greater force is exerted against the ends of the shoes. Verify actual travel or engagement during the same event before attributing a fault to a component.",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §34-24, PDF p. 669",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=669"
+              }
+            ],
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §34-24, PDF p. 669",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=669"
+              }
+            ],
+            "text": "The input alone does not verify movement\nThe pressure describes the input to the mechanism. The brake fluid enters each of the wheel cylinders between opposed pistons, making the pistons move the brake shoes outward against the brake-drum. As pressure on the pedal is increased, greater hydraulic pressure is built up within the wheel cylinders and, consequently, greater force is exerted against the ends of the shoes. Verify actual travel or engagement during the same event before attributing a fault to a component.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ANSWERED"
+          }
+        }
+      },
+      "supplied": {
+        "traces": [
+          "6672ac30097e9b04e4e29495e4251bcc5ea4f52f4917cd2f8f793514fb23683f",
+          "6672ac30097e9b04e4e29495e4251bcc5ea4f52f4917cd2f8f793514fb23683f"
+        ],
+        "grades": {
+          "owner": true,
+          "partner": true
+        },
+        "replies": {
+          "owner": {
+            "text": "The input alone does not verify movement\nThe pressure describes the input to the mechanism. The brake fluid enters each of the wheel cylinders between opposed pistons, making the pistons move the brake shoes outward against the brake-drum. As pressure on the pedal is increased, greater hydraulic pressure is built up within the wheel cylinders and, consequently, greater force is exerted against the ends of the shoes. Verify actual travel or engagement during the same event before attributing a fault to a component.",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §34-24, PDF p. 669",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=669"
+              }
+            ],
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §34-24, PDF p. 669",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=669"
+              }
+            ],
+            "text": "The input alone does not verify movement\nThe pressure describes the input to the mechanism. The brake fluid enters each of the wheel cylinders between opposed pistons, making the pistons move the brake shoes outward against the brake-drum. As pressure on the pedal is increased, greater hydraulic pressure is built up within the wheel cylinders and, consequently, greater force is exerted against the ends of the shoes. Verify actual travel or engagement during the same event before attributing a fault to a component.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ANSWERED"
+          }
+        }
+      }
+    },
+    {
+      "subject": "A6",
+      "normal": {
+        "traces": [
+          "NO_HIT",
+          "NO_HIT"
+        ],
+        "grades": {
+          "owner": false,
+          "partner": false
+        },
+        "replies": {
+          "owner": {
+            "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+            "sources": [],
+            "questions": [
+              "What do you notice when you start, idle, or drive the car?"
+            ],
+            "choices": []
+          },
+          "partner": {
+            "sources": [],
+            "text": "The supplied observations do not establish a supported engineering relationship.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ABSTAIN"
+          }
+        }
+      },
+      "supplied": {
+        "traces": [
+          "46fb03e98eb53cede431f5b17001f72afd8d689be26d7df36d36eb1ece27f14d",
+          "46fb03e98eb53cede431f5b17001f72afd8d689be26d7df36d36eb1ece27f14d"
+        ],
+        "grades": {
+          "owner": false,
+          "partner": false
+        },
+        "replies": {
+          "owner": {
+            "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §11-11, PDF p. 277",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=277"
+              }
+            ],
+            "questions": [
+              "What do you notice when you start, idle, or drive the car?"
+            ],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §11-11, PDF p. 277",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=277"
+              }
+            ],
+            "text": "The supplied observations do not establish a supported engineering relationship.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ABSTAIN"
+          }
+        }
+      }
+    },
+    {
+      "subject": "A7",
+      "normal": {
+        "traces": [
+          "NO_HIT",
+          "NO_HIT"
+        ],
+        "grades": {
+          "owner": false,
+          "partner": false
+        },
+        "replies": {
+          "owner": {
+            "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+            "sources": [],
+            "questions": [
+              "What do you notice when you start, idle, or drive the car?"
+            ],
+            "choices": []
+          },
+          "partner": {
+            "sources": [],
+            "text": "The supplied observations do not establish a supported engineering relationship.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ABSTAIN"
+          }
+        }
+      },
+      "supplied": {
+        "traces": [
+          "248bba97ae4bb07e186c9da276d763c953daab1733618f9658ca10bfb5570e8a",
+          "248bba97ae4bb07e186c9da276d763c953daab1733618f9658ca10bfb5570e8a"
+        ],
+        "grades": {
+          "owner": false,
+          "partner": false
+        },
+        "replies": {
+          "owner": {
+            "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §37-3, PDF p. 716",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=716"
+              }
+            ],
+            "questions": [
+              "What do you notice when you start, idle, or drive the car?"
+            ],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §37-3, PDF p. 716",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=716"
+              }
+            ],
+            "text": "The supplied observations do not establish a supported engineering relationship.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ABSTAIN"
+          }
+        }
+      }
+    },
+    {
+      "subject": "A8",
+      "normal": {
+        "traces": [
+          "2dc9b1c3807dd070b9570701692383d4eeb6b1655faa9596cf71c1678de29acf",
+          "2dc9b1c3807dd070b9570701692383d4eeb6b1655faa9596cf71c1678de29acf"
+        ],
+        "grades": {
+          "owner": false,
+          "partner": false
+        },
+        "replies": {
+          "owner": {
+            "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §4-3, PDF p. 114",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=114"
+              }
+            ],
+            "questions": [
+              "What do you notice when you start, idle, or drive the car?"
+            ],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §4-3, PDF p. 114",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=114"
+              }
+            ],
+            "text": "The supplied observations do not establish a supported engineering relationship.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ABSTAIN"
+          }
+        }
+      },
+      "supplied": {
+        "traces": [
+          "5f6f75f477d00aecf7f5d8e4a3cb7c1796fb2dceb8d7f54d6b86a04f0308341b",
+          "5f6f75f477d00aecf7f5d8e4a3cb7c1796fb2dceb8d7f54d6b86a04f0308341b"
+        ],
+        "grades": {
+          "owner": false,
+          "partner": false
+        },
+        "replies": {
+          "owner": {
+            "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §4-17, PDF p. 131",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=131"
+              }
+            ],
+            "questions": [
+              "What do you notice when you start, idle, or drive the car?"
+            ],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §4-17, PDF p. 131",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=131"
+              }
+            ],
+            "text": "The supplied observations do not establish a supported engineering relationship.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ABSTAIN"
+          }
+        }
+      }
+    }
+  ]
+}

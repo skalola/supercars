@@ -58,6 +58,14 @@ const definitions: Definition[] = [
     chapter: "9-2-the-second-condition-for-equilibrium",
   },
   {
+    id: "constant-torque-work",
+    tool: "rotational_work",
+    variables: {energy:1,torque:-1,angle:-1},
+    premise: /\b(?:constant|steady|uniform) (?:axial )?torque\b/i,
+    excludes: /\b(?:variable|varying|fluctuating|opposing|opposes|opposite|not constant|changes direction)\b/i,
+    chapter:"10-4-rotational-kinetic-energy-work-and-energy-revisited",
+  },
+  {
     id: "rim-velocity",
     tool: "surface_speed",
     variables: { speed: 1, rotation: -1, length: -1 },
@@ -119,6 +127,8 @@ export const computationalGrants = physicalRelationships.map((r) => ({
   state: "PUBLISHED" as "PUBLISHED" | "WITHDRAWN",
   uses: ["COMPUTE", "EXPLAIN"] as readonly string[],
 }));
+export type PhysicalRelationship = (typeof physicalRelationships)[number] & { verifiedStrategies?: import("./strategy-memory").EngineeringStrategy[] };
+
 export function authorizedRelationships(
   grants: readonly (typeof computationalGrants)[number][] = computationalGrants,
 ) {

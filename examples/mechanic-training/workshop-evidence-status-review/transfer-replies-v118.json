@@ -1,0 +1,108 @@
+{
+  "revision": "consumer-investigation-routing-v118",
+  "formSha256": "f694058368a8eca356f081308bf57b41ec38cbef3af7fa0b3a116f2e236521e7",
+  "results": [
+    {
+      "id": "outside-fan-sensor",
+      "inquiry": "At idle, I aimed a shop fan at the condenser. Discharge pressure fell. My temperature probe was attached to the condenser inlet. Which system check does this support?",
+      "owner": {
+        "text": "Complete the airflow test\nThe probe was at the condenser inlet. High-side pressure fell.\nCan the shop repeat the comparison at the same A/C settings and record how vent temperature changes with added airflow?",
+        "questions": [
+          "Can the shop repeat the comparison at the same A/C settings and record how vent temperature changes with added airflow?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The probe was at the condenser inlet. High-side pressure fell. Can the shop repeat the comparison at the same A/C settings and record how vent temperature changes with added airflow?",
+        "questions": [
+          "Can the shop repeat the comparison at the same A/C settings and record how vent temperature changes with added airflow?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "outlet-got-hotter",
+      "inquiry": "We directed a fan across the condenser. Head pressure dropped. The vent probe rose from 14 C to 18 C. Does that show both readings improved?",
+      "owner": {
+        "text": "The airflow test did not show a paired improvement\nHigh-side pressure fell. The vent thermometer measured 14 °C before and 18 °C after airflow was added. This comparison alone cannot isolate a condenser airflow fault. Compare both pressures and vent temperature at the specified operating conditions before deciding on refrigerant or parts.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "The airflow test did not show a paired improvement\nHigh-side pressure fell. The vent thermometer measured 14 °C before and 18 °C after airflow was added. This comparison alone cannot isolate a condenser airflow fault. Compare both pressures and vent temperature at the specified operating conditions before deciding on refrigerant or parts.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "paper-repair-ticket",
+      "inquiry": "The car drifted left on a level road. The work ticket recommends crossing the two front tires at the next visit. It drifted right later. Can we blame the left tire?",
+      "owner": {
+        "text": "Confirm what changed between the runs\nThe pull was recorded as left and then right. The ticket recommends exchanging the front wheels. Its completion between the runs has not been established.\nWhich wheels, if any, did the shop actually move between those two runs?",
+        "questions": [
+          "Which wheels, if any, did the shop actually move between those two runs?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The pull was recorded as left and then right. The ticket recommends exchanging the front wheels. Its completion between the runs has not been established. Which wheels, if any, did the shop actually move between those two runs?",
+        "questions": [
+          "Which wheels, if any, did the shop actually move between those two runs?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "cropped-bank-record",
+      "inquiry": "Fuel-trim log: bank 1 shows +13% and +2%. RPM and PID were cut off in the photo. What does that tell us about the cause?",
+      "owner": {
+        "text": "Recover the missing scan labels\nThe scan shows +13% and +2%. The record identifies bank 1. The trim type and engine speed for each reading must be identified before these values can support a comparison.\nCan you share the labeled rows for one bank at idle and steady raised RPM, including the trim channel?",
+        "questions": [
+          "Can you share the labeled rows for one bank at idle and steady raised RPM, including the trim channel?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The scan shows +13% and +2%. The record identifies bank 1. The trim type and engine speed for each reading must be identified before these values can support a comparison. Can you share the labeled rows for one bank at idle and steady raised RPM, including the trim channel?",
+        "questions": [
+          "Can you share the labeled rows for one bank at idle and steady raised RPM, including the trim channel?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "clear-only-ground",
+      "inquiry": "I measured zero volts across a fan return cable with the fan unplugged. We intend to check it under load next week. Does the zero reading clear the cable?",
+      "owner": {
+        "text": "Repeat the voltage-drop test under load\nA zero reading across the return cable without operating current cannot establish its current-carrying capacity. Measure voltage drop across the same return cable while the circuit carries its prescribed operating load and compare with the applicable limit.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Repeat the voltage-drop test under load\nA zero reading across the return cable without operating current cannot establish its current-carrying capacity. Measure voltage drop across the same return cable while the circuit carries its prescribed operating load and compare with the applicable limit.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "upcoming-brake-work",
+      "inquiry": "The rotor is stamped 18.5 mm minimum. Three thickness readings were 18.72, 18.46 and 18.64 mm. Plan for tomorrow: measure it again. Does it meet the stated thickness limit?",
+      "owner": {
+        "text": "Below minimum by 0.04 mm\nThe thinnest measured point is 18.46 mm against a minimum of 18.5 mm. This comparison covers the sampled points only.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Below minimum by 0.04 mm\nThe thinnest measured point is 18.46 mm against a minimum of 18.5 mm. This comparison covers the sampled points only.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    }
+  ]
+}

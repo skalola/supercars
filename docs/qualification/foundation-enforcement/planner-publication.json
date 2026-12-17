@@ -1,0 +1,728 @@
+{
+  "source": "https://www.eia.gov/energyexplained/electricity/measuring-electricity.php",
+  "sourceHash": "d15aa05416b1038eae41f1a4266b483762c9fd35cf87f567acd5a408635301c4",
+  "receipts": [
+    {
+      "stage": "before publication",
+      "role": "SHOP",
+      "computation": []
+    },
+    {
+      "stage": "before publication",
+      "role": "OWNER",
+      "computation": []
+    },
+    {
+      "stage": "published",
+      "role": "SHOP",
+      "result": "energy: 120 J",
+      "computation": [
+        {
+          "relation": "ohmic-branch",
+          "target": "voltage",
+          "inputs": [
+            {
+              "dimension": "current",
+              "sourceIds": [
+                "q0"
+              ],
+              "bounds": {
+                "low": 2,
+                "high": 2,
+                "openLow": false,
+                "openHigh": false
+              }
+            },
+            {
+              "dimension": "resistance",
+              "sourceIds": [
+                "q1"
+              ],
+              "bounds": {
+                "low": 3,
+                "high": 3,
+                "openLow": false,
+                "openHigh": false
+              }
+            }
+          ],
+          "result": {
+            "low": 6,
+            "high": 6,
+            "openLow": false,
+            "openHigh": false
+          }
+        },
+        {
+          "relation": "dc-power",
+          "target": "power",
+          "inputs": [
+            {
+              "dimension": "voltage",
+              "sourceIds": [
+                "q0",
+                "q1"
+              ],
+              "bounds": {
+                "low": 6,
+                "high": 6,
+                "openLow": false,
+                "openHigh": false
+              }
+            },
+            {
+              "dimension": "current",
+              "sourceIds": [
+                "q0"
+              ],
+              "bounds": {
+                "low": 2,
+                "high": 2,
+                "openLow": false,
+                "openHigh": false
+              }
+            }
+          ],
+          "result": {
+            "low": 12,
+            "high": 12,
+            "openLow": false,
+            "openHigh": false
+          }
+        },
+        {
+          "relation": "steady-electrical-energy",
+          "target": "energy",
+          "inputs": [
+            {
+              "dimension": "power",
+              "sourceIds": [
+                "q0",
+                "q1"
+              ],
+              "bounds": {
+                "low": 12,
+                "high": 12,
+                "openLow": false,
+                "openHigh": false
+              }
+            },
+            {
+              "dimension": "time",
+              "sourceIds": [
+                "q2"
+              ],
+              "bounds": {
+                "low": 10,
+                "high": 10,
+                "openLow": false,
+                "openHigh": false
+              }
+            }
+          ],
+          "result": {
+            "low": 120,
+            "high": 120,
+            "openLow": false,
+            "openHigh": false
+          }
+        }
+      ]
+    },
+    {
+      "stage": "published",
+      "role": "OWNER",
+      "result": "energy: 120 J",
+      "computation": [
+        {
+          "relation": "ohmic-branch",
+          "target": "voltage",
+          "inputs": [
+            {
+              "dimension": "current",
+              "sourceIds": [
+                "q0"
+              ],
+              "bounds": {
+                "low": 2,
+                "high": 2,
+                "openLow": false,
+                "openHigh": false
+              }
+            },
+            {
+              "dimension": "resistance",
+              "sourceIds": [
+                "q1"
+              ],
+              "bounds": {
+                "low": 3,
+                "high": 3,
+                "openLow": false,
+                "openHigh": false
+              }
+            }
+          ],
+          "result": {
+            "low": 6,
+            "high": 6,
+            "openLow": false,
+            "openHigh": false
+          }
+        },
+        {
+          "relation": "dc-power",
+          "target": "power",
+          "inputs": [
+            {
+              "dimension": "voltage",
+              "sourceIds": [
+                "q0",
+                "q1"
+              ],
+              "bounds": {
+                "low": 6,
+                "high": 6,
+                "openLow": false,
+                "openHigh": false
+              }
+            },
+            {
+              "dimension": "current",
+              "sourceIds": [
+                "q0"
+              ],
+              "bounds": {
+                "low": 2,
+                "high": 2,
+                "openLow": false,
+                "openHigh": false
+              }
+            }
+          ],
+          "result": {
+            "low": 12,
+            "high": 12,
+            "openLow": false,
+            "openHigh": false
+          }
+        },
+        {
+          "relation": "steady-electrical-energy",
+          "target": "energy",
+          "inputs": [
+            {
+              "dimension": "power",
+              "sourceIds": [
+                "q0",
+                "q1"
+              ],
+              "bounds": {
+                "low": 12,
+                "high": 12,
+                "openLow": false,
+                "openHigh": false
+              }
+            },
+            {
+              "dimension": "time",
+              "sourceIds": [
+                "q2"
+              ],
+              "bounds": {
+                "low": 10,
+                "high": 10,
+                "openLow": false,
+                "openHigh": false
+              }
+            }
+          ],
+          "result": {
+            "low": 120,
+            "high": 120,
+            "openLow": false,
+            "openHigh": false
+          }
+        }
+      ]
+    },
+    {
+      "stage": "revised",
+      "role": "SHOP",
+      "result": "energy: 120 J",
+      "computation": [
+        {
+          "relation": "ohmic-branch",
+          "target": "voltage",
+          "inputs": [
+            {
+              "dimension": "current",
+              "sourceIds": [
+                "q0"
+              ],
+              "bounds": {
+                "low": 2,
+                "high": 2,
+                "openLow": false,
+                "openHigh": false
+              }
+            },
+            {
+              "dimension": "resistance",
+              "sourceIds": [
+                "q1"
+              ],
+              "bounds": {
+                "low": 3,
+                "high": 3,
+                "openLow": false,
+                "openHigh": false
+              }
+            }
+          ],
+          "result": {
+            "low": 6,
+            "high": 6,
+            "openLow": false,
+            "openHigh": false
+          }
+        },
+        {
+          "relation": "dc-power",
+          "target": "power",
+          "inputs": [
+            {
+              "dimension": "voltage",
+              "sourceIds": [
+                "q0",
+                "q1"
+              ],
+              "bounds": {
+                "low": 6,
+                "high": 6,
+                "openLow": false,
+                "openHigh": false
+              }
+            },
+            {
+              "dimension": "current",
+              "sourceIds": [
+                "q0"
+              ],
+              "bounds": {
+                "low": 2,
+                "high": 2,
+                "openLow": false,
+                "openHigh": false
+              }
+            }
+          ],
+          "result": {
+            "low": 12,
+            "high": 12,
+            "openLow": false,
+            "openHigh": false
+          }
+        },
+        {
+          "relation": "steady-electrical-energy",
+          "target": "energy",
+          "inputs": [
+            {
+              "dimension": "power",
+              "sourceIds": [
+                "q0",
+                "q1"
+              ],
+              "bounds": {
+                "low": 12,
+                "high": 12,
+                "openLow": false,
+                "openHigh": false
+              }
+            },
+            {
+              "dimension": "time",
+              "sourceIds": [
+                "q2"
+              ],
+              "bounds": {
+                "low": 10,
+                "high": 10,
+                "openLow": false,
+                "openHigh": false
+              }
+            }
+          ],
+          "result": {
+            "low": 120,
+            "high": 120,
+            "openLow": false,
+            "openHigh": false
+          }
+        }
+      ]
+    },
+    {
+      "stage": "revised",
+      "role": "OWNER",
+      "result": "energy: 120 J",
+      "computation": [
+        {
+          "relation": "ohmic-branch",
+          "target": "voltage",
+          "inputs": [
+            {
+              "dimension": "current",
+              "sourceIds": [
+                "q0"
+              ],
+              "bounds": {
+                "low": 2,
+                "high": 2,
+                "openLow": false,
+                "openHigh": false
+              }
+            },
+            {
+              "dimension": "resistance",
+              "sourceIds": [
+                "q1"
+              ],
+              "bounds": {
+                "low": 3,
+                "high": 3,
+                "openLow": false,
+                "openHigh": false
+              }
+            }
+          ],
+          "result": {
+            "low": 6,
+            "high": 6,
+            "openLow": false,
+            "openHigh": false
+          }
+        },
+        {
+          "relation": "dc-power",
+          "target": "power",
+          "inputs": [
+            {
+              "dimension": "voltage",
+              "sourceIds": [
+                "q0",
+                "q1"
+              ],
+              "bounds": {
+                "low": 6,
+                "high": 6,
+                "openLow": false,
+                "openHigh": false
+              }
+            },
+            {
+              "dimension": "current",
+              "sourceIds": [
+                "q0"
+              ],
+              "bounds": {
+                "low": 2,
+                "high": 2,
+                "openLow": false,
+                "openHigh": false
+              }
+            }
+          ],
+          "result": {
+            "low": 12,
+            "high": 12,
+            "openLow": false,
+            "openHigh": false
+          }
+        },
+        {
+          "relation": "steady-electrical-energy",
+          "target": "energy",
+          "inputs": [
+            {
+              "dimension": "power",
+              "sourceIds": [
+                "q0",
+                "q1"
+              ],
+              "bounds": {
+                "low": 12,
+                "high": 12,
+                "openLow": false,
+                "openHigh": false
+              }
+            },
+            {
+              "dimension": "time",
+              "sourceIds": [
+                "q2"
+              ],
+              "bounds": {
+                "low": 10,
+                "high": 10,
+                "openLow": false,
+                "openHigh": false
+              }
+            }
+          ],
+          "result": {
+            "low": 120,
+            "high": 120,
+            "openLow": false,
+            "openHigh": false
+          }
+        }
+      ]
+    },
+    {
+      "stage": "withdrawn",
+      "role": "SHOP",
+      "computation": []
+    },
+    {
+      "stage": "withdrawn",
+      "role": "OWNER",
+      "computation": []
+    },
+    {
+      "stage": "rollback",
+      "role": "SHOP",
+      "result": "energy: 120 J",
+      "computation": [
+        {
+          "relation": "ohmic-branch",
+          "target": "voltage",
+          "inputs": [
+            {
+              "dimension": "current",
+              "sourceIds": [
+                "q0"
+              ],
+              "bounds": {
+                "low": 2,
+                "high": 2,
+                "openLow": false,
+                "openHigh": false
+              }
+            },
+            {
+              "dimension": "resistance",
+              "sourceIds": [
+                "q1"
+              ],
+              "bounds": {
+                "low": 3,
+                "high": 3,
+                "openLow": false,
+                "openHigh": false
+              }
+            }
+          ],
+          "result": {
+            "low": 6,
+            "high": 6,
+            "openLow": false,
+            "openHigh": false
+          }
+        },
+        {
+          "relation": "dc-power",
+          "target": "power",
+          "inputs": [
+            {
+              "dimension": "voltage",
+              "sourceIds": [
+                "q0",
+                "q1"
+              ],
+              "bounds": {
+                "low": 6,
+                "high": 6,
+                "openLow": false,
+                "openHigh": false
+              }
+            },
+            {
+              "dimension": "current",
+              "sourceIds": [
+                "q0"
+              ],
+              "bounds": {
+                "low": 2,
+                "high": 2,
+                "openLow": false,
+                "openHigh": false
+              }
+            }
+          ],
+          "result": {
+            "low": 12,
+            "high": 12,
+            "openLow": false,
+            "openHigh": false
+          }
+        },
+        {
+          "relation": "steady-electrical-energy",
+          "target": "energy",
+          "inputs": [
+            {
+              "dimension": "power",
+              "sourceIds": [
+                "q0",
+                "q1"
+              ],
+              "bounds": {
+                "low": 12,
+                "high": 12,
+                "openLow": false,
+                "openHigh": false
+              }
+            },
+            {
+              "dimension": "time",
+              "sourceIds": [
+                "q2"
+              ],
+              "bounds": {
+                "low": 10,
+                "high": 10,
+                "openLow": false,
+                "openHigh": false
+              }
+            }
+          ],
+          "result": {
+            "low": 120,
+            "high": 120,
+            "openLow": false,
+            "openHigh": false
+          }
+        }
+      ]
+    },
+    {
+      "stage": "rollback",
+      "role": "OWNER",
+      "result": "energy: 120 J",
+      "computation": [
+        {
+          "relation": "ohmic-branch",
+          "target": "voltage",
+          "inputs": [
+            {
+              "dimension": "current",
+              "sourceIds": [
+                "q0"
+              ],
+              "bounds": {
+                "low": 2,
+                "high": 2,
+                "openLow": false,
+                "openHigh": false
+              }
+            },
+            {
+              "dimension": "resistance",
+              "sourceIds": [
+                "q1"
+              ],
+              "bounds": {
+                "low": 3,
+                "high": 3,
+                "openLow": false,
+                "openHigh": false
+              }
+            }
+          ],
+          "result": {
+            "low": 6,
+            "high": 6,
+            "openLow": false,
+            "openHigh": false
+          }
+        },
+        {
+          "relation": "dc-power",
+          "target": "power",
+          "inputs": [
+            {
+              "dimension": "voltage",
+              "sourceIds": [
+                "q0",
+                "q1"
+              ],
+              "bounds": {
+                "low": 6,
+                "high": 6,
+                "openLow": false,
+                "openHigh": false
+              }
+            },
+            {
+              "dimension": "current",
+              "sourceIds": [
+                "q0"
+              ],
+              "bounds": {
+                "low": 2,
+                "high": 2,
+                "openLow": false,
+                "openHigh": false
+              }
+            }
+          ],
+          "result": {
+            "low": 12,
+            "high": 12,
+            "openLow": false,
+            "openHigh": false
+          }
+        },
+        {
+          "relation": "steady-electrical-energy",
+          "target": "energy",
+          "inputs": [
+            {
+              "dimension": "power",
+              "sourceIds": [
+                "q0",
+                "q1"
+              ],
+              "bounds": {
+                "low": 12,
+                "high": 12,
+                "openLow": false,
+                "openHigh": false
+              }
+            },
+            {
+              "dimension": "time",
+              "sourceIds": [
+                "q2"
+              ],
+              "bounds": {
+                "low": 10,
+                "high": 10,
+                "openLow": false,
+                "openHigh": false
+              }
+            }
+          ],
+          "result": {
+            "low": 120,
+            "high": 120,
+            "openLow": false,
+            "openHigh": false
+          }
+        }
+      ]
+    }
+  ]
+}

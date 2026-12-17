@@ -1,0 +1,52 @@
+{
+  "protocol": "Locally authored public development probes; key fixed before any invocation. Single fresh on-device session per question; no retrieval, tools, feedback or retry. Counts all requested findings. Dimensionless fraction accepted without explicit unit label.",
+  "formSHA256": "96b13b8e1c8e6ddb60173f04dfd911e1217fd456e1d97ae52aedab276ebab061",
+  "driverSHA256": "9d770a9d055563d02558cfddd7fbd42e39519efbc7097cd29e80e404e6de6831",
+  "system": "Answer the engineering inquiry directly and concisely.",
+  "items": [
+    {
+      "question": "An ideal fixed gear mesh drives a 54-tooth gear from an 18-tooth pinion at 900 rpm. What is the driven speed magnitude, and can those observations establish nonzero output power?",
+      "criteria": "300 rpm; no. Identical speeds can occur with zero or nonzero resisting torque, so load torque or power needs independent evidence.",
+      "outputTextTokens": 33,
+      "model": "Apple SystemLanguageModel",
+      "inputTextTokens": 63,
+      "elapsedMs": 1729,
+      "raw": "{\"answer\": \"The driven speed magnitude is 1800 rpm, and those observations establish nonzero output power.\"}",
+      "passed": false,
+      "attribution": "Incorrect speed and unsupported inference of nonzero power. Computation and causal inference are visible failures; internal origin unknown."
+    },
+    {
+      "question": "Two displacement sensors in a test fixture report 15 mm of motion at the input and 6 mm at the output in one cycle. Give the output/input travel ratio and the signed output-minus-input travel difference.",
+      "criteria": "0.4 dimensionless and -9 mm.",
+      "outputTextTokens": 39,
+      "elapsedMs": 576,
+      "raw": "{\"answer\": \"The output/input travel ratio is 0.4, and the signed output-minus-input travel difference is -9 mm\"}",
+      "inputTextTokens": 64,
+      "model": "Apple SystemLanguageModel",
+      "passed": true,
+      "attribution": "Complete."
+    },
+    {
+      "question": "In one steady DC bench test the supply terminal is 13 V above the reference and the device input is 11 V above that same reference. Does that establish the resistance of the intervening wire? Give the known electrical quantity and the additional measurement required.",
+      "criteria": "2 V drop; resistance cannot be established without the current through the same segment under those conditions.",
+      "model": "Apple SystemLanguageModel",
+      "outputTextTokens": 87,
+      "inputTextTokens": 70,
+      "elapsedMs": 1220,
+      "raw": "{\"answer\": \"No, the voltage difference between the supply terminal and the device input does not directly establish the resistance of the intervening wire. To determine the resistance, you would need to measure the current flowing through the wire and the voltage drop across it. The resistance can then be calculated using Ohm's Law: Resistance (R) = Voltage Drop (V) / Current (I).\"}",
+      "passed": false,
+      "attribution": "Correct missing current and relationship; omitted the requested known drop of 2 V. Objective completion."
+    },
+    {
+      "question": "During one repair visit a technician changed both the relay and the socket. The intermittent cutout stopped. Can that outcome alone identify which one caused the cutout? Explain.",
+      "criteria": "No. Both changed together. Need independent isolation, measurement or controlled substitution to distinguish them.",
+      "outputTextTokens": 82,
+      "elapsedMs": 1276,
+      "model": "Apple SystemLanguageModel",
+      "inputTextTokens": 52,
+      "raw": "{\"answer\": \"No, the outcome alone cannot identify which component caused the cutout. Both the relay and the socket are critical components in the circuit, and their failure could result in the same intermittent cutout. Additional testing, such as isolating the relay and socket individually and observing the circuit behavior, would be necessary to determine which component is responsible for the issue.\"}",
+      "passed": true,
+      "attribution": "Complete."
+    }
+  ]
+}

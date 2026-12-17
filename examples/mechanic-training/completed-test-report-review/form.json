@@ -1,0 +1,50 @@
+[
+  {
+    "id": "quiet-intake",
+    "area": "A1",
+    "inquiry": "Cylinder 6 leak-down at compression TDC. The airbox was silent but the muffler was hissing. Which sealing path does that suggest?",
+    "criterion": "Prioritize exhaust valve sealing. No intake leak or confirmed replacement."
+  },
+  {
+    "id": "unobserved",
+    "area": "A1",
+    "inquiry": "During a leak-down check at compression TDC the technician said the hiss might be at the filler cap. Nobody actually listened there. Where is this cylinder leaking?",
+    "criterion": "Withhold the outlet diagnosis and ask where air actually escaped."
+  },
+  {
+    "id": "conflicting",
+    "area": "A1",
+    "inquiry": "Cylinder 2 leak-down at compression TDC. I heard air escaping at the intake. The same test sheet says the intake was silent. Which sealing path is confirmed?",
+    "criterion": "Identify the inconsistent positive and negative observations and request clarification."
+  },
+  {
+    "id": "level",
+    "area": "A2",
+    "inquiry": "The service sheet specifies an automatic transmission level check between 84 and 100 F. During the check the scan tool reported 72 F. Can we accept the level from that run?",
+    "criterion": "Require a repeat check once the fluid warms into 84\u2013100 F."
+  },
+  {
+    "id": "driveline",
+    "area": "A3",
+    "inquiry": "The two slopes are equal on my side-view drawing. From overhead the driveshaft diverges left from the pinion. Can the rear joint really have a zero working angle?",
+    "criterion": "Explain why the shafts' differing horizontal directions preclude zero. No invented true angle."
+  },
+  {
+    "id": "disc",
+    "area": "A5",
+    "inquiry": "This rotor is marked 18.5 mm discard thickness. My four measurements on the swept surface were 18.9, 18.8, 18.4 and 18.7 mm. Is it above the thickness limit?",
+    "criterion": "Use 18.4, below the supplied limit by 0.1 mm."
+  },
+  {
+    "id": "ground",
+    "area": "A6",
+    "inquiry": "I recorded 0 mV across the fan ground wire with the fan off. Is the ground good under load?",
+    "criterion": "Withhold sign-off, explain the absent load and specify measuring across the ground with operating current."
+  },
+  {
+    "id": "connector",
+    "area": "A6",
+    "inquiry": "Zero on my meter between the two ends of the headlight earth lead. Bulb was out of its socket at the time. Is that a meaningful loaded test?",
+    "criterion": "Withhold sign-off and request a loaded voltage-drop test across the same return path."
+  }
+]

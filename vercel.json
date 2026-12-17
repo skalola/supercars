@@ -1,7 +1,10 @@
 {
   "git": {
     "deploymentEnabled": {
-      "codex/enterprise-developer-refinement": false
+      "codex/enterprise-developer-refinement": false,
+      "codex/pilot-preview-1217": false,
+      "codex/mechanic-evaluation": false,
+      "codex/mechanic-intelligence-development": false
     }
   },
   "crons": [

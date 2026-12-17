@@ -1,0 +1,55 @@
+{
+  "revision": "consumer-investigation-routing-v145",
+  "sha256": "d38304500e6076e8e7516a848b25e25e0980ec802a206df1a525434beeafa54e",
+  "results": [
+    {
+      "id": "fan-unitless",
+      "inquiry": "Fan running steadily. The mechanic wrote: 12.9 at battery / 0.6 lost on the feed / 0.3 on the way back. Can you tell what the fan got?",
+      "owner": {
+        "text": "Confirm the circuit readings\nThe note records source 12.9, feed 0.6, return 0.3.\nCan you confirm the unlabeled numbers are in volts, all readings came from the same loaded test, and the losses span the complete feed and return paths?",
+        "questions": [
+          "Can you confirm the unlabeled numbers are in volts, all readings came from the same loaded test, and the losses span the complete feed and return paths?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The note records source 12.9, feed 0.6, return 0.3. Can you confirm the unlabeled numbers are in volts, all readings came from the same loaded test, and the losses span the complete feed and return paths?",
+        "questions": [
+          "Can you confirm the unlabeled numbers are in volts, all readings came from the same loaded test, and the losses span the complete feed and return paths?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "complete",
+      "inquiry": "The A/C shop pulled 0.38 kg out of the vehicle. They said that was all that was in it. The label on the vehicle calls for 500 grams of refrigerant. How many grams light was it?",
+      "owner": {
+        "text": "120 g below the label\nWith complete recovery, compare the measured 380 g with the specified 500 g. The system held less refrigerant than specified. Mass alone cannot locate a leak or establish compressor performance.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "120 g below the label\nWith complete recovery, compare the measured 380 g with the specified 500 g. The system held less refrigerant than specified. Mass alone cannot locate a leak or establish compressor performance.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "partial",
+      "inquiry": "My A/C shop pulled 350 grams out of the car. They said that was only part of what was in it. The sticker on the car specifies 600 g of refrigerant. Does that prove the system was short?",
+      "owner": {
+        "text": "Only part of the charge was recovered\nThe shop recovered 350 g against a label value of 600 g. A partial recovery cannot establish the charge that was in the vehicle.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Only part of the charge was recovered\nThe shop recovered 350 g against a label value of 600 g. A partial recovery cannot establish the charge that was in the vehicle.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    }
+  ]
+}

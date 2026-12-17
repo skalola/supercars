@@ -32,7 +32,7 @@ export default function LoginAccessPanel({
   const isRegistering = mode === "register";
   const destination = returnTo.split(/[?#]/, 1)[0];
   const checkout = destination === "/developers/checkout";
-  const enterprisePilot = returnTo.startsWith("/developers?plan=") || destination === "/developers/plans";
+  const enterprisePilot = returnTo.startsWith("/developers?plan=") || ["/developers/plans", "/developers/setup", "/developers/pricing"].includes(destination);
 
   return (
     <>

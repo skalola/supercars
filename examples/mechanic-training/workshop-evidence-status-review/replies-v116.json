@@ -1,0 +1,142 @@
+{
+  "revision": "consumer-investigation-routing-v116",
+  "formSha256": "66958ff45bc0ba85a064176c02d09bd94e064ac5320258c2222b8b587e14d4a1",
+  "results": [
+    {
+      "id": "exchange-pending",
+      "inquiry": "Pull right before and left after. Both runs used the same level road. The shop intends to exchange RF and LF. What does that tell us about a tire?",
+      "owner": {
+        "text": "Confirm what changed between the runs\nThe pull was recorded as right and then left. The front wheel exchange is listed as a plan. Its completion between the runs has not been established.\nWhich wheels, if any, did the shop actually move between those two runs?",
+        "questions": [
+          "Which wheels, if any, did the shop actually move between those two runs?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The pull was recorded as right and then left. The front wheel exchange is listed as a plan. Its completion between the runs has not been established. Which wheels, if any, did the shop actually move between those two runs?",
+        "questions": [
+          "Which wheels, if any, did the shop actually move between those two runs?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "move-outside-window",
+      "inquiry": "Pull L before and R after. Both passes on the same level road. After both runs, we swapped FL and FR. Can we blame the front pair?",
+      "owner": {
+        "text": "The readings cannot isolate the front pair\nThe shop exchanged the wheels after both runs. The pull directions alone cannot identify a tire.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "The readings cannot isolate the front pair\nThe shop exchanged the wheels after both runs. The pull directions alone cannot identify a tire.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "probe-versus-hand",
+      "inquiry": "I ran a shop fan across the condenser. Head pressure fell. The vent air felt cooler. The vent probe remained at 59 F on both passes. Does this show an airflow fault?",
+      "owner": {
+        "text": "The airflow test did not show a paired improvement\nThe vent was assessed by touch. High-side pressure fell. The vent thermometer read 59 °F both before and after airflow was added. This comparison alone cannot isolate a condenser airflow fault. Compare both pressures and vent temperature at the specified operating conditions before deciding on refrigerant or parts.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "The airflow test did not show a paired improvement\nThe vent was assessed by touch. High-side pressure fell. The vent thermometer read 59 °F both before and after airflow was added. This comparison alone cannot isolate a condenser airflow fault. Compare both pressures and vent temperature at the specified operating conditions before deciding on refrigerant or parts.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "probe-location",
+      "inquiry": "I pointed a floor fan at the condenser. Discharge pressure dropped. The vent felt colder but my thermometer was clipped to the grille, not the vent. What should we check?",
+      "owner": {
+        "text": "Complete the airflow test\nThe probe was at the grille. The vent was assessed by touch. High-side pressure fell.\nCan the shop repeat the comparison at the same A/C settings and record how vent temperature changes with added airflow?",
+        "questions": [
+          "Can the shop repeat the comparison at the same A/C settings and record how vent temperature changes with added airflow?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The probe was at the grille. The vent was assessed by touch. High-side pressure fell. Can the shop repeat the comparison at the same A/C settings and record how vent temperature changes with added airflow?",
+        "questions": [
+          "Can the shop repeat the comparison at the same A/C settings and record how vent temperature changes with added airflow?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "bank-and-percent-only",
+      "inquiry": "My fuel-trim screenshot shows B2 and B1, with +8% and +21% visible. The channel names and RPM were cropped. What does this prove?",
+      "owner": {
+        "text": "Recover the missing scan labels\nThe scan shows +8% and +21%. The record identifies bank 2 and bank 1. The trim type and engine speed for each reading must be identified before these values can support a comparison.\nCan you share the labeled rows for one bank at idle and steady raised RPM, including the trim channel?",
+        "questions": [
+          "Can you share the labeled rows for one bank at idle and steady raised RPM, including the trim channel?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The scan shows +8% and +21%. The record identifies bank 2 and bank 1. The trim type and engine speed for each reading must be identified before these values can support a comparison. Can you share the labeled rows for one bank at idle and steady raised RPM, including the trim channel?",
+        "questions": [
+          "Can you share the labeled rows for one bank at idle and steady raised RPM, including the trim channel?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "named-channel-missing-speed",
+      "inquiry": "Fuel trim printout: total trim on bank 2 was +19% and +4%. The RPM column is missing. Can I call an intake leak?",
+      "owner": {
+        "text": "Recover the missing scan labels\nThe scan shows +19% and +4%. The record identifies bank 2. The named channel is total trim. The engine speed for each reading must be identified before these values can support a comparison.\nWhat were the engine speeds for the readings taken on the same bank?",
+        "questions": [
+          "What were the engine speeds for the readings taken on the same bank?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The scan shows +19% and +4%. The record identifies bank 2. The named channel is total trim. The engine speed for each reading must be identified before these values can support a comparison. What were the engine speeds for the readings taken on the same bank?",
+        "questions": [
+          "What were the engine speeds for the readings taken on the same bank?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "brake-plan-versus-samples",
+      "inquiry": "The disc is marked 22.00 mm minimum. Three measurements on the swept surface were 22.06, 21.92 and 22.03 mm. We will replace the disc next week. Does it meet the minimum thickness?",
+      "owner": {
+        "text": "Below minimum by 0.08 mm\nThe thinnest measured point is 21.92 mm against a minimum of 22 mm. This comparison covers the sampled points only.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Below minimum by 0.08 mm\nThe thinnest measured point is 21.92 mm against a minimum of 22 mm. This comparison covers the sampled points only.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "scheduled-loaded-check",
+      "inquiry": "We measured 0.00 V across the blower ground cable while the blower was unplugged. Scheduled test: check the same cable with the blower running. Can we trust the ground under load?",
+      "owner": {
+        "text": "Repeat the voltage-drop test under load\nA zero reading across the ground cable without operating current cannot establish its current-carrying capacity. Measure voltage drop across the same ground cable while the circuit carries its prescribed operating load and compare with the applicable limit.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Repeat the voltage-drop test under load\nA zero reading across the ground cable without operating current cannot establish its current-carrying capacity. Measure voltage drop across the same ground cable while the circuit carries its prescribed operating load and compare with the applicable limit.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    }
+  ]
+}

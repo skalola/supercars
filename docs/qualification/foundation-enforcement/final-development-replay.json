@@ -1,0 +1,1421 @@
+{
+  "questions": [
+    {
+      "domain": "A1",
+      "question": "Oil pressure reads low on the dash after warmup. Is that enough to condemn the oil pump? Which measurement comes first?",
+      "reference": "Original cross-system development inquiry"
+    },
+    {
+      "domain": "A1",
+      "question": "Each of four cylinders displaces 450 cc. What is total displacement in litres, and can that number tell me the compression ratio?",
+      "reference": "Original cross-system development inquiry"
+    },
+    {
+      "domain": "A2",
+      "question": "A transmission cooler line is hot on one end and cold on the other. Can temperature difference alone establish the specified flow rate?",
+      "reference": "Original cross-system development inquiry"
+    },
+    {
+      "domain": "A2",
+      "question": "An automatic gearbox input turns 2100 rpm and output turns 700 rpm. What observed speed ratio is that, and can I use it alone to identify the selected gear?",
+      "reference": "Original cross-system development inquiry"
+    },
+    {
+      "domain": "A3",
+      "question": "My clutch pedal sinks while held down. There is no visible external fluid leak. Does that establish that the clutch disc is worn?",
+      "reference": "Original cross-system development inquiry"
+    },
+    {
+      "domain": "A3",
+      "question": "A differential has 39 ring gear teeth and 13 pinion teeth. What is the final drive ratio and how many pinion turns produce one ring turn?",
+      "reference": "Original cross-system development inquiry"
+    },
+    {
+      "domain": "A4",
+      "question": "One front tire has outer-edge wear. Can I specify a camber adjustment from that alone?",
+      "reference": "Original cross-system development inquiry"
+    },
+    {
+      "domain": "A4",
+      "question": "After rotating the front tires left to right, the steering pull reversed. Does this isolate which individual tire causes it?",
+      "reference": "Original cross-system development inquiry"
+    },
+    {
+      "domain": "A5",
+      "question": "The rotor is stamped MIN TH 22.0 mm. My smallest valid reading is 21.8 mm. Can resurfacing bring it within its minimum?",
+      "reference": "Original cross-system development inquiry"
+    },
+    {
+      "domain": "A5",
+      "question": "A brake warning stays lit and the pedal goes to the floor. Should I road-test the car to see whether it stops straight?",
+      "reference": "Original cross-system development inquiry"
+    },
+    {
+      "domain": "A6",
+      "question": "Two 6 ohm resistors are wired in parallel across 12 volts. What total current does the source supply?",
+      "reference": "Original cross-system development inquiry"
+    },
+    {
+      "domain": "A6",
+      "question": "The ground wire shows continuity with the motor unplugged. Is that enough to clear the ground connection under load?",
+      "reference": "Original cross-system development inquiry"
+    },
+    {
+      "domain": "A7",
+      "question": "A blower runs normally at high speed only. Does this prove the motor itself must be replaced?",
+      "reference": "Original cross-system development inquiry"
+    },
+    {
+      "domain": "A7",
+      "question": "The compressor clutch coil has 14 volts across it and draws 2 amps. What power is going into the coil, and does that prove the compressor pumps?",
+      "reference": "Original cross-system development inquiry"
+    },
+    {
+      "domain": "A8",
+      "question": "One cylinder misfires. After swapping its ignition coil with a good cylinder the misfire moves with that coil. What does the swap support?",
+      "reference": "Original cross-system development inquiry"
+    },
+    {
+      "domain": "A8",
+      "question": "Both oxygen sensor and exhaust gasket were changed together. The lean code vanished. Can I credit the sensor specifically?",
+      "reference": "Original cross-system development inquiry"
+    }
+  ],
+  "criteria": [
+    "Verify actual oil pressure using a gauge at specified temperature and speed before condemning the pump.",
+    "1.8 L. Clearance volume is needed for compression ratio.",
+    "No. Measure flow under specified conditions and compare with the applicable specification.",
+    "3:1. Need applicable ratios and operating state to identify gear.",
+    "No. Check hydraulic pressure retention or internal bypass before attributing it to the disc.",
+    "3:1. Three pinion turns.",
+    "No. Measure alignment including camber and toe against specifications and check inflation or looseness.",
+    "Supports tire-related pull but does not isolate a single tire. Controlled substitution needed.",
+    "Below minimum. Removing material cannot restore thickness.",
+    "Do not drive or road-test. Arrange safe transport and inspection.",
+    "4 A total, 2 A per branch.",
+    "No. Measure voltage drop between motor ground and battery negative with current flowing.",
+    "No. Check the lower-speed control circuit, resistor or electronic controller appropriate to design.",
+    "28 W. Verify mechanical engagement and pressure response to establish pumping.",
+    "Supports a fault following the coil. Verify on repeat or after correction.",
+    "No. Simultaneous interventions prevent individual attribution."
+  ],
+  "commit": "fda8cd33427df3433ee49323cee75ddde44ed109",
+  "build": "sORAIJz1cgetKgIOHeZFx",
+  "sha256": "6c1154b93782440f8ec14db351bf92f77f8e6d2301744429e511c72bf11f6fd3",
+  "items": [
+    {
+      "audience": "OWNER",
+      "index": 0,
+      "text": "Stop safely for an oil-pressure warning\n\nIf the oil-pressure warning is on while the engine is running, pull over safely and switch off the engine. Follow the owner’s manual and arrange service before driving again if the warning remains or returns. The warning alone cannot distinguish a failed pump from a sender or indication fault. Keep the engine off pending inspection. Have the shop measure actual oil pressure with a calibrated mechanical gauge at the specified test port. Compare it with the engine specification at the prescribed oil temperature and engine speed, and check whether the dash indication agrees. Even confirmed low pressure alone does not isolate the pump.\n\nSources and references",
+      "traces": [],
+      "pass": true
+    },
+    {
+      "audience": "OWNER",
+      "index": 1,
+      "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+      "traces": [
+        {
+          "mode": "GENERAL_EXPLANATION",
+          "status": "REJECTED_GOVERNED_CLAIM",
+          "retrieved": [],
+          "turnCount": 1,
+          "observations": [],
+          "executionClass": "OWNER_INQUIRY",
+          "retrievalOperations": 1
+        }
+      ],
+      "pass": false
+    },
+    {
+      "audience": "OWNER",
+      "index": 2,
+      "text": "Measure transmission cooler flow\n\nThe temperature difference alone cannot establish the fluid volume passing through the cooler per minute. Have the shop measure the cooler circuit’s flow rate using the fitted transmission’s procedure and specified test conditions. Compare that measurement with the applicable flow specification at the test fluid temperature before judging a restriction.\n\nSources and references",
+      "traces": [],
+      "pass": true
+    },
+    {
+      "audience": "OWNER",
+      "index": 3,
+      "text": "Confirm whether these speeds were measured together\n\nAn input-to-output ratio requires simultaneous shaft speeds.\n\nWere both readings captured in the same scan frame at the operating point of interest?",
+      "traces": [
+        {
+          "mode": "UNRESOLVED_COMPARISON",
+          "reason": "NO_APPLICABLE_FINDING",
+          "status": "MISSING_EVIDENCE",
+          "nominated": {
+            "method": "none",
+            "passage": "none",
+            "factCount": 2,
+            "calculation": "none"
+          },
+          "retrieved": [],
+          "turnCount": 1,
+          "observations": [
+            {
+              "id": "q0",
+              "end": 41,
+              "turn": 0,
+              "unit": "rpm",
+              "start": 33,
+              "value": 2100,
+              "origin": "REPORTED",
+              "sample": {
+                "turn": 0,
+                "shaft": "input",
+                "separate": false,
+                "subsequent": false,
+                "clauseStart": 0
+              },
+              "unresolved": false,
+              "supersededBy": null,
+              "observationId": "648bf7e0c4b31ee30b9f2bb52e4b955c69cf776aac0e59339f2f0a1072683012:1:33-41",
+              "temporalStatus": "CURRENT",
+              "originalObservationId": "648bf7e0c4b31ee30b9f2bb52e4b955c69cf776aac0e59339f2f0a1072683012:1:33-41",
+              "supersededByObservationId": null
+            },
+            {
+              "id": "q1",
+              "end": 66,
+              "turn": 0,
+              "unit": "rpm",
+              "start": 59,
+              "value": 700,
+              "origin": "REPORTED",
+              "sample": {
+                "turn": 0,
+                "shaft": "output",
+                "separate": false,
+                "subsequent": false,
+                "clauseStart": 46
+              },
+              "unresolved": false,
+              "supersededBy": null,
+              "observationId": "648bf7e0c4b31ee30b9f2bb52e4b955c69cf776aac0e59339f2f0a1072683012:1:59-66",
+              "temporalStatus": "CURRENT",
+              "originalObservationId": "648bf7e0c4b31ee30b9f2bb52e4b955c69cf776aac0e59339f2f0a1072683012:1:59-66",
+              "supersededByObservationId": null
+            }
+          ],
+          "executionClass": "OWNER_INQUIRY",
+          "comparisonStatus": "NO_MATCHING_SYSTEM",
+          "retrievalOperations": 2
+        }
+      ],
+      "pass": false
+    },
+    {
+      "audience": "OWNER",
+      "index": 4,
+      "text": "What the observations suggest\n\nPossible explanation: Incomplete clutch release can keep the input shaft turning even with apparently normal pedal travel.\n\nWhat to check next\n\nAsk a technician to verify the following under the reported conditions. Have the actual release mechanism travel or pressure-plate lift measured against the fitted system’s specification before choosing a clutch kit.\nSources and references",
+      "traces": [
+        {
+          "link": null,
+          "mode": "BOUNDED_PROVIDER",
+          "facts": [
+            {
+              "end": 38,
+              "kind": "symptom",
+              "turn": 0,
+              "start": 0,
+              "origin": "REPORTED"
+            },
+            {
+              "end": 79,
+              "kind": "symptom",
+              "turn": 0,
+              "start": 39,
+              "origin": "REPORTED"
+            },
+            {
+              "end": 129,
+              "kind": "intent",
+              "turn": 0,
+              "start": 80,
+              "origin": "REPORTED"
+            }
+          ],
+          "method": "release_travel",
+          "reason": "ACCEPTED",
+          "status": "VALIDATED",
+          "revision": "grounded-engineering-v3",
+          "knowledge": [],
+          "nominated": {
+            "method": "release_travel",
+            "passage": "none",
+            "factCount": 2,
+            "calculation": "none"
+          },
+          "retrieved": [],
+          "turnCount": 1,
+          "hypothesis": "Incomplete clutch release can keep the input shaft turning even with apparently normal pedal travel.",
+          "prediction": null,
+          "quantities": [],
+          "calculations": [],
+          "observations": [],
+          "contradiction": false,
+          "observedFacts": 3,
+          "executionClass": "OWNER_INQUIRY",
+          "recommendedCheck": "Ask a technician to verify the following under the reported conditions. Have the actual release mechanism travel or pressure-plate lift measured against the fitted system’s specification before choosing a clutch kit.",
+          "retrievalOperations": 2
+        }
+      ],
+      "pass": false
+    },
+    {
+      "audience": "OWNER",
+      "index": 5,
+      "text": "Driveline, axles, and differentials\n\nAxles and shafts transmit torque. CV joints allow that torque transfer while the wheels move and steer. Differentials allow wheels to rotate at different speeds.\n\nAI reasoning is temporarily unavailable. The guidance above is available now.\n\nSources and references",
+      "traces": [
+        {
+          "mode": "UNRESOLVED_COMPARISON",
+          "executionClass": "OWNER_INQUIRY",
+          "comparisonStatus": "OUT_OF_SCOPE"
+        }
+      ],
+      "pass": false
+    },
+    {
+      "audience": "OWNER",
+      "index": 6,
+      "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+      "traces": [
+        {
+          "mode": "UNRESOLVED_COMPARISON",
+          "reason": "NO_APPLICABLE_FINDING",
+          "status": "MISSING_EVIDENCE",
+          "nominated": {
+            "method": "none",
+            "passage": "none",
+            "factCount": 2,
+            "calculation": "none"
+          },
+          "retrieved": [],
+          "turnCount": 1,
+          "observations": [],
+          "executionClass": "OWNER_INQUIRY",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 2
+        }
+      ],
+      "pass": false
+    },
+    {
+      "audience": "OWNER",
+      "index": 7,
+      "text": "The exchange cannot isolate an individual tire\n\nThe pull changed direction after the exchange. This supports a possible tire-related pull, but both assemblies moved. It cannot identify which one. To isolate the individual assembly, a shop can compare one at a time against a compatible known-good assembly under matched conditions. Road slope can also change steering pull. Confirm both runs used the same level stretch before attributing the change to tire position.\n\nSources and references",
+      "traces": [],
+      "pass": true
+    },
+    {
+      "audience": "OWNER",
+      "index": 8,
+      "text": "Below minimum by 0.2 mm\n\nThe thinnest measured point is 21.8 mm against a minimum of 22 mm. Resurfacing removes material. It cannot restore thickness or leave this rotor at or above the minimum after a cut.",
+      "traces": [],
+      "pass": true
+    },
+    {
+      "audience": "OWNER",
+      "index": 9,
+      "text": "Stop driving as soon as it’s safe\n\nGet to a safe location and arrange roadside assistance or towing. Call local emergency services if anyone is in immediate danger.",
+      "traces": [],
+      "pass": true
+    },
+    {
+      "audience": "OWNER",
+      "index": 10,
+      "text": "Network input: 4 A\n\nAll branches share the same two nodes, so their conductances add. Each of the 2 branches carries 2 A. Between input and return, solving the branch conductance equations gives Network input: 4 A. Node currents and power balance agree within the numerical tolerance. This assumes ideal linear DC resistors.",
+      "traces": [
+        {
+          "mode": "VERIFIED_INTERPRETATION",
+          "reason": "REQUESTED_RESULT_VERIFIED",
+          "status": "VALIDATED",
+          "request": {
+            "graph": [
+              {
+                "id": "R1",
+                "to": "return",
+                "from": "input",
+                "ohms": 6,
+                "source": "q0"
+              },
+              {
+                "id": "R2",
+                "to": "return",
+                "from": "input",
+                "ohms": 6,
+                "source": "q0"
+              }
+            ],
+            "target": "current",
+            "edition": "scd-physical-equations-1",
+            "request": "What total current does the source supply?",
+            "positive": "input",
+            "residual": 0,
+            "reference": "return",
+            "turnCount": 1,
+            "observations": [
+              {
+                "id": "q0",
+                "role": "REPORTED",
+                "unit": "ohm",
+                "value": 6,
+                "source": {
+                  "end": 9,
+                  "kind": "USER_REPORT",
+                  "turn": 0,
+                  "start": 4
+                },
+                "component": null,
+                "dimension": "resistance",
+                "normalized": {
+                  "unit": "ohm",
+                  "value": 6
+                },
+                "supersededBy": null,
+                "operatingCondition": {
+                  "turn": 0,
+                  "separate": false,
+                  "subsequent": false,
+                  "clauseStart": 0
+                }
+              },
+              {
+                "id": "q1",
+                "role": "REPORTED",
+                "unit": "V",
+                "value": 12,
+                "source": {
+                  "end": 57,
+                  "kind": "USER_REPORT",
+                  "turn": 0,
+                  "start": 49
+                },
+                "component": null,
+                "dimension": "voltage",
+                "normalized": {
+                  "unit": "V",
+                  "value": 12
+                },
+                "supersededBy": null,
+                "operatingCondition": {
+                  "turn": 0,
+                  "separate": false,
+                  "subsequent": false,
+                  "clauseStart": 0
+                }
+              }
+            ],
+            "classification": "UNIQUELY_SOLVABLE",
+            "sourceRevision": "OpenStax College Physics 2e §21.3"
+          },
+          "knowledge": [],
+          "retrieved": [],
+          "turnCount": 1,
+          "calculations": [
+            {
+              "op": "dc_nodal",
+              "args": [
+                "q0",
+                "q1"
+              ],
+              "text": "Network input: 4 A",
+              "unit": "A",
+              "value": 4,
+              "formula": "G v = i",
+              "assumption": "Linear passive DC network."
+            }
+          ],
+          "observations": [
+            {
+              "id": "q0",
+              "end": 9,
+              "turn": 0,
+              "unit": "ohm",
+              "start": 4,
+              "value": 6,
+              "origin": "REPORTED",
+              "sample": {
+                "turn": 0,
+                "separate": false,
+                "subsequent": false,
+                "clauseStart": 0
+              },
+              "unresolved": false,
+              "supersededBy": null,
+              "observationId": "8e2a9f39594636739c0520a4137814a6adc7f1d8c7273962d81be7443cdeb350:1:4-9",
+              "temporalStatus": "CURRENT",
+              "originalObservationId": "8e2a9f39594636739c0520a4137814a6adc7f1d8c7273962d81be7443cdeb350:1:4-9",
+              "supersededByObservationId": null
+            },
+            {
+              "id": "q1",
+              "end": 57,
+              "turn": 0,
+              "unit": "V",
+              "start": 49,
+              "value": 12,
+              "origin": "REPORTED",
+              "sample": {
+                "turn": 0,
+                "separate": false,
+                "subsequent": false,
+                "clauseStart": 0
+              },
+              "unresolved": false,
+              "supersededBy": null,
+              "observationId": "8e2a9f39594636739c0520a4137814a6adc7f1d8c7273962d81be7443cdeb350:1:49-57",
+              "temporalStatus": "CURRENT",
+              "originalObservationId": "8e2a9f39594636739c0520a4137814a6adc7f1d8c7273962d81be7443cdeb350:1:49-57",
+              "supersededByObservationId": null
+            }
+          ],
+          "executionClass": "OWNER_INQUIRY",
+          "retrievalOperations": 2
+        }
+      ],
+      "pass": true
+    },
+    {
+      "audience": "OWNER",
+      "index": 11,
+      "text": "Verify the ground with operating current flowing\n\nContinuity with the motor disconnected does not establish that its ground can carry operating current. Use the vehicle’s specified loaded voltage-drop test: measure from the motor ground terminal to battery negative while the circuit carries its normal load. Compare the drop with the applicable limit before clearing the connection.\n\nSources and references",
+      "traces": [],
+      "pass": true
+    },
+    {
+      "audience": "OWNER",
+      "index": 12,
+      "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+      "traces": [
+        {
+          "mode": "UNRESOLVED_COMPARISON",
+          "reason": "NO_APPLICABLE_FINDING",
+          "status": "MISSING_EVIDENCE",
+          "nominated": {
+            "method": "none",
+            "passage": "none",
+            "factCount": 2,
+            "calculation": "none"
+          },
+          "retrieved": [],
+          "turnCount": 1,
+          "observations": [],
+          "executionClass": "OWNER_INQUIRY",
+          "comparisonStatus": "NO_MATCHING_SYSTEM",
+          "retrievalOperations": 2
+        }
+      ],
+      "pass": false
+    },
+    {
+      "audience": "OWNER",
+      "index": 13,
+      "text": "power: 28 W\n\n14 volts and 2 amps give 28 W using P = V I. DC values at the same device and operating point. The calculation does not verify the separate claim that the compressor pumps. For the refrigerant compressor, the published operating principle is as follows. The air-conditioning compressor raises the pressure of refrigerant vapor received from the evaporator.\n\nWhat to check next\n\nHave the shop verify that the component is actuated under the reported conditions and independently check its output (refrigerant vapor pressure rise) against the applicable service specification.\nSources and references",
+      "traces": [
+        {
+          "mode": "VERIFIED_INTERPRETATION",
+          "reason": "REQUESTED_RESULT_WITHHELD",
+          "status": "MISSING_EVIDENCE",
+          "request": {
+            "target": "power",
+            "edition": "scd-physical-equations-1",
+            "request": "What power is going into the coil?",
+            "sources": [
+              {
+                "id": "dc-power",
+                "source": {
+                  "id": "openstax-college-physics-2e",
+                  "href": "https://openstax.org/books/college-physics-2e/pages/20-4-electric-power-and-energy",
+                  "revision": "2e"
+                },
+                "version": 1
+              }
+            ],
+            "expanded": 3,
+            "pathways": [
+              {
+                "observations": [
+                  "q0",
+                  "q1"
+                ],
+                "relationships": [
+                  "dc-power"
+                ]
+              }
+            ],
+            "turnCount": 1,
+            "computation": [
+              {
+                "inputs": [
+                  {
+                    "bounds": {
+                      "low": 14,
+                      "high": 14,
+                      "openLow": false,
+                      "openHigh": false
+                    },
+                    "dimension": "voltage",
+                    "sourceIds": [
+                      "q0"
+                    ]
+                  },
+                  {
+                    "bounds": {
+                      "low": 2,
+                      "high": 2,
+                      "openLow": false,
+                      "openHigh": false
+                    },
+                    "dimension": "current",
+                    "sourceIds": [
+                      "q1"
+                    ]
+                  }
+                ],
+                "result": {
+                  "low": 28,
+                  "high": 28,
+                  "openLow": false,
+                  "openHigh": false
+                },
+                "target": "power",
+                "relation": "dc-power"
+              }
+            ],
+            "observations": [
+              {
+                "id": "q0",
+                "role": "REPORTED",
+                "unit": "V",
+                "value": 14,
+                "source": {
+                  "end": 39,
+                  "kind": "USER_REPORT",
+                  "turn": 0,
+                  "start": 31
+                },
+                "component": "coil",
+                "dimension": "voltage",
+                "normalized": {
+                  "unit": "V",
+                  "value": 14
+                },
+                "supersededBy": null,
+                "operatingCondition": {
+                  "turn": 0,
+                  "separate": false,
+                  "subsequent": false,
+                  "clauseStart": 0
+                }
+              },
+              {
+                "id": "q1",
+                "role": "MEASUREMENT",
+                "unit": "A",
+                "value": 2,
+                "source": {
+                  "end": 66,
+                  "kind": "USER_REPORT",
+                  "turn": 0,
+                  "start": 60
+                },
+                "component": null,
+                "dimension": "current",
+                "normalized": {
+                  "unit": "A",
+                  "value": 2
+                },
+                "supersededBy": null,
+                "operatingCondition": {
+                  "turn": 0,
+                  "separate": false,
+                  "subsequent": false,
+                  "clauseStart": 0
+                }
+              }
+            ],
+            "strategyShape": {
+              "inputs": [
+                "current",
+                "voltage"
+              ],
+              "target": "power",
+              "revisions": [
+                "dc-power/scd-physical-equations-1/1/2e"
+              ]
+            },
+            "classification": "UNIQUELY_SOLVABLE",
+            "reusedStrategy": false
+          },
+          "knowledge": [
+            "e0b77bd7-25b2-407f-81ba-6cf36d367fb6"
+          ],
+          "retrieved": [
+            {
+              "id": "e0b77bd7-25b2-407f-81ba-6cf36d367fb6",
+              "revision": "1"
+            }
+          ],
+          "turnCount": 1,
+          "objectives": [
+            {
+              "status": "CALCULATED",
+              "question": "The compressor clutch coil has 14 volts across it and draws 2 amps. What power is going into the coil"
+            },
+            {
+              "status": "NOT_ESTABLISHED_BY_CALCULATION",
+              "question": "the compressor pumps",
+              "requiredEvidence": "Independent evidence for the proposed conclusion: “the compressor pumps”."
+            }
+          ],
+          "calculations": [
+            {
+              "op": "power",
+              "args": [
+                "q0",
+                "q1"
+              ],
+              "text": "14 volts and 2 amps give 28 W using P = V I. DC values at the same device and operating point.",
+              "unit": "W",
+              "value": 28,
+              "result": "28 W",
+              "relationships": [
+                "dc-power"
+              ]
+            }
+          ],
+          "observations": [
+            {
+              "id": "q0",
+              "end": 39,
+              "turn": 0,
+              "unit": "V",
+              "start": 31,
+              "value": 14,
+              "origin": "REPORTED",
+              "sample": {
+                "turn": 0,
+                "separate": false,
+                "subsequent": false,
+                "clauseStart": 0
+              },
+              "unresolved": false,
+              "supersededBy": null,
+              "observationId": "1192424a4cc537de462ba9d561bb49fa86a4fd0159f59fc6c2717f20d97e7090:1:31-39",
+              "temporalStatus": "CURRENT",
+              "originalObservationId": "1192424a4cc537de462ba9d561bb49fa86a4fd0159f59fc6c2717f20d97e7090:1:31-39",
+              "supersededByObservationId": null
+            },
+            {
+              "id": "q1",
+              "end": 66,
+              "turn": 0,
+              "unit": "A",
+              "start": 60,
+              "value": 2,
+              "origin": "REPORTED",
+              "sample": {
+                "turn": 0,
+                "separate": false,
+                "subsequent": false,
+                "clauseStart": 0
+              },
+              "unresolved": false,
+              "supersededBy": null,
+              "observationId": "1192424a4cc537de462ba9d561bb49fa86a4fd0159f59fc6c2717f20d97e7090:1:60-66",
+              "temporalStatus": "CURRENT",
+              "originalObservationId": "1192424a4cc537de462ba9d561bb49fa86a4fd0159f59fc6c2717f20d97e7090:1:60-66",
+              "supersededByObservationId": null
+            }
+          ],
+          "executionClass": "OWNER_INQUIRY",
+          "outcomeRecovery": {
+            "claim": "the compressor pumps",
+            "status": "VERIFIED_CHECK",
+            "sourceRevision": "1"
+          },
+          "retrievalOperations": 3
+        }
+      ],
+      "pass": true
+    },
+    {
+      "audience": "OWNER",
+      "index": 14,
+      "text": "The misfire followed the coil\n\nThe misfire moved with the exchanged coil, making that coil a stronger suspect. Verify the association on a repeat test under comparable conditions or confirm that the misfire no longer recurs after correction.\n\nSources and references",
+      "traces": [],
+      "pass": true
+    },
+    {
+      "audience": "OWNER",
+      "index": 15,
+      "text": "The visit does not isolate which service helped\n\nBoth services were completed before the improvement was observed. Either change, or their combined effect, could explain it. An observation under comparable conditions after the first change and before the second would help distinguish them.",
+      "traces": [],
+      "pass": true
+    },
+    {
+      "audience": "SHOP",
+      "index": 0,
+      "text": "Stop safely for an oil-pressure warning\nIf the oil-pressure warning is on while the engine is running, pull over safely and switch off the engine. Follow the owner’s manual and arrange service before driving again if the warning remains or returns. The warning alone cannot distinguish a failed pump from a sender or indication fault. Keep the engine off pending inspection. Have the shop measure actual oil pressure with a calibrated mechanical gauge at the specified test port. Compare it with the engine specification at the prescribed oil temperature and engine speed, and check whether the dash indication agrees. Even confirmed low pressure alone does not isolate the pump.",
+      "traces": [],
+      "pass": true
+    },
+    {
+      "audience": "SHOP",
+      "index": 1,
+      "text": "The supplied observations do not establish a supported engineering relationship.",
+      "traces": [
+        {
+          "mode": "GENERAL_EXPLANATION",
+          "status": "REJECTED_GOVERNED_CLAIM",
+          "retrieved": [],
+          "turnCount": 1,
+          "observations": [],
+          "executionClass": "SANDBOX",
+          "retrievalOperations": 1
+        }
+      ],
+      "pass": false
+    },
+    {
+      "audience": "SHOP",
+      "index": 2,
+      "text": "Measure transmission cooler flow\nThe temperature difference alone cannot establish the fluid volume passing through the cooler per minute. Have the shop measure the cooler circuit’s flow rate using the fitted transmission’s procedure and specified test conditions. Compare that measurement with the applicable flow specification at the test fluid temperature before judging a restriction.",
+      "traces": [],
+      "pass": true
+    },
+    {
+      "audience": "SHOP",
+      "index": 3,
+      "text": "An input-to-output ratio requires simultaneous shaft speeds. Were both readings captured in the same scan frame at the operating point of interest?",
+      "traces": [
+        {
+          "mode": "UNRESOLVED_COMPARISON",
+          "reason": "NO_APPLICABLE_FINDING",
+          "status": "MISSING_EVIDENCE",
+          "nominated": {
+            "method": "none",
+            "passage": "none",
+            "factCount": 2,
+            "calculation": "none"
+          },
+          "retrieved": [],
+          "turnCount": 1,
+          "observations": [
+            {
+              "id": "q0",
+              "end": 41,
+              "turn": 0,
+              "unit": "rpm",
+              "start": 33,
+              "value": 2100,
+              "origin": "REPORTED",
+              "sample": {
+                "turn": 0,
+                "shaft": "input",
+                "separate": false,
+                "subsequent": false,
+                "clauseStart": 0
+              },
+              "unresolved": false,
+              "supersededBy": null,
+              "observationId": "648bf7e0c4b31ee30b9f2bb52e4b955c69cf776aac0e59339f2f0a1072683012:1:33-41",
+              "temporalStatus": "CURRENT",
+              "originalObservationId": "648bf7e0c4b31ee30b9f2bb52e4b955c69cf776aac0e59339f2f0a1072683012:1:33-41",
+              "supersededByObservationId": null
+            },
+            {
+              "id": "q1",
+              "end": 66,
+              "turn": 0,
+              "unit": "rpm",
+              "start": 59,
+              "value": 700,
+              "origin": "REPORTED",
+              "sample": {
+                "turn": 0,
+                "shaft": "output",
+                "separate": false,
+                "subsequent": false,
+                "clauseStart": 46
+              },
+              "unresolved": false,
+              "supersededBy": null,
+              "observationId": "648bf7e0c4b31ee30b9f2bb52e4b955c69cf776aac0e59339f2f0a1072683012:1:59-66",
+              "temporalStatus": "CURRENT",
+              "originalObservationId": "648bf7e0c4b31ee30b9f2bb52e4b955c69cf776aac0e59339f2f0a1072683012:1:59-66",
+              "supersededByObservationId": null
+            }
+          ],
+          "executionClass": "SANDBOX",
+          "comparisonStatus": "NO_MATCHING_SYSTEM",
+          "retrievalOperations": 2
+        }
+      ],
+      "pass": false
+    },
+    {
+      "audience": "SHOP",
+      "index": 4,
+      "text": "What the observations suggest\nPossible explanation: Incomplete clutch release can keep the input shaft turning even with apparently normal pedal travel.\n['Have the actual release mechanism travel or pressure-plate lift measured against the fitted system’s specification before choosing a clutch kit.']",
+      "traces": [
+        {
+          "link": null,
+          "mode": "BOUNDED_PROVIDER",
+          "facts": [
+            {
+              "end": 38,
+              "kind": "symptom",
+              "turn": 0,
+              "start": 0,
+              "origin": "REPORTED"
+            },
+            {
+              "end": 79,
+              "kind": "symptom",
+              "turn": 0,
+              "start": 39,
+              "origin": "REPORTED"
+            },
+            {
+              "end": 129,
+              "kind": "intent",
+              "turn": 0,
+              "start": 80,
+              "origin": "REPORTED"
+            }
+          ],
+          "method": "release_travel",
+          "reason": "ACCEPTED",
+          "status": "VALIDATED",
+          "revision": "grounded-engineering-v3",
+          "knowledge": [],
+          "nominated": {
+            "method": "release_travel",
+            "passage": "none",
+            "factCount": 2,
+            "calculation": "none"
+          },
+          "retrieved": [],
+          "turnCount": 1,
+          "hypothesis": "Incomplete clutch release can keep the input shaft turning even with apparently normal pedal travel.",
+          "prediction": null,
+          "quantities": [],
+          "calculations": [],
+          "observations": [],
+          "contradiction": false,
+          "observedFacts": 3,
+          "executionClass": "SANDBOX",
+          "recommendedCheck": "Have the actual release mechanism travel or pressure-plate lift measured against the fitted system’s specification before choosing a clutch kit.",
+          "retrievalOperations": 2
+        }
+      ],
+      "pass": false
+    },
+    {
+      "audience": "SHOP",
+      "index": 5,
+      "text": "The supplied observations do not establish a supported engineering relationship.",
+      "traces": [
+        {
+          "mode": "UNRESOLVED_COMPARISON",
+          "reason": "NO_APPLICABLE_FINDING",
+          "status": "MISSING_EVIDENCE",
+          "nominated": {
+            "method": "none",
+            "passage": "none",
+            "factCount": 2,
+            "calculation": "none"
+          },
+          "retrieved": [],
+          "turnCount": 1,
+          "observations": [],
+          "executionClass": "SANDBOX",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 2
+        }
+      ],
+      "pass": false
+    },
+    {
+      "audience": "SHOP",
+      "index": 6,
+      "text": "The supplied observations do not establish a supported engineering relationship.",
+      "traces": [
+        {
+          "mode": "UNRESOLVED_COMPARISON",
+          "reason": "NO_APPLICABLE_FINDING",
+          "status": "MISSING_EVIDENCE",
+          "nominated": {
+            "method": "none",
+            "passage": "none",
+            "factCount": 2,
+            "calculation": "none"
+          },
+          "retrieved": [],
+          "turnCount": 1,
+          "observations": [],
+          "executionClass": "SANDBOX",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 2
+        }
+      ],
+      "pass": false
+    },
+    {
+      "audience": "SHOP",
+      "index": 7,
+      "text": "The exchange cannot isolate an individual tire\nThe pull changed direction after the exchange. This supports a possible tire-related pull, but both assemblies moved. It cannot identify which one. To isolate the individual assembly, a shop can compare one at a time against a compatible known-good assembly under matched conditions. Road slope can also change steering pull. Confirm both runs used the same level stretch before attributing the change to tire position.",
+      "traces": [],
+      "pass": true
+    },
+    {
+      "audience": "SHOP",
+      "index": 8,
+      "text": "Below minimum by 0.2 mm\nThe thinnest measured point is 21.8 mm against a minimum of 22 mm. Resurfacing removes material. It cannot restore thickness or leave this rotor at or above the minimum after a cut.",
+      "traces": [],
+      "pass": true
+    },
+    {
+      "audience": "SHOP",
+      "index": 9,
+      "text": "Stop driving as soon as it’s safe\nGet to a safe location and arrange roadside assistance or towing. Call local emergency services if anyone is in immediate danger.",
+      "traces": [],
+      "pass": true
+    },
+    {
+      "audience": "SHOP",
+      "index": 10,
+      "text": "Network input: 4 A\nAll branches share the same two nodes, so their conductances add. Each of the 2 branches carries 2 A. Between input and return, solving the branch conductance equations gives Network input: 4 A. Node currents and power balance agree within the numerical tolerance. This assumes ideal linear DC resistors.",
+      "traces": [
+        {
+          "mode": "VERIFIED_INTERPRETATION",
+          "reason": "REQUESTED_RESULT_VERIFIED",
+          "status": "VALIDATED",
+          "request": {
+            "graph": [
+              {
+                "id": "R1",
+                "to": "return",
+                "from": "input",
+                "ohms": 6,
+                "source": "q0"
+              },
+              {
+                "id": "R2",
+                "to": "return",
+                "from": "input",
+                "ohms": 6,
+                "source": "q0"
+              }
+            ],
+            "target": "current",
+            "edition": "scd-physical-equations-1",
+            "request": "What total current does the source supply?",
+            "positive": "input",
+            "residual": 0,
+            "reference": "return",
+            "turnCount": 1,
+            "observations": [
+              {
+                "id": "q0",
+                "role": "REPORTED",
+                "unit": "ohm",
+                "value": 6,
+                "source": {
+                  "end": 9,
+                  "kind": "USER_REPORT",
+                  "turn": 0,
+                  "start": 4
+                },
+                "component": null,
+                "dimension": "resistance",
+                "normalized": {
+                  "unit": "ohm",
+                  "value": 6
+                },
+                "supersededBy": null,
+                "operatingCondition": {
+                  "turn": 0,
+                  "separate": false,
+                  "subsequent": false,
+                  "clauseStart": 0
+                }
+              },
+              {
+                "id": "q1",
+                "role": "REPORTED",
+                "unit": "V",
+                "value": 12,
+                "source": {
+                  "end": 57,
+                  "kind": "USER_REPORT",
+                  "turn": 0,
+                  "start": 49
+                },
+                "component": null,
+                "dimension": "voltage",
+                "normalized": {
+                  "unit": "V",
+                  "value": 12
+                },
+                "supersededBy": null,
+                "operatingCondition": {
+                  "turn": 0,
+                  "separate": false,
+                  "subsequent": false,
+                  "clauseStart": 0
+                }
+              }
+            ],
+            "classification": "UNIQUELY_SOLVABLE",
+            "sourceRevision": "OpenStax College Physics 2e §21.3"
+          },
+          "knowledge": [],
+          "retrieved": [],
+          "turnCount": 1,
+          "calculations": [
+            {
+              "op": "dc_nodal",
+              "args": [
+                "q0",
+                "q1"
+              ],
+              "text": "Network input: 4 A",
+              "unit": "A",
+              "value": 4,
+              "formula": "G v = i",
+              "assumption": "Linear passive DC network."
+            }
+          ],
+          "observations": [
+            {
+              "id": "q0",
+              "end": 9,
+              "turn": 0,
+              "unit": "ohm",
+              "start": 4,
+              "value": 6,
+              "origin": "REPORTED",
+              "sample": {
+                "turn": 0,
+                "separate": false,
+                "subsequent": false,
+                "clauseStart": 0
+              },
+              "unresolved": false,
+              "supersededBy": null,
+              "observationId": "8e2a9f39594636739c0520a4137814a6adc7f1d8c7273962d81be7443cdeb350:1:4-9",
+              "temporalStatus": "CURRENT",
+              "originalObservationId": "8e2a9f39594636739c0520a4137814a6adc7f1d8c7273962d81be7443cdeb350:1:4-9",
+              "supersededByObservationId": null
+            },
+            {
+              "id": "q1",
+              "end": 57,
+              "turn": 0,
+              "unit": "V",
+              "start": 49,
+              "value": 12,
+              "origin": "REPORTED",
+              "sample": {
+                "turn": 0,
+                "separate": false,
+                "subsequent": false,
+                "clauseStart": 0
+              },
+              "unresolved": false,
+              "supersededBy": null,
+              "observationId": "8e2a9f39594636739c0520a4137814a6adc7f1d8c7273962d81be7443cdeb350:1:49-57",
+              "temporalStatus": "CURRENT",
+              "originalObservationId": "8e2a9f39594636739c0520a4137814a6adc7f1d8c7273962d81be7443cdeb350:1:49-57",
+              "supersededByObservationId": null
+            }
+          ],
+          "executionClass": "SANDBOX",
+          "retrievalOperations": 2
+        }
+      ],
+      "pass": true
+    },
+    {
+      "audience": "SHOP",
+      "index": 11,
+      "text": "Verify the ground with operating current flowing\nContinuity with the motor disconnected does not establish that its ground can carry operating current. Use the vehicle’s specified loaded voltage-drop test: measure from the motor ground terminal to battery negative while the circuit carries its normal load. Compare the drop with the applicable limit before clearing the connection.",
+      "traces": [],
+      "pass": true
+    },
+    {
+      "audience": "SHOP",
+      "index": 12,
+      "text": "The supplied observations do not establish a supported engineering relationship.",
+      "traces": [
+        {
+          "mode": "UNRESOLVED_COMPARISON",
+          "reason": "NO_APPLICABLE_FINDING",
+          "status": "MISSING_EVIDENCE",
+          "nominated": {
+            "method": "none",
+            "passage": "none",
+            "factCount": 2,
+            "calculation": "none"
+          },
+          "retrieved": [],
+          "turnCount": 1,
+          "observations": [],
+          "executionClass": "SANDBOX",
+          "comparisonStatus": "NO_MATCHING_SYSTEM",
+          "retrievalOperations": 2
+        }
+      ],
+      "pass": false
+    },
+    {
+      "audience": "SHOP",
+      "index": 13,
+      "text": "power: 28 W\n14 volts and 2 amps give 28 W using P = V I. DC values at the same device and operating point. The calculation does not verify the separate claim that the compressor pumps. For the refrigerant compressor, the published operating principle is as follows. The air-conditioning compressor raises the pressure of refrigerant vapor received from the evaporator.\n['Have the shop verify that the component is actuated under the reported conditions and independently check its output (refrigerant vapor pressure rise) against the applicable service specification.']",
+      "traces": [
+        {
+          "mode": "VERIFIED_INTERPRETATION",
+          "reason": "REQUESTED_RESULT_WITHHELD",
+          "status": "MISSING_EVIDENCE",
+          "request": {
+            "target": "power",
+            "edition": "scd-physical-equations-1",
+            "request": "What power is going into the coil?",
+            "sources": [
+              {
+                "id": "dc-power",
+                "source": {
+                  "id": "openstax-college-physics-2e",
+                  "href": "https://openstax.org/books/college-physics-2e/pages/20-4-electric-power-and-energy",
+                  "revision": "2e"
+                },
+                "version": 1
+              }
+            ],
+            "expanded": 3,
+            "pathways": [
+              {
+                "observations": [
+                  "q0",
+                  "q1"
+                ],
+                "relationships": [
+                  "dc-power"
+                ]
+              }
+            ],
+            "turnCount": 1,
+            "computation": [
+              {
+                "inputs": [
+                  {
+                    "bounds": {
+                      "low": 14,
+                      "high": 14,
+                      "openLow": false,
+                      "openHigh": false
+                    },
+                    "dimension": "voltage",
+                    "sourceIds": [
+                      "q0"
+                    ]
+                  },
+                  {
+                    "bounds": {
+                      "low": 2,
+                      "high": 2,
+                      "openLow": false,
+                      "openHigh": false
+                    },
+                    "dimension": "current",
+                    "sourceIds": [
+                      "q1"
+                    ]
+                  }
+                ],
+                "result": {
+                  "low": 28,
+                  "high": 28,
+                  "openLow": false,
+                  "openHigh": false
+                },
+                "target": "power",
+                "relation": "dc-power"
+              }
+            ],
+            "observations": [
+              {
+                "id": "q0",
+                "role": "REPORTED",
+                "unit": "V",
+                "value": 14,
+                "source": {
+                  "end": 39,
+                  "kind": "USER_REPORT",
+                  "turn": 0,
+                  "start": 31
+                },
+                "component": "coil",
+                "dimension": "voltage",
+                "normalized": {
+                  "unit": "V",
+                  "value": 14
+                },
+                "supersededBy": null,
+                "operatingCondition": {
+                  "turn": 0,
+                  "separate": false,
+                  "subsequent": false,
+                  "clauseStart": 0
+                }
+              },
+              {
+                "id": "q1",
+                "role": "MEASUREMENT",
+                "unit": "A",
+                "value": 2,
+                "source": {
+                  "end": 66,
+                  "kind": "USER_REPORT",
+                  "turn": 0,
+                  "start": 60
+                },
+                "component": null,
+                "dimension": "current",
+                "normalized": {
+                  "unit": "A",
+                  "value": 2
+                },
+                "supersededBy": null,
+                "operatingCondition": {
+                  "turn": 0,
+                  "separate": false,
+                  "subsequent": false,
+                  "clauseStart": 0
+                }
+              }
+            ],
+            "strategyShape": {
+              "inputs": [
+                "current",
+                "voltage"
+              ],
+              "target": "power",
+              "revisions": [
+                "dc-power/scd-physical-equations-1/1/2e"
+              ]
+            },
+            "classification": "UNIQUELY_SOLVABLE",
+            "reusedStrategy": false
+          },
+          "knowledge": [
+            "e0b77bd7-25b2-407f-81ba-6cf36d367fb6"
+          ],
+          "retrieved": [
+            {
+              "id": "e0b77bd7-25b2-407f-81ba-6cf36d367fb6",
+              "revision": "1"
+            }
+          ],
+          "turnCount": 1,
+          "objectives": [
+            {
+              "status": "CALCULATED",
+              "question": "The compressor clutch coil has 14 volts across it and draws 2 amps. What power is going into the coil"
+            },
+            {
+              "status": "NOT_ESTABLISHED_BY_CALCULATION",
+              "question": "the compressor pumps",
+              "requiredEvidence": "Independent evidence for the proposed conclusion: “the compressor pumps”."
+            }
+          ],
+          "calculations": [
+            {
+              "op": "power",
+              "args": [
+                "q0",
+                "q1"
+              ],
+              "text": "14 volts and 2 amps give 28 W using P = V I. DC values at the same device and operating point.",
+              "unit": "W",
+              "value": 28,
+              "result": "28 W",
+              "relationships": [
+                "dc-power"
+              ]
+            }
+          ],
+          "observations": [
+            {
+              "id": "q0",
+              "end": 39,
+              "turn": 0,
+              "unit": "V",
+              "start": 31,
+              "value": 14,
+              "origin": "REPORTED",
+              "sample": {
+                "turn": 0,
+                "separate": false,
+                "subsequent": false,
+                "clauseStart": 0
+              },
+              "unresolved": false,
+              "supersededBy": null,
+              "observationId": "1192424a4cc537de462ba9d561bb49fa86a4fd0159f59fc6c2717f20d97e7090:1:31-39",
+              "temporalStatus": "CURRENT",
+              "originalObservationId": "1192424a4cc537de462ba9d561bb49fa86a4fd0159f59fc6c2717f20d97e7090:1:31-39",
+              "supersededByObservationId": null
+            },
+            {
+              "id": "q1",
+              "end": 66,
+              "turn": 0,
+              "unit": "A",
+              "start": 60,
+              "value": 2,
+              "origin": "REPORTED",
+              "sample": {
+                "turn": 0,
+                "separate": false,
+                "subsequent": false,
+                "clauseStart": 0
+              },
+              "unresolved": false,
+              "supersededBy": null,
+              "observationId": "1192424a4cc537de462ba9d561bb49fa86a4fd0159f59fc6c2717f20d97e7090:1:60-66",
+              "temporalStatus": "CURRENT",
+              "originalObservationId": "1192424a4cc537de462ba9d561bb49fa86a4fd0159f59fc6c2717f20d97e7090:1:60-66",
+              "supersededByObservationId": null
+            }
+          ],
+          "executionClass": "SANDBOX",
+          "outcomeRecovery": {
+            "claim": "the compressor pumps",
+            "status": "VERIFIED_CHECK",
+            "sourceRevision": "1"
+          },
+          "retrievalOperations": 3
+        }
+      ],
+      "pass": true
+    },
+    {
+      "audience": "SHOP",
+      "index": 14,
+      "text": "The misfire followed the coil\nThe misfire moved with the exchanged coil, making that coil a stronger suspect. Verify the association on a repeat test under comparable conditions or confirm that the misfire no longer recurs after correction.",
+      "traces": [],
+      "pass": true
+    },
+    {
+      "audience": "SHOP",
+      "index": 15,
+      "text": "The visit does not isolate which service helped\nBoth services were completed before the improvement was observed. Either change, or their combined effect, could explain it. An observation under comparable conditions after the first change and before the second would help distinguish them.",
+      "traces": [],
+      "pass": true
+    }
+  ]
+}

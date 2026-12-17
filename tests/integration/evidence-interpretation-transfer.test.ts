@@ -75,7 +75,17 @@ test("verified bounds and authorized principles reach both runtime services", as
               /25 kPa above.*meets the supplied minimum/i,
             ][index],
           );
-          assert.equal(trace.contradiction, false);
+          if (trace.calculations[0]?.op === "interval_comparison") {
+            // Interval proofs record an explicit verdict instead of the
+            // selection planner's contradiction flag.
+            assert.equal(trace.status, "VALIDATED");
+            assert.equal(trace.request.classification, "SOLVABLE_WITHIN_BOUNDS");
+            assert.equal(trace.request.verdict, index === 0 ? "OUTSIDE" : "WITHIN");
+            assert.deepEqual(trace.request.observationIds, ["q0", "q1"]);
+            assert.deepEqual(trace.calculations[0].args, trace.request.observationIds);
+          } else {
+            assert.equal(trace.contradiction, false);
+          }
         }
         if (index === 3) {
           assert.ok(result.guidance.sources.length > 0);

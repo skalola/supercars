@@ -1,3 +1,6 @@
+import { describeProblem } from "../domain/physics/problem";
+import { networkRequest } from "../domain/physics/network-request";
+import { simultaneousReadingConflict } from "../domain/simultaneous-reading-conflict";
 import { physicalActionSafety } from "../domain/physical-action-safety";
 import { continuedWorkshopComparison } from "../domain/workshop-comparison-pair";
 import { workshopComparisonSubject } from "../domain/workshop-relationship-index";
@@ -61,7 +64,7 @@ export function prepareEngineeringConversation(input: Inquiry, vehicle?: Configu
   const electricalPath = current?.electricalPathFinding && !active.some(message => readInquiryMessage(message).choices)
     ? current : undefined;
   const pairedInquiry = continuedWorkshopComparison(turns.at(-2), turns.at(-1)!);
-  return { turns, replay, active, urgent, pairedInquiry, electricalPath };
+  return { turns, replay, active, urgent, pairedInquiry, electricalPath, comparison: current?.diagnosticComparison ? current : undefined };
 }
 
 function evaluateInquiry({ inquiry, followUp }: { inquiry: string; followUp?: string }, vehicle?: ConfigurationVehicle) {
@@ -97,6 +100,15 @@ function composeEngineeringInquiry(input: Inquiry, vehicle?: ConfigurationVehicl
   const { turns, replay, urgent } = conversation;
   if (urgent) return {mode:input.mode, providerRequests:0, result:{disposition:"ANSWERED" as const,
     answer:urgent.title, explanation:urgent.detail, sources:urgent.sources}};
+  const comparisonResult = conversation.comparison;
+  if (comparisonResult && !input.reference) return { mode: input.mode, providerRequests: 0, result: {
+    disposition: "ANSWERED" as const, answer: comparisonResult.title, explanation: comparisonResult.detail,
+    nextChecks: comparisonResult.nextChecks, sources: comparisonResult.sources,
+  } };
+  const conflict = simultaneousReadingConflict(turns.at(-1)!);
+  if (conflict) return { mode: input.mode, providerRequests: 0, result: {
+    disposition: "ABSTAIN" as const, answer: null, explanation: conflict.detail, sources: conflict.sources,
+  } };
   const path = conversation.electricalPath;
   if (path) return { mode: input.mode, providerRequests: 0, result: { disposition: "ANSWERED" as const,
     answer: path.title, explanation: path.detail, sources: path.sources,
@@ -109,6 +121,22 @@ function composeEngineeringInquiry(input: Inquiry, vehicle?: ConfigurationVehicl
   const protection = !initial.choices && !references.length && fuseProtectionGuidance(update?.stem ?? initial.stem, initial.stem);
   if (protection) return { mode: input.mode, providerRequests: 0, result: { disposition: "ANSWERED" as const,
     answer: protection.title, explanation: protection.detail, sources: protection.sources } };
+  // Explicit multi-objective circuit reports already have independently solved
+  // typed results. This path needs neither a provider key nor a prose nomination.
+  if (!initial.choices && !references.length) {
+    const network = networkRequest(describeProblem(scoped.map(turn => turn.stem)));
+    if (network && (("objectiveKind" in network.request && network.request.objectiveKind === "BOUND_CIRCUIT_PAIR") ||
+        ("voltageEndpoints" in network.request && network.request.voltageEndpoints))) {
+      return {
+        mode: input.mode, providerRequests: 0,
+        result: network.status === "VALIDATED"
+          ? { disposition: "ANSWERED" as const, answer: network.title, explanation: network.detail }
+          : { disposition: "ABSTAIN" as const, answer: null, explanation: network.detail },
+        trace: { mode: "VERIFIED_INTERPRETATION", status: network.status,
+          request: network.request, calculations: network.calculations },
+      };
+    }
+  }
   const referenced = referencedMeasurement(references, source.stem, source === initial ? update?.stem : undefined);
   const evaluated = roadNoiseComparison(scoped.map(t => t.stem))
     ?? (replay?.guidance.topic === "MEASUREMENT" ? replay.guidance : undefined)

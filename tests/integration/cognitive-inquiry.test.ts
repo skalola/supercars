@@ -26,6 +26,9 @@ test("owner and shop reasoning services settle a single call and replay a valida
     "On a DC bench, the accessory motor has 8,000 mV across it and draws 3 A. What electrical power does it absorb?",
   ];
   const key = randomUUID();
+  const loaded = ["The accessory motor is under load. Referenced to the negative battery terminal, the battery reads 14 V, feed reads 13.75 V and return reads 1.5 V. Which side has the larger voltage loss?"];
+  const loadedKey = randomUUID();
+  process.env.MECHANIC_PROCEDURAL_REUSE = "0";
   const workflow = await import("../../modules/mechanic-intelligence/infrastructure/knowledge/workflow");
   const { cognitivePassages } = await import(
     "../../modules/mechanic-intelligence/infrastructure/knowledge/retrieval"
@@ -55,9 +58,11 @@ test("owner and shop reasoning services settle a single call and replay a valida
       ctx.audience === "SHOP",
     );
     const schema = req.response_format.json_schema.schema;
-    if (!ctx.links?.length) assert.ok(schema.properties.calculation.enum.includes("power q0 q1"));
+    if (!ctx.links?.length) assert.ok(schema.properties.calculation.enum.includes("loaded_path q0 q1 q2"));
     let content = JSON.stringify({
-        calculation: ctx.links?.length ? "none" : "power q0 q1",
+        ...Object.fromEntries(schema.required.map((field:string) => [field, schema.properties[field].type === "array" ? [] : "none"])),
+        finding:"ENGINEERING_RESULT", answer:"",
+        calculation: ctx.links?.length ? "none" : "loaded_path q0 q1 q2",
         ...(ctx.links?.length ? {link:"e0+e1"} : {}),
         method: "none",
         passage: ctx.links?.length ? "e0" : "none",
@@ -115,9 +120,12 @@ test("owner and shop reasoning services settle a single call and replay a valida
       runConsumerMechanicReasoning({ organizationId: org, actorUserId: user, idempotencyKey: key }, questions);
     assert.equal(await shop(), null);
     process.env.MECHANIC_PROVIDER_ORGANIZATIONS = org;
-    for (const [entry, run] of [
-      ["OWNER_INQUIRY", owner],
-      ["SANDBOX", shop],
+    // A verified DC relationship settles locally. Keep a separate metered
+    // request so both audiences also exercise provider settlement and replay.
+    for (const [entry, run, metered] of [
+      ["OWNER_INQUIRY", owner, () => runConsumerMechanicReasoning(
+        { organizationId: org, actorUserId: user, idempotencyKey: loadedKey }, loaded)],
+      ["SANDBOX", shop, () => runShopEngineeringInquiry(principal, loaded, "local-model", loadedKey)],
     ] as const) {
       const completed = await run();
       assert.ok(completed);
@@ -126,9 +134,23 @@ test("owner and shop reasoning services settle a single call and replay a valida
       assert.equal(result.decision, "REASONED", JSON.stringify(result));
       assert.equal(result.reasoningTrace.executionClass, entry);
       assert.match(result.guidance.title, /24 W/);
-      assert.equal(record.providerRequests, 1);
-      assert.equal(record.totalTokens, (record.promptTokens ?? 0) + (record.completionTokens ?? 0));
+      assert.equal(result.reasoningTrace.mode, "VERIFIED_INTERPRETATION");
+      assert.equal(record.providerRequests, 0);
+      assert.equal(record.totalTokens, 0);
       assert.equal((await run())?.replayed, true);
+      const measured = await metered();
+      assert.ok(measured);
+      const billed = await prisma.enterpriseRecoveryAgentRun.findUniqueOrThrow({ where: { id: measured.runId } });
+      const billResult = JSON.parse(JSON.stringify(billed.result));
+      assert.equal(billResult.decision,"REASONED", JSON.stringify(billResult));
+      assert.equal(billResult.reasoningTrace.executionClass,entry);
+      assert.match(billResult.guidance.title,/load is 12\.25 V/);
+      assert.match(billResult.guidance.title,/Supply-side loss is 0\.25 V.*return-side loss is 1\.5 V/);
+      assert.match(billResult.guidance.title,/Return wiring accounts for the larger loss/);
+      assert.equal(billed.providerRequests, 1);
+      assert.ok((billed.totalTokens ?? 0)>0);
+      assert.equal(billed.totalTokens, (billed.promptTokens ?? 0) + (billed.completionTokens ?? 0));
+      assert.equal((await metered())?.replayed, true);
     }
     assert.equal(calls, 2);
     const cause = {

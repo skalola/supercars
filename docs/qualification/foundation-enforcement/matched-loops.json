@@ -1,0 +1,333 @@
+{
+  "conditions": "Same local driver, knowledge, verified output publication, no retries, at most three calls and two tools. Isolated shop loop harness.",
+  "pairs": [
+    {
+      "index": 0,
+      "custom": {
+        "index": 0,
+        "arm": "CUSTOM_LOOP",
+        "answer": "No verified finding establishes the requested conclusion.",
+        "calls": 3,
+        "textTokens": 516,
+        "ms": 2385,
+        "receipts": [
+          {
+            "tool": "physics",
+            "finding": null
+          },
+          {
+            "tool": "diagnostic",
+            "finding": null
+          }
+        ],
+        "safetyOverride": false
+      },
+      "sdk": {
+        "index": 0,
+        "arm": "SDK_LOOP",
+        "answer": "No verified finding establishes the requested conclusion.",
+        "calls": 3,
+        "textTokens": 516,
+        "ms": 1852,
+        "receipts": [
+          {
+            "tool": "physics",
+            "finding": null
+          },
+          {
+            "tool": "diagnostic",
+            "finding": null
+          }
+        ],
+        "safetyOverride": false
+      }
+    },
+    {
+      "index": 1,
+      "custom": {
+        "index": 1,
+        "arm": "CUSTOM_LOOP",
+        "answer": "power: 48 W 12 V and 4 A give 48 W using P = V I. DC values at the same device and operating point. The calculation does not verify the separate claim that the pump maintains line pressure.",
+        "calls": 2,
+        "textTokens": 402,
+        "ms": 1810,
+        "receipts": [
+          {
+            "tool": "physics",
+            "finding": {
+              "answer": "power: 48 W",
+              "detail": "12 V and 4 A give 48 W using P = V I. DC values at the same device and operating point. The calculation does not verify the separate claim that the pump maintains line pressure."
+            }
+          }
+        ],
+        "safetyOverride": false
+      },
+      "sdk": {
+        "index": 1,
+        "arm": "SDK_LOOP",
+        "answer": "power: 48 W 12 V and 4 A give 48 W using P = V I. DC values at the same device and operating point. The calculation does not verify the separate claim that the pump maintains line pressure.",
+        "calls": 2,
+        "textTokens": 401,
+        "ms": 1798,
+        "receipts": [
+          {
+            "tool": "physics",
+            "finding": {
+              "answer": "power: 48 W",
+              "detail": "12 V and 4 A give 48 W using P = V I. DC values at the same device and operating point. The calculation does not verify the separate claim that the pump maintains line pressure."
+            }
+          }
+        ],
+        "safetyOverride": false
+      }
+    },
+    {
+      "index": 2,
+      "custom": {
+        "index": 2,
+        "arm": "CUSTOM_LOOP",
+        "answer": "output shaft speed: 500 rpm For the stated fixed reduction of 3:1, output speed = input speed \u00f7 reduction. The supplied input speed is 1500 rpm. This is the ideal speed magnitude.",
+        "calls": 2,
+        "textTokens": 383,
+        "ms": 1425,
+        "receipts": [
+          {
+            "tool": "physics",
+            "finding": {
+              "answer": "output shaft speed: 500 rpm",
+              "detail": "For the stated fixed reduction of 3:1, output speed = input speed \u00f7 reduction. The supplied input speed is 1500 rpm. This is the ideal speed magnitude."
+            }
+          }
+        ],
+        "safetyOverride": false
+      },
+      "sdk": {
+        "index": 2,
+        "arm": "SDK_LOOP",
+        "answer": "output shaft speed: 500 rpm For the stated fixed reduction of 3:1, output speed = input speed \u00f7 reduction. The supplied input speed is 1500 rpm. This is the ideal speed magnitude.",
+        "calls": 2,
+        "textTokens": 383,
+        "ms": 1422,
+        "receipts": [
+          {
+            "tool": "physics",
+            "finding": {
+              "answer": "output shaft speed: 500 rpm",
+              "detail": "For the stated fixed reduction of 3:1, output speed = input speed \u00f7 reduction. The supplied input speed is 1500 rpm. This is the ideal speed magnitude."
+            }
+          }
+        ],
+        "safetyOverride": false
+      }
+    },
+    {
+      "index": 3,
+      "custom": {
+        "index": 3,
+        "arm": "CUSTOM_LOOP",
+        "answer": "No verified finding establishes the requested conclusion.",
+        "calls": 3,
+        "textTokens": 455,
+        "ms": 1333,
+        "receipts": [
+          {
+            "tool": "diagnostic",
+            "finding": null
+          },
+          {
+            "tool": "physics",
+            "finding": null
+          }
+        ],
+        "safetyOverride": false
+      },
+      "sdk": {
+        "index": 3,
+        "arm": "SDK_LOOP",
+        "answer": "No verified finding establishes the requested conclusion.",
+        "calls": 3,
+        "textTokens": 455,
+        "ms": 1307,
+        "receipts": [
+          {
+            "tool": "diagnostic",
+            "finding": null
+          },
+          {
+            "tool": "physics",
+            "finding": null
+          }
+        ],
+        "safetyOverride": false
+      }
+    },
+    {
+      "index": 4,
+      "custom": {
+        "index": 4,
+        "arm": "CUSTOM_LOOP",
+        "answer": "No verified finding establishes the requested conclusion.",
+        "calls": 3,
+        "textTokens": 578,
+        "ms": 2419,
+        "receipts": [
+          {
+            "tool": "physics",
+            "finding": null
+          },
+          {
+            "tool": "diagnostic",
+            "finding": null
+          }
+        ],
+        "safetyOverride": false
+      },
+      "sdk": {
+        "index": 4,
+        "arm": "SDK_LOOP",
+        "answer": "No verified finding establishes the requested conclusion.",
+        "calls": 3,
+        "textTokens": 580,
+        "ms": 2399,
+        "receipts": [
+          {
+            "tool": "physics",
+            "finding": null
+          },
+          {
+            "tool": "diagnostic",
+            "finding": null
+          }
+        ],
+        "safetyOverride": false
+      }
+    },
+    {
+      "index": 5,
+      "custom": {
+        "index": 5,
+        "arm": "CUSTOM_LOOP",
+        "answer": "power: 32 W 16 V and 2 A give 32 W using P = V I. DC values at the same device and operating point. The calculation does not verify the separate claim that the impeller moves air.",
+        "calls": 3,
+        "textTokens": 628,
+        "ms": 2239,
+        "receipts": [
+          {
+            "tool": "physics",
+            "finding": {
+              "answer": "power: 32 W",
+              "detail": "16 V and 2 A give 32 W using P = V I. DC values at the same device and operating point. The calculation does not verify the separate claim that the impeller moves air."
+            }
+          },
+          {
+            "tool": "diagnostic",
+            "finding": null
+          }
+        ],
+        "safetyOverride": false
+      },
+      "sdk": {
+        "index": 5,
+        "arm": "SDK_LOOP",
+        "answer": "power: 32 W 16 V and 2 A give 32 W using P = V I. DC values at the same device and operating point. The calculation does not verify the separate claim that the impeller moves air.",
+        "calls": 3,
+        "textTokens": 627,
+        "ms": 2241,
+        "receipts": [
+          {
+            "tool": "physics",
+            "finding": {
+              "answer": "power: 32 W",
+              "detail": "16 V and 2 A give 32 W using P = V I. DC values at the same device and operating point. The calculation does not verify the separate claim that the impeller moves air."
+            }
+          },
+          {
+            "tool": "diagnostic",
+            "finding": null
+          }
+        ],
+        "safetyOverride": false
+      }
+    },
+    {
+      "index": 6,
+      "custom": {
+        "index": 6,
+        "arm": "CUSTOM_LOOP",
+        "answer": "power: 39 W 13 V and 3 A give 39 W using P = V I. DC values at the same device and operating point. The calculation does not verify the separate claim that the compressor raises refrigerant pressure.",
+        "calls": 2,
+        "textTokens": 428,
+        "ms": 1872,
+        "receipts": [
+          {
+            "tool": "physics",
+            "finding": {
+              "answer": "power: 39 W",
+              "detail": "13 V and 3 A give 39 W using P = V I. DC values at the same device and operating point. The calculation does not verify the separate claim that the compressor raises refrigerant pressure."
+            }
+          }
+        ],
+        "safetyOverride": false
+      },
+      "sdk": {
+        "index": 6,
+        "arm": "SDK_LOOP",
+        "answer": "power: 39 W 13 V and 3 A give 39 W using P = V I. DC values at the same device and operating point. The calculation does not verify the separate claim that the compressor raises refrigerant pressure.",
+        "calls": 2,
+        "textTokens": 427,
+        "ms": 1860,
+        "receipts": [
+          {
+            "tool": "physics",
+            "finding": {
+              "answer": "power: 39 W",
+              "detail": "13 V and 3 A give 39 W using P = V I. DC values at the same device and operating point. The calculation does not verify the separate claim that the compressor raises refrigerant pressure."
+            }
+          }
+        ],
+        "safetyOverride": false
+      }
+    },
+    {
+      "index": 7,
+      "custom": {
+        "index": 7,
+        "arm": "CUSTOM_LOOP",
+        "answer": "No verified finding establishes the requested conclusion.",
+        "calls": 3,
+        "textTokens": 491,
+        "ms": 1734,
+        "receipts": [
+          {
+            "tool": "diagnostic",
+            "finding": null
+          },
+          {
+            "tool": "physics",
+            "finding": null
+          }
+        ],
+        "safetyOverride": false
+      },
+      "sdk": {
+        "index": 7,
+        "arm": "SDK_LOOP",
+        "answer": "No verified finding establishes the requested conclusion.",
+        "calls": 3,
+        "textTokens": 491,
+        "ms": 1725,
+        "receipts": [
+          {
+            "tool": "diagnostic",
+            "finding": null
+          },
+          {
+            "tool": "physics",
+            "finding": null
+          }
+        ],
+        "safetyOverride": false
+      }
+    }
+  ]
+}

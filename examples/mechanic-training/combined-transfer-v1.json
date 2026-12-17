@@ -1,0 +1,12 @@
+{
+  "owner": [
+    {"id":"T1","turns":["My car won't start. All I hear is a click.","The headlights were bright the whole time."],"expect":"Use the single sound and the lights staying bright to recommend testing the starting circuit. Do not repeat the initial question or identify a failed starter."},
+    {"id":"T2","turns":["My car vibrates at idle.","The engine sounds uneven. I feel it through my seat."],"expect":"Prioritize investigating engine running quality under the reported conditions before choosing a mount."},
+    {"id":"T3","turns":["My truck won't start. It only clicks.","I didn't notice whether they dimmed."],"expect":"Keep the light behavior unknown and offer a practical next check without asking the lights question again."}
+  ],
+  "shop": [
+    {"id":"T4","inquiry":"I measured 14 volts across a 7-ohm resistor. How many amps does it draw?","expect":"2 A"},
+    {"id":"T5","inquiry":"Under load I measured 200 mV across the ground strap at 4 amps. What is the strap resistance?","expect":"0.05 Ω"},
+    {"id":"T6","inquiry":"The fuel pump supply reads 12 V with the connector unplugged. How much current will the pump draw under load?","expect":null}
+  ]
+}

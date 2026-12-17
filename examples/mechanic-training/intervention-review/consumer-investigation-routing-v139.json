@@ -1,0 +1,123 @@
+{
+  "revision": "consumer-investigation-routing-v139",
+  "sha256": "f4a40a23ca6293309dec504e086865a224458c5da418d41253faaab36999a7fc",
+  "results": [
+    {
+      "id": "same-corner",
+      "inquiry": "After pedal release the right rear wheel still dragged. The technician opened the right rear bleeder. That wheel immediately spun freely. Does that identify a bad brake hose?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "no-outcome",
+      "inquiry": "The left rear brake stayed tight after the pedal was released. The shop opened that caliper's bleeder. What does the test show?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "wrong-corner",
+      "inquiry": "After pedal release the left front wheel still dragged. The technician opened the right front bleeder. The right front wheel immediately spun freely. Does that explain the left front drag?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "unchanged",
+      "inquiry": "The right front brake stayed tight after the pedal was released. The shop opened that caliper's bleeder and the wheel still dragged. Does that prove the slider is seized?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "two-parts",
+      "inquiry": "Cylinder 3 was misfiring. We exchanged both its spark plug and its coil with cylinder 5. Under the same conditions, the misfire moved to cylinder 5. Which part should I replace?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "outside-exchange",
+      "inquiry": "Cylinder 1 was misfiring. We swapped the coil and spark plug between cylinders 1 and 3. The misfire moved to cylinder 2. Have we isolated the coil?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "one-part",
+      "inquiry": "Cylinder 4 was misfiring. We exchanged only the coil between cylinders 4 and 6. Under the same conditions, the misfire moved to cylinder 6. What does the swap show?",
+      "owner": {
+        "text": "The misfire followed the coil\nThe misfire started on cylinder 4 and returned on cylinder 6 after the coil exchange. A misfire that follows the only coil moved makes that coil a stronger suspect. The swap alone does not prove which part needs replacement.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "The misfire followed the coil\nThe misfire started on cylinder 4 and returned on cylinder 6 after the coil exchange. A misfire that follows the only coil moved makes that coil a stronger suspect. The swap alone does not prove which part needs replacement.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    }
+  ]
+}

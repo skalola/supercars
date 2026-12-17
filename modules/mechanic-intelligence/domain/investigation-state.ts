@@ -47,13 +47,19 @@ function latestScanCorrectionOrdinals(reports: readonly Report[]) {
   return new Set(byCode.values());
 }
 
-export function appendInvestigationReport(before: readonly Report[], latest: Report) {
+export function appendInvestigationReport(before: readonly Report[], latest: Report, pendingCheck?: PendingVehicleCheck) {
   const reports = [...before, latest];
   if (reports.length <= INVESTIGATION_REPORT_LIMIT) return reports;
   const corrections = latestScanCorrectionOrdinals(reports);
-  const required = reports.slice(1, -1).filter(({ ordinal }) => corrections.has(ordinal)).slice(-(INVESTIGATION_REPORT_LIMIT - 2));
+  const older = reports.slice(1, -1);
+  const required = older.filter(({ ordinal }) => corrections.has(ordinal)).slice(-(INVESTIGATION_REPORT_LIMIT - 2));
+  const reservedForTests = Math.min(4, INVESTIGATION_REPORT_LIMIT - 2 - required.length);
+  if (pendingCheck && reservedForTests > 0) {
+    required.push(...older.filter(report => report.reportedCheck === pendingCheck && !corrections.has(report.ordinal)).slice(-reservedForTests));
+  }
+  const keep = new Set(required.map(report => report.ordinal));
   const slots = INVESTIGATION_REPORT_LIMIT - 2 - required.length;
-  const recent = slots > 0 ? reports.slice(1, -1).filter(({ ordinal }) => !corrections.has(ordinal)).slice(-slots) : [];
+  const recent = slots > 0 ? older.filter(({ ordinal }) => !keep.has(ordinal)).slice(-slots) : [];
   return [reports[0], ...[...required, ...recent].sort((left, right) => left.ordinal - right.ordinal), latest];
 }
 
@@ -91,6 +97,6 @@ export function scopeInvestigationReports(reports: readonly Report[], pendingChe
   const corrections = latestScanCorrectionOrdinals(reports);
   return reports.filter(({ battery, vents, startingChecks, setup, ordinal, reportedCheck }, index) => index === 0 || index >= reports.length - 4 || corrections.has(ordinal)
     || (pendingCheck === "BATTERY_TESTS" && (startingChecks.length > 0 || battery.length > 0 || setup.battery.location === "BATTERY_POSTS" || setup.battery.phases.length > 0))
-    || ((pendingCheck === "COOLING_OBSERVATION" || pendingCheck === "DRIVELINE_VIBRATION" || pendingCheck === "DIESEL_COLD_CRANK" || pendingCheck === "RAIL_PRESSURE_CAPTURE") && reportedCheck === pendingCheck)
+    || (pendingCheck !== undefined && reportedCheck === pendingCheck)
     || (pendingCheck === "VENT_TEMPERATURES" && (vents.length > 0 || setup.vents.sameRun || setup.vents.sameSettings || setup.vents.matchingOutlets || setup.vents.mismatch)));
 }

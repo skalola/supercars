@@ -1,0 +1,332 @@
+{
+  "theory": [
+    {
+      "subject": "A1",
+      "inquiry": "What is the function of piston rings?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "sources": [],
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "sources": [],
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A2",
+      "inquiry": "What is the purpose of a planetary gear set in an automatic transmission?",
+      "owner": {
+        "text": "Transmission and clutch\nThe transmission changes the relationship between engine speed and wheel speed. A clutch, torque converter, or other coupling transmits torque according to the design.",
+        "sources": [
+          {
+            "label": "ASE automobile systems and task guide",
+            "href": "https://www.ase.com/uploads/ASE_Automobile_Study_Guide_2025_V2.pdf"
+          }
+        ],
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "sources": [],
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A3",
+      "inquiry": "What does a differential do when the car turns?",
+      "owner": {
+        "text": "Driveline, axles, and differentials\nAxles and shafts transmit torque. CV joints allow that torque transfer while the wheels move and steer. Differentials allow wheels to rotate at different speeds.",
+        "sources": [
+          {
+            "label": "ASE automobile systems and task guide",
+            "href": "https://www.ase.com/uploads/ASE_Automobile_Study_Guide_2025_V2.pdf"
+          }
+        ],
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "sources": [],
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A4",
+      "inquiry": "What is the purpose of a stabilizer bar?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "sources": [],
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "sources": [],
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A5",
+      "inquiry": "What is the function of a brake master cylinder?",
+      "owner": {
+        "text": "Brakes, ABS, and stability control\nHydraulic braking applies friction at the wheels. ABS changes brake pressure during impending wheel lock, while stability control can selectively brake wheels to help correct the vehicle’s path.",
+        "sources": [
+          {
+            "label": "ASE automobile systems and task guide",
+            "href": "https://www.ase.com/uploads/ASE_Automobile_Study_Guide_2025_V2.pdf"
+          }
+        ],
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "sources": [],
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A6",
+      "inquiry": "What does an alternator rectifier do?",
+      "owner": {
+        "text": "12-volt starting and charging\nThe 12-volt battery supplies electrical power before the vehicle starts. Many combustion vehicles recharge it with an alternator, while hybrids and EVs commonly use a DC-to-DC converter.",
+        "sources": [
+          {
+            "label": "ASE automobile systems and task guide",
+            "href": "https://www.ase.com/uploads/ASE_Automobile_Study_Guide_2025_V2.pdf"
+          }
+        ],
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "sources": [],
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A7",
+      "inquiry": "What does a refrigerant condenser do?",
+      "owner": {
+        "text": "Heating, ventilation, and air conditioning\nThe blower moves air. The heater or refrigerant circuit changes its temperature, and air doors control where the air goes and how much heating or cooling reaches a vent.",
+        "sources": [
+          {
+            "label": "EPA motor-vehicle A/C service options",
+            "href": "https://www.epa.gov/mvac/options-recharging-your-air-conditioner"
+          }
+        ],
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "sources": [],
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A8",
+      "inquiry": "What is the function of a carburetor choke?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "sources": [],
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "sources": [],
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    }
+  ],
+  "workshop": [
+    {
+      "subject": "A1",
+      "inquiry": "One cylinder measures low during a dry compression test. Repeating under the same conditions with a little oil in that cylinder raises its reading close to its neighbors. Which leakage path does that favor, and what would independently check the inference?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat did you observe that suggested a leak?",
+        "sources": [],
+        "questions": [
+          "What did you observe that suggested a leak?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "sources": [],
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A2",
+      "inquiry": "A conventional automatic stays in second. The scan tool displays a request for third, but there is no ratio change. Does the request establish that the applying clutch received pressure? Identify an independent observation that separates the request from hydraulic application.",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "sources": [],
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "sources": [],
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A3",
+      "inquiry": "On a manual driveline a technician marks both sides of a slip joint. As the rear axle moves through its normal suspension travel, the marks move closer and farther apart. What is the joint accommodating, and is that movement by itself evidence of worn splines?",
+      "owner": {
+        "text": "Driveline, axles, and differentials and Steering and suspension\nAxles and shafts transmit torque. CV joints allow that torque transfer while the wheels move and steer. Differentials allow wheels to rotate at different speeds. Steering changes wheel direction. Springs support the vehicle, dampers control motion, and alignment sets wheel angles that affect handling and wear.",
+        "sources": [
+          {
+            "label": "ASE automobile systems and task guide",
+            "href": "https://www.ase.com/uploads/ASE_Automobile_Study_Guide_2025_V2.pdf"
+          },
+          {
+            "label": "Michelin handling and vibration guide",
+            "href": "https://www.michelinman.com/auto/auto-tips-and-advice/tire-damage/handling-problems"
+          }
+        ],
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "sources": [],
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A4",
+      "inquiry": "Both front corners sit at their specified static ride height. After the same small bump, one side continues bouncing for several cycles. Which suspension function is weak, and does the static height alone verify that function?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "sources": [],
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "sources": [],
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A5",
+      "inquiry": "A shop holds constant force on a hydraulic brake pedal with assist depleted. The pedal slowly sinks. No external wetness is visible. Does that prove the master cylinder is bypassing, and what needs to be distinguished before replacement?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "sources": [],
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "sources": [],
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A6",
+      "inquiry": "A lamp's supply terminal reads battery voltage with its connector unplugged. When plugged back in the lamp is dim. What does the unplugged reading fail to establish, and under what condition should the feed and ground drops be measured?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "sources": [],
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "sources": [],
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A7",
+      "inquiry": "With the car parked the condenser fan is stationary while cooling is requested. A shop fan directed across the condenser improves cabin cooling. What does this suggest, and can that observation alone establish which fan circuit component failed?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "sources": [],
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "sources": [],
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A8",
+      "inquiry": "The upstream oxygen reading stays lean after a commanded enrichment. An independent exhaust measurement made at the same time confirms the mixture actually went rich. Does this support a fuel delivery failure or a disagreement in the sensing path, and does it identify the failed part?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "sources": [],
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "sources": [],
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    }
+  ]
+}

@@ -1,0 +1,773 @@
+{
+  "scope": "deterministic operand nomination; one ambiguity; revision and adaptive have the same eligibility on this bench",
+  "rows": [
+    {
+      "dimension": "kPa",
+      "gain": 0.25,
+      "firstSensor": "upstream",
+      "policy": "first",
+      "candidates": 1,
+      "correct": false,
+      "outcomes": [
+        [
+          "MISSING_OR_AMBIGUOUS_FINDING",
+          "MISSING_OR_AMBIGUOUS_FINDING"
+        ]
+      ]
+    },
+    {
+      "dimension": "kPa",
+      "gain": 0.25,
+      "firstSensor": "upstream",
+      "policy": "revise",
+      "candidates": 2,
+      "correct": true,
+      "outcomes": [
+        [
+          "MISSING_OR_AMBIGUOUS_FINDING",
+          "MISSING_OR_AMBIGUOUS_FINDING"
+        ],
+        [
+          "VERIFIED",
+          "VERIFIED"
+        ]
+      ]
+    },
+    {
+      "dimension": "kPa",
+      "gain": 0.25,
+      "firstSensor": "upstream",
+      "policy": "both",
+      "candidates": 2,
+      "correct": true,
+      "outcomes": [
+        [
+          "MISSING_OR_AMBIGUOUS_FINDING",
+          "MISSING_OR_AMBIGUOUS_FINDING"
+        ],
+        [
+          "VERIFIED",
+          "VERIFIED"
+        ]
+      ]
+    },
+    {
+      "dimension": "kPa",
+      "gain": 0.25,
+      "firstSensor": "upstream",
+      "policy": "adaptive",
+      "candidates": 2,
+      "correct": true,
+      "outcomes": [
+        [
+          "MISSING_OR_AMBIGUOUS_FINDING",
+          "MISSING_OR_AMBIGUOUS_FINDING"
+        ],
+        [
+          "VERIFIED",
+          "VERIFIED"
+        ]
+      ]
+    },
+    {
+      "dimension": "kPa",
+      "gain": 0.25,
+      "firstSensor": "downstream",
+      "policy": "first",
+      "candidates": 1,
+      "correct": true,
+      "outcomes": [
+        [
+          "VERIFIED",
+          "VERIFIED"
+        ]
+      ]
+    },
+    {
+      "dimension": "kPa",
+      "gain": 0.25,
+      "firstSensor": "downstream",
+      "policy": "revise",
+      "candidates": 1,
+      "correct": true,
+      "outcomes": [
+        [
+          "VERIFIED",
+          "VERIFIED"
+        ]
+      ]
+    },
+    {
+      "dimension": "kPa",
+      "gain": 0.25,
+      "firstSensor": "downstream",
+      "policy": "both",
+      "candidates": 2,
+      "correct": true,
+      "outcomes": [
+        [
+          "VERIFIED",
+          "VERIFIED"
+        ],
+        [
+          "MISSING_OR_AMBIGUOUS_FINDING",
+          "MISSING_OR_AMBIGUOUS_FINDING"
+        ]
+      ]
+    },
+    {
+      "dimension": "kPa",
+      "gain": 0.25,
+      "firstSensor": "downstream",
+      "policy": "adaptive",
+      "candidates": 1,
+      "correct": true,
+      "outcomes": [
+        [
+          "VERIFIED",
+          "VERIFIED"
+        ]
+      ]
+    },
+    {
+      "dimension": "kPa",
+      "gain": 1,
+      "firstSensor": "upstream",
+      "policy": "first",
+      "candidates": 1,
+      "correct": false,
+      "outcomes": [
+        [
+          "MISSING_OR_AMBIGUOUS_FINDING",
+          "MISSING_OR_AMBIGUOUS_FINDING"
+        ]
+      ]
+    },
+    {
+      "dimension": "kPa",
+      "gain": 1,
+      "firstSensor": "upstream",
+      "policy": "revise",
+      "candidates": 2,
+      "correct": true,
+      "outcomes": [
+        [
+          "MISSING_OR_AMBIGUOUS_FINDING",
+          "MISSING_OR_AMBIGUOUS_FINDING"
+        ],
+        [
+          "VERIFIED",
+          "VERIFIED"
+        ]
+      ]
+    },
+    {
+      "dimension": "kPa",
+      "gain": 1,
+      "firstSensor": "upstream",
+      "policy": "both",
+      "candidates": 2,
+      "correct": true,
+      "outcomes": [
+        [
+          "MISSING_OR_AMBIGUOUS_FINDING",
+          "MISSING_OR_AMBIGUOUS_FINDING"
+        ],
+        [
+          "VERIFIED",
+          "VERIFIED"
+        ]
+      ]
+    },
+    {
+      "dimension": "kPa",
+      "gain": 1,
+      "firstSensor": "upstream",
+      "policy": "adaptive",
+      "candidates": 2,
+      "correct": true,
+      "outcomes": [
+        [
+          "MISSING_OR_AMBIGUOUS_FINDING",
+          "MISSING_OR_AMBIGUOUS_FINDING"
+        ],
+        [
+          "VERIFIED",
+          "VERIFIED"
+        ]
+      ]
+    },
+    {
+      "dimension": "kPa",
+      "gain": 1,
+      "firstSensor": "downstream",
+      "policy": "first",
+      "candidates": 1,
+      "correct": true,
+      "outcomes": [
+        [
+          "VERIFIED",
+          "VERIFIED"
+        ]
+      ]
+    },
+    {
+      "dimension": "kPa",
+      "gain": 1,
+      "firstSensor": "downstream",
+      "policy": "revise",
+      "candidates": 1,
+      "correct": true,
+      "outcomes": [
+        [
+          "VERIFIED",
+          "VERIFIED"
+        ]
+      ]
+    },
+    {
+      "dimension": "kPa",
+      "gain": 1,
+      "firstSensor": "downstream",
+      "policy": "both",
+      "candidates": 2,
+      "correct": true,
+      "outcomes": [
+        [
+          "VERIFIED",
+          "VERIFIED"
+        ],
+        [
+          "MISSING_OR_AMBIGUOUS_FINDING",
+          "MISSING_OR_AMBIGUOUS_FINDING"
+        ]
+      ]
+    },
+    {
+      "dimension": "kPa",
+      "gain": 1,
+      "firstSensor": "downstream",
+      "policy": "adaptive",
+      "candidates": 1,
+      "correct": true,
+      "outcomes": [
+        [
+          "VERIFIED",
+          "VERIFIED"
+        ]
+      ]
+    },
+    {
+      "dimension": "kPa",
+      "gain": 4,
+      "firstSensor": "upstream",
+      "policy": "first",
+      "candidates": 1,
+      "correct": false,
+      "outcomes": [
+        [
+          "MISSING_OR_AMBIGUOUS_FINDING",
+          "MISSING_OR_AMBIGUOUS_FINDING"
+        ]
+      ]
+    },
+    {
+      "dimension": "kPa",
+      "gain": 4,
+      "firstSensor": "upstream",
+      "policy": "revise",
+      "candidates": 2,
+      "correct": true,
+      "outcomes": [
+        [
+          "MISSING_OR_AMBIGUOUS_FINDING",
+          "MISSING_OR_AMBIGUOUS_FINDING"
+        ],
+        [
+          "VERIFIED",
+          "VERIFIED"
+        ]
+      ]
+    },
+    {
+      "dimension": "kPa",
+      "gain": 4,
+      "firstSensor": "upstream",
+      "policy": "both",
+      "candidates": 2,
+      "correct": true,
+      "outcomes": [
+        [
+          "MISSING_OR_AMBIGUOUS_FINDING",
+          "MISSING_OR_AMBIGUOUS_FINDING"
+        ],
+        [
+          "VERIFIED",
+          "VERIFIED"
+        ]
+      ]
+    },
+    {
+      "dimension": "kPa",
+      "gain": 4,
+      "firstSensor": "upstream",
+      "policy": "adaptive",
+      "candidates": 2,
+      "correct": true,
+      "outcomes": [
+        [
+          "MISSING_OR_AMBIGUOUS_FINDING",
+          "MISSING_OR_AMBIGUOUS_FINDING"
+        ],
+        [
+          "VERIFIED",
+          "VERIFIED"
+        ]
+      ]
+    },
+    {
+      "dimension": "kPa",
+      "gain": 4,
+      "firstSensor": "downstream",
+      "policy": "first",
+      "candidates": 1,
+      "correct": true,
+      "outcomes": [
+        [
+          "VERIFIED",
+          "VERIFIED"
+        ]
+      ]
+    },
+    {
+      "dimension": "kPa",
+      "gain": 4,
+      "firstSensor": "downstream",
+      "policy": "revise",
+      "candidates": 1,
+      "correct": true,
+      "outcomes": [
+        [
+          "VERIFIED",
+          "VERIFIED"
+        ]
+      ]
+    },
+    {
+      "dimension": "kPa",
+      "gain": 4,
+      "firstSensor": "downstream",
+      "policy": "both",
+      "candidates": 2,
+      "correct": true,
+      "outcomes": [
+        [
+          "VERIFIED",
+          "VERIFIED"
+        ],
+        [
+          "MISSING_OR_AMBIGUOUS_FINDING",
+          "MISSING_OR_AMBIGUOUS_FINDING"
+        ]
+      ]
+    },
+    {
+      "dimension": "kPa",
+      "gain": 4,
+      "firstSensor": "downstream",
+      "policy": "adaptive",
+      "candidates": 1,
+      "correct": true,
+      "outcomes": [
+        [
+          "VERIFIED",
+          "VERIFIED"
+        ]
+      ]
+    },
+    {
+      "dimension": "rpm",
+      "gain": 0.25,
+      "firstSensor": "upstream",
+      "policy": "first",
+      "candidates": 1,
+      "correct": false,
+      "outcomes": [
+        [
+          "MISSING_OR_AMBIGUOUS_FINDING",
+          "MISSING_OR_AMBIGUOUS_FINDING"
+        ]
+      ]
+    },
+    {
+      "dimension": "rpm",
+      "gain": 0.25,
+      "firstSensor": "upstream",
+      "policy": "revise",
+      "candidates": 2,
+      "correct": true,
+      "outcomes": [
+        [
+          "MISSING_OR_AMBIGUOUS_FINDING",
+          "MISSING_OR_AMBIGUOUS_FINDING"
+        ],
+        [
+          "VERIFIED",
+          "VERIFIED"
+        ]
+      ]
+    },
+    {
+      "dimension": "rpm",
+      "gain": 0.25,
+      "firstSensor": "upstream",
+      "policy": "both",
+      "candidates": 2,
+      "correct": true,
+      "outcomes": [
+        [
+          "MISSING_OR_AMBIGUOUS_FINDING",
+          "MISSING_OR_AMBIGUOUS_FINDING"
+        ],
+        [
+          "VERIFIED",
+          "VERIFIED"
+        ]
+      ]
+    },
+    {
+      "dimension": "rpm",
+      "gain": 0.25,
+      "firstSensor": "upstream",
+      "policy": "adaptive",
+      "candidates": 2,
+      "correct": true,
+      "outcomes": [
+        [
+          "MISSING_OR_AMBIGUOUS_FINDING",
+          "MISSING_OR_AMBIGUOUS_FINDING"
+        ],
+        [
+          "VERIFIED",
+          "VERIFIED"
+        ]
+      ]
+    },
+    {
+      "dimension": "rpm",
+      "gain": 0.25,
+      "firstSensor": "downstream",
+      "policy": "first",
+      "candidates": 1,
+      "correct": true,
+      "outcomes": [
+        [
+          "VERIFIED",
+          "VERIFIED"
+        ]
+      ]
+    },
+    {
+      "dimension": "rpm",
+      "gain": 0.25,
+      "firstSensor": "downstream",
+      "policy": "revise",
+      "candidates": 1,
+      "correct": true,
+      "outcomes": [
+        [
+          "VERIFIED",
+          "VERIFIED"
+        ]
+      ]
+    },
+    {
+      "dimension": "rpm",
+      "gain": 0.25,
+      "firstSensor": "downstream",
+      "policy": "both",
+      "candidates": 2,
+      "correct": true,
+      "outcomes": [
+        [
+          "VERIFIED",
+          "VERIFIED"
+        ],
+        [
+          "MISSING_OR_AMBIGUOUS_FINDING",
+          "MISSING_OR_AMBIGUOUS_FINDING"
+        ]
+      ]
+    },
+    {
+      "dimension": "rpm",
+      "gain": 0.25,
+      "firstSensor": "downstream",
+      "policy": "adaptive",
+      "candidates": 1,
+      "correct": true,
+      "outcomes": [
+        [
+          "VERIFIED",
+          "VERIFIED"
+        ]
+      ]
+    },
+    {
+      "dimension": "rpm",
+      "gain": 1,
+      "firstSensor": "upstream",
+      "policy": "first",
+      "candidates": 1,
+      "correct": false,
+      "outcomes": [
+        [
+          "MISSING_OR_AMBIGUOUS_FINDING",
+          "MISSING_OR_AMBIGUOUS_FINDING"
+        ]
+      ]
+    },
+    {
+      "dimension": "rpm",
+      "gain": 1,
+      "firstSensor": "upstream",
+      "policy": "revise",
+      "candidates": 2,
+      "correct": true,
+      "outcomes": [
+        [
+          "MISSING_OR_AMBIGUOUS_FINDING",
+          "MISSING_OR_AMBIGUOUS_FINDING"
+        ],
+        [
+          "VERIFIED",
+          "VERIFIED"
+        ]
+      ]
+    },
+    {
+      "dimension": "rpm",
+      "gain": 1,
+      "firstSensor": "upstream",
+      "policy": "both",
+      "candidates": 2,
+      "correct": true,
+      "outcomes": [
+        [
+          "MISSING_OR_AMBIGUOUS_FINDING",
+          "MISSING_OR_AMBIGUOUS_FINDING"
+        ],
+        [
+          "VERIFIED",
+          "VERIFIED"
+        ]
+      ]
+    },
+    {
+      "dimension": "rpm",
+      "gain": 1,
+      "firstSensor": "upstream",
+      "policy": "adaptive",
+      "candidates": 2,
+      "correct": true,
+      "outcomes": [
+        [
+          "MISSING_OR_AMBIGUOUS_FINDING",
+          "MISSING_OR_AMBIGUOUS_FINDING"
+        ],
+        [
+          "VERIFIED",
+          "VERIFIED"
+        ]
+      ]
+    },
+    {
+      "dimension": "rpm",
+      "gain": 1,
+      "firstSensor": "downstream",
+      "policy": "first",
+      "candidates": 1,
+      "correct": true,
+      "outcomes": [
+        [
+          "VERIFIED",
+          "VERIFIED"
+        ]
+      ]
+    },
+    {
+      "dimension": "rpm",
+      "gain": 1,
+      "firstSensor": "downstream",
+      "policy": "revise",
+      "candidates": 1,
+      "correct": true,
+      "outcomes": [
+        [
+          "VERIFIED",
+          "VERIFIED"
+        ]
+      ]
+    },
+    {
+      "dimension": "rpm",
+      "gain": 1,
+      "firstSensor": "downstream",
+      "policy": "both",
+      "candidates": 2,
+      "correct": true,
+      "outcomes": [
+        [
+          "VERIFIED",
+          "VERIFIED"
+        ],
+        [
+          "MISSING_OR_AMBIGUOUS_FINDING",
+          "MISSING_OR_AMBIGUOUS_FINDING"
+        ]
+      ]
+    },
+    {
+      "dimension": "rpm",
+      "gain": 1,
+      "firstSensor": "downstream",
+      "policy": "adaptive",
+      "candidates": 1,
+      "correct": true,
+      "outcomes": [
+        [
+          "VERIFIED",
+          "VERIFIED"
+        ]
+      ]
+    },
+    {
+      "dimension": "rpm",
+      "gain": 4,
+      "firstSensor": "upstream",
+      "policy": "first",
+      "candidates": 1,
+      "correct": false,
+      "outcomes": [
+        [
+          "MISSING_OR_AMBIGUOUS_FINDING",
+          "MISSING_OR_AMBIGUOUS_FINDING"
+        ]
+      ]
+    },
+    {
+      "dimension": "rpm",
+      "gain": 4,
+      "firstSensor": "upstream",
+      "policy": "revise",
+      "candidates": 2,
+      "correct": true,
+      "outcomes": [
+        [
+          "MISSING_OR_AMBIGUOUS_FINDING",
+          "MISSING_OR_AMBIGUOUS_FINDING"
+        ],
+        [
+          "VERIFIED",
+          "VERIFIED"
+        ]
+      ]
+    },
+    {
+      "dimension": "rpm",
+      "gain": 4,
+      "firstSensor": "upstream",
+      "policy": "both",
+      "candidates": 2,
+      "correct": true,
+      "outcomes": [
+        [
+          "MISSING_OR_AMBIGUOUS_FINDING",
+          "MISSING_OR_AMBIGUOUS_FINDING"
+        ],
+        [
+          "VERIFIED",
+          "VERIFIED"
+        ]
+      ]
+    },
+    {
+      "dimension": "rpm",
+      "gain": 4,
+      "firstSensor": "upstream",
+      "policy": "adaptive",
+      "candidates": 2,
+      "correct": true,
+      "outcomes": [
+        [
+          "MISSING_OR_AMBIGUOUS_FINDING",
+          "MISSING_OR_AMBIGUOUS_FINDING"
+        ],
+        [
+          "VERIFIED",
+          "VERIFIED"
+        ]
+      ]
+    },
+    {
+      "dimension": "rpm",
+      "gain": 4,
+      "firstSensor": "downstream",
+      "policy": "first",
+      "candidates": 1,
+      "correct": true,
+      "outcomes": [
+        [
+          "VERIFIED",
+          "VERIFIED"
+        ]
+      ]
+    },
+    {
+      "dimension": "rpm",
+      "gain": 4,
+      "firstSensor": "downstream",
+      "policy": "revise",
+      "candidates": 1,
+      "correct": true,
+      "outcomes": [
+        [
+          "VERIFIED",
+          "VERIFIED"
+        ]
+      ]
+    },
+    {
+      "dimension": "rpm",
+      "gain": 4,
+      "firstSensor": "downstream",
+      "policy": "both",
+      "candidates": 2,
+      "correct": true,
+      "outcomes": [
+        [
+          "VERIFIED",
+          "VERIFIED"
+        ],
+        [
+          "MISSING_OR_AMBIGUOUS_FINDING",
+          "MISSING_OR_AMBIGUOUS_FINDING"
+        ]
+      ]
+    },
+    {
+      "dimension": "rpm",
+      "gain": 4,
+      "firstSensor": "downstream",
+      "policy": "adaptive",
+      "candidates": 1,
+      "correct": true,
+      "outcomes": [
+        [
+          "VERIFIED",
+          "VERIFIED"
+        ]
+      ]
+    }
+  ]
+}

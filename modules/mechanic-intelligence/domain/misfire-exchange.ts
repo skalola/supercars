@@ -74,6 +74,15 @@ function interpretSwap({ original, other, result, parts }: Exchange): Reply | un
 }
 
 export function misfireExchange(report: string, question: string) {
+  // A report can explicitly track the exchanged component without identifying
+  // either cylinder by number. Preserve that relative observation as supplied.
+  const tracked = /^(?:one|a) cylinder (?:misfires|is misfiring)\. after (?:swapping|exchanging) its ((?:ignition )?coil|(?:spark )?plug) with (?:a good|a known-good|another) cylinder,? the misfire (?:moves|moved|follows|followed)(?: with)? (?:that|the) ((?:ignition )?coil|(?:spark )?plug)$/.exec(report);
+  if (tracked && tracked[1].split(" ").at(-1) === tracked[2].split(" ").at(-1) && /^(?:what does (?:the swap|the exchange|that|this) (?:support|show|suggest|indicate)|what can (?:i|we) conclude)\?$/.test(question)) {
+    const item = tracked[1].endsWith("coil") ? "coil" : "plug";
+    const evidence = misfireLocationEvidence(true, item === "coil");
+    return { title: `The misfire followed the ${item}`, informationalObjective:true as const, sources:evidence.sources,
+      detail: `The misfire moved with the exchanged ${item}, making that ${item} a stronger suspect. Verify the association on a repeat test under comparable conditions or confirm that the misfire no longer recurs after correction.` };
+  }
   if (!asks.test(question) && !/^(?:what does this tell us about the swapped (?:coil|plug)|does that isolate the moved (?:coil|plug) as the cause)\?$/.test(question)) return;
   const swap = readExchange(report);
   if (swap) return interpretSwap(swap);

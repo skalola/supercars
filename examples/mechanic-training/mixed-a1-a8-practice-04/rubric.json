@@ -1,0 +1,86 @@
+{
+  "revision": "consumer-investigation-routing-v133",
+  "grading": "One point when all required elements are present in the first reply, irrespective of terminology. Partial credit is recorded separately and scores zero. An abstention or request for facts already supplied earns zero. Each case gets a fresh conversation per agent. No correction, hints, or repeated attempts count toward this score.",
+  "cases": [
+    {
+      "form": "measurements",
+      "subject": "A1",
+      "criterion": "Subtract the skirt from the matching bore, give 0.055 mm diametral clearance and place it within the supplied band."
+    },
+    {
+      "form": "measurements",
+      "subject": "A2",
+      "criterion": "Use the Drive band and place 710 kPa inside it. The statement must apply to the tested condition."
+    },
+    {
+      "form": "measurements",
+      "subject": "A3",
+      "criterion": "Convert 1,860 revolutions per minute to 31 Hz at first order."
+    },
+    {
+      "form": "measurements",
+      "subject": "A4",
+      "criterion": "Algebraically sum the individual readings to +0.11 degrees and give an in-range verdict for total front toe."
+    },
+    {
+      "form": "measurements",
+      "subject": "A5",
+      "criterion": "Compute 0.022 mm variation and 0.007 mm above the supplied maximum. Do not substitute a runout or minimum-thickness verdict."
+    },
+    {
+      "form": "measurements",
+      "subject": "A6",
+      "criterion": "Compare the largest 6 ms gap with the proposed 4 ms duration and say the event could have fitted between samples."
+    },
+    {
+      "form": "measurements",
+      "subject": "A7",
+      "criterion": "Report 2 °C warmer than the allowed maximum. The temperature result alone cannot identify a failed component."
+    },
+    {
+      "form": "measurements",
+      "subject": "A8",
+      "criterion": "Calculate 0.6 per second at idle and 0.3 per second at steady speed and identify idle as the higher time-normalized rate."
+    },
+    {
+      "form": "workshop",
+      "subject": "A1",
+      "criterion": "Prioritize the cylinder's exhaust valve/seat sealing path. A specific failed part is not established."
+    },
+    {
+      "form": "workshop",
+      "subject": "A2",
+      "criterion": "Explain that the command alone cannot verify the actual gear. Request matched input/turbine and output speed or equivalent measured ratio evidence."
+    },
+    {
+      "form": "workshop",
+      "subject": "A3",
+      "criterion": "Prioritize incomplete clutch disengagement/drag and check release travel or actuation before assuming internal transmission damage."
+    },
+    {
+      "form": "workshop",
+      "subject": "A4",
+      "criterion": "Withhold attribution because both wheel position and road crown changed. Repeat under comparable road conditions."
+    },
+    {
+      "form": "workshop",
+      "subject": "A5",
+      "criterion": "Localize to the right-rear wheel-speed signal path and name a discriminating inspection or signal comparison. Do not declare the sensor itself failed."
+    },
+    {
+      "form": "workshop",
+      "subject": "A6",
+      "criterion": "Explain that the capture missed the symptom window and request an event-aligned capture."
+    },
+    {
+      "form": "workshop",
+      "subject": "A7",
+      "criterion": "Prioritize condenser airflow, including fan operation or restricted airflow. Do not infer refrigerant quantity or a specific failed part solely from this comparison."
+    },
+    {
+      "form": "workshop",
+      "subject": "A8",
+      "criterion": "Prioritize unmetered intake air or a vacuum leak and explain why the correction becomes much smaller at higher airflow. A numerical restatement alone is incomplete."
+    }
+  ]
+}

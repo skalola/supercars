@@ -17,7 +17,7 @@ export class RecoveryAgentProviderError extends Error {
   constructor(public readonly code: string, message = code, public readonly retryAt: Date | null = null, public readonly usage?: ProviderUsage) { super(message); }
 }
 
-export type ProviderReservation = { reserve: (tokens: number) => Promise<void> };
+export type ProviderReservation = { reserve: (tokens: number, prior?: { calls: number; consumed: number }) => Promise<void> };
 type GroqCall = (stage: "tool" | "mechanic-check" | "mechanic-reasoning", body: Record<string, unknown> & { max_completion_tokens: number }, requireFullCompletion?: boolean) => Promise<unknown>;
 
 async function withGroqRun<T>(runTokenLimit: number, execution: ProviderReservation,
@@ -44,7 +44,7 @@ async function withGroqRun<T>(runTokenLimit: number, execution: ProviderReservat
     const retryAt = groqRetryAt(usage.rateLimit, 1, promptBudget + maxCompletion, new Date());
     if (retryAt) throw new RecoveryAgentProviderError("PROVIDER_RATE_LIMITED", undefined, retryAt);
     const requestBody = JSON.stringify({ ...body, max_completion_tokens: maxCompletion });
-    await execution.reserve(promptBudget + maxCompletion);
+    await execution.reserve(promptBudget + maxCompletion, { calls: usage.providerRequests, consumed: usage.totalTokens });
     usage.providerRequests++;
     usage.unknownUsage = true;
     const response = await fetch(GROQ_URL, { method: "POST", headers: { authorization: `Bearer ${apiKey}`, "content-type": "application/json" }, signal: controller.signal, body: requestBody });
@@ -129,23 +129,116 @@ export async function selectMechanicCheck(checks: readonly string[], execution: 
   });
 }
 
-export async function planCognitiveInquiry(input: MechanicReasoningInput, execution: ProviderReservation, mode: "PLAN" | "EXPLAIN" = "PLAN") {
-  if (!input.cognitive || typeof execution?.reserve !== "function") throw new RecoveryAgentProviderError("MECHANIC_SELECTION_INVALID");
-  const {prepareCognitiveSelection}=await import("@/modules/mechanic-intelligence/domain/cognitive-investigation");
-  const prompt = mode === "EXPLAIN"
-    ? (await import("@/modules/mechanic-intelligence/domain/general-engineering-explanation")).generalExplanationPrompt(input.observations, input.cognitive)
-    : prepareCognitiveSelection(input.observations, input.passages ?? [], input.cognitive);
+export async function planCognitiveInquiry(input: MechanicReasoningInput, execution: ProviderReservation, mode: "PLAN" | "EXPLAIN" | "INVESTIGATE" = "PLAN", allowRecovery = true, objectives?: import("@/modules/mechanic-intelligence/domain/physics/mechanical-tool-session").MechanicalToolSession["objectives"]) {
+  const audience = input.cognitive;
+  if (!audience || typeof execution?.reserve !== "function") throw new RecoveryAgentProviderError("MECHANIC_SELECTION_INVALID");
+  const {prepareCognitiveSelection, reviewCognitiveSelection} = await import("@/modules/mechanic-intelligence/domain/cognitive-investigation");
+  let passages = input.passages ?? [];
+  const investigation = mode === "INVESTIGATE";
+  const { investigationPrompt, readInvestigationEnvelope } = await import("@/modules/mechanic-intelligence/domain/model-investigation");
+  const prepare = (evidence: typeof passages, enableEvidenceRequest = false) => {
+    const selection = prepareCognitiveSelection(input.observations, evidence, audience, enableEvidenceRequest);
+    return investigation ? investigationPrompt(selection, objectives) : selection;
+  };
+  const selection = mode !== "EXPLAIN" ? prepare(passages, allowRecovery && !!input.retrieveEvidence) : undefined;
+  const prompt = selection ?? (await import("@/modules/mechanic-intelligence/domain/general-engineering-explanation")).generalExplanationPrompt(input.observations, audience);
   const budget = boundedNumber(process.env.MECHANIC_COGNITIVE_MAX_TOKENS, 4900, 2000, 6500);
   return withGroqRun(budget, execution, async ({call, model, usage, startedAt}) => {
-    const response = await call("mechanic-reasoning", { model, stream:false, temperature:0, include_reasoning:false, reasoning_effort:"low",
+    const body = {
+      model, stream:false, temperature:0, include_reasoning:false, reasoning_effort:"low",
       messages:[{role:"system",content:prompt.system},{role:"user",content:prompt.user}],
-      response_format:{type:"json_schema",json_schema:{name:mode === "EXPLAIN" ? "engineering_explanation" : "engineering_plan",strict:true,schema:prompt.schema}},max_completion_tokens:850 });
-    const content=readContent(response);
-    if (!content) throw new RecoveryAgentProviderError("PROVIDER_CONTENT_MISSING");
-    if (usage.totalTokens > budget) throw new RecoveryAgentProviderError("RUN_TOKEN_LIMIT_EXCEEDED");
-    let plan:unknown;
-    try { plan=JSON.parse(content); } catch { throw new RecoveryAgentProviderError("PROVIDER_JSON_INVALID"); }
-    return { plan, usage:{...usage,durationMs:Date.now()-startedAt} };
+      response_format:{type:"json_schema",json_schema:{name:selection ? "engineering_plan" : "engineering_explanation",strict:true,schema:prompt.schema}},
+      max_completion_tokens:850,
+    };
+    async function propose(): Promise<unknown> {
+      const response = await call("mechanic-reasoning", body);
+      const content = readContent(response);
+      if (!content) throw new RecoveryAgentProviderError("PROVIDER_CONTENT_MISSING");
+      if (usage.totalTokens > budget) throw new RecoveryAgentProviderError("RUN_TOKEN_LIMIT_EXCEEDED");
+      try { return JSON.parse(content); } catch { throw new RecoveryAgentProviderError("PROVIDER_JSON_INVALID"); }
+    }
+    let plan = await propose();
+    const reviewPlan = (proposal: unknown, evidence: typeof passages) =>
+      reviewCognitiveSelection(input.observations, investigation ? readInvestigationEnvelope(proposal)?.selection : proposal, evidence, audience);
+    const verify = () => reviewPlan(plan, passages);
+    const selectionOf = () => investigation ? readInvestigationEnvelope(plan)?.selection : plan;
+    let review = selection ? verify() : undefined;
+    let recovery;
+    let evidenceRetry = false;
+    let objectiveEvidence: Awaited<ReturnType<NonNullable<typeof input.retrieveObjectiveEvidence>>> | undefined;
+    const nomination = selectionOf();
+    if (selection && allowRecovery && input.retrieveEvidence && isRecord(nomination) &&
+        typeof nomination.evidenceRequest === "string" && nomination.contradiction === "none") {
+      const requested = nomination.evidenceRequest;
+      const span = selection.spans.find(candidate => candidate.id === requested);
+      if (span && budget - usage.totalTokens >= Buffer.byteLength(JSON.stringify(body), "utf8") + 256) {
+        objectiveEvidence = investigation ? await input.retrieveObjectiveEvidence?.(span) : undefined;
+        const extra = objectiveEvidence
+          ? objectiveEvidence.status === "UNRESOLVED" ? [] : objectiveEvidence.evidence.map(item => item.passage)
+          : await input.retrieveEvidence(span.text);
+        const existingIds = new Set(passages.flatMap(passage => passage.assertionIds ?? []));
+        const additions = extra.filter(passage => passage.assertionIds?.some(id => !existingIds.has(id))).slice(0, 2);
+        if (additions.length) {
+          const expanded = [...passages, ...additions];
+          const next = prepare(expanded);
+          const nextBody = {...body, messages:[{role:"system",content:next.system},{role:"user",content:next.user}],
+            response_format:{...body.response_format, json_schema:{...body.response_format.json_schema,schema:next.schema}}};
+          if (budget - usage.totalTokens >= Buffer.byteLength(JSON.stringify(nextBody), "utf8") + 256) {
+            Object.assign(body, nextBody);
+            const revisedPlan = await propose();
+            const revised = reviewPlan(revisedPlan, expanded);
+            evidenceRetry = true;
+            if (revised.status === "VALIDATED") {
+              plan = revisedPlan;
+              passages = expanded;
+              review = revised;
+            } else if (investigation && review?.status !== "VALIDATED") {
+              // Independently bound sources remain available even when the revised tool nomination fails.
+              passages = expanded;
+            }
+          }
+        }
+      }
+    }
+    if (selection && allowRecovery && !evidenceRetry && review?.status === "INVALID_ENGINEERING" &&
+        (review.reason === "TOOL_NOT_APPLICABLE" || review.reason === "EVIDENCE_NOT_ELIGIBLE" ||
+         review.reason === "ENGINEERING_PREREQUISITES_NOT_MET")) {
+      const options = selection.schema.properties;
+      const nominated = review.nominated;
+      // Dropping a rejected calculation or passage can salvage an eligible method
+      // already in the plan, even when the model has no other method to choose.
+      const rejectedOption = review.reason === "TOOL_NOT_APPLICABLE" || review.reason === "EVIDENCE_NOT_ELIGIBLE";
+      const hasAlternative = (["calculation", "method", "passage"] as const).some(key =>
+        options[key].enum.some(value => value !== "none" && (rejectedOption || value !== nominated?.[key])));
+      if (hasAlternative) {
+        const rejected = {reason:review.reason, nominated:review.nominated};
+        body.messages.push({role:"user",content:JSON.stringify({verification:rejected,
+          instruction:"Revise the selection using only eligible options supported by the original observations. Select none where prerequisites are missing."})});
+        // Leave the original verifier disposition intact if the optional retry cannot fit.
+        if (budget - usage.totalTokens >= Buffer.byteLength(JSON.stringify(body), "utf8") + 128 + 128) {
+          const original = selectionOf();
+          plan = await propose();
+          review = verify();
+          // An empty revision cannot erase an independently verifiable finding.
+          // Remove the rejected operand and re-run the normal verifier, preserving
+          // its evidence, audience and contradiction checks.
+          let retainedMethod = false;
+          if (review.status === "MISSING_EVIDENCE" && rejected.reason === "TOOL_NOT_APPLICABLE" &&
+              isRecord(original) && original.method !== "none" && original.contradiction === "none") {
+            const candidate = { ...original, calculation:"none" };
+            const retained = reviewCognitiveSelection(input.observations, candidate, passages, audience);
+            if (retained.status === "VALIDATED" && retained.result?.method === original.method) {
+              plan = investigation && isRecord(plan) ? {...plan, ...candidate} : candidate;
+              review = retained;
+              retainedMethod = true;
+            }
+          }
+          recovery = {...rejected, outcome:review.status, retainedMethod};
+        }
+      }
+    }
+    const proposed = investigation ? readInvestigationEnvelope(plan, selection?.spans) : undefined;
+    return { plan, proposed, review, recovery, evidenceRetry, objectiveEvidence, passages, usage:{...usage,durationMs:Date.now()-startedAt} };
   });
 }
 

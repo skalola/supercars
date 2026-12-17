@@ -1,0 +1,99 @@
+[
+  {
+    "subject": "A1",
+    "question": "A bellows thermostat is warming up on a bench. What change in the valve would you expect as the bellows expand, and what does that permit in the cooling circuit?",
+    "page": 241,
+    "section": "9-9",
+    "passageHash": "4d91811f450cc20949d30d4f1f30ee6d805aa8741176fe1e3193e4d92898d020",
+    "criterion": "Expansion opens the valve and permits coolant circulation.",
+    "checks": [
+      "open",
+      "circulat|flow"
+    ]
+  },
+  {
+    "subject": "A2",
+    "question": "In a band-type automatic gearbox, a hydraulic servo applies the brake band. What happens to the drum and how can that change the planetary gearset output?",
+    "page": 475,
+    "section": "23-6",
+    "passageHash": "8e89270cd1f6793bca955519fc56b2e7f5f9a1ae5f9849034dc62e345f5db41b",
+    "criterion": "Band tightens on and holds drum, changing the planetary output.",
+    "checks": [
+      "tighten|clamp|hold",
+      "stationary|lock|held",
+      "gearset|ratio|output"
+    ]
+  },
+  {
+    "subject": "A3",
+    "question": "Why can a universal joint keep transmitting drive as the angle between the propeller shaft and axle changes?",
+    "page": 554,
+    "section": "28-3",
+    "passageHash": "c249b8a590ce85eb13c23b4fee0950a9e3814e24d7a9e854596b2edb5f714fb9",
+    "criterion": "Articulation permits rotary drive through a changing shaft angle.",
+    "checks": [
+      "flexib|pivot",
+      "transmit|drive another|rotary motion",
+      "angle"
+    ]
+  },
+  {
+    "subject": "A4",
+    "question": "The suspension's torsion bar has twisted under load. What property lets it spring back when the load comes off?",
+    "page": 588,
+    "section": "30-2",
+    "passageHash": "8880c2098b53e43e3a912ceae9f95f24adce702d28f7cef542a04c7b68244ce9",
+    "criterion": "Identify elastic recovery from twisting.",
+    "checks": [
+      "elastic|original shape"
+    ]
+  },
+  {
+    "subject": "A5",
+    "question": "On a shop rig a friction brake slows a spinning wheel and its surfaces warm. What interaction connects the loss of motion with the heating?",
+    "page": 647,
+    "section": "34-1",
+    "passageHash": "990ae203c6cc02fb26b8dbe60d3e1ee26ed4638ce2c91055d2ea7931ef8c786e",
+    "criterion": "Surface friction resists relative motion and produces heat.",
+    "checks": [
+      "friction",
+      "heat"
+    ]
+  },
+  {
+    "subject": "A6",
+    "question": "On a points ignition circuit, what is the role of the ballast resistor with the contacts closed?",
+    "page": 349,
+    "section": "15-3",
+    "passageHash": "6b541bca7282f251138eef43f174aae12293956df2b99ef3ab4a2092839d6bdd",
+    "criterion": "Controls primary ignition voltage/current to protect breaker points.",
+    "checks": [
+      "primary|ignition voltage",
+      "burn|current|protect"
+    ]
+  },
+  {
+    "subject": "A7",
+    "question": "Vapor enters the refrigerant compressor. Compared with the inlet, what should its discharge pressure and temperature do as a consequence of compression?",
+    "page": 716,
+    "section": "37-3",
+    "passageHash": "8e8eaf56e5191a24ccd39b640bdbd6cc162810aa36cc1ebdd1f71d564a615805",
+    "criterion": "Discharge pressure and temperature both rise.",
+    "checks": [
+      "(?:increase|raise|rise|higher).{0,28}pressure|pressure.{0,16}(?:rise|increase)",
+      "rise in temperature|temperature.{0,20}(?:rise|increase)|hotter|higher temperature"
+    ]
+  },
+  {
+    "subject": "A8",
+    "question": "A carburetor uses a vacuum piston and spring to operate its power valve. With a large throttle opening, what happens to manifold vacuum and which way should the valve move?",
+    "page": 128,
+    "section": "4-17",
+    "passageHash": "092253c1baccf58059d1b5fd2b22594efcf79e5c900f772d15b59e25af3112fd",
+    "criterion": "Manifold vacuum drops; spring drives the power valve open.",
+    "checks": [
+      "drop|fall|lower",
+      "(?:valve|jet).{0,15}open|opens"
+    ]
+  }
+]

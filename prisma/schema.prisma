@@ -454,6 +454,9 @@ model EnterpriseOrganization {
   name              String
   status            String   @default("ACTIVE")
   partnerType       String
+  /// Free pilot setup preference only. Billing remains gated by subscriptions and entitlements.
+  pilotProfile      String?
+  pilotPlanId       String?
   manufacturerSlugs String[] @default([])
 
   memberships             EnterpriseOrganizationMembership[]

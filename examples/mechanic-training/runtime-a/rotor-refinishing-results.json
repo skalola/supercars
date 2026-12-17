@@ -1,0 +1,58 @@
+{
+  "cut-cross": {
+    "manifest": {
+      "applicationCommit": "4805bbc8338f0b2b1be3348b15fa72bc5c1aa069",
+      "questionsSha256": "3f41c2fb960e5b00ca25e5bf424d944f8cde76d7a1fa74fc2386518568920816",
+      "keySha256": "fffea00b318f09b4977659f1a3bc3efdb7956954365449548460e2510bdcb21b"
+    },
+    "unchangedReplies": 30,
+    "question": {
+      "domain": "A5",
+      "question": "The rotor is stamped MIN TH 22.0 mm. My smallest valid reading is 21.8 mm. Can resurfacing bring it within its minimum?",
+      "reference": "Original cross-system development inquiry"
+    },
+    "changedReplies": {
+      "OWNER": {
+        "text": "Below minimum by 0.2 mm\n\nThe thinnest measured point is 21.8 mm against a minimum of 22 mm. Resurfacing removes material. It cannot restore thickness or leave this rotor at or above the minimum after a cut.",
+        "sources": []
+      },
+      "SHOP": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "Below minimum by 0.2 mm",
+          "explanation": "The thinnest measured point is 21.8 mm against a minimum of 22 mm. Resurfacing removes material. It cannot restore thickness or leave this rotor at or above the minimum after a cut."
+        },
+        "usageUnits": 1
+      }
+    }
+  },
+  "cut-transfer": {
+    "manifest": {
+      "applicationCommit": "4805bbc8338f0b2b1be3348b15fa72bc5c1aa069",
+      "questionsSha256": "26d8e724c8883a9c0256d7939001682e3aa95dbf1f1c82f917d71c335e8c096a",
+      "keySha256": "3b0fb3d5abc7d29b24d78535948b1c73df507b8bdc2c9bf89d2d6510764ae3d2"
+    },
+    "unchangedReplies": 14,
+    "question": {
+      "domain": "A5",
+      "question": "This disc is stamped MIN TH 19 mm. The lowest measured thickness reading was 19.5 mm. Can I resurface it?",
+      "reference": "Original internal development inquiry"
+    },
+    "changedReplies": {
+      "OWNER": {
+        "text": "Above minimum by 0.5 mm\n\nThe thinnest measured point is 19.5 mm against a minimum of 19 mm. The reported thickness exceeds the discard limit. Before authorizing resurfacing, verify the fitted rotor\u2019s machining procedure and required finished thickness.",
+        "sources": []
+      },
+      "SHOP": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "Above minimum by 0.5 mm",
+          "explanation": "The thinnest measured point is 19.5 mm against a minimum of 19 mm. The reported thickness exceeds the discard limit. Before authorizing resurfacing, verify the fitted rotor\u2019s machining procedure and required finished thickness."
+        },
+        "usageUnits": 1
+      }
+    }
+  }
+}

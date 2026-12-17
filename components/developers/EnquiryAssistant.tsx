@@ -1,7 +1,7 @@
 "use client";
 
 import { apiConsoleHref } from "@/lib/developer-console-path";
-
+import { AgentActions } from "@/components/agent-experience/AgentReply";
 import { PlaygroundProfiles } from "./showcase/PlaygroundProfiles";
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import Link from "next/link";
@@ -270,16 +270,15 @@ export function EnquiryAssistant({ allowance, organizations, initialOrganization
               <h2>How can I help?</h2>
               <p>Find parts, check fitment and stock, or identify a vehicle.</p>
               <PlaygroundProfiles />
-              {demo && <div className="assistant-quick-replies" aria-label="Example inquiries">
-                {(selectedDataset?.classification === "SAMPLE" && !isAutomotiveDemoSource(selectedDataset.sourceReference) && demoMode !== true
-                  ? [{ label: "Check sample stock", prompt: "Do you have two of SAMPLE-001?" }]
+              {demo && <AgentActions
+                actions={selectedDataset?.classification === "SAMPLE" && !isAutomotiveDemoSource(selectedDataset.sourceReference) && demoMode !== true
+                  ? [{ label: "Check sample stock", message: "Do you have two of SAMPLE-001?" }]
                   : [
-                    { label: "Build a parts basket", prompt: automotiveDemoPrompts[0] },
-                    { label: "Find replacement parts", prompt: "What engine air filter fits a 2018 Ferrari 488 GTB?" },
-                    { label: "Check part compatibility", prompt: automotiveDemoPrompts[7] },
-                  ]).map(({ label, prompt }) =>
-                  <button key={label} className="assistant-secondary" type="button" onClick={() => { setMessage(prompt); composer.current?.focus(); }}>{label}</button>)}
-              </div>}
+                    { label: "Build a parts basket", message: automotiveDemoPrompts[0] },
+                    { label: "Find replacement parts", message: "What engine air filter fits a 2018 Ferrari 488 GTB?" },
+                    { label: "Check part compatibility", message: automotiveDemoPrompts[7] },
+                  ]}
+                onAction={message => { setMessage(message); composer.current?.focus(); }} />}
               {demo ? <Link href={apiConsoleHref("catalog")}>Test with company data</Link>
                 : !selectedDataset && <Link href={apiConsoleHref("catalog")}>Connect an approved company catalog</Link>}
             </section>}

@@ -1,0 +1,74 @@
+{
+  "revision": "consumer-investigation-routing-v137",
+  "sha256": "f49160b06dd5f409597fbeccb48974c8c1859cca01fa63b6499ba28e643c2329",
+  "results": [
+    {
+      "id": "charging-speed",
+      "inquiry": "For this charging check the service sheet specifies 1,800 rpm. The shop recorded charging voltage at idle. Can I use that reading to fail the alternator?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "charging-engine-state",
+      "inquiry": "The procedure requires measuring charging voltage with the engine idling. Battery voltage was recorded with the engine stopped. Does that result establish that the alternator is weak?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "charging-missing",
+      "inquiry": "The service sheet specifies checking charging voltage at 2,000 rpm. The meter read 13.4 V. Is that enough to pass the charging check?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "charging-matched",
+      "inquiry": "Charging voltage was recorded at 1,600 rpm. The procedure specifies checking charging voltage at 1,600 rpm. Does the recorded engine speed meet that test condition?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    }
+  ]
+}

@@ -9,3 +9,13 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .DS_Store
+
+.private-uploads/
+
+.qualification-resume-local/
+docs/qualification/
+*.log
+tests/e2e/.artifacts/
+playwright-report/
+test-results/
+*.tsbuildinfo

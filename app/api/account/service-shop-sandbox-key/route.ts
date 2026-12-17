@@ -11,10 +11,12 @@ export async function POST(request: Request) {
   }
   const session = await auth();
   if (!session?.user?.id) return Response.json({ error: "AUTHENTICATION_REQUIRED" }, { status: 401, headers });
+  const id = request.headers.get("x-workspace-id") ?? undefined;
+  if (id !== undefined && (!id || id.length > 128)) return Response.json({error:"INVALID_WORKSPACE"}, {status:400,headers});
   const action = await request.text();
   if (action !== "issue" && action !== "revoke") return Response.json({ error: "INVALID_ACTION" }, { status: 400, headers });
   try {
-    const result = action === "issue" ? await issueServiceShopSandboxKey(session.user.id) : await revokeServiceShopSandboxKey(session.user.id);
+    const result = action === "issue" ? await issueServiceShopSandboxKey(session.user.id, id) : await revokeServiceShopSandboxKey(session.user.id, id);
     return Response.json(result, { status: action === "issue" ? 201 : 200, headers });
   } catch (error) {
     if (error instanceof RecoveryAgentRunError) return Response.json({ error: error.code }, { status: error.status, headers });

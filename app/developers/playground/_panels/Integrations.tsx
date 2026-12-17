@@ -6,6 +6,13 @@ import { PartnerImportPreview } from "@/components/developers/PartnerImportPrevi
 import { RecoveryPilotProtocol } from "@/components/developers/RecoveryPilotProtocol";
 import { canApproveRecoveryCase } from "@/modules/demand-recovery/domain/recovery-approval-policy";
 
+import { findSetupProfile, workspaceSetupProfiles } from "@/modules/enterprise/domain/workspace-setup";
+
+const sandboxProfiles = {
+  "vehicle-manufacturers": "automaker", dealers: "dealer", "parts-manufacturers": "supplier",
+  "parts-retailers": "retailer", "service-platforms": "shop",
+} as const;
+
 export default async function IntegrationCenterPage() {
   const session = await auth();
   if (!session?.user?.id) return <><DeveloperPageHeading level={2} title="Sign in to inspect integrations." description="Sign in with your SupercarDash account to continue."><a className="developer-primary" href="https://supercardash.com/login">Sign in on SupercarDash</a></DeveloperPageHeading></>;
@@ -13,7 +20,19 @@ export default async function IntegrationCenterPage() {
   if (!memberships.length) return <><DeveloperPageHeading level={2} title="No developer organization is assigned." description="Integration adapters are administrator-configured and stay disabled until validated."><Link href="/developers/docs">Read the integration contract</Link></DeveloperPageHeading></>;
   return (
     <>
-      <DeveloperPageHeading level={2} title="Integration center" description="Test parts enquiries, validate partner data, and review pilot activity." />
+      <DeveloperPageHeading level={2} title="Integration center" description="Install a widget or pair an agent, then verify the connection." />
+      <section className="developer-card" aria-labelledby="sandbox-connections">
+        <h2 id="sandbox-connections">Client connection sandbox</h2>
+        <p>Test your specialist on synthetic records. Dealers and vehicle manufacturers share a mock site with one active profile at a time. The local sandbox saves the approved origin, pairing settings, and latest test results.</p>
+        {memberships.map(({ organization }) => {
+          const profile = findSetupProfile(organization.pilotProfile);
+          return profile && <p key={organization.id}><a href={`http://127.0.0.1:4180/integrations/${sandboxProfiles[profile]}`}>
+            {organization.name} · Connect {workspaceSetupProfiles[profile].label} agent
+          </a></p>;
+        })}
+        <a href="http://127.0.0.1:4180/integrations">Open local sandbox integrations</a>
+        <details><summary>Start the local sandbox</summary><p>From the reference checkout, run <code>node --import tsx examples/client-sandbox/server.mjs --integrations</code>.</p></details>
+      </section>
       {memberships.map(({ role, organization }) => <section className="developer-console" key={organization.id}>
         <header><div><p className="developer-kicker">{role}</p><h2>{organization.name}</h2></div><span>{organization.integrationAdapters.length} adapters</span></header>
         <div className="developer-card-grid developer-integration-grid">

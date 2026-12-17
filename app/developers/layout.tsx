@@ -27,6 +27,11 @@ export default function DeveloperLayout({ children }: { children: ReactNode }) {
       <div className="agent-frame agent-frame-developer">
         <DeveloperNav />
         <div id="developer-content" className="developer-page-content agent-frame-content" tabIndex={-1}>
+          {process.env.SCD_READ_ONLY_PREVIEW === "1" && (
+            <p className="developer-warning" role="status">Read-only preview. Sign-in, API requests and account changes are disabled.
+              {" "}<a href="/developers/playground/fitment">Try the sample fitment check</a>
+            </p>
+          )}
           {children}
           <SiteFooter year={new Date().getFullYear()} developer />
         </div>

@@ -10,7 +10,7 @@
     "start": "next start",
     "lint": "eslint",
     "lint:critical": "eslint auth.ts app/api/payments app/api/cron app/api/vehicle-documents app/api/vin app/fulfillment app/actions/admin.ts app/actions/admin-clubs.ts app/actions/admin-management.ts app/actions/admin-marketing.ts app/actions/admin-meets.ts app/actions/admin-partner.ts app/actions/admin-parts.ts app/actions/claim.ts app/actions/clubs.ts app/actions/garage.ts app/actions/listing.ts app/actions/media.ts app/actions/meets.ts app/actions/onboarding.ts app/actions/passport.ts app/actions/profile.ts app/actions/purchase.ts app/actions/trackers.ts app/claim/ClaimForm.tsx lib/payments lib/security lib/media lib/validation lib/observability lib/operations lib/clubs/invite-token.ts lib/fulfillment/service.ts lib/mail/mail-service.ts tests",
-    "test": "tsx --test tests/*.test.ts",
+    "test": "node --conditions=react-server --import tsx --test tests/*.test.ts",
     "test:e2e:prepare": "node --import tsx tests/e2e/prepare.ts",
     "test:e2e:build": "node --import tsx tests/e2e/build.ts",
     "test:e2e": "playwright test",

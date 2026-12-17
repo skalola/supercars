@@ -50,3 +50,9 @@ test("keeps both loaded path outcomes and an unmeasured path distinct", () => {
   assert.equal(assess("the positive drop meets the service limit but the feed drop exceeds it"), undefined);
   assert.equal(assess("the positive drop meets it but the ground drop exceeds it"), undefined);
 });
+
+test("identifies the requested segment separately from the signed difference and checks a quoted value", () => {
+  const pair = "The positive battery post reads 13.5 V and the alternator output stud reads 14.2 V";
+  assert.equal(compare(pair, "Which segment accounts for the reported 700 mV difference?")?.title, "Output stud to battery positive");
+  assert.match(compare(pair, "Which segment accounts for the reported 0.8 V difference?")!.question!, /Which terminal readings/);
+});

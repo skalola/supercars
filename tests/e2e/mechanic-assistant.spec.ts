@@ -705,7 +705,7 @@ test("Garage selection only applies to the signed-in viewer and disappears after
   await expect(page.getByRole("heading", { name: "Separate weak airflow from the wrong vent temperature" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Save in this tab" })).toHaveCount(0);
   const otherTab = await page.context().newPage();
-  await otherTab.goto("/mechanic");
+  await otherTab.goto("/garage");
   await otherTab.getByRole("button", { name: "Open account menu" }).click();
   await otherTab.getByRole("menuitem", { name: "Log out", exact: true }).click();
   await expect(page.getByRole("button", { name: "Add vehicle" })).toBeVisible();

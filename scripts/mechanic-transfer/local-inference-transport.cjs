@@ -42,13 +42,17 @@ globalThis.fetch = async (input, init) => {
     return localFetch(req, { redirect: "error" });
   }
   const body = await req.json();
+  const [instructions, ...turns] = body.messages;
+  if (instructions.role !== "system" || !turns.length || turns.some(turn => turn.role !== "user" || typeof turn.content !== "string")) {
+    throw Error("Unsupported local evaluation message sequence");
+  }
   const result = JSON.parse(
     execFileSync(process.env.COGNITIVE_LOCAL_MODEL, [], {
       input:
         JSON.stringify({
           schema: body.response_format.json_schema.schema,
-          system: body.messages[0].content,
-          user: body.messages[1].content,
+          system: instructions.content,
+          user: turns.map(turn => turn.content).join("\n\n"),
         }) + "\n",
       encoding: "utf8",
       timeout: 90000,

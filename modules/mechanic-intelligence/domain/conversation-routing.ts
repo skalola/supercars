@@ -1,3 +1,4 @@
+import { diagnosticComparison } from "./diagnostic-comparison";
 import { referencesEngineeringHistory } from "./engineering-perception";
 import { readInquiryMessage } from "./inquiry-context";
 import { matchElectricPropulsion } from "./electric-propulsion-guidance";
@@ -77,10 +78,44 @@ export function resolveConversationVehicle(message: string, selected: Diagnostic
 }
 
 /** Select facts from one investigation. History is chronological and never becomes a combined prompt. */
+export function followsDiagnosticComparison(previous: DiagnosticInvestigation, submitted: string) {
+  const inquiry = readInquiryMessage(submitted);
+  const message = inquiry.stem;
+  // An objective-only follow-up may refer to a completed comparison whose
+  // observations were supplied in the preceding message. Never revive a
+  // previous question, an explicit topic change or a referenced document.
+  const prior = previous.observations;
+  const reports = previous.state.reports.slice(-prior.length);
+  const active = prior.length > 0 && prior.length < 8 && !previous.guidance.showParts &&
+    reports.length === prior.length && reports.every((r,i) => !r.submitted && r.text === prior[i] && !r.text.includes("?")) &&
+    !inquiry.choices && !inquiry.references.length && message === submitted &&
+    !/\b(?:other vehicle|another vehicle|unrelated|new case|separate issue)\b/i.test(message) &&
+    !newQuestion.test(message);
+  if (!active) return false;
+  const history = prior.join(" ");
+  const station = /\b(?:upstream|downstream|inlet|outlet|taps?|gauges?|ports?|stations?|transducers?|pickups?|probes?)\b/i;
+  const reading = /\b(?:pressure|kpa|pa|bar|mbar|psi|mpa|pascal\w*|kilopascal\w*|airflow|manometer)\b/i;
+  // A station setup, its observations and its objective can arrive as
+  // separate messages. Carry only evidence in one uninterrupted experiment.
+  if (station.test(history) && (reading.test(history) || reading.test(message)) &&
+      !extractDiagnosticCodes(message).length && !extractDiagnosticCodes(history).length &&
+      !/\b(?:another|other vehicle|different (?:car|vehicle|assembly|setup)|unrelated|new (?:run|setup|case|topic)|previous job)\b/i.test(history+" "+message)) {
+    if (!message.includes("?") && (station.test(message) || reading.test(message)) &&
+        /\b(?:pressure|flow|airflow|tap|taps|gauge|station|upstream|downstream)\b/i.test(history)) return true;
+    if (/\b(?:pressure|difference|drop|loss|reading\w*|gradient|delta|span|taps?)\b/i.test(message) &&
+        diagnosticComparison([...prior,message])?.diagnosticComparison === "SPATIAL_PRESSURE") return true;
+  }
+  return message.trim().split(/(?<=[.!?])\s+/).every(part =>
+      /^[^.!?]+\?$/.test(part) || /^(?:please )?(?:what|where|which|how|does|can|explain|identify|determine|assess|compare|distinguish|locali[sz]e)\b/i.test(part)) &&
+    /\b(?:it|this|that|those|these|result|outcome|observations?|evidence|comparison|change|symptom|retest|which (?:site|location|side|path|change|intervention|component|channel|station|interface)|where (?:was|did) (?:the )?(?:trace|leak|fluid|oil|smoke))\b/i.test(message) &&
+    Boolean(diagnosticComparison([...prior, message]));
+}
+
 export function selectConversationInvestigation<T extends DiagnosticInvestigation>(
   message: string, identity: DiagnosticVehicleIdentity, history: readonly T[],
 ): T | undefined {
   const active = history.at(-1);
+  const submitted = message;
   if (!active || !sameVehicle(identity, active.state.vehicle)) return undefined;
   message = readInquiryMessage(message).stem;
   const codes = extractDiagnosticCodes(message);
@@ -100,6 +135,8 @@ export function selectConversationInvestigation<T extends DiagnosticInvestigatio
   const check = active.guidance.pendingCheck;
   if (check && reportsVehicleCheck(check, message)) return active;
   const currentSubject = subjectOf(active.observations[0]);
+  if (latestSubject && currentSubject && latestSubject !== currentSubject && !codes.length) return undefined;
+  if (!codes.length && followsDiagnosticComparison(active, submitted)) return active;
   if (latestSubject && latestSubject !== currentSubject && !codes.length) return undefined;
   const isolated = getConsumerGuidance(message, undefined, identity);
   if (active.guidance.urgency !== "IMMEDIATE" && (isolated.showParts || (!codes.length && educationQuestion.test(message.trim())))) return undefined;

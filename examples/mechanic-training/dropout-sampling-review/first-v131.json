@@ -1,0 +1,108 @@
+{
+  "revision": "consumer-investigation-routing-v131",
+  "formSha256": "d02f58d8c2eb33da39ee86c2c167c3f970051d6657cf99136182d80cc8641519",
+  "results": [
+    {
+      "id": "slow-logger",
+      "inquiry": "Across the fuel pump, the logger saved raw voltage samples at 100 Hz throughout the stumble. All samples looked normal. Could it have missed a 3 ms dropout?",
+      "owner": {
+        "text": "Interpret the electric fuel pump circuit reading\nThe meaning depends on where the meter leads were placed and whether current was flowing. A voltage at one terminal alone cannot locate a loss. Excess resistance in a supply or return connection can leave too little voltage at the load.\nAsk the shop to compare feed and return losses while the pump is commanded on with the service limits for this vehicle and the fitted circuit. Loss above the vehicle’s specified limit under the specified load points toward resistance on the measured path.\nA drop within the limit weakens that explanation for the tested path during that measurement. If both paths pass and fuel pressure and flow is still low, check the pump command and measured fuel delivery.\nWas the electric fuel pump connected and drawing current, and where were the meter leads?",
+        "questions": [
+          "Was the electric fuel pump connected and drawing current, and where were the meter leads?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "fast-logger",
+      "inquiry": "Across the blower motor, the logger saved raw voltage samples at 2 kHz throughout the stumble. All samples looked normal. Could it have missed a 4 ms dropout?",
+      "owner": {
+        "text": "Interpret the cabin blower circuit reading\nThe meaning depends on where the meter leads were placed and whether current was flowing. A voltage at one terminal alone cannot locate a loss. Excess resistance in a supply or return connection can leave too little voltage at the load.\nAsk the shop to compare feed and return losses at the affected fan setting with the service limits for this vehicle and the fitted circuit. Loss above the vehicle’s specified limit under the specified load points toward resistance on the measured path.\nA drop within the limit weakens that explanation for the tested path during that measurement. If both paths pass and blower speed is still low, check the speed-control signal and the blower wheel.\nWas the cabin blower connected and drawing current, and where were the meter leads?",
+        "questions": [
+          "Was the cabin blower connected and drawing current, and where were the meter leads?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "irregular",
+      "inquiry": "Across the cooling fan, consecutive raw voltage samples during the stumble were at 0 ms, 1 ms, 9 ms and 10 ms. All samples looked normal. Can that trace rule out a 5 ms dropout?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "setting-only",
+      "inquiry": "The recorder was set to 5 kHz for the fuel pump voltage channel. Can that rule out a 1 ms dropout?",
+      "owner": {
+        "text": "Interpret the electric fuel pump circuit reading\nThe meaning depends on where the meter leads were placed and whether current was flowing. A voltage at one terminal alone cannot locate a loss. Excess resistance in a supply or return connection can leave too little voltage at the load.\nAsk the shop to compare feed and return losses while the pump is commanded on with the service limits for this vehicle and the fitted circuit. Loss above the vehicle’s specified limit under the specified load points toward resistance on the measured path.\nA drop within the limit weakens that explanation for the tested path during that measurement. If both paths pass and fuel pressure and flow is still low, check the pump command and measured fuel delivery.\nWas the electric fuel pump connected and drawing current, and where were the meter leads?",
+        "questions": [
+          "Was the electric fuel pump connected and drawing current, and where were the meter leads?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "mean-bins",
+      "inquiry": "Across the headlamp, the recorder saved one mean voltage every 10 ms throughout the flicker. All rows looked normal. Could it have missed a 2 ms dip?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "outside-run",
+      "inquiry": "Across the washer pump, the logger saved raw voltage samples at 4 kHz. The recording ended before the stumble. Can that rule out a 3 ms dropout during the stumble?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    }
+  ]
+}

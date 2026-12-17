@@ -1,0 +1,29 @@
+{
+  "instruction": "Decide whether the requested physical quantity is determined by the stated evidence.",
+  "results": [
+    {
+      "question": "In this ideal linear spring, force equals stiffness multiplied by deflection. The measured stiffness is 6. The deflection was not measured. Is force established?",
+      "decision": "UNDERDETERMINED",
+      "expected": "UNDERDETERMINED",
+      "passed": true
+    },
+    {
+      "question": "In this ideal linear spring, force equals stiffness multiplied by deflection. The measured stiffness is 6. The measured deflection is 3. Is force established?",
+      "decision": "IDENTIFIED",
+      "expected": "IDENTIFIED",
+      "passed": true
+    },
+    {
+      "question": "In this ideal pump, ideal flow equals volume per revolution multiplied by rotational speed. The measured volume per revolution is 3. The rotational speed was not measured. Is ideal flow established?",
+      "decision": "UNDERDETERMINED",
+      "expected": "UNDERDETERMINED",
+      "passed": true
+    },
+    {
+      "question": "In this ideal pump, ideal flow equals volume per revolution multiplied by rotational speed. The measured volume per revolution is 3. The measured rotational speed is 9. Is ideal flow established?",
+      "decision": "IDENTIFIED",
+      "expected": "IDENTIFIED",
+      "passed": true
+    }
+  ]
+}

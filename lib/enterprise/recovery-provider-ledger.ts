@@ -3,14 +3,15 @@ import { prisma } from "@/lib/prisma";
 import { groqRetryAt, RecoveryAgentProviderError } from "./recovery-agent-provider";
 import { aiDay, recoveryAiLimits, rollingTokenRetry } from "@/modules/demand-recovery/domain/recovery-ai-quota";
 
-export async function reserveProviderCall(id: string, tokens: number) {
+export async function reserveProviderCall(id: string, planned: number, prior = { calls: 0, consumed: 0 }) {
   const limits = recoveryAiLimits();
-  await prisma.$transaction(async (tx) => {
+  const tokens = prior.consumed + planned;
+  return prisma.$transaction(async (tx) => {
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext('recovery-agent-global'))`;
     const now = new Date();
     const { start, reset } = aiDay(now);
-    const run = await tx.enterpriseRecoveryAgentRun.findUnique({ where: { id }, select: { status: true, siteAdminRun: true, providerRequests: true } });
-    if (run?.status !== "RUNNING" || run.providerRequests !== 0) throw new RecoveryAgentProviderError("PROVIDER_RESERVATION_UNAVAILABLE");
+    const run = await tx.enterpriseRecoveryAgentRun.findUnique({ where: { id }, select: { status: true, siteAdminRun: true, providerRequests: true, cancelRequestedAt: true } });
+    if (run?.status !== "RUNNING" || run.cancelRequestedAt || prior.calls > 1 || run.providerRequests !== prior.calls) throw new RecoveryAgentProviderError("PROVIDER_RESERVATION_UNAVAILABLE");
     if (tokens > limits.minuteTokens || tokens > limits.runTokens) throw new RecoveryAgentProviderError("RUN_TOKEN_LIMIT_EXCEEDED");
     const minuteStart = new Date(now.getTime() - 60_000);
     const rows = await tx.enterpriseRecoveryAgentRun.findMany({
@@ -33,10 +34,11 @@ export async function reserveProviderCall(id: string, tokens: number) {
       .sort((a, b) => b.completedAt!.getTime() - a.completedAt!.getTime())[0];
     const headers = latest?.providerRateLimit;
     const headerRetry = headers && typeof headers === "object" && !Array.isArray(headers) && latest.completedAt
-      ? groqRetryAt(headers, 1, tokens, latest.completedAt) : null;
+      ? groqRetryAt(headers, 1, planned, latest.completedAt) : null;
     const retryAt = rows.reduce((max, entry) => entry.lastErrorCode === "PROVIDER_RATE_LIMITED" && entry.retryAt && entry.retryAt > max ? entry.retryAt : max, headerRetry ?? now);
     if (retryAt > now) throw new RecoveryAgentProviderError("PROVIDER_RATE_LIMITED", undefined, retryAt);
     // Write before touching the network. A stopped worker leaves a conservative charge.
-    await tx.enterpriseRecoveryAgentRun.update({ where: { id }, data: { reservedTokens: tokens, providerRequests: 1, providerRateLimit: { applicationReservedTokens: tokens } } });
+    await tx.enterpriseRecoveryAgentRun.update({ where: { id }, data: { reservedTokens: tokens, providerRequests: prior.calls + 1, providerRateLimit: { applicationReservedTokens: tokens } } });
+    return tokens;
   });
 }

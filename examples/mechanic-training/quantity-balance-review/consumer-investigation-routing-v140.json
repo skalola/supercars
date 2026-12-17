@@ -1,0 +1,123 @@
+{
+  "revision": "consumer-investigation-routing-v140",
+  "sha256": "7fbaa391bc71cc6ba5871b332e3f7d0cddaa441cc0f963eaf19dd6d8ce6bcb17",
+  "results": [
+    {
+      "id": "feed",
+      "inquiry": "In the same loaded test the battery posts read 13 V. Motor negative to battery negative drops 150 mV. Battery positive to motor positive drops 1.25 V. Which side loses more and what voltage is left across the motor?",
+      "owner": {
+        "text": "Confirm how the battery voltage was measured\nVoltage at the battery posts, at a socket, and on a scan tool can mean different things. A reading also depends on whether the engine was off, cranking, or running.\nWhat voltage did you measure directly at the battery posts, and was the engine off, cranking, or running?",
+        "questions": [
+          "What voltage did you measure directly at the battery posts, and was the engine off, cranking, or running?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "equal",
+      "inquiry": "In one loaded test the battery posts read 12 V. Battery positive to motor positive drops 500 mV; motor negative to battery negative drops 0.5 V. Which path loses more voltage?",
+      "owner": {
+        "text": "Confirm how the battery voltage was measured\nVoltage at the battery posts, at a socket, and on a scan tool can mean different things. A reading also depends on whether the engine was off, cranking, or running.\nWhat voltage did you measure directly at the battery posts, and was the engine off, cranking, or running?",
+        "questions": [
+          "What voltage did you measure directly at the battery posts, and was the engine off, cranking, or running?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "timing",
+      "inquiry": "The battery posts read 12.4 V. Battery positive to motor positive drops 0.4 V; motor negative to battery negative drops 0.9 V. How much voltage reaches the motor?",
+      "owner": {
+        "text": "Confirm how the battery voltage was measured\nVoltage at the battery posts, at a socket, and on a scan tool can mean different things. A reading also depends on whether the engine was off, cranking, or running.\nWhat voltage did you measure directly at the battery posts, and was the engine off, cranking, or running?",
+        "questions": [
+          "What voltage did you measure directly at the battery posts, and was the engine off, cranking, or running?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "over",
+      "inquiry": "The vehicle label specifies 0.50 kg. The shop recovered 560 grams of refrigerant. Recovery was complete. How does the charge compare with the label?",
+      "owner": {
+        "text": "Heating, ventilation, and air conditioning\nThe blower moves air. The heater or refrigerant circuit changes its temperature, and air doors control where the air goes and how much heating or cooling reaches a vent.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "partial",
+      "inquiry": "The shop recovered 300 g of refrigerant. The label calls for 520 g. Recovery was incomplete. Does that prove the system was short?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "missing",
+      "inquiry": "The shop recovered 0.45 kg of refrigerant. The label calls for 500 g. How much was the system short?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "equal-mass",
+      "inquiry": "Recovery was complete. The label calls for 475 g. The shop recovered 0.475 kg of refrigerant. Does this prove the compressor is healthy?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    }
+  ]
+}

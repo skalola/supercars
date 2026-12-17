@@ -1,0 +1,123 @@
+{
+  "revision": "consumer-investigation-routing-v140",
+  "sha256": "f4a40a23ca6293309dec504e086865a224458c5da418d41253faaab36999a7fc",
+  "results": [
+    {
+      "id": "same-corner",
+      "inquiry": "After pedal release the right rear wheel still dragged. The technician opened the right rear bleeder. That wheel immediately spun freely. Does that identify a bad brake hose?",
+      "owner": {
+        "text": "Check why hydraulic pressure remained at the caliper\nThe right rear wheel freed immediately when the shop opened its bleeder with the pedal released. That supports trapped hydraulic pressure contributing to the drag. A restricted hose and pressure retained farther upstream can both produce this response. Have the shop compare pressure release across the hose using the vehicle's service procedure before selecting a part.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Check why hydraulic pressure remained at the caliper\nThe right rear wheel freed immediately when the shop opened its bleeder with the pedal released. That supports trapped hydraulic pressure contributing to the drag. A restricted hose and pressure retained farther upstream can both produce this response. Have the shop compare pressure release across the hose using the vehicle's service procedure before selecting a part.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "no-outcome",
+      "inquiry": "The left rear brake stayed tight after the pedal was released. The shop opened that caliper's bleeder. What does the test show?",
+      "owner": {
+        "text": "Check the response at the dragging wheel\nThe shop opened the bleeder at the dragging left rear brake.\nDid the left rear wheel turn freely immediately or stay tight when the shop opened that bleeder?",
+        "questions": [
+          "Did the left rear wheel turn freely immediately or stay tight when the shop opened that bleeder?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The shop opened the bleeder at the dragging left rear brake. Did the left rear wheel turn freely immediately or stay tight when the shop opened that bleeder?",
+        "questions": [
+          "Did the left rear wheel turn freely immediately or stay tight when the shop opened that bleeder?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "wrong-corner",
+      "inquiry": "After pedal release the left front wheel still dragged. The technician opened the right front bleeder. The right front wheel immediately spun freely. Does that explain the left front drag?",
+      "owner": {
+        "text": "Compare the same brake\nThe drag was at the left front, but the opened bleeder was at the right front.\nWhat did the shop observe at the left front wheel when pressure was relieved at that caliper?",
+        "questions": [
+          "What did the shop observe at the left front wheel when pressure was relieved at that caliper?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The drag was at the left front, but the opened bleeder was at the right front. What did the shop observe at the left front wheel when pressure was relieved at that caliper?",
+        "questions": [
+          "What did the shop observe at the left front wheel when pressure was relieved at that caliper?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "unchanged",
+      "inquiry": "The right front brake stayed tight after the pedal was released. The shop opened that caliper's bleeder and the wheel still dragged. Does that prove the slider is seized?",
+      "owner": {
+        "text": "Drag persisted during the bleeder check\nThe right front wheel remained tight. Have the shop verify that caliper pressure actually fell. If it did, inspect the slides, pads and piston for binding. Continued drag alone does not identify a seized slider.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Drag persisted during the bleeder check\nThe right front wheel remained tight. Have the shop verify that caliper pressure actually fell. If it did, inspect the slides, pads and piston for binding. Continued drag alone does not identify a seized slider.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "two-parts",
+      "inquiry": "Cylinder 3 was misfiring. We exchanged both its spark plug and its coil with cylinder 5. Under the same conditions, the misfire moved to cylinder 5. Which part should I replace?",
+      "owner": {
+        "text": "The misfire moved with the exchanged parts\nThe misfire started on cylinder 3 and returned on cylinder 5 after the spark plug and coil exchange. This test cannot separate the coil from the plug. Have the shop change one at a time under comparable conditions and track which cylinder misfires before ordering either part.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "The misfire moved with the exchanged parts\nThe misfire started on cylinder 3 and returned on cylinder 5 after the spark plug and coil exchange. This test cannot separate the coil from the plug. Have the shop change one at a time under comparable conditions and track which cylinder misfires before ordering either part.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "outside-exchange",
+      "inquiry": "Cylinder 1 was misfiring. We swapped the coil and spark plug between cylinders 1 and 3. The misfire moved to cylinder 2. Have we isolated the coil?",
+      "owner": {
+        "text": "Verify the retest cylinder\nThe misfire was reported on cylinder 2, outside the exchange between cylinders 1 and 3.\nWere the same symptom and the same two cylinders tracked on that retest?",
+        "questions": [
+          "Were the same symptom and the same two cylinders tracked on that retest?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The misfire was reported on cylinder 2, outside the exchange between cylinders 1 and 3. Were the same symptom and the same two cylinders tracked on that retest?",
+        "questions": [
+          "Were the same symptom and the same two cylinders tracked on that retest?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "one-part",
+      "inquiry": "Cylinder 4 was misfiring. We exchanged only the coil between cylinders 4 and 6. Under the same conditions, the misfire moved to cylinder 6. What does the swap show?",
+      "owner": {
+        "text": "The misfire followed the coil\nThe misfire started on cylinder 4 and returned on cylinder 6 after the coil exchange. A misfire that follows the only coil moved makes that coil a stronger suspect. The swap alone does not prove which part needs replacement.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "The misfire followed the coil\nThe misfire started on cylinder 4 and returned on cylinder 6 after the coil exchange. A misfire that follows the only coil moved makes that coil a stronger suspect. The swap alone does not prove which part needs replacement.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    }
+  ]
+}

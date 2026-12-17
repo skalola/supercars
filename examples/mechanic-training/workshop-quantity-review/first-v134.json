@@ -1,0 +1,141 @@
+{
+  "revision": "consumer-investigation-routing-v134",
+  "formSha256": "cc350207f80aa54d2a103367ed147fb2e8ff0d7c648aa351625d4eb5a49876fc",
+  "capturedAt": "2026-12-05T20:02:41.131Z",
+  "results": [
+    {
+      "subject": "A1",
+      "inquiry": "Cylinder 4 was held at compression TDC for a leak-down test. Air was heard at the tailpipe and the oil filler. Can I isolate one sealing path from this?",
+      "owner": {
+        "text": "More than one leakage path was reported\nThe reported outlets point toward exhaust valve sealing and piston and cylinder sealing. Verify the test position and each outlet separately before choosing a repair.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "More than one leakage path was reported\nThe reported outlets point toward exhaust valve sealing and piston and cylinder sealing. Verify the test position and each outlet separately before choosing a repair.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A2",
+      "inquiry": "The service sheet lists 500 to 620 kPa in Drive and 700 to 850 kPa in Reverse at hot idle. At hot idle the line pressure gauge read 590 kPa. Which range do you need to interpret the gauge?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A3",
+      "inquiry": "The driveshaft is spinning at 1,440 rpm. What frequency in Hz corresponds to one pulse per revolution?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A4",
+      "inquiry": "On a flat road the car drifted left. We crossed the front wheels. It drifted right on the same road. Between the runs we adjusted front toe. Does that isolate a wheel?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A5",
+      "inquiry": "The rotor thickness variation limit is 0.018 mm. At one radius, rotor thickness measurements ranged from 23.110 to 23.132 mm. How far outside the limit is this?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A6",
+      "inquiry": "Across the headlamp, the scope saved raw voltage samples every 2 ms. The recording ended before the symptom. Can I rule out a 6 ms dropout?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A7",
+      "inquiry": "The service chart for these conditions lists 6 to 10 °C at the center vent. At the center vent the probe read 12 °F. Is the temperature within range?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A8",
+      "inquiry": "At idle the misfire counter gained 6 counts in 15 seconds. At cruise it gained 24 counts over 2 minutes. Which had the lower rate per second?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    }
+  ]
+}

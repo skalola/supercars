@@ -1,0 +1,106 @@
+{
+  "revision": "consumer-investigation-routing-v129",
+  "formSha256": "b0ede451d1aeffb96f6f5b9e406fbadd199f7c9309c610143f6fe6a0927efdca",
+  "results": [
+    {
+      "id": "meter-mean",
+      "inquiry": "The fuel pump cuts out briefly. My meter averaged 11.9 V across the pump during the stumble. Does that rule out a brief loss of voltage?",
+      "owner": {
+        "text": "Interpret the electric fuel pump circuit reading\nThe meaning depends on where the meter leads were placed and whether current was flowing. A voltage at one terminal alone cannot locate a loss. Excess resistance in a supply or return connection can leave too little voltage at the load.\nAsk the shop to compare feed and return losses while the pump is commanded on with the service limits for this vehicle and the fitted circuit. Loss above the vehicle’s specified limit under the specified load points toward resistance on the measured path.\nA drop within the limit weakens that explanation for the tested path during that measurement. If both paths pass and fuel pressure and flow is still low, check the pump command and measured fuel delivery.\nWas the electric fuel pump connected and drawing current, and where were the meter leads?",
+        "questions": [
+          "Was the electric fuel pump connected and drawing current, and where were the meter leads?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "two-level",
+      "inquiry": "Across the blower motor the scope shows a rectangular PWM waveform: 12 V for 3 ms and 0 V for 1 ms each cycle. What is its average voltage?",
+      "owner": {
+        "text": "Interpret the cabin blower circuit reading\nThe meaning depends on where the meter leads were placed and whether current was flowing. A voltage at one terminal alone cannot locate a loss. Excess resistance in a supply or return connection can leave too little voltage at the load.\nAsk the shop to compare feed and return losses at the affected fan setting with the service limits for this vehicle and the fitted circuit. Loss above the vehicle’s specified limit under the specified load points toward resistance on the measured path.\nA drop within the limit weakens that explanation for the tested path during that measurement. If both paths pass and blower speed is still low, check the speed-control signal and the blower wheel.\nWas the cabin blower connected and drawing current, and where were the meter leads?",
+        "questions": [
+          "Was the cabin blower connected and drawing current, and where were the meter leads?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "nonzero-low",
+      "inquiry": "Across the cooling fan the scope shows a rectangular PWM waveform: 2 V for 6 ms and 10 V for 2 ms each cycle. What is its average voltage?",
+      "owner": {
+        "text": "Engine cooling\nCoolant carries heat away from the engine. The thermostat regulates coolant flow and the radiator passes heat to the air. Fans help when there is little airflow from driving.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "rms",
+      "inquiry": "Across the blower motor the scope shows a rectangular PWM waveform: 12 V for 1 ms and 0 V for 3 ms each cycle. What is its RMS voltage?",
+      "owner": {
+        "text": "Interpret the cabin blower circuit reading\nThe meaning depends on where the meter leads were placed and whether current was flowing. A voltage at one terminal alone cannot locate a loss. Excess resistance in a supply or return connection can leave too little voltage at the load.\nAsk the shop to compare feed and return losses at the affected fan setting with the service limits for this vehicle and the fitted circuit. Loss above the vehicle’s specified limit under the specified load points toward resistance on the measured path.\nA drop within the limit weakens that explanation for the tested path during that measurement. If both paths pass and blower speed is still low, check the speed-control signal and the blower wheel.\nWas the cabin blower connected and drawing current, and where were the meter leads?",
+        "questions": [
+          "Was the cabin blower connected and drawing current, and where were the meter leads?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "event-trace",
+      "inquiry": "The fuel pump cuts out briefly. My meter averaged 11.9 V across the pump during the stumble. During that same stumble the scope across the pump captured 0.3 V for 4 ms. What can we conclude?",
+      "owner": {
+        "text": "Interpret the electric fuel pump circuit reading\nThe meaning depends on where the meter leads were placed and whether current was flowing. A voltage at one terminal alone cannot locate a loss. Excess resistance in a supply or return connection can leave too little voltage at the load.\nAsk the shop to compare feed and return losses while the pump is commanded on with the service limits for this vehicle and the fitted circuit. Loss above the vehicle’s specified limit under the specified load points toward resistance on the measured path.\nA drop within the limit weakens that explanation for the tested path during that measurement. If both paths pass and fuel pressure and flow is still low, check the pump command and measured fuel delivery.\nWas the electric fuel pump connected and drawing current, and where were the meter leads?",
+        "questions": [
+          "Was the electric fuel pump connected and drawing current, and where were the meter leads?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "command-versus-delivery",
+      "inquiry": "The scan tool requested 40% PWM for the cooling fan. Can we tell the actual average voltage across the fan?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "revision": "consumer-investigation-routing-v130",
+  "formSha256": "116c21a57703dbf933fbd2c6b894f5bcd771a22e8be25d172ce0bb6c7aaa3b27",
+  "results": [
+    {
+      "id": "mixed-time-units",
+      "inquiry": "Across the washer pump the scope showed a two-level waveform: 1 V for 0.003 s and 9 V for 1 ms per cycle. What is the mean voltage?",
+      "owner": {
+        "text": "3 V cycle mean across the washer pump\nThe waveform spends 25% of each cycle at 9 V and the rest at 1 V. Weighting each voltage by its time fraction gives 3 V.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "3 V cycle mean across the washer pump\nThe waveform spends 25% of each cycle at 9 V and the rest at 1 V. Weighting each voltage by its time fraction gives 3 V.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "prior-run",
+      "inquiry": "The blower cuts out intermittently. My meter averaged 12.1 V across the blower during the cutout. Earlier the scope across the blower recorded 0 V for 3 ms. Does that rule out a dropout?",
+      "owner": {
+        "text": "Capture voltage through the dropout\nThe meter averaged 12.1 V across the blower. A short dip can be hidden in that average. The scope reading came from a different time.\nWhat does a time-resolved voltage trace across the blower show during the symptom, with enough resolution to capture the brief interruption?",
+        "questions": [
+          "What does a time-resolved voltage trace across the blower show during the symptom, with enough resolution to capture the brief interruption?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The meter averaged 12.1 V across the blower. A short dip can be hidden in that average. The scope reading came from a different time. What does a time-resolved voltage trace across the blower show during the symptom, with enough resolution to capture the brief interruption?",
+        "questions": [
+          "What does a time-resolved voltage trace across the blower show during the symptom, with enough resolution to capture the brief interruption?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "bipolar",
+      "inquiry": "Across the solenoid the oscilloscope captured a rectangular PWM waveform: -8 V for 2 ms and 8 V for 2 ms each cycle. What is its RMS voltage?",
+      "owner": {
+        "text": "8 V total RMS across the solenoid\nThe waveform spends 50% of each cycle at 8 V and the rest at -8 V. Weighting the squared voltages by time and taking the square root gives 8 V RMS. Its arithmetic mean is 0 V.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "8 V total RMS across the solenoid\nThe waveform spends 50% of each cycle at 8 V and the rest at -8 V. Weighting the squared voltages by time and taking the square root gives 8 V RMS. Its arithmetic mean is 0 V.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "measured-low-fraction",
+      "inquiry": "Scope across the cooling fan: rectangular PWM, low 2 V, high 12 V. The trace stayed low for 70% of each cycle. What is its average voltage?",
+      "owner": {
+        "text": "Engine cooling\nCoolant carries heat away from the engine. The thermostat regulates coolant flow and the radiator passes heat to the air. Fans help when there is little airflow from driving.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "minimum-only",
+      "inquiry": "The fuel pump cuts out briefly. My meter averaged 11.8 V across the pump during the event. The meter minimum across the pump was 2 V during that same event. How long did the voltage dip last?",
+      "owner": {
+        "text": "Interpret the electric fuel pump circuit reading\nThe meaning depends on where the meter leads were placed and whether current was flowing. A voltage at one terminal alone cannot locate a loss. Excess resistance in a supply or return connection can leave too little voltage at the load.\nAsk the shop to compare feed and return losses while the pump is commanded on with the service limits for this vehicle and the fitted circuit. Loss above the vehicle’s specified limit under the specified load points toward resistance on the measured path.\nA drop within the limit weakens that explanation for the tested path during that measurement. If both paths pass and fuel pressure and flow is still low, check the pump command and measured fuel delivery.\nWas the electric fuel pump connected and drawing current, and where were the meter leads?",
+        "questions": [
+          "Was the electric fuel pump connected and drawing current, and where were the meter leads?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "cmd-then-measured",
+      "inquiry": "The scan tool requested 75% PWM for the blower motor. Across the blower motor the scope shows a rectangular PWM waveform: 10 V for 2 ms and 0 V for 2 ms each cycle. What is the actual average voltage?",
+      "owner": {
+        "text": "5 V cycle mean across the blower motor\nThe waveform spends 50% of each cycle at 10 V and the rest at 0 V. Weighting each voltage by its time fraction gives 5 V.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "5 V cycle mean across the blower motor\nThe waveform spends 50% of each cycle at 10 V and the rest at 0 V. Weighting each voltage by its time fraction gives 5 V.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    }
+  ]
+}

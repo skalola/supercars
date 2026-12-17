@@ -1,3 +1,5 @@
+import { workshopReport } from "./workshop-report";
+import { hvacSources } from "./hvac-sources";
 import type { ConsumerGuidance } from "./consumer-guidance";
 import { recoveryHeader, refrigerantReading } from "./shop-note-measurements";
 
@@ -15,6 +17,24 @@ const recoveryAmount = /^(?:they|we|the shop|the tech(?:nician)?|the machine) re
 const explicitPartial = /^(?:(?:they|we|the shop|the tech(?:nician)?) (?:only recovered (?:some|part) of|did not recover all|didn't recover all) (?:the )?refrigerant|(?:only )?part of the refrigerant was recovered)(?: from (?:the|my) (?:vehicle|system|car))?$/;
 const remaining = /^(?:(?:they |we |the shop )?left (?:some|some refrigerant|part of the charge) in (?:the|my) (?:system|car|vehicle)|(?:some refrigerant|some of the charge) (?:was left|remained|stayed) in (?:the|my) (?:system|car|vehicle))$/;
 export const recoverySignoff = /^(?:(?:the tech(?:nician)?|the shop|we) (?:signed off that|confirmed(?: that)?|documented(?: that)?) )?all (?:the )?refrigerant (?:was )?recovered$/;
+
+export function ventTemperatureChargeInquiry(inquiry: string): ConsumerGuidance | undefined {
+  if (!/\bvent\b/i.test(inquiry) || !/\brefrigerant\b/i.test(inquiry)) return;
+  const statements = workshopReport(inquiry);
+  const observations = statements.filter(s => s.role !== "question");
+  const objective = statements.filter(s => s.role === "question").map(s => s.text).join(" ");
+  if (observations.length !== 1 || observations[0].role !== "observation" ||
+      !/\b(?:center|centre|dash|dashboard|outlet) vent\b/.test(observations[0].text) ||
+      !/[-+]?\d+(?:\.\d+)?\s*(?:°\s*[cf]\b|degrees? (?:celsius|fahrenheit))/.test(observations[0].text) ||
+      /\b(?:label|recovered|weighed|recharged|charged|grams?|ounces?|kg|oz)\b/.test(observations[0].text) ||
+      !/\brefrigerant\b/.test(objective) || !/\b(?:charge|quantity|amount|mass)\b/.test(objective) ||
+      !/\b(?:establish|confirm|verify|prove|tell|determine|enough|evidence)\b/.test(objective)) return;
+  return {urgency:"UNDETERMINED", informationalObjective:true,
+    title:"Vent temperature alone cannot verify refrigerant charge",
+    detail:"The vent reading describes cooling under the test conditions. To assess the original charge, compare the refrigerant mass from a documented complete recovery with the specified charge mass for the fitted system. To establish a correct charge after service, use the measured mass charged against that specification. The temperature alone gives no amount to add.",
+    sources:[{label:hvacSources.hellaCoolingCapacity.title,href:hvacSources.hellaCoolingCapacity.href},
+      {label:"EPA vehicle A/C charge labels",href:"https://www.epa.gov/sites/default/files/2015-08/documents/new_climate-friendly_motor_vehicle_air_conditioning_refrigerants.pdf#page=2"}]};
+}
 
 export function refrigerantCharge(statements: readonly string[]): Finding | undefined {
   const ticket = recoveryHeader.test(statements[0]);

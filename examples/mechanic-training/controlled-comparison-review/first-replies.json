@@ -1,0 +1,103 @@
+{
+  "revision": "consumer-investigation-routing-v111",
+  "results": [
+    {
+      "id": "reverse-pull",
+      "inquiry": "The vehicle drifted right on a flat road. The front tyres were exchanged left to right. Now it drifts left on the same road. What does that tell us?",
+      "owner": {
+        "text": "The pull follows the front tire positions\nIt pulled right before the exchange and left afterward on the same level surface. That implicates the front tire/wheel pair. Both moved, so this test alone cannot identify which one. A shop can isolate the individual assembly with a permitted comparison against a known-good one.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "The pull follows the front tire positions\nIt pulled right before the exchange and left afterward on the same level surface. That implicates the front tire/wheel pair. Both moved, so this test alone cannot identify which one. A shop can isolate the individual assembly with a permitted comparison against a known-good one.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "different-camber",
+      "inquiry": "It used to wander left. We crossed the front tyres and it went right, but the second run was on the opposite camber. Can I blame the left tyre yet?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "fan-assisted",
+      "inquiry": "While stationary, I pointed a floor fan at the condenser. The center vent air got colder and head pressure fell. Where should the shop look first?",
+      "owner": {
+        "text": "Check condenser airflow at low vehicle speed\nAdded airflow lowered both high-side pressure and vent temperature. Check actual fan operation, speed and direction against fan command, and inspect the condenser for blocked airflow. This test alone establishes neither refrigerant quantity nor a failed fan.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Check condenser airflow at low vehicle speed\nAdded airflow lowered both high-side pressure and vent temperature. Check actual fan operation, speed and direction against fan command, and inspect the condenser for blocked airflow. This test alone establishes neither refrigerant quantity nor a failed fan.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "only-pressure",
+      "inquiry": "I ran a portable fan across the condenser. Discharge pressure decreased. What did that show?",
+      "owner": {
+        "text": "Check the response to condenser airflow\nUse the same A/C settings and operating conditions for both readings.\nHow did vent temperature change during the airflow test?",
+        "questions": [
+          "How did vent temperature change during the airflow test?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "Use the same A/C settings and operating conditions for both readings. How did vent temperature change during the airflow test?",
+        "questions": [
+          "How did vent temperature change during the airflow test?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "different-speed-first",
+      "inquiry": "On a warm MAF-metered gasoline engine in closed loop, combined fuel trim on bank 2 reads +3.5% at steady 2400 rpm and +21.5% at idle. Which cause does the pattern suggest?",
+      "owner": {
+        "text": "Investigate unmetered intake air at idle\nTotal correction was 21.5% at idle and 3.5% at 2400 RPM. Correction fell by 18 percentage points. If the difference exceeds normal variation for this vehicle, a vacuum leak downstream of the MAF can admit air that makes up a greater share of total airflow at idle. Confirm the change is repeatable and inspect or leak-test the intake using the vehicle procedure before selecting a part.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Investigate unmetered intake air at idle\nTotal correction was 21.5% at idle and 3.5% at 2400 RPM. Correction fell by 18 percentage points. If the difference exceeds normal variation for this vehicle, a vacuum leak downstream of the MAF can admit air that makes up a greater share of total airflow at idle. Confirm the change is repeatable and inspect or leak-test the intake using the vehicle procedure before selecting a part.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "bank-confounder",
+      "inquiry": "The scanner shows +22% total trim at idle on bank one. At 2300 rpm I wrote down +4% from bank two instead. Does that prove a vacuum leak?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nFrom a safe distance, where did you first notice the fluid, and were there any warning lights?",
+        "questions": [
+          "From a safe distance, where did you first notice the fluid, and were there any warning lights?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    }
+  ]
+}

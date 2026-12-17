@@ -1,0 +1,50 @@
+[
+  {
+    "subject": "A1",
+    "stem": "The torqued main bearing measures 55.070 mm inside. Its matching crank journal measures 55.020 mm outside. What is the diametral oil clearance?",
+    "choices": ["0.025 mm", "0.050 mm", "0.090 mm", "1.050 mm"],
+    "incomplete": "The torqued main bearing measures 55.070 mm inside. What else do you need to determine its diametral oil clearance?"
+  },
+  {
+    "subject": "A2",
+    "stem": "A conventional automatic is holding a gear. Simultaneous scan speeds are engine 2700 rpm, turbine 2400 rpm and transmission output 1600 rpm. What is the actual transmission input-to-output speed ratio?",
+    "choices": ["1.69:1", "0.67:1", "1.13:1", "1.50:1"],
+    "incomplete": "An automatic is holding a gear with its torque converter unlocked. Engine speed is 2700 rpm and transmission output is 1600 rpm. Which missing reading would let you determine actual transmission input-to-output speed ratio?"
+  },
+  {
+    "subject": "A3",
+    "stem": "Seen from the side, the transmission output slopes 2 degrees down to the rear and the driveshaft slopes 5 degrees down to the rear. Both axes lie in the same vertical plane. What is the front U-joint operating angle?",
+    "choices": ["3 degrees", "7 degrees", "2 degrees", "5 degrees"],
+    "incomplete": "The driveshaft slopes 5 degrees down toward the rear. Both axes lie in the same vertical plane. Which other signed slope do you need to calculate the front U-joint operating angle?"
+  },
+  {
+    "subject": "A4",
+    "stem": "A rear alignment printout uses positive for toe-in on both sides. Left rear toe is +0.18 degrees and right rear toe is -0.06 degrees. What is the rear total toe?",
+    "choices": ["0.24 degrees toe-in", "0.12 degrees toe-out", "0.12 degrees toe-in", "0.06 degrees toe-in"],
+    "incomplete": "Left rear toe is +0.18 degrees on an alignment printout. Which additional individual reading is needed to calculate rear total toe?"
+  },
+  {
+    "subject": "A5",
+    "stem": "A brake disc is stamped MIN TH 22.0 mm. Four valid thickness readings are 22.5, 22.4, 21.9 and 22.4 mm. Which finding follows from this thickness check?",
+    "choices": ["Above minimum by 0.5 mm", "Below minimum by 0.1 mm", "Above minimum by 0.3 mm", "At the minimum"],
+    "incomplete": "Four valid thickness readings on a brake disc are 22.5, 22.4, 21.9 and 22.4 mm. What specification is needed to decide whether it is below its wear limit?"
+  },
+  {
+    "subject": "A6",
+    "stem": "The rear blower is running. Relative to battery negative, simultaneous readings are 12.1 V at the relay power input and 10.9 V at its switched output. What is the voltage drop across the closed relay contacts?",
+    "choices": ["10.9 V", "12.1 V", "0.6 V", "1.2 V"],
+    "incomplete": "With the rear blower running, the relay power input measures 12.1 V relative to battery negative. Which additional reading to the same reference determines voltage drop across the closed relay contacts?"
+  },
+  {
+    "subject": "A7",
+    "stem": "At the specified A/C test settings, an exercise chart gives a maximum center-vent temperature of 12 C at 25 C ambient and 16 C at 35 C ambient. Ambient is 35 C and the center vent measures 15 C. Which finding is supported?",
+    "choices": ["Misses the applicable maximum by 3 C", "The refrigerant charge is correct", "Meets the applicable maximum by 1 C", "The compressor has failed"],
+    "incomplete": "At the specified A/C test settings the center vent reads 15 C. The chart permits up to 12 C at 25 C ambient or 16 C at 35 C ambient. What missing observation determines which limit applies?"
+  },
+  {
+    "subject": "A8",
+    "stem": "Two equal 200-revolution windows were logged on the same cylinder at the same load and speed. It recorded 2 misfires in the first window and 8 in the second. How did its misfires per revolution change?",
+    "choices": ["Quadrupled", "Doubled", "Stayed constant", "Fell by a factor of four"],
+    "incomplete": "One cylinder had 2 misfires in 200 revolutions, then 8 in a second window at the same load and speed. What information about the second window is needed to compare misfires per revolution?"
+  }
+]

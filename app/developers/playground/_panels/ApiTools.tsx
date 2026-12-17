@@ -1,8 +1,10 @@
 import { apiConsoleHref } from "@/lib/developer-console-path";
 import { DeveloperPageHeading } from "@/components/developers/DeveloperPageHeading";
+import { FitmentInquiryPreview } from "@/components/developers/FitmentInquiryPreview";
 import Link from "next/link";
 
 const tools = [
+  ["Fitment sandbox", "Check supplier evidence and installed parts on a sample vehicle.", "/developers/playground/fitment"],
   ["Documentation", "Read API contracts and examples.", "/developers/docs"],
   ["Playground", "Test requests with a sandbox API key.", "/developers/playground?mode=api"],
   ["Credentials", "Manage credentials and review usage.", apiConsoleHref("parts")],
@@ -14,6 +16,7 @@ export default function ApiPage() {
     <DeveloperPageHeading level={2} title="API" description="Explore parts inquiries, service integrations, and organization usage." />
     <section id="parts-enquiries" className="developer-card">
       <h2>Parts inquiries</h2>
+      <Link href="#fitment-inquiry">Test a fitment inquiry</Link>
       <p>Submit an inquiry using <code>POST /api/v1/parts/enquiries</code>. Include an authorized dataset revision, the inquiry message, and an optional vehicle. Use a new idempotency key for each new inquiry.</p>
       <p>Add <code>solutionVersion: &quot;1.0&quot;</code> to request structured requirements and baskets. To revise a basket, send a new idempotency key, the same solution version, the conversation ID, and the most recent run ID as <code>replyToRunId</code>.</p>
       <p>Use a test credential scoped to Ferrari for the synthetic 458 and 488 demo. Use a live credential and an approved company dataset for company inquiries.</p>
@@ -62,5 +65,6 @@ Content-Type: application/json
     <div className="developer-card-grid">{tools.map(([title, description, segment]) => (
       <article className="developer-card" key={segment}><h2>{title}</h2><p className="developer-muted">{description}</p><Link href={segment}>Open {title.toLowerCase()}</Link></article>
     ))}</div>
+    <FitmentInquiryPreview />
   </>;
 }

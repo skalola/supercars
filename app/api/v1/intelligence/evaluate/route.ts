@@ -1,3 +1,5 @@
+import { reviewFluidStandard } from "@/modules/mechanic-intelligence/application/review-fluid-standard";
+import { parallelInvestigationInput } from "@/modules/mechanic-intelligence/domain/control-investigation-strategy";
 import { hasOutstandingCalculation } from "@/modules/mechanic-intelligence/domain/engineering-perception";
 import { vehicleResolutionRequestSchema } from "@/modules/vehicle-resolution/domain/request-schema";
 import { RecoveryAgentRunError, runShopEngineeringInquiry } from "@/lib/enterprise/recovery-agent-runs";
@@ -103,7 +105,10 @@ export async function POST(request: Request) {
     const conversation = input.mode === "ENGINEERING_INQUIRY" ? prepareEngineeringConversation(input, identity) : undefined;
     const turns = conversation?.turns ?? [];
     const needsKnowledge = input.mode === "ENGINEERING_INQUIRY" && !conversation?.urgent && !conversation?.electricalPath;
-    const passage = needsKnowledge
+    const standard = needsKnowledge && access.principal.environment === "test" &&
+      input.mode === "ENGINEERING_INQUIRY" && !input.reference && !input.followUp
+      ? await reviewFluidStandard(input.inquiry, access.principal.tenantId) : undefined;
+    const passage = needsKnowledge && !standard
       ? await lookupAgentKnowledge(conversation?.pairedInquiry ?? turns.at(-1)!, {
         channel: "B2B_API", tenant: access.principal.tenantId, modelId: resolution.candidate.modelId,
         observations: turns.slice(0, -1),
@@ -111,9 +116,9 @@ export async function POST(request: Request) {
     const deterministic = parsed.data.input.mode === "ENGINEERING_INQUIRY"
       ? reviewEngineeringInquiry(parsed.data.input, identity, () => passage, conversation)
       : reviewActuatorInput(parsed.data.input);
-    let data: unknown = deterministic;
-    if (needsKnowledge && "disposition" in deterministic.result && !input.reference &&
-      (deterministic.result.disposition === "ABSTAIN" || hasOutstandingCalculation([conversation?.pairedInquiry ?? turns.at(-1)!],deterministic.result.answer ?? ""))) {
+    let data: unknown = standard ?? deterministic;
+    if (!standard && needsKnowledge && "disposition" in deterministic.result && !input.reference &&
+      (deterministic.result.disposition === "ABSTAIN" || parallelInvestigationInput(turns) || hasOutstandingCalculation([conversation?.pairedInquiry ?? turns.at(-1)!],deterministic.result.answer ?? ""))) {
       try {
         const run=await runShopEngineeringInquiry(access.principal,turns,resolution.candidate.modelId,key ?? crypto.randomUUID());
         if (run?.replayed && ["RUNNING", "CANCEL_REQUESTED"].includes(run.status)) {
@@ -125,14 +130,16 @@ export async function POST(request: Request) {
         if(result && typeof result==="object" && !Array.isArray(result) && result.decision==="REASONED" && result.guidance && typeof result.guidance==="object" && !Array.isArray(result.guidance)){
           const g=result.guidance;
           const trace = result.reasoningTrace;
+          const authoritative = trace && typeof trace === "object" && !Array.isArray(trace) &&
+            (trace.mode === "SAFETY_INTERVENTION" || trace.mode === "VALIDATED_PROCEDURE");
           const withheld = trace && typeof trace === "object" && !Array.isArray(trace) &&
             trace.reason === "REQUESTED_RESULT_WITHHELD" && Array.isArray(trace.calculations) && !trace.calculations.length;
-          if (withheld && deterministic.result.disposition === "ABSTAIN") {
+          if (withheld) {
             data={mode:input.mode,providerRequests,result:{disposition:"ABSTAIN",answer:null,
-              explanation:[g.title,g.detail].filter(Boolean).join(". "),sources:g.sources},trace};
+              explanation:[g.title,g.detail].filter(Boolean).join(". "),nextChecks:g.nextChecks,sources:g.sources},trace};
           } else {
             data={mode:input.mode,providerRequests,result:{disposition:"ANSWERED",answer:g.title,
-              explanation:deterministic.result.disposition === "ANSWERED" ? [g.detail, deterministic.result.answer, deterministic.result.explanation].filter(Boolean).join(" ") : g.detail,
+              explanation:!authoritative && deterministic.result.disposition === "ANSWERED" ? [g.detail, deterministic.result.answer, deterministic.result.explanation].filter(Boolean).join(" ") : g.detail,
               nextChecks:g.nextChecks,sources:g.sources},trace};
           }
         } else if(run) data={...deterministic,providerRequests};

@@ -1,0 +1,128 @@
+{
+  "revision": "consumer-investigation-routing-v110",
+  "formSha256": "4167d3ec508406161707f3cfdcc5ccbe25768f194a93c9554c1bfcc8d0bef494",
+  "results": [
+    {
+      "id": "quiet-intake",
+      "owner": {
+        "text": "Check exhaust valve sealing\nAir reaching the exhaust directs attention to the exhaust valve and its seat.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Check exhaust valve sealing\nAir reaching the exhaust directs attention to the exhaust valve and its seat.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "unobserved",
+      "owner": {
+        "text": "Confirm the leak-down test position\nAn open valve or a piston that moved during the test can produce a misleading escape path.\nWas the piston at top dead center on the compression stroke with both valves closed, and what leakage reference applies to this tester and engine?",
+        "questions": [
+          "Was the piston at top dead center on the compression stroke with both valves closed, and what leakage reference applies to this tester and engine?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "conflicting",
+      "owner": {
+        "text": "Confirm the conflicting outlet observations\nThe same outlet was reported both quiet and leaking.\nWhich outlet actually passed air during this cylinder's test?",
+        "questions": [
+          "Which outlet actually passed air during this cylinder's test?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The same outlet was reported both quiet and leaking. Which outlet actually passed air during this cylinder's test?",
+        "questions": [
+          "Which outlet actually passed air during this cylinder's test?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "level",
+      "owner": {
+        "text": "Repeat the level check in the specified temperature window\nThe measurement is 72 °F. The supplied interval is 84–100 °F. Let the transmission fluid warm into the specified window and repeat the level check. Temperature is one prerequisite. Verify the remaining vehicle-specific conditions before interpreting fluid level.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Repeat the level check in the specified temperature window\nThe measurement is 72 °F. The supplied interval is 84–100 °F. Let the transmission fluid warm into the specified window and repeat the level check. Temperature is one prerequisite. Verify the remaining vehicle-specific conditions before interpreting fluid level.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "driveline",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "disc",
+      "owner": {
+        "text": "Below minimum by 0.1 mm\nThe thinnest measured point is 18.4 mm against a minimum of 18.5 mm. This comparison covers the sampled points only.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Below minimum by 0.1 mm\nThe thinnest measured point is 18.4 mm against a minimum of 18.5 mm. This comparison covers the sampled points only.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "ground",
+      "owner": {
+        "text": "Repeat the voltage-drop test under load\nA zero reading across the ground wire with the load disconnected cannot establish its current-carrying capacity. Measure voltage drop across the same ground wire while the circuit carries its prescribed operating load and compare with the applicable limit.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Repeat the voltage-drop test under load\nA zero reading across the ground wire with the load disconnected cannot establish its current-carrying capacity. Measure voltage drop across the same ground wire while the circuit carries its prescribed operating load and compare with the applicable limit.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "connector",
+      "owner": {
+        "text": "Check which visibility functions are affected\nOne failed lamp can have a local cause. Both sides or multiple functions failing together can point toward a shared circuit or controller.\nWhile parked safely, note which sides, modes, or speeds work. Record related warning messages and arrange repair before relying on a failed visibility function.\nIs one side affected or are multiple lamps or wiper speeds failing?",
+        "questions": [
+          "Is one side affected or are multiple lamps or wiper speeds failing?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    }
+  ]
+}

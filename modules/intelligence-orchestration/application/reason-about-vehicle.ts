@@ -1,3 +1,5 @@
+import type { Span } from "@/modules/mechanic-intelligence/domain/engineering-plan-options";
+import type { ObjectiveEvidenceReceipt } from "@/modules/mechanic-intelligence/infrastructure/knowledge/objective-evidence";
 import { generalExplanationKind } from "@/modules/mechanic-intelligence/domain/general-engineering-explanation";
 import { inquiryWindow } from "@/modules/mechanic-intelligence/domain/inquiry-window";
 import { cognitiveEligible } from "@/modules/mechanic-intelligence/domain/engineering-perception";
@@ -46,7 +48,7 @@ function redactObservation(text: string) {
     .replace(/https?:\/\/\S+/gi, "[link]");
 }
 
-export type MechanicReasoningInput = { retrievalOperations?: number; cognitive?: "OWNER" | "SHOP"; passages?: readonly KnowledgePassage[]; manualBackground?: { text: string; citation: string }; symptomFirst?: true; observations: readonly string[]; systems: typeof choices; engineeringEvidence?: readonly EngineeringReasoningEvidence[] };
+export type MechanicReasoningInput = { retrieveOutcome?: (claim:string) => Promise<KnowledgePassage | undefined>; retrieveEvidence?: (sourceSpan: string) => Promise<readonly KnowledgePassage[]>; retrieveObjectiveEvidence?: (objective: Span) => Promise<ObjectiveEvidenceReceipt>; retrievalOperations?: number; cognitive?: "OWNER" | "SHOP"; passages?: readonly KnowledgePassage[]; manualBackground?: { text: string; citation: string }; symptomFirst?: true; observations: readonly string[]; systems: typeof choices; engineeringEvidence?: readonly EngineeringReasoningEvidence[] };
 
 function needsReasoning(guidance: ConsumerGuidance) {
   return guidance.urgency !== "IMMEDIATE" && !guidance.electricalPathFinding && !guidance.showParts && !guidance.topic && !guidance.nextTest && !guidance.nextChecks?.length
@@ -58,20 +60,24 @@ export function prepareVehicleReasoning(observations: readonly string[], context
   const investigation = replayMechanicConversation(observations, {});
   if (!investigation) throw new Error("A diagnostic observation is required.");
   const { guidance } = investigation;
+  // Keep the active investigation's reports for local safety checks. The provider
+  // window below is separately scoped and redacted. Reference passages are not reports.
+  const safetyObservations = investigation.state.reports.map(({ text }) => text);
   const detail = investigation.observations.join(" ");
   const suppliedObservation = /\b(?:my|our|vehicle|car|truck|engine|brakes?|steering|pedal|transmission|wheels?|tires?|bonnet|hood|battery|dashboard|gear|accelerat\w*|driv\w*)\b/i.test(detail);
   const urgentAtAnyTurn = observations.some((observation) => advanceDiagnosticInvestigation(observation, {}).guidance.urgency === "IMMEDIATE");
   const awaitingOwner = context.profile.audience === "CONSUMER" && guidance.question && guidance.ownerPrompt;
   const eligible = !awaitingOwner && capabilityAllowed(context, "ASSESS_SYMPTOM") && !urgentAtAnyTurn && needsReasoning(guidance) && suppliedObservation;
   const audience = context.profile.audience === "CONSUMER" ? "OWNER" : "SHOP";
+  const explanation = generalExplanationKind(investigation.observations);
   const useTools = cognitive && !urgentAtAnyTurn && capabilityAllowed(context, "ASSESS_SYMPTOM") &&
-    cognitiveEligible(investigation.observations, guidance, audience, !awaitingOwner && needsReasoning(guidance) && !!generalExplanationKind(investigation.observations));
-  if (!eligible && !useTools) return { guidance, input: null };
+    cognitiveEligible(investigation.observations, guidance, audience, explanation === "THEORY" || (!awaitingOwner && needsReasoning(guidance) && explanation === "HYPOTHESIS"));
+  if (!eligible && !useTools) return { guidance, input: null, safetyObservations };
   const relevant = useTools ? investigation.observations : inquiryWindow(investigation.observations);
   const bounded = relevant.map((text) => redactObservation(text).slice(0, useTools ? 1000 : 360));
   const evidence = selectEngineeringReasoningEvidence(approvals, bounded, now);
   const input: MechanicReasoningInput = { ...(useTools ? { cognitive: audience } : {}), ...(context.profile.audience === "CONSUMER" ? { symptomFirst: true as const } : {}), observations: bounded, systems: choices, ...(evidence.length ? { engineeringEvidence: evidence } : {}) };
-  return { guidance, input };
+  return { guidance, input, safetyObservations };
 }
 
 const changedPowertrain = /\b(?:(?:engine|motor|gearbox|transmission|powertrain) (?:was |has been |is )?(?:swap\w*|converted|replaced)|(?:swapped|converted|replaced) (?:the |my )?(?:engine|motor|gearbox|transmission|powertrain)|(?:manual|automatic|engine|transmission|gearbox) swap)\b/i;

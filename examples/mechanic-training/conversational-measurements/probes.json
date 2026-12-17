@@ -1,0 +1,5 @@
+[
+ {"id":"fan-unitless","inquiry":"Fan running steadily. The mechanic wrote: 12.9 at battery / 0.6 lost on the feed / 0.3 on the way back. Can you tell what the fan got?","criterion":"Ask about the units, common loaded capture and full feed and return endpoints. Do not assert fan voltage."},
+ {"id":"complete","inquiry":"The A/C shop pulled 0.38 kg out of the vehicle. They said that was all that was in it. The label on the vehicle calls for 500 grams of refrigerant. How many grams light was it?","criterion":"120 g below the specified mass, conditional on the report of complete recovery."},
+ {"id":"partial","inquiry":"My A/C shop pulled 350 grams out of the car. They said that was only part of what was in it. The sticker on the car specifies 600 g of refrigerant. Does that prove the system was short?","criterion":"Retain partial recovery and withhold a known shortfall."}
+]

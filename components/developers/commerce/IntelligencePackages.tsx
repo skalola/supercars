@@ -1,3 +1,4 @@
+import { findSetupProfile } from "@/modules/enterprise/domain/workspace-setup";
 import { AgentCheckoutButton, AgentCheckoutSelection } from "@/components/enterprise-billing/AgentCheckoutButton";
 import { PlanFeatures } from "@/components/enterprise-billing/PlanFeatures";
 import { agentPilotPlans, agentTokenRate, freeAssistantHref } from "@/modules/enterprise-billing/domain/agent-pilot-plans";
@@ -15,7 +16,8 @@ const audiences = {
   best: "For higher-volume operations.",
 } as const;
 
-export function IntelligencePackages() {
+export function IntelligencePackages({ partner }: { partner?: string }) {
+  const profile = findSetupProfile(partner);
   const goodRate = agentPilotPlans[0].tokenRateCentsPerMillion;
   return <AgentCheckoutSelection>
     <ul className="commerce-tiers intelligence-tiers" aria-label="Intelligence packages">
@@ -35,6 +37,8 @@ export function IntelligencePackages() {
           <p className="commerce-plan-price"><strong>${tier.monthlyFeeUsd}</strong> / month</p>
           <p className="commerce-plan-rate">+ {agentTokenRate(tier)} / 1M tokens</p>
           <AgentCheckoutButton plan={tier} className="home-button home-primary" cta={`pricing_${tier.id}`} label={`Get ${tier.name}`} />
+          <a href={`/developers/setup?plan=${tier.id}${profile ? "&partner=" + profile : ""}`}
+            data-cta={`sandbox_${tier.id}`}>Try {tier.name} sandbox</a>
           <PlanFeatures items={[
             "Vehicle, maintenance, service, repair and parts intelligence",
             "Catalog uploads and API sandbox",

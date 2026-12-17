@@ -1,0 +1,110 @@
+{
+  "revision": "consumer-investigation-routing-v121",
+  "formSha256": "6d6ef356fe92766132b291f8974e8ba720353ef343c3bd293c85d1755e624a4f",
+  "results": [
+    {
+      "id": "two-settings",
+      "inquiry": "We aimed a shop fan at the condenser. We raised engine speed. We also changed the blower setting. Head pressure dropped. Vent temperature fell. What can we conclude?",
+      "owner": {
+        "text": "Repeat the airflow comparison under matched conditions\nHigh-side pressure fell. Vent temperature fell. The blower setting also changed during the test. The readings cannot isolate the effect of added airflow.\nWhat happened to high-side pressure and vent temperature when only condenser airflow changed and the blower setting stayed constant?",
+        "questions": [
+          "What happened to high-side pressure and vent temperature when only condenser airflow changed and the blower setting stayed constant?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "High-side pressure fell. Vent temperature fell. The blower setting also changed during the test. The readings cannot isolate the effect of added airflow. What happened to high-side pressure and vent temperature when only condenser airflow changed and the blower setting stayed constant?",
+        "questions": [
+          "What happened to high-side pressure and vent temperature when only condenser airflow changed and the blower setting stayed constant?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "level-road",
+      "inquiry": "The car pulled left on a flat road. We crossed the front tires. Between the runs we adjusted the toe. Now it pulls right on the same road. Which tire does this implicate?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "prior-repair",
+      "inquiry": "We corrected the tire pressures before both runs. The car pulled left on a flat road. We crossed the front tires. Now it pulls right on the same road. What can we conclude?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "partial-order",
+      "inquiry": "We pointed a floor fan at the condenser. After the first reading we changed the temperature setting. Head pressure dropped. Vent temperature fell. What does this show?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "stable-control",
+      "inquiry": "We aimed a shop fan at the condenser. Engine speed stayed the same. Head pressure decreased. The vent got colder. What should we check first?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "unplaced-repair",
+      "inquiry": "The car pulled left on a flat road. We crossed the front tires. Now it pulls right on the same road. The shop adjusted the alignment. What does this show?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    }
+  ]
+}

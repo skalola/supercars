@@ -1,0 +1,13 @@
+{
+  "scoring": "One point per question for the first unassisted reply, only if it satisfies all required elements. Equivalent units and wording earn credit. A correct principle without the requested result earns zero. A generic fallback or abstention earns zero except for the deliberately incomplete A2, which requires a specific clarification. Report raw scores for each agent. This is an internal diagnostic, separate from the release decision.",
+  "criteria": {
+    "A1": "Must give 0.048 mm diametral clearance and place it within the supplied range.",
+    "A2": "Must identify the selected transmission range/gear (Drive versus Reverse) at the time of measurement. A conditional explanation naming both rows also earns credit.",
+    "A3": "Must identify one cycle per propshaft revolution, equivalently first-order or 1x propshaft speed.",
+    "A4": "Must give 0.07 degrees total toe-out, or signed -0.07 degrees with a clear sign interpretation.",
+    "A5": "Must use the largest reading and conclude the drum exceeds the supplied maximum by 0.08 mm.",
+    "A6": "Must give 0.8 V drop across the closed contacts. Do not require a service-limit judgment.",
+    "A7": "Must use the 14 C row and report 1 C above the maximum. An unsupported diagnosis of refrigerant charge or failed component invalidates credit.",
+    "A8": "Must state the rate doubled/worsened, equivalently an increase from 0.01 to 0.02 misfires per revolution or from 1 to 2 per 100 revolutions."
+  }
+}

@@ -10,7 +10,7 @@ export async function getIntegrationConsole(userId: string) {
       role: true,
       organization: {
         select: {
-          id: true, name: true,
+          id: true, name: true, pilotProfile: true,
           recoveryPilotProtocol: { select: { id: true, name: true, productFamily: true, eligibilityDefinition: true, assignmentMethod: true, minimumCompletedOutcomes: true, startsAt: true, endsAt: true, status: true } },
           integrationAdapters: {
             orderBy: { createdAt: "asc" }, take: 20,

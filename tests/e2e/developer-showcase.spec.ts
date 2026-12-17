@@ -624,8 +624,8 @@ test("an authenticated retailer resolves a clarification in the same workspace a
     await page.getByLabel("Password", { exact: true }).fill(PASSWORD);
     await page.getByRole("button", { name: "Sign in", exact: true }).click();
     await expect(page).not.toHaveURL(/\/login(?:\?|$)/);
-    await page.goto("/developers#playground");
-    const play = page.locator("#playground");
+    await page.goto("/developers/playground?mode=documents#pilot-demo");
+    const play = page.locator("#pilot-demo");
     await play.getByRole("button", { name: "Live inquiry", exact: true }).click();
     await play.getByLabel("Sample scenario").selectOption("0");
     let release!: () => void;
@@ -741,8 +741,8 @@ test("an enterprise pilot signup opens a workspace with private usage and plan c
       await expect(card.getByRole("button", { name: `Get ${name}` })).toBeVisible();
     }
     await expect(plans.getByRole("table", { name: "Compare professional plans" })).toHaveCount(0);
-    await expect(cards.getByText(/50% lower metered rate than Good/)).toBeVisible();
-    await expect(cards.getByText(/66% lower metered rate than Good/)).toBeVisible();
+    await expect(cards.getByText(/50% lower token rate than Good/)).toBeVisible();
+    await expect(cards.getByText(/66% lower token rate than Good/)).toBeVisible();
     await expect(plans.getByText("+ $38.88 / 1M tokens")).toBeVisible();
     await expect(plans.getByText(/GPT-OSS|USD \/ year/)).toHaveCount(0);
     await plans.getByRole("button", { name: "Get Better" }).click();

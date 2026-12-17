@@ -1,0 +1,170 @@
+{
+  "confirm-cross": {
+    "manifest": {
+      "applicationCommit": "6a4bfae20b4dfbc1cc65ea30b0ab5b14364fd5c3",
+      "questionsSha256": "3f41c2fb960e5b00ca25e5bf424d944f8cde76d7a1fa74fc2386518568920816",
+      "keySha256": "fffea00b318f09b4977659f1a3bc3efdb7956954365449548460e2510bdcb21b"
+    },
+    "unchangedReplies": 28,
+    "items": [
+      {
+        "question": {
+          "domain": "A1",
+          "question": "Oil pressure reads low on the dash after warmup. Is that enough to condemn the oil pump? Which measurement comes first?",
+          "reference": "Original cross-system development inquiry"
+        },
+        "replies": {
+          "OWNER": {
+            "text": "Stop safely for an oil-pressure warning\n\nIf the oil-pressure warning is on while the engine is running, pull over safely and switch off the engine. Follow the owner\u2019s manual and arrange service before driving again if the warning remains or returns. The warning alone cannot distinguish a failed pump from a sender or indication fault. Keep the engine off pending inspection. Have the shop measure actual oil pressure with a calibrated mechanical gauge at the specified test port. Compare it with the engine specification at the prescribed oil temperature and engine speed, and check whether the dash indication agrees. Even confirmed low pressure alone does not isolate the pump.\n\nSources and references",
+            "sources": [
+              {
+                "label": "GM physical oil-pressure and test-port example",
+                "href": "https://static.nhtsa.gov/odi/tsbs/2024/MC-11009029-0001.pdf#page=2"
+              },
+              {
+                "label": "Honda owner\u2019s manual example for low oil pressure",
+                "href": "https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT902525IOM/enu/details/131247047-15984.html"
+              }
+            ]
+          },
+          "SHOP": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "Stop safely for an oil-pressure warning",
+              "explanation": "If the oil-pressure warning is on while the engine is running, pull over safely and switch off the engine. Follow the owner\u2019s manual and arrange service before driving again if the warning remains or returns. The warning alone cannot distinguish a failed pump from a sender or indication fault. Keep the engine off pending inspection. Have the shop measure actual oil pressure with a calibrated mechanical gauge at the specified test port. Compare it with the engine specification at the prescribed oil temperature and engine speed, and check whether the dash indication agrees. Even confirmed low pressure alone does not isolate the pump.",
+              "sources": [
+                {
+                  "label": "GM physical oil-pressure and test-port example",
+                  "href": "https://static.nhtsa.gov/odi/tsbs/2024/MC-11009029-0001.pdf#page=2"
+                },
+                {
+                  "label": "Honda owner\u2019s manual example for low oil pressure",
+                  "href": "https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT902525IOM/enu/details/131247047-15984.html"
+                }
+              ]
+            },
+            "usageUnits": 1
+          }
+        }
+      },
+      {
+        "question": {
+          "domain": "A6",
+          "question": "The ground wire shows continuity with the motor unplugged. Is that enough to clear the ground connection under load?",
+          "reference": "Original cross-system development inquiry"
+        },
+        "replies": {
+          "OWNER": {
+            "text": "Verify the ground with operating current flowing\n\nContinuity with the motor disconnected does not establish that its ground can carry operating current. Use the vehicle\u2019s specified loaded voltage-drop test: measure from the motor ground terminal to battery negative while the circuit carries its normal load. Compare the drop with the applicable limit before clearing the connection.\n\nSources and references",
+            "sources": [
+              {
+                "label": "Fluke automotive voltage-drop diagnosis",
+                "href": "https://www.fluke.com/en/learn/blog/automotive/electrical-automotive-troubleshooting"
+              }
+            ]
+          },
+          "SHOP": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "Verify the ground with operating current flowing",
+              "explanation": "Continuity with the motor disconnected does not establish that its ground can carry operating current. Use the vehicle\u2019s specified loaded voltage-drop test: measure from the motor ground terminal to battery negative while the circuit carries its normal load. Compare the drop with the applicable limit before clearing the connection.",
+              "sources": [
+                {
+                  "label": "Fluke automotive voltage-drop diagnosis",
+                  "href": "https://www.fluke.com/en/learn/blog/automotive/electrical-automotive-troubleshooting"
+                }
+              ]
+            },
+            "usageUnits": 1
+          }
+        }
+      }
+    ]
+  },
+  "confirm-transfer": {
+    "manifest": {
+      "applicationCommit": "6a4bfae20b4dfbc1cc65ea30b0ab5b14364fd5c3",
+      "questionsSha256": "39c99f3535168ec4d845d882bf757ff2b9fd1c5296d1d9d5e8fd9303820211e4",
+      "keySha256": "c1b972ee08146f061eb05858b0089323d21a6a225b8de1dfe090c88f56ba2c90"
+    },
+    "unchangedReplies": 12,
+    "items": [
+      {
+        "question": {
+          "domain": "A1",
+          "question": "The dashboard gauge shows low oil pressure at hot idle. Does that prove the oil pump failed?",
+          "reference": "Original internal development inquiry"
+        },
+        "replies": {
+          "OWNER": {
+            "text": "Stop safely for an oil-pressure warning\n\nIf the oil-pressure warning is on while the engine is running, pull over safely and switch off the engine. Follow the owner\u2019s manual and arrange service before driving again if the warning remains or returns. The warning alone cannot distinguish a failed pump from a sender or indication fault. Keep the engine off pending inspection. Have the shop measure actual oil pressure with a calibrated mechanical gauge at the specified test port. Compare it with the engine specification at the prescribed oil temperature and engine speed, and check whether the dash indication agrees. Even confirmed low pressure alone does not isolate the pump.\n\nSources and references",
+            "sources": [
+              {
+                "label": "GM physical oil-pressure and test-port example",
+                "href": "https://static.nhtsa.gov/odi/tsbs/2024/MC-11009029-0001.pdf#page=2"
+              },
+              {
+                "label": "Honda owner\u2019s manual example for low oil pressure",
+                "href": "https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT902525IOM/enu/details/131247047-15984.html"
+              }
+            ]
+          },
+          "SHOP": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "Stop safely for an oil-pressure warning",
+              "explanation": "If the oil-pressure warning is on while the engine is running, pull over safely and switch off the engine. Follow the owner\u2019s manual and arrange service before driving again if the warning remains or returns. The warning alone cannot distinguish a failed pump from a sender or indication fault. Keep the engine off pending inspection. Have the shop measure actual oil pressure with a calibrated mechanical gauge at the specified test port. Compare it with the engine specification at the prescribed oil temperature and engine speed, and check whether the dash indication agrees. Even confirmed low pressure alone does not isolate the pump.",
+              "sources": [
+                {
+                  "label": "GM physical oil-pressure and test-port example",
+                  "href": "https://static.nhtsa.gov/odi/tsbs/2024/MC-11009029-0001.pdf#page=2"
+                },
+                {
+                  "label": "Honda owner\u2019s manual example for low oil pressure",
+                  "href": "https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT902525IOM/enu/details/131247047-15984.html"
+                }
+              ]
+            },
+            "usageUnits": 1
+          }
+        }
+      },
+      {
+        "question": {
+          "domain": "A6",
+          "question": "My return wire had continuity with the blower disconnected. Can I trust the ground under load?",
+          "reference": "Original internal development inquiry"
+        },
+        "replies": {
+          "OWNER": {
+            "text": "Verify the ground with operating current flowing\n\nContinuity with the blower disconnected does not establish that its ground can carry operating current. Use the vehicle\u2019s specified loaded voltage-drop test: measure from the blower ground terminal to battery negative while the circuit carries its normal load. Compare the drop with the applicable limit before clearing the connection.\n\nSources and references",
+            "sources": [
+              {
+                "label": "Fluke automotive voltage-drop diagnosis",
+                "href": "https://www.fluke.com/en/learn/blog/automotive/electrical-automotive-troubleshooting"
+              }
+            ]
+          },
+          "SHOP": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "Verify the ground with operating current flowing",
+              "explanation": "Continuity with the blower disconnected does not establish that its ground can carry operating current. Use the vehicle\u2019s specified loaded voltage-drop test: measure from the blower ground terminal to battery negative while the circuit carries its normal load. Compare the drop with the applicable limit before clearing the connection.",
+              "sources": [
+                {
+                  "label": "Fluke automotive voltage-drop diagnosis",
+                  "href": "https://www.fluke.com/en/learn/blog/automotive/electrical-automotive-troubleshooting"
+                }
+              ]
+            },
+            "usageUnits": 1
+          }
+        }
+      }
+    ]
+  }
+}

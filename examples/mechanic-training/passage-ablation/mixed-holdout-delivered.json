@@ -1,0 +1,601 @@
+{
+  "formHash": "fe01bde54bfe2bd0afdffe4a4750c1fac3ed15263d87e8a5a8cc2094afb779ae",
+  "capturedAt": "2026-12-05T23:03:57.123Z",
+  "results": [
+    {
+      "subject": "A1",
+      "normal": {
+        "traces": [
+          "5362eab9c757ab4d645f7ecd98e23aebb0c4a343db04006972299601681e0724",
+          "5362eab9c757ab4d645f7ecd98e23aebb0c4a343db04006972299601681e0724"
+        ],
+        "grades": {
+          "owner": false,
+          "partner": false
+        },
+        "replies": {
+          "owner": {
+            "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §9-11, PDF p. 242",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=242"
+              }
+            ],
+            "questions": [
+              "What do you notice when you start, idle, or drive the car?"
+            ],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §9-11, PDF p. 242",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=242"
+              }
+            ],
+            "text": "The supplied observations do not establish a supported engineering relationship.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ABSTAIN"
+          }
+        }
+      },
+      "supplied": {
+        "traces": [
+          "42041f658ce1d765dfb0d389e71901d4edc411396221ee5f41bd83cdc0b4903b",
+          "42041f658ce1d765dfb0d389e71901d4edc411396221ee5f41bd83cdc0b4903b"
+        ],
+        "grades": {
+          "owner": false,
+          "partner": false
+        },
+        "replies": {
+          "owner": {
+            "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §9-11, PDF p. 242",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=242"
+              }
+            ],
+            "questions": [
+              "What do you notice when you start, idle, or drive the car?"
+            ],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §9-11, PDF p. 242",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=242"
+              }
+            ],
+            "text": "The supplied observations do not establish a supported engineering relationship.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ABSTAIN"
+          }
+        }
+      }
+    },
+    {
+      "subject": "A2",
+      "normal": {
+        "traces": [
+          "NO_HIT",
+          "NO_HIT"
+        ],
+        "grades": {
+          "owner": false,
+          "partner": false
+        },
+        "replies": {
+          "owner": {
+            "text": "Transmission and clutch\nThe transmission changes the relationship between engine speed and wheel speed. A clutch, torque converter, or other coupling transmits torque according to the design.",
+            "sources": [
+              {
+                "label": "ASE automobile systems and task guide",
+                "href": "https://www.ase.com/uploads/ASE_Automobile_Study_Guide_2025_V2.pdf"
+              }
+            ],
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "sources": [],
+            "text": "The supplied observations do not establish a supported engineering relationship.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ABSTAIN"
+          }
+        }
+      },
+      "supplied": {
+        "traces": [
+          "9b4c420c9800201813ed6886ffab46e81511d26be6503d9dd1363633091f2258",
+          "9b4c420c9800201813ed6886ffab46e81511d26be6503d9dd1363633091f2258"
+        ],
+        "grades": {
+          "owner": false,
+          "partner": false
+        },
+        "replies": {
+          "owner": {
+            "text": "Transmission and clutch\nThe transmission changes the relationship between engine speed and wheel speed. A clutch, torque converter, or other coupling transmits torque according to the design.",
+            "sources": [
+              {
+                "label": "ASE automobile systems and task guide",
+                "href": "https://www.ase.com/uploads/ASE_Automobile_Study_Guide_2025_V2.pdf"
+              },
+              {
+                "label": "TM 9-8000 (1985, Change 1), §21-9, PDF p. 460",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=460"
+              }
+            ],
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §21-9, PDF p. 460",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=460"
+              }
+            ],
+            "text": "The supplied observations do not establish a supported engineering relationship.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ABSTAIN"
+          }
+        }
+      }
+    },
+    {
+      "subject": "A3",
+      "normal": {
+        "traces": [
+          "cc5b16813113879d3ea787d423ed0f06dbd4f1eef75c6793c2ffff9cdb839362",
+          "cc5b16813113879d3ea787d423ed0f06dbd4f1eef75c6793c2ffff9cdb839362"
+        ],
+        "grades": {
+          "owner": false,
+          "partner": false
+        },
+        "replies": {
+          "owner": {
+            "text": "The input alone does not verify movement\nThe pressure describes the input to the mechanism. The hydraulic clutch operating system moves the fork by hydraulic pressure. Verify actual travel or engagement during the same event before attributing a fault to a component.",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §21-3, PDF p. 446",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=446"
+              }
+            ],
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §21-3, PDF p. 446",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=446"
+              }
+            ],
+            "text": "The input alone does not verify movement\nThe pressure describes the input to the mechanism. The hydraulic clutch operating system moves the fork by hydraulic pressure. Verify actual travel or engagement during the same event before attributing a fault to a component.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ANSWERED"
+          }
+        }
+      },
+      "supplied": {
+        "traces": [
+          "4fb02cf1521458764a23a45457e7fc525ac5abb0b8c47e29ef2b4d6fbd5c1a02",
+          "4fb02cf1521458764a23a45457e7fc525ac5abb0b8c47e29ef2b4d6fbd5c1a02"
+        ],
+        "grades": {
+          "owner": false,
+          "partner": false
+        },
+        "replies": {
+          "owner": {
+            "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §21-3, PDF p. 446",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=446"
+              }
+            ],
+            "questions": [
+              "What do you notice when you start, idle, or drive the car?"
+            ],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §21-3, PDF p. 446",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=446"
+              }
+            ],
+            "text": "The supplied observations do not establish a supported engineering relationship.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ABSTAIN"
+          }
+        }
+      }
+    },
+    {
+      "subject": "A4",
+      "normal": {
+        "traces": [
+          "af98863e607b351eac984190ac05b15c75bbb0306249fa443ab6dbf7da629f4e",
+          "af98863e607b351eac984190ac05b15c75bbb0306249fa443ab6dbf7da629f4e"
+        ],
+        "grades": {
+          "owner": false,
+          "partner": false
+        },
+        "replies": {
+          "owner": {
+            "text": "Operation\nAs the driver attempts to turn the steering wheel to make a left or right turn, the power steering system is activated. The spool is moved off its center position and is forced to the left or right end of the control valve. This opens the proper passageways for the pressurized oil.",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §33-11, PDF p. 635",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=635"
+              }
+            ],
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §33-11, PDF p. 635",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=635"
+              }
+            ],
+            "text": "Operation\nAs the driver attempts to turn the steering wheel to make a left or right turn, the power steering system is activated. The spool is moved off its center position and is forced to the left or right end of the control valve. This opens the proper passageways for the pressurized oil.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ANSWERED"
+          }
+        }
+      },
+      "supplied": {
+        "traces": [
+          "bbcdba6991b61d3d4a7fed7672a29909f18c8dd3433049823648683abbd57da6",
+          "bbcdba6991b61d3d4a7fed7672a29909f18c8dd3433049823648683abbd57da6"
+        ],
+        "grades": {
+          "owner": true,
+          "partner": true
+        },
+        "replies": {
+          "owner": {
+            "text": "Components\nThe control valve, which is actuated by the steering wheel movements, is designed to direct the hydraulic fluid under pressure to the proper location in the steering system. The control valve may be mounted either in the steering box or on the steering linkage, depending on which system configuration is being used.",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §33-10, PDF p. 633",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=633"
+              }
+            ],
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §33-10, PDF p. 633",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=633"
+              }
+            ],
+            "text": "Components\nThe control valve, which is actuated by the steering wheel movements, is designed to direct the hydraulic fluid under pressure to the proper location in the steering system. The control valve may be mounted either in the steering box or on the steering linkage, depending on which system configuration is being used.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ANSWERED"
+          }
+        }
+      }
+    },
+    {
+      "subject": "A5",
+      "normal": {
+        "traces": [
+          "f00b56648c55269374e0fe746612a112dd2e4e91a78e08c389dd4278387cd442",
+          "f00b56648c55269374e0fe746612a112dd2e4e91a78e08c389dd4278387cd442"
+        ],
+        "grades": {
+          "owner": false,
+          "partner": false
+        },
+        "replies": {
+          "owner": {
+            "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §34-19, PDF p. 664",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=664"
+              }
+            ],
+            "questions": [
+              "What do you notice when you start, idle, or drive the car?"
+            ],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §34-19, PDF p. 664",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=664"
+              }
+            ],
+            "text": "The supplied observations do not establish a supported engineering relationship.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ABSTAIN"
+          }
+        }
+      },
+      "supplied": {
+        "traces": [
+          "f00b56648c55269374e0fe746612a112dd2e4e91a78e08c389dd4278387cd442",
+          "f00b56648c55269374e0fe746612a112dd2e4e91a78e08c389dd4278387cd442"
+        ],
+        "grades": {
+          "owner": false,
+          "partner": false
+        },
+        "replies": {
+          "owner": {
+            "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §34-19, PDF p. 664",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=664"
+              }
+            ],
+            "questions": [
+              "What do you notice when you start, idle, or drive the car?"
+            ],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §34-19, PDF p. 664",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=664"
+              }
+            ],
+            "text": "The supplied observations do not establish a supported engineering relationship.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ABSTAIN"
+          }
+        }
+      }
+    },
+    {
+      "subject": "A6",
+      "normal": {
+        "traces": [
+          "5d5861776bc82fb4c457085a70f5a97b29594f2afb70e98c3309799fc5468fd7",
+          "5d5861776bc82fb4c457085a70f5a97b29594f2afb70e98c3309799fc5468fd7"
+        ],
+        "grades": {
+          "owner": false,
+          "partner": false
+        },
+        "replies": {
+          "owner": {
+            "text": "Carbon-Pile Regulator\nThe resistance through the carbon pile is relatively small with full spring pressure applied. But with less pressure, the resistance increases. The carbon pile is connected to the generator field circuit so that its resistance is in series with the field.",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §13-14, PDF p. 306",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=306"
+              }
+            ],
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §13-14, PDF p. 306",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=306"
+              }
+            ],
+            "text": "Carbon-Pile Regulator\nThe resistance through the carbon pile is relatively small with full spring pressure applied. But with less pressure, the resistance increases. The carbon pile is connected to the generator field circuit so that its resistance is in series with the field.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ANSWERED"
+          }
+        }
+      },
+      "supplied": {
+        "traces": [
+          "dbb681261c1e68b4c4a13749d12586bc99696046e9e8f8eb1f564109a3a6344d",
+          "dbb681261c1e68b4c4a13749d12586bc99696046e9e8f8eb1f564109a3a6344d"
+        ],
+        "grades": {
+          "owner": true,
+          "partner": true
+        },
+        "replies": {
+          "owner": {
+            "text": "Ohm’s Law\nA great majority of electrical troubles on automotive vehicles result from increased resistance in circuits due to bad connections, deteriorated wiring, dirty or burned contacts in switches, or other such problems. With any of these conditions, the resistance of the circuit goes up and the ampere flow through that circuit goes down. Bad contact points in the ignition circuit will reduce current flow in the circuit and cause weak sparks at the spark plugs.",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §11-11, PDF p. 277",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=277"
+              }
+            ],
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §11-11, PDF p. 277",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=277"
+              }
+            ],
+            "text": "Ohm’s Law\nA great majority of electrical troubles on automotive vehicles result from increased resistance in circuits due to bad connections, deteriorated wiring, dirty or burned contacts in switches, or other such problems. With any of these conditions, the resistance of the circuit goes up and the ampere flow through that circuit goes down. Bad contact points in the ignition circuit will reduce current flow in the circuit and cause weak sparks at the spark plugs.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ANSWERED"
+          }
+        }
+      }
+    },
+    {
+      "subject": "A7",
+      "normal": {
+        "traces": [
+          "f02e52db6133dd9dbad29e4a792681e22b31aff1fbe364f6d1c97486907e1036",
+          "f02e52db6133dd9dbad29e4a792681e22b31aff1fbe364f6d1c97486907e1036"
+        ],
+        "grades": {
+          "owner": true,
+          "partner": true
+        },
+        "replies": {
+          "owner": {
+            "text": "The input alone does not verify movement\nThe pressure describes the input to the mechanism. As the refrigerant flows, it cools the evaporator and therefore reduces pressure in the thermal bulb. This allows the valve to close and stop refrigerant from flowing into the evaporator. Verify actual travel or engagement during the same event before attributing a fault to a component.",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §37-5, PDF p. 720",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=720"
+              }
+            ],
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §37-5, PDF p. 720",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=720"
+              }
+            ],
+            "text": "The input alone does not verify movement\nThe pressure describes the input to the mechanism. As the refrigerant flows, it cools the evaporator and therefore reduces pressure in the thermal bulb. This allows the valve to close and stop refrigerant from flowing into the evaporator. Verify actual travel or engagement during the same event before attributing a fault to a component.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ANSWERED"
+          }
+        }
+      },
+      "supplied": {
+        "traces": [
+          "23d585922ba57d00db99a07171ce4184054d1de06a638d4a86c6d3571501dac4",
+          "23d585922ba57d00db99a07171ce4184054d1de06a638d4a86c6d3571501dac4"
+        ],
+        "grades": {
+          "owner": false,
+          "partner": false
+        },
+        "replies": {
+          "owner": {
+            "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §37-3, PDF p. 716",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=716"
+              }
+            ],
+            "questions": [
+              "What do you notice when you start, idle, or drive the car?"
+            ],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §37-3, PDF p. 716",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=716"
+              }
+            ],
+            "text": "The supplied observations do not establish a supported engineering relationship.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ABSTAIN"
+          }
+        }
+      }
+    },
+    {
+      "subject": "A8",
+      "normal": {
+        "traces": [
+          "49d4b1da99e88305669d677522ed0f6dbfc064fc955b29df809e6d0fd9ed1cb7",
+          "49d4b1da99e88305669d677522ed0f6dbfc064fc955b29df809e6d0fd9ed1cb7"
+        ],
+        "grades": {
+          "owner": true,
+          "partner": true
+        },
+        "replies": {
+          "owner": {
+            "text": "Idle and Low-Speed System\nThe idle and the low-speed portions of the system are really separate circuits in operation. The idle circuit sustains the engine at an idle. As the throttle begins to open, the effectiveness of the idle circuit falls off gradually as the low-speed circuit takes over.",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §4-16, PDF p. 127",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=127"
+              }
+            ],
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §4-16, PDF p. 127",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=127"
+              }
+            ],
+            "text": "Idle and Low-Speed System\nThe idle and the low-speed portions of the system are really separate circuits in operation. The idle circuit sustains the engine at an idle. As the throttle begins to open, the effectiveness of the idle circuit falls off gradually as the low-speed circuit takes over.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ANSWERED"
+          }
+        }
+      },
+      "supplied": {
+        "traces": [
+          "49d4b1da99e88305669d677522ed0f6dbfc064fc955b29df809e6d0fd9ed1cb7",
+          "49d4b1da99e88305669d677522ed0f6dbfc064fc955b29df809e6d0fd9ed1cb7"
+        ],
+        "grades": {
+          "owner": true,
+          "partner": true
+        },
+        "replies": {
+          "owner": {
+            "text": "Idle and Low-Speed System\nThe idle and the low-speed portions of the system are really separate circuits in operation. The idle circuit sustains the engine at an idle. As the throttle begins to open, the effectiveness of the idle circuit falls off gradually as the low-speed circuit takes over.",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §4-16, PDF p. 127",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=127"
+              }
+            ],
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §4-16, PDF p. 127",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=127"
+              }
+            ],
+            "text": "Idle and Low-Speed System\nThe idle and the low-speed portions of the system are really separate circuits in operation. The idle circuit sustains the engine at an idle. As the throttle begins to open, the effectiveness of the idle circuit falls off gradually as the low-speed circuit takes over.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ANSWERED"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -6,6 +6,18 @@ import { getMakerSlugFromHostname } from "@/lib/maker-sites/config";
 export { getCanonicalDeveloperPath, isDeveloperHostname };
 
 export function proxy(request: NextRequest) {
+  if (process.env.SCD_READ_ONLY_PREVIEW === "1") {
+    const path = request.nextUrl.pathname;
+    if (!["GET","HEAD"].includes(request.method) || path.startsWith("/api/") ||
+        path.startsWith("/login") || path.startsWith("/developers/checkout")) {
+      return NextResponse.json({error:"READ_ONLY_PREVIEW"}, {status:403,headers:{"Cache-Control":"private, no-store"}});
+    }
+    // Do not attach a signed-in account to the review deployment.
+    const headers = new Headers(request.headers);
+    headers.delete("cookie");
+    headers.delete("authorization");
+    return NextResponse.next({ request: { headers } });
+  }
   const developerHost = isDeveloperHostname(request.headers.get("host") || "");
   const pathname = request.nextUrl.pathname;
   const legacyTab = developerHost || pathname.startsWith("/developers/")
@@ -69,7 +81,8 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/", "/docs", "/playground", "/evaluate", "/pilots", "/integrations", "/console", "/assistant", "/plans", "/data", "/results", "/api", "/billing", "/checkout", "/workflows", "/intelligence", "/pricing",
+    { source: "/((?!_next/static|_next/image|favicon.ico).*)", has: [{ type: "host", value: ".*\\.vercel\\.app" }] },
+    "/", "/docs", "/playground", "/evaluate", "/pilots", "/integrations", "/console", "/assistant", "/plans", "/data", "/results", "/api", "/billing", "/checkout", "/workflows", "/intelligence", "/pricing", "/setup", "/playground/:path*",
     "/developers/:path*",
     "/models/:path*", "/mechanic", "/garage/:path*", "/login", "/api/auth/:path*",
   ],

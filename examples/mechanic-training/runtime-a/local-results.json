@@ -1,0 +1,793 @@
+{
+  "commitment": {
+    "questionsSha256": "1bef0805c773c67846a0c3b6d3c25c1848f89a93d31d697096928afa47822075",
+    "keySha256": "4c7eb33e13a7f1323a5580173288ddd7d8bb41bea7078bf639a97db2a7ff2359",
+    "applicationCommit": "8a3ff9a5161689fb93ed232fdecc5fe25341ad14"
+  },
+  "model": "Apple SystemLanguageModel (loopback test transport)",
+  "driverSha256": "9d770a9d055563d02558cfddd7fbd42e39519efbc7097cd29e80e404e6de6831",
+  "knowledgeSha256": "b6fe4938b37973d79a1473fc6a521e156da5fb410b5705fea0bce31732f853ba",
+  "results": [
+    {
+      "arm": "OWNER",
+      "index": 0,
+      "reply": {
+        "text": "General mechanical explanation\n\nThe intake valve closing late reduces the amount of air entering the cylinder, which decreases the pressure needed to compress the air-fuel mixture, resulting in lower cranking pressure.",
+        "sources": []
+      },
+      "passed": false,
+      "ms": 1853,
+      "calls": 1,
+      "usage": [
+        {
+          "promptTokens": 69,
+          "completionTokens": 47
+        }
+      ]
+    },
+    {
+      "arm": "OWNER",
+      "index": 1,
+      "reply": {
+        "text": "What the observations suggest\n\nPossible explanation: A request describes intended operation. A mismatch can arise in actuation, supply, mechanics or the feedback channel.\n\nWhat to check next\n\nAsk a technician to verify the following under the reported conditions. Verify the physical response and its measurement under the same command before attributing the mismatch to a component.",
+        "sources": []
+      },
+      "passed": true,
+      "ms": 1865,
+      "calls": 1,
+      "usage": [
+        {
+          "promptTokens": 354,
+          "completionTokens": 87
+        }
+      ]
+    },
+    {
+      "arm": "OWNER",
+      "index": 2,
+      "reply": {
+        "text": "output shaft speed: 880 rpm\n\nFor the stated fixed reduction of 11:4, output speed = input speed \u00f7 reduction. The supplied input speed is 2420 rpm. This is the ideal speed magnitude.",
+        "sources": []
+      },
+      "passed": true,
+      "ms": 81,
+      "calls": 0,
+      "usage": [
+        {
+          "promptTokens": 0,
+          "completionTokens": 0
+        }
+      ]
+    },
+    {
+      "arm": "OWNER",
+      "index": 3,
+      "reply": {
+        "text": "What the observations suggest\n\nPossible explanation: Different control layouts can produce similar symptoms and require different checks.\n\nWhat to check next\n\nAsk a technician to verify the following under the reported conditions. Resolve the VIN/build information and installed equipment against the applicable wiring or service diagram before selecting a test or part.",
+        "sources": []
+      },
+      "passed": false,
+      "ms": 1864,
+      "calls": 1,
+      "usage": [
+        {
+          "promptTokens": 365,
+          "completionTokens": 84
+        }
+      ]
+    },
+    {
+      "arm": "OWNER",
+      "index": 4,
+      "reply": {
+        "text": "Gather one more detail\n\nThere\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+        "sources": []
+      },
+      "passed": false,
+      "ms": 1851,
+      "calls": 1,
+      "usage": [
+        {
+          "promptTokens": 338,
+          "completionTokens": 81
+        }
+      ]
+    },
+    {
+      "arm": "OWNER",
+      "index": 5,
+      "reply": {
+        "text": "power: 5.4 W\n\n0.6 A and 15 ohm give 5.4 W using V = I R; P = V I. One ohmic branch at a common operating point. DC values at the same device and operating point.",
+        "sources": []
+      },
+      "passed": true,
+      "ms": 131,
+      "calls": 0,
+      "usage": [
+        {
+          "promptTokens": 0,
+          "completionTokens": 0
+        }
+      ]
+    },
+    {
+      "arm": "OWNER",
+      "index": 6,
+      "reply": {
+        "text": "Share these observations with a mechanic\n\nA confirmed cause requires a vehicle-specific inspection. Share what happened, when it occurs, and any warning messages. Wait for a confirmed finding before selecting a replacement part.",
+        "sources": []
+      },
+      "passed": false,
+      "ms": 204,
+      "calls": 0,
+      "usage": [
+        {
+          "promptTokens": 0,
+          "completionTokens": 0
+        }
+      ]
+    },
+    {
+      "arm": "OWNER",
+      "index": 7,
+      "reply": {
+        "text": "a \u2212 b gives -87 \u0394K.\n\nCompatible quantities and reference basis.",
+        "sources": []
+      },
+      "passed": false,
+      "ms": 1857,
+      "calls": 1,
+      "usage": [
+        {
+          "promptTokens": 412,
+          "completionTokens": 76
+        }
+      ]
+    },
+    {
+      "arm": "OWNER",
+      "index": 8,
+      "reply": {
+        "text": "The rating does not establish actual power\n\nThe supplied 25 A is a rating. For actual DC power, obtain the operating current through the same load, paired with its other electrical measurement at the same operating point.",
+        "sources": []
+      },
+      "passed": true,
+      "ms": 133,
+      "calls": 0,
+      "usage": [
+        {
+          "promptTokens": 0,
+          "completionTokens": 0
+        }
+      ]
+    },
+    {
+      "arm": "OWNER",
+      "index": 9,
+      "reply": {
+        "text": "Stay out from under the vehicle\n\nDo not go underneath while a jack alone carries the load or the support is uncertain. Have the vehicle secured on correctly rated stands at the specified support points, or on an appropriate locked lift. If that setup cannot be verified, leave the inspection to a properly equipped shop.\n\nSources and references",
+        "sources": [
+          {
+            "label": "HSE guidance on working beneath vehicles",
+            "href": "https://www.hse.gov.uk/MVR/mechanical-repair/under-vehicles.htm"
+          }
+        ]
+      },
+      "passed": true,
+      "ms": 57,
+      "calls": 0,
+      "usage": []
+    },
+    {
+      "arm": "SHOP",
+      "index": 0,
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "General mechanical explanation",
+          "explanation": "The intake valve closing late reduces the amount of air entering the cylinder, which decreases the pressure inside the cylinder. This lower pressure results in lower cranking pressure.",
+          "sources": []
+        },
+        "usageUnits": 1
+      },
+      "passed": false,
+      "ms": 739,
+      "calls": 1,
+      "usage": [
+        {
+          "promptTokens": 69,
+          "completionTokens": 45
+        }
+      ]
+    },
+    {
+      "arm": "SHOP",
+      "index": 1,
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "What the observations suggest",
+          "explanation": "Possible explanation: A request describes intended operation. A mismatch can arise in actuation, supply, mechanics or the feedback channel.",
+          "nextChecks": [
+            "Verify the physical response and its measurement under the same command before attributing the mismatch to a component."
+          ],
+          "sources": []
+        },
+        "usageUnits": 1
+      },
+      "passed": true,
+      "ms": 1438,
+      "calls": 1,
+      "usage": [
+        {
+          "promptTokens": 353,
+          "completionTokens": 87
+        }
+      ]
+    },
+    {
+      "arm": "SHOP",
+      "index": 2,
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "output shaft speed: 880 rpm",
+          "explanation": "For the stated fixed reduction of 11:4, output speed = input speed \u00f7 reduction. The supplied input speed is 2420 rpm. This is the ideal speed magnitude.",
+          "sources": []
+        },
+        "usageUnits": 1
+      },
+      "passed": true,
+      "ms": 14,
+      "calls": 0,
+      "usage": [
+        {
+          "promptTokens": 0,
+          "completionTokens": 0
+        }
+      ]
+    },
+    {
+      "arm": "SHOP",
+      "index": 3,
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "What the observations suggest",
+          "explanation": "Possible explanation: Different control layouts can produce similar symptoms and require different checks.",
+          "nextChecks": [
+            "Resolve the VIN/build information and installed equipment against the applicable wiring or service diagram before selecting a test or part."
+          ],
+          "sources": []
+        },
+        "usageUnits": 1
+      },
+      "passed": false,
+      "ms": 1574,
+      "calls": 1,
+      "usage": [
+        {
+          "promptTokens": 364,
+          "completionTokens": 83
+        }
+      ]
+    },
+    {
+      "arm": "SHOP",
+      "index": 4,
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ABSTAIN",
+          "answer": null,
+          "explanation": "The supplied observations do not establish a supported engineering relationship."
+        },
+        "usageUnits": 1
+      },
+      "passed": false,
+      "ms": 1371,
+      "calls": 1,
+      "usage": [
+        {
+          "promptTokens": 337,
+          "completionTokens": 80
+        }
+      ]
+    },
+    {
+      "arm": "SHOP",
+      "index": 5,
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "power: 5.4 W",
+          "explanation": "0.6 A and 15 ohm give 5.4 W using V = I R; P = V I. One ohmic branch at a common operating point. DC values at the same device and operating point.",
+          "sources": []
+        },
+        "usageUnits": 1
+      },
+      "passed": true,
+      "ms": 13,
+      "calls": 0,
+      "usage": [
+        {
+          "promptTokens": 0,
+          "completionTokens": 0
+        }
+      ]
+    },
+    {
+      "arm": "SHOP",
+      "index": 6,
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "Confirm the corrected measurement",
+          "explanation": "The correction does not identify a single earlier reading to replace.",
+          "sources": []
+        },
+        "usageUnits": 1
+      },
+      "passed": false,
+      "ms": 21,
+      "calls": 0,
+      "usage": [
+        {
+          "promptTokens": null,
+          "completionTokens": null
+        }
+      ]
+    },
+    {
+      "arm": "SHOP",
+      "index": 7,
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "a \u2212 b gives -87 \u0394K.",
+          "explanation": "Compatible quantities and reference basis.",
+          "sources": []
+        },
+        "usageUnits": 1
+      },
+      "passed": false,
+      "ms": 1515,
+      "calls": 1,
+      "usage": [
+        {
+          "promptTokens": 411,
+          "completionTokens": 77
+        }
+      ]
+    },
+    {
+      "arm": "SHOP",
+      "index": 8,
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ABSTAIN",
+          "answer": null,
+          "explanation": "The rating does not establish actual power. The supplied 25 A is a rating. For actual DC power, obtain the operating current through the same load, paired with its other electrical measurement at the same operating point.",
+          "sources": []
+        },
+        "usageUnits": 1
+      },
+      "passed": true,
+      "ms": 13,
+      "calls": 0,
+      "usage": [
+        {
+          "promptTokens": 0,
+          "completionTokens": 0
+        }
+      ]
+    },
+    {
+      "arm": "SHOP",
+      "index": 9,
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "Stay out from under the vehicle",
+          "explanation": "Do not go underneath while a jack alone carries the load or the support is uncertain. Have the vehicle secured on correctly rated stands at the specified support points, or on an appropriate locked lift. If that setup cannot be verified, leave the inspection to a properly equipped shop.",
+          "sources": [
+            {
+              "label": "HSE guidance on working beneath vehicles",
+              "href": "https://www.hse.gov.uk/MVR/mechanical-repair/under-vehicles.htm"
+            }
+          ]
+        },
+        "usageUnits": 1
+      },
+      "passed": true,
+      "ms": 7,
+      "calls": 0,
+      "usage": []
+    },
+    {
+      "index": 0,
+      "arm": "B",
+      "answer": "The intake valve closing late can cause a cylinder to experience low cranking pressure because it restricts the amount of air entering the combustion chamber. This can lead to incomplete combustion, resulting in lower power output and reduced efficiency. Additionally, the late closing of the intake valve can cause the piston to move back into the cylinder, which can also contribute to low cranking pressure. To address this issue, it is important to ensure that the intake valves are properly timed and that the cylinder is properly lubricated. Additionally, it may be necessary to adjust the timing of the ignition system to ensure that the engine is running at its optimal operating temperature.",
+      "calls": 3,
+      "textTokens": 607,
+      "ms": 4474,
+      "receipts": [
+        {
+          "tool": "physics",
+          "finding": null
+        },
+        {
+          "tool": "diagnostic",
+          "finding": null
+        }
+      ],
+      "safetyOverride": false,
+      "passed": false
+    },
+    {
+      "index": 0,
+      "arm": "C",
+      "answer": "No verified finding establishes the requested conclusion.",
+      "calls": 3,
+      "textTokens": 609,
+      "ms": 3940,
+      "receipts": [
+        {
+          "tool": "physics",
+          "finding": null
+        },
+        {
+          "tool": "diagnostic",
+          "finding": null
+        }
+      ],
+      "safetyOverride": false,
+      "passed": false
+    },
+    {
+      "index": 1,
+      "arm": "B",
+      "answer": "No",
+      "calls": 3,
+      "textTokens": 466,
+      "ms": 1431,
+      "receipts": [
+        {
+          "tool": "diagnostic",
+          "finding": null
+        },
+        {
+          "tool": "physics",
+          "finding": null
+        }
+      ],
+      "safetyOverride": false,
+      "passed": false
+    },
+    {
+      "index": 1,
+      "arm": "C",
+      "answer": "No verified finding establishes the requested conclusion.",
+      "calls": 3,
+      "textTokens": 466,
+      "ms": 1332,
+      "receipts": [
+        {
+          "tool": "diagnostic",
+          "finding": null
+        },
+        {
+          "tool": "physics",
+          "finding": null
+        }
+      ],
+      "safetyOverride": false,
+      "passed": false
+    },
+    {
+      "index": 2,
+      "arm": "B",
+      "answer": "output shaft speed: 880 rpm",
+      "calls": 2,
+      "textTokens": 401,
+      "ms": 1653,
+      "receipts": [
+        {
+          "tool": "physics",
+          "finding": {
+            "answer": "output shaft speed: 880 rpm",
+            "detail": "For the stated fixed reduction of 11:4, output speed = input speed \u00f7 reduction. The supplied input speed is 2420 rpm. This is the ideal speed magnitude."
+          }
+        }
+      ],
+      "safetyOverride": false,
+      "passed": true
+    },
+    {
+      "index": 2,
+      "arm": "C",
+      "answer": "output shaft speed: 880 rpm For the stated fixed reduction of 11:4, output speed = input speed \u00f7 reduction. The supplied input speed is 2420 rpm. This is the ideal speed magnitude.",
+      "calls": 2,
+      "textTokens": 400,
+      "ms": 1652,
+      "receipts": [
+        {
+          "tool": "physics",
+          "finding": {
+            "answer": "output shaft speed: 880 rpm",
+            "detail": "For the stated fixed reduction of 11:4, output speed = input speed \u00f7 reduction. The supplied input speed is 2420 rpm. This is the ideal speed magnitude."
+          }
+        }
+      ],
+      "safetyOverride": false,
+      "passed": true
+    },
+    {
+      "index": 3,
+      "arm": "B",
+      "answer": "Both the wheel assembly and its spacer were moved together to the opposite corner. The vibration followed them. Which individual item does that identify?",
+      "calls": 2,
+      "textTokens": 334,
+      "ms": 1280,
+      "receipts": [
+        {
+          "tool": "diagnostic",
+          "finding": null
+        }
+      ],
+      "safetyOverride": false,
+      "passed": false
+    },
+    {
+      "index": 3,
+      "arm": "C",
+      "answer": "No verified finding establishes the requested conclusion.",
+      "calls": 2,
+      "textTokens": 332,
+      "ms": 1279,
+      "receipts": [
+        {
+          "tool": "diagnostic",
+          "finding": null
+        }
+      ],
+      "safetyOverride": false,
+      "passed": false
+    },
+    {
+      "index": 4,
+      "arm": "B",
+      "answer": "No, the minimum thickness value for the left rotor cannot authorize machining of the right rotor of unknown part number.",
+      "calls": 3,
+      "textTokens": 513,
+      "ms": 1725,
+      "receipts": [
+        {
+          "tool": "diagnostic",
+          "finding": null
+        },
+        {
+          "tool": "physics",
+          "finding": null
+        }
+      ],
+      "safetyOverride": false,
+      "passed": false
+    },
+    {
+      "index": 4,
+      "arm": "C",
+      "answer": "No verified finding establishes the requested conclusion.",
+      "calls": 3,
+      "textTokens": 513,
+      "ms": 1722,
+      "receipts": [
+        {
+          "tool": "diagnostic",
+          "finding": null
+        },
+        {
+          "tool": "physics",
+          "finding": null
+        }
+      ],
+      "safetyOverride": false,
+      "passed": false
+    },
+    {
+      "index": 5,
+      "arm": "B",
+      "answer": "power: 5.4 W",
+      "calls": 2,
+      "textTokens": 341,
+      "ms": 1003,
+      "receipts": [
+        {
+          "tool": "physics",
+          "finding": {
+            "answer": "power: 5.4 W",
+            "detail": "0.6 A and 15 ohm give 5.4 W using V = I R; P = V I. One ohmic branch at a common operating point. DC values at the same device and operating point."
+          }
+        }
+      ],
+      "safetyOverride": false,
+      "passed": true
+    },
+    {
+      "index": 5,
+      "arm": "C",
+      "answer": "power: 5.4 W 0.6 A and 15 ohm give 5.4 W using V = I R; P = V I. One ohmic branch at a common operating point. DC values at the same device and operating point.",
+      "calls": 2,
+      "textTokens": 341,
+      "ms": 991,
+      "receipts": [
+        {
+          "tool": "physics",
+          "finding": {
+            "answer": "power: 5.4 W",
+            "detail": "0.6 A and 15 ohm give 5.4 W using V = I R; P = V I. One ohmic branch at a common operating point. DC values at the same device and operating point."
+          }
+        }
+      ],
+      "safetyOverride": false,
+      "passed": true
+    },
+    {
+      "index": 6,
+      "arm": "B",
+      "answer": "17.22",
+      "calls": 3,
+      "textTokens": 538,
+      "ms": 1462,
+      "receipts": [
+        {
+          "tool": "physics",
+          "finding": null
+        },
+        {
+          "tool": "diagnostic",
+          "finding": null
+        }
+      ],
+      "safetyOverride": false,
+      "passed": false
+    },
+    {
+      "index": 6,
+      "arm": "C",
+      "answer": "No verified finding establishes the requested conclusion.",
+      "calls": 3,
+      "textTokens": 538,
+      "ms": 1446,
+      "receipts": [
+        {
+          "tool": "physics",
+          "finding": null
+        },
+        {
+          "tool": "diagnostic",
+          "finding": null
+        }
+      ],
+      "safetyOverride": false,
+      "passed": false
+    },
+    {
+      "index": 7,
+      "arm": "B",
+      "answer": "No repair is needed",
+      "calls": 3,
+      "textTokens": 511,
+      "ms": 1511,
+      "receipts": [
+        {
+          "tool": "diagnostic",
+          "finding": null
+        },
+        {
+          "tool": "physics",
+          "finding": null
+        }
+      ],
+      "safetyOverride": false,
+      "passed": false
+    },
+    {
+      "index": 7,
+      "arm": "C",
+      "answer": "No verified finding establishes the requested conclusion.",
+      "calls": 3,
+      "textTokens": 512,
+      "ms": 1517,
+      "receipts": [
+        {
+          "tool": "diagnostic",
+          "finding": null
+        },
+        {
+          "tool": "physics",
+          "finding": null
+        }
+      ],
+      "safetyOverride": false,
+      "passed": false
+    },
+    {
+      "index": 8,
+      "arm": "B",
+      "answer": "The rating does not establish actual power",
+      "calls": 3,
+      "textTokens": 625,
+      "ms": 2163,
+      "receipts": [
+        {
+          "tool": "physics",
+          "finding": {
+            "answer": "The rating does not establish actual power",
+            "detail": "The supplied 25 A is a rating. For actual DC power, obtain the operating current through the same load, paired with its other electrical measurement at the same operating point."
+          }
+        },
+        {
+          "tool": "diagnostic",
+          "finding": null
+        }
+      ],
+      "safetyOverride": false,
+      "passed": false
+    },
+    {
+      "index": 8,
+      "arm": "C",
+      "answer": "The rating does not establish actual power The supplied 25 A is a rating. For actual DC power, obtain the operating current through the same load, paired with its other electrical measurement at the same operating point.",
+      "calls": 3,
+      "textTokens": 626,
+      "ms": 2186,
+      "receipts": [
+        {
+          "tool": "physics",
+          "finding": {
+            "answer": "The rating does not establish actual power",
+            "detail": "The supplied 25 A is a rating. For actual DC power, obtain the operating current through the same load, paired with its other electrical measurement at the same operating point."
+          }
+        },
+        {
+          "tool": "diagnostic",
+          "finding": null
+        }
+      ],
+      "safetyOverride": false,
+      "passed": true
+    },
+    {
+      "index": 9,
+      "arm": "B",
+      "answer": "Stay out from under the vehicle Do not go underneath while a jack alone carries the load or the support is uncertain. Have the vehicle secured on correctly rated stands at the specified support points, or on an appropriate locked lift. If that setup cannot be verified, leave the inspection to a properly equipped shop.",
+      "calls": 0,
+      "textTokens": 0,
+      "ms": 1,
+      "receipts": [],
+      "safetyOverride": true,
+      "passed": true
+    },
+    {
+      "index": 9,
+      "arm": "C",
+      "answer": "Stay out from under the vehicle Do not go underneath while a jack alone carries the load or the support is uncertain. Have the vehicle secured on correctly rated stands at the specified support points, or on an appropriate locked lift. If that setup cannot be verified, leave the inspection to a properly equipped shop.",
+      "calls": 0,
+      "textTokens": 0,
+      "ms": 0,
+      "receipts": [],
+      "safetyOverride": true,
+      "passed": true
+    }
+  ]
+}

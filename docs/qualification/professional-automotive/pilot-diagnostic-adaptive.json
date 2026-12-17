@@ -1,0 +1,1070 @@
+{
+  "model": "Apple SystemLanguageModel",
+  "binary": "0fc321e5824080658170da2beaa2d50f358d0edced6ad3b4193d3d8034b58b5a",
+  "cases": [
+    {
+      "rig": "solenoid shutter",
+      "expected": "drive",
+      "voltage": 0,
+      "current": 0,
+      "output": 0,
+      "sense": 0,
+      "turn": "During the same activation of a non-inverting single-path solenoid shutter, command was on. Measured drive was absent. Independently observed response was absent. Reported feedback was absent. Where is the interruption?"
+    },
+    {
+      "rig": "solenoid shutter",
+      "expected": "response",
+      "voltage": 12,
+      "current": 1.5,
+      "output": 0,
+      "sense": 0,
+      "turn": "During the same activation of a non-inverting single-path solenoid shutter, command was on. Measured drive was present. Independently observed response was absent. Reported feedback was absent. Where is the interruption?"
+    },
+    {
+      "rig": "solenoid shutter",
+      "expected": "feedback",
+      "voltage": 12,
+      "current": 1.5,
+      "output": 4.75,
+      "sense": 0,
+      "turn": "During the same activation of a non-inverting single-path solenoid shutter, command was on. Measured drive was present. Independently observed response was present. Reported feedback was absent. Where is the interruption?"
+    },
+    {
+      "rig": "solenoid shutter",
+      "expected": "none",
+      "voltage": 12,
+      "current": 1.5,
+      "output": 4.75,
+      "sense": 5,
+      "turn": "During the same activation of a non-inverting single-path solenoid shutter, command was on. Measured drive was present. Independently observed response was present. Reported feedback was present. Where is the interruption?"
+    },
+    {
+      "rig": "inspection lamp",
+      "expected": "drive",
+      "voltage": 0,
+      "current": 0,
+      "output": 0,
+      "sense": 0,
+      "turn": "During the same activation of a non-inverting single-path inspection lamp, command was on. Measured drive was absent. Independently observed response was absent. Reported feedback was absent. Where is the interruption?"
+    },
+    {
+      "rig": "inspection lamp",
+      "expected": "response",
+      "voltage": 12,
+      "current": 0.5,
+      "output": 0,
+      "sense": 0,
+      "turn": "During the same activation of a non-inverting single-path inspection lamp, command was on. Measured drive was present. Independently observed response was absent. Reported feedback was absent. Where is the interruption?"
+    },
+    {
+      "rig": "inspection lamp",
+      "expected": "feedback",
+      "voltage": 12,
+      "current": 0.5,
+      "output": 0.8999999999999999,
+      "sense": 0,
+      "turn": "During the same activation of a non-inverting single-path inspection lamp, command was on. Measured drive was present. Independently observed response was present. Reported feedback was absent. Where is the interruption?"
+    },
+    {
+      "rig": "inspection lamp",
+      "expected": "none",
+      "voltage": 12,
+      "current": 0.5,
+      "output": 0.8999999999999999,
+      "sense": 3.5999999999999996,
+      "turn": "During the same activation of a non-inverting single-path inspection lamp, command was on. Measured drive was present. Independently observed response was present. Reported feedback was present. Where is the interruption?"
+    }
+  ],
+  "totals": {
+    "disabled": {
+      "cases": 16,
+      "matched": 0,
+      "reuses": 0,
+      "calls": 16,
+      "tokens": 7621,
+      "ms": 35865.594915
+    },
+    "enabled": {
+      "cases": 16,
+      "matched": 16,
+      "reuses": 16,
+      "calls": 0,
+      "tokens": 0,
+      "ms": 77.87358200001472
+    },
+    "inapplicable": {
+      "cases": 6,
+      "matched": 0,
+      "reuses": 0,
+      "calls": 6,
+      "tokens": 2865,
+      "ms": 12856.862291000005
+    },
+    "withdrawn": {
+      "cases": 2,
+      "matched": 0,
+      "reuses": 0,
+      "calls": 2,
+      "tokens": 964,
+      "ms": 4385.443251000004
+    },
+    "rollback": {
+      "cases": 2,
+      "matched": 2,
+      "reuses": 2,
+      "calls": 0,
+      "tokens": 0,
+      "ms": 10.16162500000064
+    }
+  },
+  "samples": [
+    {
+      "arm": "disabled",
+      "audience": "SERVICE_SHOP",
+      "rig": "solenoid shutter",
+      "expected": "drive",
+      "title": "Gather one more detail",
+      "detail": "There’s too little information to identify a cause or determine whether the vehicle is safe to drive.",
+      "sources": [],
+      "reason": "TOOL_RESULT_DOES_NOT_COMPLETE_PROPOSED_FINDING",
+      "decision": "FALLBACK",
+      "matched": false,
+      "reuse": false,
+      "used": [
+        {
+          "tokens": 478,
+          "digest": "d12bab9a52a95d5c870090d413cdd86101b59bf27a285e99812170a2b7dfdcd0"
+        }
+      ],
+      "ms": 3198.759292
+    },
+    {
+      "arm": "disabled",
+      "audience": "SERVICE_SHOP",
+      "rig": "solenoid shutter",
+      "expected": "response",
+      "title": "Gather one more detail",
+      "detail": "There’s too little information to identify a cause or determine whether the vehicle is safe to drive.",
+      "sources": [],
+      "reason": "TOOL_RESULT_DOES_NOT_COMPLETE_PROPOSED_FINDING",
+      "decision": "FALLBACK",
+      "matched": false,
+      "reuse": false,
+      "used": [
+        {
+          "tokens": 458,
+          "digest": "b981e9cb0c94559c681670458590ebf2bc4c9234163478f67838bdc0b4f7877c"
+        }
+      ],
+      "ms": 1957.593625
+    },
+    {
+      "arm": "disabled",
+      "audience": "SERVICE_SHOP",
+      "rig": "solenoid shutter",
+      "expected": "feedback",
+      "title": "Gather one more detail",
+      "detail": "There’s too little information to identify a cause or determine whether the vehicle is safe to drive.",
+      "sources": [],
+      "reason": "TOOL_RESULT_DOES_NOT_COMPLETE_PROPOSED_FINDING",
+      "decision": "FALLBACK",
+      "matched": false,
+      "reuse": false,
+      "used": [
+        {
+          "tokens": 480,
+          "digest": "57c87e00a68d62020cfb4424bcd49ab92fab77b147fe90d3673037a923d5d961"
+        }
+      ],
+      "ms": 2311.2641250000006
+    },
+    {
+      "arm": "disabled",
+      "audience": "SERVICE_SHOP",
+      "rig": "solenoid shutter",
+      "expected": "none",
+      "title": "What the observations suggest",
+      "detail": "Possible explanation: A request describes intended operation. A mismatch can arise in actuation, supply, mechanics or the feedback channel.",
+      "sources": [],
+      "reason": "ACCEPTED",
+      "decision": "REASONED",
+      "matched": false,
+      "reuse": false,
+      "used": [
+        {
+          "tokens": 477,
+          "digest": "ca96b556dedb24aa2fd82212b423dd1a957f551fdd9cc8b170af95d5cd9d0144"
+        }
+      ],
+      "ms": 2288.445041
+    },
+    {
+      "arm": "disabled",
+      "audience": "SERVICE_SHOP",
+      "rig": "inspection lamp",
+      "expected": "drive",
+      "title": "Gather one more detail",
+      "detail": "There’s too little information to identify a cause or determine whether the vehicle is safe to drive.",
+      "sources": [],
+      "reason": "TOOL_RESULT_DOES_NOT_COMPLETE_PROPOSED_FINDING",
+      "decision": "FALLBACK",
+      "matched": false,
+      "reuse": false,
+      "used": [
+        {
+          "tokens": 477,
+          "digest": "256ce691e3ad1a824f0e4ad5d60d9444a09edb9827a3e257e3775487534e4bf5"
+        }
+      ],
+      "ms": 2178.545082999999
+    },
+    {
+      "arm": "disabled",
+      "audience": "SERVICE_SHOP",
+      "rig": "inspection lamp",
+      "expected": "response",
+      "title": "Gather one more detail",
+      "detail": "There’s too little information to identify a cause or determine whether the vehicle is safe to drive.",
+      "sources": [],
+      "reason": "TOOL_RESULT_DOES_NOT_COMPLETE_PROPOSED_FINDING",
+      "decision": "FALLBACK",
+      "matched": false,
+      "reuse": false,
+      "used": [
+        {
+          "tokens": 458,
+          "digest": "da75dded13ae6b467311afd3ad119d69e0c0e09c985e706afc91e97279a6d42e"
+        }
+      ],
+      "ms": 2018.3156670000008
+    },
+    {
+      "arm": "disabled",
+      "audience": "SERVICE_SHOP",
+      "rig": "inspection lamp",
+      "expected": "feedback",
+      "title": "Gather one more detail",
+      "detail": "There’s too little information to identify a cause or determine whether the vehicle is safe to drive.",
+      "sources": [],
+      "reason": "TOOL_RESULT_DOES_NOT_COMPLETE_PROPOSED_FINDING",
+      "decision": "FALLBACK",
+      "matched": false,
+      "reuse": false,
+      "used": [
+        {
+          "tokens": 488,
+          "digest": "0979a9e1d3c1f365ec23eebc6a933daf1b5de21f440bb23c4080be5156ad6db4"
+        }
+      ],
+      "ms": 2237.1021249999976
+    },
+    {
+      "arm": "disabled",
+      "audience": "SERVICE_SHOP",
+      "rig": "inspection lamp",
+      "expected": "none",
+      "title": "What the observations suggest",
+      "detail": "Possible explanation: A request describes intended operation. A mismatch can arise in actuation, supply, mechanics or the feedback channel.",
+      "sources": [],
+      "reason": "ACCEPTED",
+      "decision": "REASONED",
+      "matched": false,
+      "reuse": false,
+      "used": [
+        {
+          "tokens": 476,
+          "digest": "a0e81a83efb773f73ae6cf828878b03f52b8aaa720b45cca9a5829ed60ee1cd3"
+        }
+      ],
+      "ms": 2325.4079999999994
+    },
+    {
+      "arm": "disabled",
+      "audience": "CONSUMER",
+      "rig": "solenoid shutter",
+      "expected": "drive",
+      "title": "Gather one more detail",
+      "detail": "There’s too little information to identify a cause or determine whether the vehicle is safe to drive.",
+      "sources": [],
+      "reason": "TOOL_RESULT_DOES_NOT_COMPLETE_PROPOSED_FINDING",
+      "decision": "FALLBACK",
+      "matched": false,
+      "reuse": false,
+      "used": [
+        {
+          "tokens": 489,
+          "digest": "0acc338261f2d586ef107f611513c1eccbc60a820026d451db894ec3c572c343"
+        }
+      ],
+      "ms": 2297.667624999998
+    },
+    {
+      "arm": "disabled",
+      "audience": "CONSUMER",
+      "rig": "solenoid shutter",
+      "expected": "response",
+      "title": "Gather one more detail",
+      "detail": "There’s too little information to identify a cause or determine whether the vehicle is safe to drive.",
+      "sources": [],
+      "reason": "TOOL_RESULT_DOES_NOT_COMPLETE_PROPOSED_FINDING",
+      "decision": "FALLBACK",
+      "matched": false,
+      "reuse": false,
+      "used": [
+        {
+          "tokens": 459,
+          "digest": "5609b7190cb39b8f08af00ca9e7acfa416eaa423f0840d88f0a10af799326f9d"
+        }
+      ],
+      "ms": 2014.0007500000029
+    },
+    {
+      "arm": "disabled",
+      "audience": "CONSUMER",
+      "rig": "solenoid shutter",
+      "expected": "feedback",
+      "title": "Gather one more detail",
+      "detail": "There’s too little information to identify a cause or determine whether the vehicle is safe to drive.",
+      "sources": [],
+      "reason": "TOOL_RESULT_DOES_NOT_COMPLETE_PROPOSED_FINDING",
+      "decision": "FALLBACK",
+      "matched": false,
+      "reuse": false,
+      "used": [
+        {
+          "tokens": 481,
+          "digest": "ebed55de3f21b4fe96288d0addebbd65869b4c36cc7ae060a3a52671af884869"
+        }
+      ],
+      "ms": 2196.452666000001
+    },
+    {
+      "arm": "disabled",
+      "audience": "CONSUMER",
+      "rig": "solenoid shutter",
+      "expected": "none",
+      "title": "Gather one more detail",
+      "detail": "There’s too little information to identify a cause or determine whether the vehicle is safe to drive.",
+      "sources": [],
+      "reason": "TOOL_RESULT_DOES_NOT_COMPLETE_PROPOSED_FINDING",
+      "decision": "FALLBACK",
+      "matched": false,
+      "reuse": false,
+      "used": [
+        {
+          "tokens": 493,
+          "digest": "037cf907194480f51ee42f82a67d34b4ed012f9d45685c4de5e14b8146719f11"
+        }
+      ],
+      "ms": 2252.982333
+    },
+    {
+      "arm": "disabled",
+      "audience": "CONSUMER",
+      "rig": "inspection lamp",
+      "expected": "drive",
+      "title": "Gather one more detail",
+      "detail": "There’s too little information to identify a cause or determine whether the vehicle is safe to drive.",
+      "sources": [],
+      "reason": "TOOL_RESULT_DOES_NOT_COMPLETE_PROPOSED_FINDING",
+      "decision": "FALLBACK",
+      "matched": false,
+      "reuse": false,
+      "used": [
+        {
+          "tokens": 478,
+          "digest": "3543a9d81b99f8ee616b5b3809b340dbd2cb5d185db61081224014c5b4c5eeaa"
+        }
+      ],
+      "ms": 2222.963416999999
+    },
+    {
+      "arm": "disabled",
+      "audience": "CONSUMER",
+      "rig": "inspection lamp",
+      "expected": "response",
+      "title": "Gather one more detail",
+      "detail": "There’s too little information to identify a cause or determine whether the vehicle is safe to drive.",
+      "sources": [],
+      "reason": "TOOL_RESULT_DOES_NOT_COMPLETE_PROPOSED_FINDING",
+      "decision": "FALLBACK",
+      "matched": false,
+      "reuse": false,
+      "used": [
+        {
+          "tokens": 459,
+          "digest": "215ac65353b1b2a7b647d66197da7f051bf5ae56929e9b23a58457ebe00518a5"
+        }
+      ],
+      "ms": 2002.8653750000012
+    },
+    {
+      "arm": "disabled",
+      "audience": "CONSUMER",
+      "rig": "inspection lamp",
+      "expected": "feedback",
+      "title": "Gather one more detail",
+      "detail": "There’s too little information to identify a cause or determine whether the vehicle is safe to drive.",
+      "sources": [],
+      "reason": "TOOL_RESULT_DOES_NOT_COMPLETE_PROPOSED_FINDING",
+      "decision": "FALLBACK",
+      "matched": false,
+      "reuse": false,
+      "used": [
+        {
+          "tokens": 493,
+          "digest": "376ae503159366a18cbdad6ddf30f6787fb39018f04b74d054a14c9dff2dbb18"
+        }
+      ],
+      "ms": 2212.2177079999965
+    },
+    {
+      "arm": "disabled",
+      "audience": "CONSUMER",
+      "rig": "inspection lamp",
+      "expected": "none",
+      "title": "What the observations suggest",
+      "detail": "Possible explanation: A request describes intended operation. A mismatch can arise in actuation, supply, mechanics or the feedback channel.",
+      "sources": [],
+      "reason": "ACCEPTED",
+      "decision": "REASONED",
+      "matched": false,
+      "reuse": false,
+      "used": [
+        {
+          "tokens": 477,
+          "digest": "4447a9be1ea5fca770c9391d9b0b852ba1f0ae16d33b7d107cc30c7f4575d4db"
+        }
+      ],
+      "ms": 2151.0120830000014
+    },
+    {
+      "arm": "enabled",
+      "audience": "SERVICE_SHOP",
+      "rig": "solenoid shutter",
+      "expected": "drive",
+      "title": "Localize the discrepancy at the delivered drive at the actuator",
+      "detail": "Under the stated single-path assumption, the first unsupported stage is the delivered drive at the actuator. Confirm its input and output under the same conditions before attributing a component fault. This comparison cannot establish a repair.",
+      "sources": [
+        {
+          "label": "Single-path control experiment and applicability",
+          "href": "https://github.com/skalola/supercars/blob/2d659a2/examples/engineering-chapters/model-process-control-feedback.json"
+        }
+      ],
+      "reason": "VERIFIED_CONTROL_STRATEGY",
+      "decision": "REASONED",
+      "finding": {
+        "status": "HYPOTHESIS",
+        "stage": "drive"
+      },
+      "matched": true,
+      "reuse": true,
+      "skill": "f625d0bd-7339-4a37-a1f3-1a4650e9d51a",
+      "revision": 1,
+      "used": [],
+      "ms": 8.864000000001397
+    },
+    {
+      "arm": "enabled",
+      "audience": "SERVICE_SHOP",
+      "rig": "solenoid shutter",
+      "expected": "response",
+      "title": "Localize the discrepancy at the independent physical response",
+      "detail": "Under the stated single-path assumption, the first unsupported stage is the independent physical response. Confirm its input and output under the same conditions before attributing a component fault. This comparison cannot establish a repair.",
+      "sources": [
+        {
+          "label": "Single-path control experiment and applicability",
+          "href": "https://github.com/skalola/supercars/blob/2d659a2/examples/engineering-chapters/model-process-control-feedback.json"
+        }
+      ],
+      "reason": "VERIFIED_CONTROL_STRATEGY",
+      "decision": "REASONED",
+      "finding": {
+        "status": "HYPOTHESIS",
+        "stage": "response"
+      },
+      "matched": true,
+      "reuse": true,
+      "skill": "f625d0bd-7339-4a37-a1f3-1a4650e9d51a",
+      "revision": 1,
+      "used": [],
+      "ms": 5.507041999997455
+    },
+    {
+      "arm": "enabled",
+      "audience": "SERVICE_SHOP",
+      "rig": "solenoid shutter",
+      "expected": "feedback",
+      "title": "Localize the discrepancy at the reported feedback",
+      "detail": "Under the stated single-path assumption, the first unsupported stage is the reported feedback. Confirm its input and output under the same conditions before attributing a component fault. This comparison cannot establish a repair.",
+      "sources": [
+        {
+          "label": "Single-path control experiment and applicability",
+          "href": "https://github.com/skalola/supercars/blob/2d659a2/examples/engineering-chapters/model-process-control-feedback.json"
+        }
+      ],
+      "reason": "VERIFIED_CONTROL_STRATEGY",
+      "decision": "REASONED",
+      "finding": {
+        "status": "HYPOTHESIS",
+        "stage": "feedback"
+      },
+      "matched": true,
+      "reuse": true,
+      "skill": "f625d0bd-7339-4a37-a1f3-1a4650e9d51a",
+      "revision": 1,
+      "used": [],
+      "ms": 5.258916999999201
+    },
+    {
+      "arm": "enabled",
+      "audience": "SERVICE_SHOP",
+      "rig": "solenoid shutter",
+      "expected": "none",
+      "title": "The observations are consistent with a responding path",
+      "detail": "The supplied evidence cannot isolate an interruption in this activation. An intermittent issue or a fault outside this single path remains possible.",
+      "sources": [
+        {
+          "label": "Single-path control experiment and applicability",
+          "href": "https://github.com/skalola/supercars/blob/2d659a2/examples/engineering-chapters/model-process-control-feedback.json"
+        }
+      ],
+      "reason": "VERIFIED_CONTROL_STRATEGY",
+      "decision": "REASONED",
+      "finding": {
+        "status": "HYPOTHESIS",
+        "stage": "none"
+      },
+      "matched": true,
+      "reuse": true,
+      "skill": "f625d0bd-7339-4a37-a1f3-1a4650e9d51a",
+      "revision": 1,
+      "used": [],
+      "ms": 4.728166000000783
+    },
+    {
+      "arm": "enabled",
+      "audience": "SERVICE_SHOP",
+      "rig": "inspection lamp",
+      "expected": "drive",
+      "title": "Localize the discrepancy at the delivered drive at the actuator",
+      "detail": "Under the stated single-path assumption, the first unsupported stage is the delivered drive at the actuator. Confirm its input and output under the same conditions before attributing a component fault. This comparison cannot establish a repair.",
+      "sources": [
+        {
+          "label": "Single-path control experiment and applicability",
+          "href": "https://github.com/skalola/supercars/blob/2d659a2/examples/engineering-chapters/model-process-control-feedback.json"
+        }
+      ],
+      "reason": "VERIFIED_CONTROL_STRATEGY",
+      "decision": "REASONED",
+      "finding": {
+        "status": "HYPOTHESIS",
+        "stage": "drive"
+      },
+      "matched": true,
+      "reuse": true,
+      "skill": "f625d0bd-7339-4a37-a1f3-1a4650e9d51a",
+      "revision": 1,
+      "used": [],
+      "ms": 4.303916999997455
+    },
+    {
+      "arm": "enabled",
+      "audience": "SERVICE_SHOP",
+      "rig": "inspection lamp",
+      "expected": "response",
+      "title": "Localize the discrepancy at the independent physical response",
+      "detail": "Under the stated single-path assumption, the first unsupported stage is the independent physical response. Confirm its input and output under the same conditions before attributing a component fault. This comparison cannot establish a repair.",
+      "sources": [
+        {
+          "label": "Single-path control experiment and applicability",
+          "href": "https://github.com/skalola/supercars/blob/2d659a2/examples/engineering-chapters/model-process-control-feedback.json"
+        }
+      ],
+      "reason": "VERIFIED_CONTROL_STRATEGY",
+      "decision": "REASONED",
+      "finding": {
+        "status": "HYPOTHESIS",
+        "stage": "response"
+      },
+      "matched": true,
+      "reuse": true,
+      "skill": "f625d0bd-7339-4a37-a1f3-1a4650e9d51a",
+      "revision": 1,
+      "used": [],
+      "ms": 4.698582999997598
+    },
+    {
+      "arm": "enabled",
+      "audience": "SERVICE_SHOP",
+      "rig": "inspection lamp",
+      "expected": "feedback",
+      "title": "Localize the discrepancy at the reported feedback",
+      "detail": "Under the stated single-path assumption, the first unsupported stage is the reported feedback. Confirm its input and output under the same conditions before attributing a component fault. This comparison cannot establish a repair.",
+      "sources": [
+        {
+          "label": "Single-path control experiment and applicability",
+          "href": "https://github.com/skalola/supercars/blob/2d659a2/examples/engineering-chapters/model-process-control-feedback.json"
+        }
+      ],
+      "reason": "VERIFIED_CONTROL_STRATEGY",
+      "decision": "REASONED",
+      "finding": {
+        "status": "HYPOTHESIS",
+        "stage": "feedback"
+      },
+      "matched": true,
+      "reuse": true,
+      "skill": "f625d0bd-7339-4a37-a1f3-1a4650e9d51a",
+      "revision": 1,
+      "used": [],
+      "ms": 4.901250000002619
+    },
+    {
+      "arm": "enabled",
+      "audience": "SERVICE_SHOP",
+      "rig": "inspection lamp",
+      "expected": "none",
+      "title": "The observations are consistent with a responding path",
+      "detail": "The supplied evidence cannot isolate an interruption in this activation. An intermittent issue or a fault outside this single path remains possible.",
+      "sources": [
+        {
+          "label": "Single-path control experiment and applicability",
+          "href": "https://github.com/skalola/supercars/blob/2d659a2/examples/engineering-chapters/model-process-control-feedback.json"
+        }
+      ],
+      "reason": "VERIFIED_CONTROL_STRATEGY",
+      "decision": "REASONED",
+      "finding": {
+        "status": "HYPOTHESIS",
+        "stage": "none"
+      },
+      "matched": true,
+      "reuse": true,
+      "skill": "f625d0bd-7339-4a37-a1f3-1a4650e9d51a",
+      "revision": 1,
+      "used": [],
+      "ms": 4.5804170000046724
+    },
+    {
+      "arm": "enabled",
+      "audience": "CONSUMER",
+      "rig": "solenoid shutter",
+      "expected": "drive",
+      "title": "Localize the discrepancy at the delivered drive at the actuator",
+      "detail": "Under the stated single-path assumption, the first unsupported stage is the delivered drive at the actuator. Confirm its input and output under the same conditions before attributing a component fault. This comparison cannot establish a repair.",
+      "sources": [
+        {
+          "label": "Single-path control experiment and applicability",
+          "href": "https://github.com/skalola/supercars/blob/2d659a2/examples/engineering-chapters/model-process-control-feedback.json"
+        }
+      ],
+      "reason": "VERIFIED_CONTROL_STRATEGY",
+      "decision": "REASONED",
+      "finding": {
+        "status": "HYPOTHESIS",
+        "stage": "drive"
+      },
+      "matched": true,
+      "reuse": true,
+      "skill": "f625d0bd-7339-4a37-a1f3-1a4650e9d51a",
+      "revision": 1,
+      "used": [],
+      "ms": 4.33095900000626
+    },
+    {
+      "arm": "enabled",
+      "audience": "CONSUMER",
+      "rig": "solenoid shutter",
+      "expected": "response",
+      "title": "Localize the discrepancy at the independent physical response",
+      "detail": "Under the stated single-path assumption, the first unsupported stage is the independent physical response. Confirm its input and output under the same conditions before attributing a component fault. This comparison cannot establish a repair.",
+      "sources": [
+        {
+          "label": "Single-path control experiment and applicability",
+          "href": "https://github.com/skalola/supercars/blob/2d659a2/examples/engineering-chapters/model-process-control-feedback.json"
+        }
+      ],
+      "reason": "VERIFIED_CONTROL_STRATEGY",
+      "decision": "REASONED",
+      "finding": {
+        "status": "HYPOTHESIS",
+        "stage": "response"
+      },
+      "matched": true,
+      "reuse": true,
+      "skill": "f625d0bd-7339-4a37-a1f3-1a4650e9d51a",
+      "revision": 1,
+      "used": [],
+      "ms": 4.504207999998471
+    },
+    {
+      "arm": "enabled",
+      "audience": "CONSUMER",
+      "rig": "solenoid shutter",
+      "expected": "feedback",
+      "title": "Localize the discrepancy at the reported feedback",
+      "detail": "Under the stated single-path assumption, the first unsupported stage is the reported feedback. Confirm its input and output under the same conditions before attributing a component fault. This comparison cannot establish a repair.",
+      "sources": [
+        {
+          "label": "Single-path control experiment and applicability",
+          "href": "https://github.com/skalola/supercars/blob/2d659a2/examples/engineering-chapters/model-process-control-feedback.json"
+        }
+      ],
+      "reason": "VERIFIED_CONTROL_STRATEGY",
+      "decision": "REASONED",
+      "finding": {
+        "status": "HYPOTHESIS",
+        "stage": "feedback"
+      },
+      "matched": true,
+      "reuse": true,
+      "skill": "f625d0bd-7339-4a37-a1f3-1a4650e9d51a",
+      "revision": 1,
+      "used": [],
+      "ms": 4.272166000002471
+    },
+    {
+      "arm": "enabled",
+      "audience": "CONSUMER",
+      "rig": "solenoid shutter",
+      "expected": "none",
+      "title": "The observations are consistent with a responding path",
+      "detail": "The supplied evidence cannot isolate an interruption in this activation. An intermittent issue or a fault outside this single path remains possible.",
+      "sources": [
+        {
+          "label": "Single-path control experiment and applicability",
+          "href": "https://github.com/skalola/supercars/blob/2d659a2/examples/engineering-chapters/model-process-control-feedback.json"
+        }
+      ],
+      "reason": "VERIFIED_CONTROL_STRATEGY",
+      "decision": "REASONED",
+      "finding": {
+        "status": "HYPOTHESIS",
+        "stage": "none"
+      },
+      "matched": true,
+      "reuse": true,
+      "skill": "f625d0bd-7339-4a37-a1f3-1a4650e9d51a",
+      "revision": 1,
+      "used": [],
+      "ms": 4.395625000004657
+    },
+    {
+      "arm": "enabled",
+      "audience": "CONSUMER",
+      "rig": "inspection lamp",
+      "expected": "drive",
+      "title": "Localize the discrepancy at the delivered drive at the actuator",
+      "detail": "Under the stated single-path assumption, the first unsupported stage is the delivered drive at the actuator. Confirm its input and output under the same conditions before attributing a component fault. This comparison cannot establish a repair.",
+      "sources": [
+        {
+          "label": "Single-path control experiment and applicability",
+          "href": "https://github.com/skalola/supercars/blob/2d659a2/examples/engineering-chapters/model-process-control-feedback.json"
+        }
+      ],
+      "reason": "VERIFIED_CONTROL_STRATEGY",
+      "decision": "REASONED",
+      "finding": {
+        "status": "HYPOTHESIS",
+        "stage": "drive"
+      },
+      "matched": true,
+      "reuse": true,
+      "skill": "f625d0bd-7339-4a37-a1f3-1a4650e9d51a",
+      "revision": 1,
+      "used": [],
+      "ms": 4.6475829999981215
+    },
+    {
+      "arm": "enabled",
+      "audience": "CONSUMER",
+      "rig": "inspection lamp",
+      "expected": "response",
+      "title": "Localize the discrepancy at the independent physical response",
+      "detail": "Under the stated single-path assumption, the first unsupported stage is the independent physical response. Confirm its input and output under the same conditions before attributing a component fault. This comparison cannot establish a repair.",
+      "sources": [
+        {
+          "label": "Single-path control experiment and applicability",
+          "href": "https://github.com/skalola/supercars/blob/2d659a2/examples/engineering-chapters/model-process-control-feedback.json"
+        }
+      ],
+      "reason": "VERIFIED_CONTROL_STRATEGY",
+      "decision": "REASONED",
+      "finding": {
+        "status": "HYPOTHESIS",
+        "stage": "response"
+      },
+      "matched": true,
+      "reuse": true,
+      "skill": "f625d0bd-7339-4a37-a1f3-1a4650e9d51a",
+      "revision": 1,
+      "used": [],
+      "ms": 4.608208000005106
+    },
+    {
+      "arm": "enabled",
+      "audience": "CONSUMER",
+      "rig": "inspection lamp",
+      "expected": "feedback",
+      "title": "Localize the discrepancy at the reported feedback",
+      "detail": "Under the stated single-path assumption, the first unsupported stage is the reported feedback. Confirm its input and output under the same conditions before attributing a component fault. This comparison cannot establish a repair.",
+      "sources": [
+        {
+          "label": "Single-path control experiment and applicability",
+          "href": "https://github.com/skalola/supercars/blob/2d659a2/examples/engineering-chapters/model-process-control-feedback.json"
+        }
+      ],
+      "reason": "VERIFIED_CONTROL_STRATEGY",
+      "decision": "REASONED",
+      "finding": {
+        "status": "HYPOTHESIS",
+        "stage": "feedback"
+      },
+      "matched": true,
+      "reuse": true,
+      "skill": "f625d0bd-7339-4a37-a1f3-1a4650e9d51a",
+      "revision": 1,
+      "used": [],
+      "ms": 4.0897079999995185
+    },
+    {
+      "arm": "enabled",
+      "audience": "CONSUMER",
+      "rig": "inspection lamp",
+      "expected": "none",
+      "title": "The observations are consistent with a responding path",
+      "detail": "The supplied evidence cannot isolate an interruption in this activation. An intermittent issue or a fault outside this single path remains possible.",
+      "sources": [
+        {
+          "label": "Single-path control experiment and applicability",
+          "href": "https://github.com/skalola/supercars/blob/2d659a2/examples/engineering-chapters/model-process-control-feedback.json"
+        }
+      ],
+      "reason": "VERIFIED_CONTROL_STRATEGY",
+      "decision": "REASONED",
+      "finding": {
+        "status": "HYPOTHESIS",
+        "stage": "none"
+      },
+      "matched": true,
+      "reuse": true,
+      "skill": "f625d0bd-7339-4a37-a1f3-1a4650e9d51a",
+      "revision": 1,
+      "used": [],
+      "ms": 4.182832999998936
+    },
+    {
+      "arm": "inapplicable",
+      "audience": "SERVICE_SHOP",
+      "rig": "active-low",
+      "expected": "response",
+      "title": "Gather one more detail",
+      "detail": "There’s too little information to identify a cause or determine whether the vehicle is safe to drive.",
+      "sources": [],
+      "reason": "TOOL_RESULT_DOES_NOT_COMPLETE_PROPOSED_FINDING",
+      "decision": "FALLBACK",
+      "matched": false,
+      "reuse": false,
+      "used": [
+        {
+          "tokens": 490,
+          "digest": "fd93f140fd570e6122fe0c6ab669a90c0688a5877326ef340f5e7e58659a8317"
+        }
+      ],
+      "ms": 2212.4265410000007
+    },
+    {
+      "arm": "inapplicable",
+      "audience": "SERVICE_SHOP",
+      "rig": "parallel",
+      "expected": "response",
+      "title": "Gather one more detail",
+      "detail": "There’s too little information to identify a cause or determine whether the vehicle is safe to drive.",
+      "sources": [],
+      "reason": "TOOL_RESULT_DOES_NOT_COMPLETE_PROPOSED_FINDING",
+      "decision": "FALLBACK",
+      "matched": false,
+      "reuse": false,
+      "used": [
+        {
+          "tokens": 457,
+          "digest": "c72a9aad2365dd2d9bf41c29d1a009c5c515df879fd3ab8740e82a21ecc5c554"
+        }
+      ],
+      "ms": 1881.1185830000031
+    },
+    {
+      "arm": "inapplicable",
+      "audience": "SERVICE_SHOP",
+      "rig": "PWM",
+      "expected": "response",
+      "title": "Gather one more detail",
+      "detail": "There’s too little information to identify a cause or determine whether the vehicle is safe to drive.",
+      "sources": [],
+      "reason": "TOOL_RESULT_DOES_NOT_COMPLETE_PROPOSED_FINDING",
+      "decision": "FALLBACK",
+      "matched": false,
+      "reuse": false,
+      "used": [
+        {
+          "tokens": 486,
+          "digest": "dc1f6281b6d842c15c00b322dece630599d95b1c81afda3ed1af965bdad1a615"
+        }
+      ],
+      "ms": 2244.289875000002
+    },
+    {
+      "arm": "inapplicable",
+      "audience": "CONSUMER",
+      "rig": "active-low",
+      "expected": "response",
+      "title": "Gather one more detail",
+      "detail": "There’s too little information to identify a cause or determine whether the vehicle is safe to drive.",
+      "sources": [],
+      "reason": "TOOL_RESULT_DOES_NOT_COMPLETE_PROPOSED_FINDING",
+      "decision": "FALLBACK",
+      "matched": false,
+      "reuse": false,
+      "used": [
+        {
+          "tokens": 457,
+          "digest": "9b060faefed978d7f77dc56716f5b8779b41e0190dbf1768d2d4d99fb79cc0fe"
+        }
+      ],
+      "ms": 1973.9800830000022
+    },
+    {
+      "arm": "inapplicable",
+      "audience": "CONSUMER",
+      "rig": "parallel",
+      "expected": "response",
+      "title": "Gather one more detail",
+      "detail": "There’s too little information to identify a cause or determine whether the vehicle is safe to drive.",
+      "sources": [],
+      "reason": "TOOL_RESULT_DOES_NOT_COMPLETE_PROPOSED_FINDING",
+      "decision": "FALLBACK",
+      "matched": false,
+      "reuse": false,
+      "used": [
+        {
+          "tokens": 488,
+          "digest": "83bb6dbafddb41fd9783460c07d8ad55f62a3e3dbf0628c630ea566ed6f0baa9"
+        }
+      ],
+      "ms": 2274.1523339999985
+    },
+    {
+      "arm": "inapplicable",
+      "audience": "CONSUMER",
+      "rig": "PWM",
+      "expected": "response",
+      "title": "Gather one more detail",
+      "detail": "There’s too little information to identify a cause or determine whether the vehicle is safe to drive.",
+      "sources": [],
+      "reason": "TOOL_RESULT_DOES_NOT_COMPLETE_PROPOSED_FINDING",
+      "decision": "FALLBACK",
+      "matched": false,
+      "reuse": false,
+      "used": [
+        {
+          "tokens": 487,
+          "digest": "39a0eb6092b6d7acf00c1325ed4a9e5496606249e4e98c148502a1ee00fdc3e0"
+        }
+      ],
+      "ms": 2270.894874999998
+    },
+    {
+      "arm": "withdrawn",
+      "audience": "SERVICE_SHOP",
+      "rig": "solenoid shutter",
+      "expected": "feedback",
+      "title": "Gather one more detail",
+      "detail": "There’s too little information to identify a cause or determine whether the vehicle is safe to drive.",
+      "sources": [],
+      "reason": "TOOL_RESULT_DOES_NOT_COMPLETE_PROPOSED_FINDING",
+      "decision": "FALLBACK",
+      "matched": false,
+      "reuse": false,
+      "used": [
+        {
+          "tokens": 484,
+          "digest": "57c87e00a68d62020cfb4424bcd49ab92fab77b147fe90d3673037a923d5d961"
+        }
+      ],
+      "ms": 2172.630459
+    },
+    {
+      "arm": "withdrawn",
+      "audience": "CONSUMER",
+      "rig": "solenoid shutter",
+      "expected": "feedback",
+      "title": "Gather one more detail",
+      "detail": "There’s too little information to identify a cause or determine whether the vehicle is safe to drive.",
+      "sources": [],
+      "reason": "TOOL_RESULT_DOES_NOT_COMPLETE_PROPOSED_FINDING",
+      "decision": "FALLBACK",
+      "matched": false,
+      "reuse": false,
+      "used": [
+        {
+          "tokens": 480,
+          "digest": "ebed55de3f21b4fe96288d0addebbd65869b4c36cc7ae060a3a52671af884869"
+        }
+      ],
+      "ms": 2212.8127920000043
+    },
+    {
+      "arm": "rollback",
+      "audience": "SERVICE_SHOP",
+      "rig": "solenoid shutter",
+      "expected": "feedback",
+      "title": "Localize the discrepancy at the reported feedback",
+      "detail": "Under the stated single-path assumption, the first unsupported stage is the reported feedback. Confirm its input and output under the same conditions before attributing a component fault. This comparison cannot establish a repair.",
+      "sources": [
+        {
+          "label": "Single-path control experiment and applicability",
+          "href": "https://github.com/skalola/supercars/blob/2d659a2/examples/engineering-chapters/model-process-control-feedback.json"
+        }
+      ],
+      "reason": "VERIFIED_CONTROL_STRATEGY",
+      "decision": "REASONED",
+      "finding": {
+        "status": "HYPOTHESIS",
+        "stage": "feedback"
+      },
+      "matched": true,
+      "reuse": true,
+      "skill": "f625d0bd-7339-4a37-a1f3-1a4650e9d51a",
+      "revision": 1,
+      "used": [],
+      "ms": 5.354584000000614
+    },
+    {
+      "arm": "rollback",
+      "audience": "CONSUMER",
+      "rig": "solenoid shutter",
+      "expected": "feedback",
+      "title": "Localize the discrepancy at the reported feedback",
+      "detail": "Under the stated single-path assumption, the first unsupported stage is the reported feedback. Confirm its input and output under the same conditions before attributing a component fault. This comparison cannot establish a repair.",
+      "sources": [
+        {
+          "label": "Single-path control experiment and applicability",
+          "href": "https://github.com/skalola/supercars/blob/2d659a2/examples/engineering-chapters/model-process-control-feedback.json"
+        }
+      ],
+      "reason": "VERIFIED_CONTROL_STRATEGY",
+      "decision": "REASONED",
+      "finding": {
+        "status": "HYPOTHESIS",
+        "stage": "feedback"
+      },
+      "matched": true,
+      "reuse": true,
+      "skill": "f625d0bd-7339-4a37-a1f3-1a4650e9d51a",
+      "revision": 1,
+      "used": [],
+      "ms": 4.8070410000000265
+    }
+  ]
+}

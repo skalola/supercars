@@ -1,0 +1,34 @@
+[
+  {
+    "subject": "A1",
+    "inquiry": "Both diameters were measured cold at the specified gauge points. The manual lists 0.020 to 0.045 mm diametral clearance. I measured 79.965 mm at the piston skirt and 80.025 mm at the cylinder bore. Is it within the range?"
+  },
+  {
+    "subject": "A2",
+    "inquiry": "The oil was at 70 C and I wrote down 7 bar at idle. My gearbox chart says 5 to 6 bar for D and 7 to 8 bar for R at that temperature. My note doesn't say where the shifter was. Can you call the pressure good?"
+  },
+  {
+    "subject": "A3",
+    "inquiry": "On a steady run the propeller shaft turns 1500 rpm. The vibration peak is 75 Hz. What is the propeller shaft vibration order?"
+  },
+  {
+    "subject": "A4",
+    "inquiry": "The rear toe readings on my printout are left +0.04 deg and right +0.07 deg. The legend says positive is toe-out. What's the net toe for that axle?"
+  },
+  {
+    "subject": "A5",
+    "inquiry": "Four valid inside diameters on this brake drum are 200.02, 200.01, 200.03 and 200.04 mm. The service manual lists a maximum drum inside diameter of 200.05 mm. Does the drum meet this size limit? Give me the margin."
+  },
+  {
+    "subject": "A6",
+    "inquiry": "The pump is running. My meter common is clipped to the negative battery post. Across the same instant I see 12.7 V going into its relay and 12.2 V coming out. How much does the relay lose?"
+  },
+  {
+    "subject": "A7",
+    "inquiry": "At the specified A/C test settings, the service chart allows up to 48 F at 70 F outside or 56 F at 85 F outside. Measured 85 F outside and got 54 F at the center vent. Which limit applies?"
+  },
+  {
+    "subject": "A8",
+    "inquiry": "At the same load and rpm, cylinder 2 counted one miss in its first 100 turns and four in its next 800 turns. The counter went up. Did the miss rate go up too?"
+  }
+]

@@ -157,12 +157,31 @@ paths:
         required: true
         content:
           application/json:
-            example:
-              product: SERVICE
-              vehicle: { mode: VIN, vin: ZFFEW59A080159742 }
-              mileage: 20000
+            examples:
+              maintenance:
+                value:
+                  product: SERVICE
+                  vehicle: { mode: VIN, vin: ZFFEW59A080159742 }
+                  mileage: 20000
+              engineeringPilot:
+                summary: Non-production engineering calculation with a separately entitled test credential
+                value:
+                  product: MECHANIC
+                  vehicle: { mode: MODEL, make: Ferrari, model: F430, year: 2008 }
+                  input:
+                    mode: ENGINEERING_INQUIRY
+                    inquiry: A heater has 3 ohms across 12 V. What current is expected?
+              engineeringReference:
+                summary: Compare two readings using the supplied channel mapping
+                value:
+                  product: MECHANIC
+                  vehicle: { mode: MODEL, make: Ferrari, model: F430, year: 2008 }
+                  input:
+                    mode: ENGINEERING_INQUIRY
+                    reference: For this vehicle, channels ECT_A and ECT_B both use the same coolant temperature sensor.
+                    inquiry: ECT_A and ECT_B agree. Does that independently verify coolant temperature?
       responses:
-        '200': { description: Evidence-backed evaluation or explicit abstention }
+        '200': { description: 'Evidence-backed evaluation or explicit abstention. For an engineering multiple-choice inquiry, data.result.examChoice carries A through D when the service identifies a unique supported option.' }
         '403': { description: Scope, entitlement, manufacturer, or sandbox restriction }
         '422': { description: Vehicle or required evaluation input could not be resolved }
   /vehicles/resolve:
@@ -189,7 +208,7 @@ paths:
         content:
           application/json:
             example:
-              partId: 9d51c535-5d27-4922-9a05-4ac642b6a006
+              partId: 00000000-0000-4000-8000-000000000001
               vehicle: { mode: VIN, vin: ZFFEW59A080159742 }
       responses:
         '200': { description: Four-state fitment result in the common envelope }

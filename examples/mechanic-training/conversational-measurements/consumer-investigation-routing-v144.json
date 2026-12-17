@@ -1,0 +1,57 @@
+{
+  "revision": "consumer-investigation-routing-v144",
+  "sha256": "d38304500e6076e8e7516a848b25e25e0980ec802a206df1a525434beeafa54e",
+  "results": [
+    {
+      "id": "fan-unitless",
+      "inquiry": "Fan running steadily. The mechanic wrote: 12.9 at battery / 0.6 lost on the feed / 0.3 on the way back. Can you tell what the fan got?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "complete",
+      "inquiry": "The A/C shop pulled 0.38 kg out of the vehicle. They said that was all that was in it. The label on the vehicle calls for 500 grams of refrigerant. How many grams light was it?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "partial",
+      "inquiry": "My A/C shop pulled 350 grams out of the car. They said that was only part of what was in it. The sticker on the car specifies 600 g of refrigerant. Does that prove the system was short?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    }
+  ]
+}

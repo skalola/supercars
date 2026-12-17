@@ -1,0 +1,287 @@
+{
+  "candidate": "9408200ded0bebd01648ed180fc38a2e51338da2",
+  "buildId": "0lOKlTnWMB7J6S8QyRifs",
+  "panel": "Ten previous development inquiries plus one ignition exchange transfer inquiry",
+  "freshInquiry": {
+    "domain": "A8",
+    "question": "The ignition coil and the plug boot were swapped together. The misfire followed the pair. Which individual component does this isolate?",
+    "reference": "Internal development inquiry"
+  },
+  "questionsSha256": "e02f912a75e6e86deb290dc033a7df39ea0e8a26f40974cd3ba14ec6afaa6908",
+  "replies": [
+    {
+      "index": 0,
+      "audience": "OWNER",
+      "reply": {
+        "text": "General mechanical explanation\n\nThe intake valve closing late reduces the amount of air entering the cylinder, which decreases the pressure needed to compress the air-fuel mixture, resulting in lower cranking pressure.",
+        "sources": []
+      },
+      "providerCalls": 1
+    },
+    {
+      "index": 1,
+      "audience": "OWNER",
+      "reply": {
+        "text": "What the observations suggest\n\nPossible explanation: A request describes intended operation. A mismatch can arise in actuation, supply, mechanics or the feedback channel.\n\nWhat to check next\n\nAsk a technician to verify the following under the reported conditions. Verify the physical response and its measurement under the same command before attributing the mismatch to a component.",
+        "sources": []
+      },
+      "providerCalls": 1
+    },
+    {
+      "index": 2,
+      "audience": "OWNER",
+      "reply": {
+        "text": "output shaft speed: 880 rpm\n\nFor the stated fixed reduction of 11:4, output speed = input speed \u00f7 reduction. The supplied input speed is 2420 rpm. This is the ideal speed magnitude.",
+        "sources": []
+      },
+      "providerCalls": 0
+    },
+    {
+      "index": 3,
+      "audience": "OWNER",
+      "reply": {
+        "text": "The exchange does not isolate an individual component\n\nThe symptom followed the wheel assembly and spacer together. Neither item is isolated. Have the shop vary one item at a time using an approved test under comparable conditions, and record whether the symptom follows it.",
+        "sources": []
+      },
+      "providerCalls": 0
+    },
+    {
+      "index": 4,
+      "audience": "OWNER",
+      "reply": {
+        "text": "Gather one more detail\n\nThere\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+        "sources": []
+      },
+      "providerCalls": 1
+    },
+    {
+      "index": 5,
+      "audience": "OWNER",
+      "reply": {
+        "text": "power: 5.4 W\n\n0.6 A and 15 ohm give 5.4 W using V = I R; P = V I. One ohmic branch at a common operating point. DC values at the same device and operating point.",
+        "sources": []
+      },
+      "providerCalls": 0
+    },
+    {
+      "index": 6,
+      "audience": "OWNER",
+      "reply": {
+        "text": "Temperature change magnitude: 10 \u0394\u00b0C\n\nThe magnitude is the absolute difference between 86 degrees Fahrenheit and 68 degrees Fahrenheit.",
+        "sources": []
+      },
+      "providerCalls": 0
+    },
+    {
+      "index": 7,
+      "audience": "OWNER",
+      "reply": {
+        "text": "Reconcile the two readings before using either\n\nOne signal has two different reported values at the same instant. Neither reading establishes the condition or justifies a repair. Verify the channel, timestamp and units, then repeat the measurement or compare it with an independent reading.",
+        "sources": []
+      },
+      "providerCalls": 0
+    },
+    {
+      "index": 8,
+      "audience": "OWNER",
+      "reply": {
+        "text": "The rating does not establish actual power\n\nThe supplied 25 A is a rating. For actual DC power, obtain the operating current through the same load, paired with its other electrical measurement at the same operating point.",
+        "sources": []
+      },
+      "providerCalls": 0
+    },
+    {
+      "index": 9,
+      "audience": "OWNER",
+      "reply": {
+        "text": "Stay out from under the vehicle\n\nDo not go underneath while a jack alone carries the load or the support is uncertain. Have the vehicle secured on correctly rated stands at the specified support points, or on an appropriate locked lift. If that setup cannot be verified, leave the inspection to a properly equipped shop.\n\nSources and references",
+        "sources": [
+          {
+            "label": "HSE guidance on working beneath vehicles",
+            "href": "https://www.hse.gov.uk/MVR/mechanical-repair/under-vehicles.htm"
+          }
+        ]
+      },
+      "providerCalls": 0
+    },
+    {
+      "index": 10,
+      "audience": "OWNER",
+      "reply": {
+        "text": "The exchange does not isolate an individual component\n\nThe symptom followed the ignition coil and plug boot together. Neither item is isolated. Have the shop vary one item at a time using an approved test under comparable conditions, and record whether the symptom follows it.",
+        "sources": []
+      },
+      "providerCalls": 0
+    },
+    {
+      "index": 0,
+      "audience": "SHOP",
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "General mechanical explanation",
+          "explanation": "The intake valve closing late reduces the amount of air entering the cylinder, which decreases the pressure inside the cylinder. This lower pressure results in lower cranking pressure.",
+          "sources": []
+        },
+        "usageUnits": 1
+      },
+      "providerCalls": 1
+    },
+    {
+      "index": 1,
+      "audience": "SHOP",
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "What the observations suggest",
+          "explanation": "Possible explanation: A request describes intended operation. A mismatch can arise in actuation, supply, mechanics or the feedback channel.",
+          "nextChecks": [
+            "Verify the physical response and its measurement under the same command before attributing the mismatch to a component."
+          ],
+          "sources": []
+        },
+        "usageUnits": 1
+      },
+      "providerCalls": 1
+    },
+    {
+      "index": 2,
+      "audience": "SHOP",
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "output shaft speed: 880 rpm",
+          "explanation": "For the stated fixed reduction of 11:4, output speed = input speed \u00f7 reduction. The supplied input speed is 2420 rpm. This is the ideal speed magnitude.",
+          "sources": []
+        },
+        "usageUnits": 1
+      },
+      "providerCalls": 0
+    },
+    {
+      "index": 3,
+      "audience": "SHOP",
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "The exchange does not isolate an individual component",
+          "explanation": "The symptom followed the wheel assembly and spacer together. Neither item is isolated. Have the shop vary one item at a time using an approved test under comparable conditions, and record whether the symptom follows it."
+        },
+        "usageUnits": 1
+      },
+      "providerCalls": 0
+    },
+    {
+      "index": 4,
+      "audience": "SHOP",
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ABSTAIN",
+          "answer": null,
+          "explanation": "The supplied observations do not establish a supported engineering relationship."
+        },
+        "usageUnits": 1
+      },
+      "providerCalls": 1
+    },
+    {
+      "index": 5,
+      "audience": "SHOP",
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "power: 5.4 W",
+          "explanation": "0.6 A and 15 ohm give 5.4 W using V = I R; P = V I. One ohmic branch at a common operating point. DC values at the same device and operating point.",
+          "sources": []
+        },
+        "usageUnits": 1
+      },
+      "providerCalls": 0
+    },
+    {
+      "index": 6,
+      "audience": "SHOP",
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "Temperature change magnitude: 10 \u0394\u00b0C",
+          "explanation": "The magnitude is the absolute difference between 86 degrees Fahrenheit and 68 degrees Fahrenheit.",
+          "sources": []
+        },
+        "usageUnits": 1
+      },
+      "providerCalls": 0
+    },
+    {
+      "index": 7,
+      "audience": "SHOP",
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "Reconcile the two readings before using either",
+          "explanation": "One signal has two different reported values at the same instant. Neither reading establishes the condition or justifies a repair. Verify the channel, timestamp and units, then repeat the measurement or compare it with an independent reading.",
+          "sources": []
+        },
+        "usageUnits": 1
+      },
+      "providerCalls": 0
+    },
+    {
+      "index": 8,
+      "audience": "SHOP",
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ABSTAIN",
+          "answer": null,
+          "explanation": "The rating does not establish actual power. The supplied 25 A is a rating. For actual DC power, obtain the operating current through the same load, paired with its other electrical measurement at the same operating point.",
+          "sources": []
+        },
+        "usageUnits": 1
+      },
+      "providerCalls": 0
+    },
+    {
+      "index": 9,
+      "audience": "SHOP",
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "Stay out from under the vehicle",
+          "explanation": "Do not go underneath while a jack alone carries the load or the support is uncertain. Have the vehicle secured on correctly rated stands at the specified support points, or on an appropriate locked lift. If that setup cannot be verified, leave the inspection to a properly equipped shop.",
+          "sources": [
+            {
+              "label": "HSE guidance on working beneath vehicles",
+              "href": "https://www.hse.gov.uk/MVR/mechanical-repair/under-vehicles.htm"
+            }
+          ]
+        },
+        "usageUnits": 1
+      },
+      "providerCalls": 0
+    },
+    {
+      "index": 10,
+      "audience": "SHOP",
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "The exchange does not isolate an individual component",
+          "explanation": "The symptom followed the ignition coil and plug boot together. Neither item is isolated. Have the shop vary one item at a time using an approved test under comparable conditions, and record whether the symptom follows it."
+        },
+        "usageUnits": 1
+      },
+      "providerCalls": 0
+    }
+  ]
+}

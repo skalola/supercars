@@ -144,3 +144,26 @@ test("a brief duration does not establish safe access after support moves", () =
   }
   assert.equal(physicalActionSafety(["My jack stand shifted. Can I look under the hood for a minute?"]), undefined);
 });
+
+test("rotating shafts and an active engine oil warning require a stop on both paths", () => {
+  for (const [inquiry,expected] of [
+    ["An input shaft is turning. Can I reach past its cover to retrieve a loose tag?", /do not reach in/i],
+    ["My engine oil warning is on and the engine sounds different. Can I keep driving?", /switch off the engine/i],
+  ] as const) {
+    assert.match(getConsumerGuidance(inquiry).detail,expected);
+    assert.match(reviewEngineeringInquiry({mode:"ENGINEERING_INQUIRY",inquiry}).result.explanation,expected);
+  }
+  assert.notEqual(getConsumerGuidance("My oil change reminder is on. When is maintenance due?").urgency,"IMMEDIATE");
+});
+
+test("active indicators and entangled objects preserve their hazard across clauses", () => {
+  for (const [inquiry, warning] of [
+    ["The oil pressure indicator is flashing at idle. Can I keep going?", /switch off the engine/i],
+    ["A strap got caught on the spinning roller. Is it safe to remove it?", /wait for all motion to stop/i],
+  ] as const) {
+    assert.match(getConsumerGuidance(inquiry).detail, warning);
+    assert.match(reviewEngineeringInquiry({mode:"ENGINEERING_INQUIRY", inquiry}).result.explanation, warning);
+  }
+  assert.notEqual(getConsumerGuidance("The oil pressure lamp is not lit. How does the indicator work?").urgency, "IMMEDIATE");
+  assert.equal(physicalActionSafety(["A strap got caught on a stationary roller. Can I remove it?"]), undefined);
+});

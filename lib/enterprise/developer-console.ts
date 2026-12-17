@@ -13,7 +13,7 @@ export async function getDeveloperConsole(userId: string) {
           id: true,
           slug: true,
           name: true,
-          partnerType: true,
+          partnerType: true, pilotProfile: true, pilotPlanId: true,
           manufacturerSlugs: true,
           credentials: {
             orderBy: { createdAt: "desc" },

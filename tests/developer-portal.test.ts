@@ -22,12 +22,14 @@ test("developer subdomain URLs remove the redundant developers prefix", () => {
   assert.equal(getCanonicalDeveloperPath("/developers"), "/");
   assert.equal(getCanonicalDeveloperPath("/developers/"), "/");
   assert.equal(getCanonicalDeveloperPath("/developers/docs"), "/docs");
+  assert.equal(getCanonicalDeveloperPath("/developers/setup"), "/setup");
+  assert.match(readFileSync(resolve("proxy.ts"), "utf8"), /matcher: \[[\s\S]*?"\/setup"/);
   assert.equal(getCanonicalDeveloperPath("/playground"), "/playground");
 });
 
 test("partner experiences are configurable definitions rather than separate applications", () => {
-  assert.equal(PARTNER_EXPERIENCES.length, 4);
-  assert.equal(new Set(PARTNER_EXPERIENCES.map((item) => item.slug)).size, 4);
+  assert.equal(PARTNER_EXPERIENCES.length, 5);
+  assert.equal(new Set(PARTNER_EXPERIENCES.map((item) => item.slug)).size, 5);
   assert.equal(getPartnerExperience("parts-manufacturers").name, "Parts manufacturers");
   assert.equal(getPartnerExperience("unknown"), PARTNER_EXPERIENCES[0]);
 });
@@ -61,4 +63,35 @@ test("playground calls the actual commercial endpoint without persisting the key
   assert.match(examples, /endpoint: "\/api\/v1\/vehicles\/resolve"/);
   assert.match(source, /fetch\(endpoint, \{ method: "POST"/);
   assert.doesNotMatch(source, /localStorage|sessionStorage|document\.cookie/);
+});
+
+test("pricing signup enters organization setup with an allowlisted client guide", async () => {
+  const { findSetupProfile, workspaceSetupPath, workspaceSetupProfiles } =
+    await import("../modules/enterprise/domain/workspace-setup");
+  assert.equal(Object.keys(workspaceSetupProfiles).length, 5);
+  assert.equal(findSetupProfile("service-platforms"), "service-platforms");
+  assert.equal(findSetupProfile("constructor"), undefined);
+  assert.equal(findSetupProfile(["parts-retailers"]), undefined);
+  const path = workspaceSetupPath("org&other=value", "service-platforms");
+  assert.equal(path, "/developers/setup?organizationId=org%26other%3Dvalue&partner=service-platforms");
+  const { agentPilotPlans, enterprisePilotPath } = await import("../modules/enterprise-billing/domain/agent-pilot-plans");
+  const { DEVELOPER_WORKSPACE_OFFERS } = await import("../modules/enterprise/domain/workspace-offers");
+  assert.equal(DEVELOPER_WORKSPACE_OFFERS, agentPilotPlans);
+  assert.equal(new Set(Object.values(workspaceSetupProfiles).map(profile => profile.partnerType)).size, 5);
+  for (const {slug} of PARTNER_EXPERIENCES) {
+    for (const plan of agentPilotPlans) {
+      for (const base of ["/developers","/"]) {
+        const url = new URL(enterprisePilotPath(plan,base,slug), "https://example.org");
+        assert.equal(url.pathname,base);
+        assert.equal(url.searchParams.get("plan"),plan.id);
+        assert.equal(url.searchParams.get("partner"),slug);
+        assert.equal(url.hash,"#enterprise-signup");
+      }
+    }
+  }
+  const page = readFileSync(resolve("app/developers/setup/page.tsx"), "utf8");
+  assert.match(page, /activeWorkspaceMembership\(userId, query\.organizationId,/);
+  const access = readFileSync(resolve("lib/enterprise/workspace-membership.ts"), "utf8");
+  assert.match(access, /where: \{ userId, organizationId, status: "ACTIVE", organization: \{ status: "ACTIVE" \} \}/);
+  assert.match(page, /if \(!member\) notFound\(\)/);
 });

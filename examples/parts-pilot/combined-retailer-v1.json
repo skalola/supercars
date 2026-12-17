@@ -1,0 +1,8 @@
+{
+  "mode":"synthetic",
+  "reviewer":"Internal combined acceptance",
+  "scenarios":[
+    {"id":"cabin-application","reviewReference":"synthetic-demo-488-cabin","message":"Does DEMO-488-CABIN fit my 2018 Ferrari 488 GTB?","expected":{"supported":[{"reference":"DEMO-488-CABIN","evidence":["synthetic-demo-488-cabin"]}],"decisionState":null,"basketState":null,"total":null},"replay":true},
+    {"id":"rotor-pair","reviewReference":"synthetic-demo-488-rotor","message":"Please quote two front brake rotors for a 2018 Ferrari 488 GTB with demonstration brake package B. OEM only.","expected":{"supported":[{"reference":"DEMO-488-ROTOR","evidence":["synthetic-demo-488-rotor"]}],"decisionState":null,"basketState":"REVIEWABLE","total":{"currency":"USD","amountMinor":60000}}}
+  ]
+}

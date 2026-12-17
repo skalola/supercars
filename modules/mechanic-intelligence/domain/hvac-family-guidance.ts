@@ -5,9 +5,30 @@ import { hvacEvidence } from "./hvac-evidence";
 import { mechanic100Sources } from "./mechanic-100-sources";
 import { measurementRevision } from "./measurement-report";
 
+import { workshopReport } from "./workshop-report";
+
 const matchFamily = createFamilyMatcher(hvacEvidence);
 export function matchHvacFamily(message: string) {
   return matchFamily(message.replace(/\ba\/c\b/gi, "AC"));
+}
+
+export function outletSelectionInquiry(message: string): ConsumerGuidance | undefined {
+  if (/\b(?:safe|drive home|visibility|cannot see|smoke|fire|overheat\w*)\b/i.test(message)) return;
+  const rows = workshopReport(message);
+  const questions = rows.filter(row => row.role === "question").map(row => row.text).join(" ");
+  if (!/\b(?:outlet|direction|control|door|distribution|mode)\b/.test(questions)) return;
+  const reports = rows.filter(row => row.role !== "question");
+  if (!reports.length || reports.some(row => row.role !== "observation")) return;
+  const facts = reports.map(row => row.text).join(" ");
+  if (/\b(?:not|never|no|fixed|repaired|resolved|smoke|visibility)\b|n't/.test(facts)) return;
+  const outlet = /\bonly\b[^.!?;]{0,35}\b(floor|dash(?:board)?|windshield|defrost|panel) (?:vents?|outlets?)\b/.exec(facts);
+  if (!outlet || !/\b(?:air|blower|airflow)\b/.test(facts)) return;
+  const selection = facts.slice(outlet.index + outlet[0].length);
+  const normalizeOutlet = (name:string) => ({dashboard:"dash", panel:"dash", windshield:"defrost"} as Record<string,string>)[name] ?? name;
+  const selected = /\b(?:even when (?:i |we )?(?:select|choose)|despite selecting) (?:the )?(floor|dash(?:board)?|windshield|defrost|panel)\b/.exec(selection);
+  if (selected && normalizeOutlet(selected[1]) === normalizeOutlet(outlet[1])) return;
+  if (!selected && !/\bregardless of (?:the )?(?:selected outlet|mode selection|setting|mode|selection)\b/.test(selection)) return;
+  return {...describeFamilyGuidance(hvacEvidence["vent-mode-will-not-change"]), informationalObjective:true};
 }
 
 export const unevenVents = /\b(?:one side|only (?:the )?(?:driver(?:'s)?|passenger) side)\b[^.!?]{0,22}\b(?:warmer|warm|hot)\b|\b(?:driver(?:'s)?|passenger) side\b[^.!?]{0,15}\b(?:is |blows )?warmer\b/i;

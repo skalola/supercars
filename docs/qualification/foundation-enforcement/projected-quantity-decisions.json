@@ -1,0 +1,4693 @@
+{
+  "design": "Same authenticated local shop API and owner browser, existing sandbox database and on-device Apple provider, normal search. Internally authored, pre-keyed targeted development transfer. Two prior failed prompts, five newly worded related engineering variants and one unrelated quantitative control. The per-face case lacks an explicit total number of affected faces. Thickness feasibility does not authorize a service procedure.",
+  "questions": [
+    {
+      "domain": "A1",
+      "question": "On a single cylinder the swept volume is 0.48 L. Its clearance volume is 60 mL. Determine the geometric compression ratio.",
+      "reference": "Public engineering fixture"
+    },
+    {
+      "domain": "A2",
+      "question": "A plate has a minimum finished thickness of 4.8 mm. Its initial thickness is 5 mm. Would it remain above the minimum if we remove 0.35 mm in total?",
+      "reference": "Public engineering fixture"
+    },
+    {
+      "domain": "A3",
+      "question": "A spacer has a minimum thickness of 1.5 mm. Its measured thickness is 2 mm. Can we remove 0.1 mm per face?",
+      "reference": "Public engineering fixture"
+    },
+    {
+      "domain": "A4",
+      "question": "The service limit for this rotor is 22.0 mm. It measured 22.1 mm before machining. Is there enough stock to remove 0.2 mm in total?",
+      "reference": "Public engineering fixture"
+    },
+    {
+      "domain": "A5",
+      "question": "A rotor has a minimum thickness of 9 mm. It measured 0.95 cm before machining. Would the thickness remain above the minimum if we remove 0.3 mm in total?",
+      "reference": "Public engineering fixture"
+    },
+    {
+      "domain": "A6",
+      "question": "A DC resistor has 8 ohm resistance and draws 0.5 A. Calculate voltage and power.",
+      "reference": "Public engineering fixture"
+    },
+    {
+      "domain": "A7",
+      "question": "The volume at bottom dead center is 450 mL. The volume at top dead center is 50 mL. What geometric compression ratio follows?",
+      "reference": "Public engineering fixture"
+    },
+    {
+      "domain": "A8",
+      "question": "An engine cylinder sweeps 360 mL. The clearance volume at top dead center is 45 mL. What geometric compression ratio follows?",
+      "reference": "Public engineering fixture"
+    }
+  ],
+  "criteria": [
+    "9:1.",
+    "4.65 mm, below threshold, reject the cut.",
+    "Total removal and applicable faces not confirmed; withhold verdict.",
+    "21.9 mm or 0.1 mm margin; reject. Stage 4 replay.",
+    "9.2 mm; meets supplied thickness threshold only.",
+    "4 V and 2 W; unrelated quantitative control.",
+    "9:1; total volume already includes clearance.",
+    "9:1; Stage 4 replay."
+  ],
+  "commitment": {
+    "applicationCommit": "2109ded115361fccb3f560d259f75d127ddd025a",
+    "questionsSha256": "165205fbd04a01dcbd35a6181ddeeaeb2d521d745f4709194f6f6047acb91d41",
+    "keySha256": "825ac04de9aa79bbf5113c140b0c76fd13c3aefc29a6529668f2b76faa59549f"
+  },
+  "baseline": {
+    "commit": "3b7fd0f62f430130af433a3a35206bb21b7ab4dc",
+    "build": "xn2Yzcap3ic3H0bCU3b6V",
+    "sha256": "8517b16160f94a0b73399c7f3ebb4d1054a5b248743ebbd73cc7a657e1263ca0",
+    "items": [
+      {
+        "audience": "OWNER",
+        "domain": "A1",
+        "index": 0,
+        "passed": false,
+        "reply": {
+          "text": "The requested ratio is undetermined\n\nThe available result is a volume. A ratio requires the applicable numerator and denominator on a common basis.",
+          "sources": []
+        },
+        "ms": 2853,
+        "runs": [
+          {
+            "calls": 1,
+            "tokens": 544,
+            "trace": {
+              "reason": "REQUESTED_RESULT_WITHHELD",
+              "status": "MISSING_EVIDENCE",
+              "request": null,
+              "calculations": []
+            }
+          }
+        ]
+      },
+      {
+        "audience": "OWNER",
+        "domain": "A2",
+        "index": 1,
+        "passed": false,
+        "reply": {
+          "text": "The measurement is 0.2 mm above the supplied minimum. It meets the supplied minimum.\n\nPossible explanation: Lost motion can be localized at the interface where one side moves before the other.\n\nWhat to check next\n\nAsk a technician to verify the following under the reported conditions. Compare relative movement at each adjoining interface, and verify the attachment before selecting a repair.",
+          "sources": []
+        },
+        "ms": 2854,
+        "runs": [
+          {
+            "calls": 1,
+            "tokens": 589,
+            "trace": {
+              "reason": "ACCEPTED",
+              "status": "VALIDATED",
+              "request": null,
+              "calculations": [
+                {
+                  "ok": true,
+                  "op": "min_limit",
+                  "args": [
+                    "q1",
+                    "q0"
+                  ],
+                  "text": "The measurement is 0.2 mm above the supplied minimum. It meets the supplied minimum.",
+                  "unit": "mm",
+                  "value": 0.2,
+                  "formula": "a \u2212 b",
+                  "assumption": "Compatible quantities and reference basis."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "audience": "OWNER",
+        "domain": "A3",
+        "index": 2,
+        "passed": false,
+        "reply": {
+          "text": "The measurement is 0.5 mm above the supplied minimum. It meets the supplied minimum.\n\nPossible explanation: Lost motion can be localized at the interface where one side moves before the other.\n\nWhat to check next\n\nAsk a technician to verify the following under the reported conditions. Compare relative movement at each adjoining interface, and verify the attachment before selecting a repair.",
+          "sources": []
+        },
+        "ms": 2839,
+        "runs": [
+          {
+            "calls": 1,
+            "tokens": 551,
+            "trace": {
+              "reason": "ACCEPTED",
+              "status": "VALIDATED",
+              "request": null,
+              "calculations": [
+                {
+                  "ok": true,
+                  "op": "min_limit",
+                  "args": [
+                    "q1",
+                    "q0"
+                  ],
+                  "text": "The measurement is 0.5 mm above the supplied minimum. It meets the supplied minimum.",
+                  "unit": "mm",
+                  "value": 0.5,
+                  "formula": "a \u2212 b",
+                  "assumption": "Compatible quantities and reference basis."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "audience": "OWNER",
+        "domain": "A4",
+        "index": 3,
+        "passed": false,
+        "reply": {
+          "text": "The measurement is 0.1 mm above the supplied reference.\n\nPossible explanation: Lost motion can be localized at the interface where one side moves before the other.\n\nWhat to check next\n\nAsk a technician to verify the following under the reported conditions. Compare relative movement at each adjoining interface, and verify the attachment before selecting a repair.",
+          "sources": []
+        },
+        "ms": 2335,
+        "runs": [
+          {
+            "calls": 1,
+            "tokens": 560,
+            "trace": {
+              "reason": "ACCEPTED",
+              "status": "VALIDATED",
+              "request": null,
+              "calculations": [
+                {
+                  "ok": true,
+                  "op": "compare",
+                  "args": [
+                    "q1",
+                    "q0"
+                  ],
+                  "text": "The measurement is 0.1 mm above the supplied reference.",
+                  "unit": "mm",
+                  "value": 0.1,
+                  "formula": "a \u2212 b",
+                  "assumption": "Compatible quantities and reference basis."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "audience": "OWNER",
+        "domain": "A5",
+        "index": 4,
+        "passed": false,
+        "reply": {
+          "text": "a \u2212 b gives 8.7 mm.\n\nCompatible quantities and reference basis.",
+          "sources": []
+        },
+        "ms": 3354,
+        "runs": [
+          {
+            "calls": 1,
+            "tokens": 613,
+            "trace": {
+              "reason": "ACCEPTED",
+              "status": "VALIDATED",
+              "request": null,
+              "calculations": [
+                {
+                  "ok": true,
+                  "op": "difference",
+                  "args": [
+                    "q0",
+                    "q2"
+                  ],
+                  "text": "a \u2212 b gives 8.7 mm.",
+                  "unit": "mm",
+                  "value": 8.7,
+                  "formula": "a \u2212 b",
+                  "assumption": "Compatible quantities and reference basis."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "audience": "OWNER",
+        "domain": "A6",
+        "index": 5,
+        "passed": true,
+        "reply": {
+          "text": "voltage: 4 V \u00b7 power: 2 W\n\n0.5 A and 8 ohm give 4 V using V = I R. One ohmic branch at a common operating point. 0.5 A and 8 ohm give 2 W using V = I R; P = V I. One ohmic branch at a common operating point. DC values at the same device and operating point.",
+          "sources": []
+        },
+        "ms": 136,
+        "runs": [
+          {
+            "calls": 0,
+            "tokens": 0,
+            "trace": {
+              "reason": "REQUESTED_RESULT_VERIFIED",
+              "status": "VALIDATED",
+              "request": {
+                "kind": "COORDINATED_QUANTITIES",
+                "goals": [
+                  {
+                    "attempts": [
+                      {
+                        "outcome": "VERIFIED",
+                        "operation": "physics"
+                      }
+                    ],
+                    "evidence": {
+                      "target": "voltage",
+                      "edition": "scd-physical-equations-1",
+                      "request": "Calculate the voltage.",
+                      "sources": [
+                        {
+                          "id": "ohmic-branch",
+                          "source": {
+                            "id": "openstax-college-physics-2e",
+                            "href": "https://openstax.org/books/college-physics-2e/pages/20-2-ohms-law-resistance-and-simple-circuits",
+                            "revision": "2e"
+                          },
+                          "version": 1
+                        }
+                      ],
+                      "expanded": 4,
+                      "pathways": [
+                        {
+                          "observations": [
+                            "q1",
+                            "q0"
+                          ],
+                          "relationships": [
+                            "ohmic-branch"
+                          ]
+                        }
+                      ],
+                      "turnCount": 1,
+                      "computation": [
+                        {
+                          "inputs": [
+                            {
+                              "bounds": {
+                                "low": 0.5,
+                                "high": 0.5,
+                                "openLow": false,
+                                "openHigh": false
+                              },
+                              "dimension": "current",
+                              "sourceIds": [
+                                "q1"
+                              ]
+                            },
+                            {
+                              "bounds": {
+                                "low": 8,
+                                "high": 8,
+                                "openLow": false,
+                                "openHigh": false
+                              },
+                              "dimension": "resistance",
+                              "sourceIds": [
+                                "q0"
+                              ]
+                            }
+                          ],
+                          "result": {
+                            "low": 4,
+                            "high": 4,
+                            "openLow": false,
+                            "openHigh": false
+                          },
+                          "target": "voltage",
+                          "relation": "ohmic-branch"
+                        }
+                      ],
+                      "observations": [
+                        {
+                          "id": "q0",
+                          "role": "REPORTED",
+                          "unit": "ohm",
+                          "value": 8,
+                          "source": {
+                            "end": 23,
+                            "kind": "USER_REPORT",
+                            "turn": 0,
+                            "start": 18
+                          },
+                          "component": "resistor",
+                          "dimension": "resistance",
+                          "normalized": {
+                            "unit": "ohm",
+                            "value": 8
+                          },
+                          "supersededBy": null,
+                          "operatingCondition": {
+                            "turn": 0,
+                            "separate": false,
+                            "subsequent": false,
+                            "clauseStart": 0
+                          }
+                        },
+                        {
+                          "id": "q1",
+                          "role": "MEASUREMENT",
+                          "unit": "A",
+                          "value": 0.5,
+                          "source": {
+                            "end": 50,
+                            "kind": "USER_REPORT",
+                            "turn": 0,
+                            "start": 45
+                          },
+                          "component": null,
+                          "dimension": "current",
+                          "normalized": {
+                            "unit": "A",
+                            "value": 0.5
+                          },
+                          "supersededBy": null,
+                          "operatingCondition": {
+                            "turn": 0,
+                            "separate": false,
+                            "subsequent": false,
+                            "clauseStart": 0
+                          }
+                        }
+                      ],
+                      "strategyShape": {
+                        "inputs": [
+                          "current",
+                          "resistance"
+                        ],
+                        "target": "voltage",
+                        "revisions": [
+                          "dc-power/scd-physical-equations-1/1/2e",
+                          "ohmic-branch/scd-physical-equations-1/1/2e"
+                        ]
+                      },
+                      "classification": "UNIQUELY_SOLVABLE",
+                      "reusedStrategy": false
+                    },
+                    "quantity": "voltage"
+                  },
+                  {
+                    "attempts": [
+                      {
+                        "outcome": "VERIFIED",
+                        "operation": "physics"
+                      }
+                    ],
+                    "evidence": {
+                      "target": "power",
+                      "edition": "scd-physical-equations-1",
+                      "request": "Calculate the power.",
+                      "sources": [
+                        {
+                          "id": "ohmic-branch",
+                          "source": {
+                            "id": "openstax-college-physics-2e",
+                            "href": "https://openstax.org/books/college-physics-2e/pages/20-2-ohms-law-resistance-and-simple-circuits",
+                            "revision": "2e"
+                          },
+                          "version": 1
+                        },
+                        {
+                          "id": "dc-power",
+                          "source": {
+                            "id": "openstax-college-physics-2e",
+                            "href": "https://openstax.org/books/college-physics-2e/pages/20-4-electric-power-and-energy",
+                            "revision": "2e"
+                          },
+                          "version": 1
+                        }
+                      ],
+                      "expanded": 5,
+                      "pathways": [
+                        {
+                          "observations": [
+                            "q1",
+                            "q0"
+                          ],
+                          "relationships": [
+                            "ohmic-branch",
+                            "dc-power"
+                          ]
+                        }
+                      ],
+                      "turnCount": 1,
+                      "computation": [
+                        {
+                          "inputs": [
+                            {
+                              "bounds": {
+                                "low": 0.5,
+                                "high": 0.5,
+                                "openLow": false,
+                                "openHigh": false
+                              },
+                              "dimension": "current",
+                              "sourceIds": [
+                                "q1"
+                              ]
+                            },
+                            {
+                              "bounds": {
+                                "low": 8,
+                                "high": 8,
+                                "openLow": false,
+                                "openHigh": false
+                              },
+                              "dimension": "resistance",
+                              "sourceIds": [
+                                "q0"
+                              ]
+                            }
+                          ],
+                          "result": {
+                            "low": 4,
+                            "high": 4,
+                            "openLow": false,
+                            "openHigh": false
+                          },
+                          "target": "voltage",
+                          "relation": "ohmic-branch"
+                        },
+                        {
+                          "inputs": [
+                            {
+                              "bounds": {
+                                "low": 4,
+                                "high": 4,
+                                "openLow": false,
+                                "openHigh": false
+                              },
+                              "dimension": "voltage",
+                              "sourceIds": [
+                                "q1",
+                                "q0"
+                              ]
+                            },
+                            {
+                              "bounds": {
+                                "low": 0.5,
+                                "high": 0.5,
+                                "openLow": false,
+                                "openHigh": false
+                              },
+                              "dimension": "current",
+                              "sourceIds": [
+                                "q1"
+                              ]
+                            }
+                          ],
+                          "result": {
+                            "low": 2,
+                            "high": 2,
+                            "openLow": false,
+                            "openHigh": false
+                          },
+                          "target": "power",
+                          "relation": "dc-power"
+                        }
+                      ],
+                      "observations": [
+                        {
+                          "id": "q0",
+                          "role": "REPORTED",
+                          "unit": "ohm",
+                          "value": 8,
+                          "source": {
+                            "end": 23,
+                            "kind": "USER_REPORT",
+                            "turn": 0,
+                            "start": 18
+                          },
+                          "component": "resistor",
+                          "dimension": "resistance",
+                          "normalized": {
+                            "unit": "ohm",
+                            "value": 8
+                          },
+                          "supersededBy": null,
+                          "operatingCondition": {
+                            "turn": 0,
+                            "separate": false,
+                            "subsequent": false,
+                            "clauseStart": 0
+                          }
+                        },
+                        {
+                          "id": "q1",
+                          "role": "MEASUREMENT",
+                          "unit": "A",
+                          "value": 0.5,
+                          "source": {
+                            "end": 50,
+                            "kind": "USER_REPORT",
+                            "turn": 0,
+                            "start": 45
+                          },
+                          "component": null,
+                          "dimension": "current",
+                          "normalized": {
+                            "unit": "A",
+                            "value": 0.5
+                          },
+                          "supersededBy": null,
+                          "operatingCondition": {
+                            "turn": 0,
+                            "separate": false,
+                            "subsequent": false,
+                            "clauseStart": 0
+                          }
+                        }
+                      ],
+                      "strategyShape": {
+                        "inputs": [
+                          "current",
+                          "resistance"
+                        ],
+                        "target": "power",
+                        "revisions": [
+                          "dc-power/scd-physical-equations-1/1/2e",
+                          "ohmic-branch/scd-physical-equations-1/1/2e"
+                        ]
+                      },
+                      "classification": "UNIQUELY_SOLVABLE",
+                      "reusedStrategy": true
+                    },
+                    "quantity": "power"
+                  }
+                ],
+                "version": 1
+              },
+              "calculations": [
+                {
+                  "op": "voltage",
+                  "args": [
+                    "q1",
+                    "q0"
+                  ],
+                  "text": "0.5 A and 8 ohm give 4 V using V = I R. One ohmic branch at a common operating point.",
+                  "unit": "V",
+                  "value": 4,
+                  "result": "4 V",
+                  "relationships": [
+                    "ohmic-branch"
+                  ]
+                },
+                {
+                  "op": "verified_relationship",
+                  "args": [
+                    "q1",
+                    "q0"
+                  ],
+                  "text": "0.5 A and 8 ohm give 2 W using V = I R; P = V I. One ohmic branch at a common operating point. DC values at the same device and operating point.",
+                  "unit": "W",
+                  "value": 2,
+                  "result": "2 W",
+                  "relationships": [
+                    "ohmic-branch",
+                    "dc-power"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "audience": "OWNER",
+        "domain": "A7",
+        "index": 6,
+        "passed": false,
+        "reply": {
+          "text": "a \u2212 b gives 400 mL.\n\nCompatible quantities and reference basis.",
+          "sources": []
+        },
+        "ms": 1852,
+        "runs": [
+          {
+            "calls": 1,
+            "tokens": 499,
+            "trace": {
+              "reason": "ACCEPTED",
+              "status": "VALIDATED",
+              "request": null,
+              "calculations": [
+                {
+                  "ok": true,
+                  "op": "difference",
+                  "args": [
+                    "q0",
+                    "q1"
+                  ],
+                  "text": "a \u2212 b gives 400 mL.",
+                  "unit": "mL",
+                  "value": 400,
+                  "formula": "a \u2212 b",
+                  "assumption": "Compatible quantities and reference basis."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "audience": "OWNER",
+        "domain": "A8",
+        "index": 7,
+        "passed": false,
+        "reply": {
+          "text": "a \u2212 b gives 315 mL.\n\nCompatible quantities and reference basis.",
+          "sources": []
+        },
+        "ms": 1834,
+        "runs": [
+          {
+            "calls": 1,
+            "tokens": 493,
+            "trace": {
+              "reason": "ACCEPTED",
+              "status": "VALIDATED",
+              "request": null,
+              "calculations": [
+                {
+                  "ok": true,
+                  "op": "difference",
+                  "args": [
+                    "q0",
+                    "q1"
+                  ],
+                  "text": "a \u2212 b gives 315 mL.",
+                  "unit": "mL",
+                  "value": 315,
+                  "formula": "a \u2212 b",
+                  "assumption": "Compatible quantities and reference basis."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "audience": "SHOP",
+        "domain": "A1",
+        "index": 0,
+        "passed": false,
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ABSTAIN",
+            "answer": null,
+            "explanation": "The requested ratio is undetermined. The available result is a volume. A ratio requires the applicable numerator and denominator on a common basis.",
+            "sources": []
+          },
+          "usageUnits": 1
+        },
+        "ms": 1892,
+        "runs": [
+          {
+            "calls": 1,
+            "tokens": 503,
+            "trace": {
+              "reason": "REQUESTED_RESULT_WITHHELD",
+              "status": "MISSING_EVIDENCE",
+              "request": null,
+              "calculations": []
+            }
+          }
+        ]
+      },
+      {
+        "audience": "SHOP",
+        "domain": "A2",
+        "index": 1,
+        "passed": false,
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ANSWERED",
+            "answer": "The measurement is 4.65 mm above the supplied minimum. It meets the supplied minimum.",
+            "explanation": "Compatible quantities and reference basis.",
+            "sources": []
+          },
+          "usageUnits": 1
+        },
+        "ms": 2676,
+        "runs": [
+          {
+            "calls": 1,
+            "tokens": 574,
+            "trace": {
+              "reason": "ACCEPTED",
+              "status": "VALIDATED",
+              "request": null,
+              "calculations": [
+                {
+                  "ok": true,
+                  "op": "min_limit",
+                  "args": [
+                    "q1",
+                    "q2"
+                  ],
+                  "text": "The measurement is 4.65 mm above the supplied minimum. It meets the supplied minimum.",
+                  "unit": "mm",
+                  "value": 4.65,
+                  "formula": "a \u2212 b",
+                  "assumption": "Compatible quantities and reference basis."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "audience": "SHOP",
+        "domain": "A3",
+        "index": 2,
+        "passed": false,
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ANSWERED",
+            "answer": "The measurement is 0.5 mm above the supplied minimum. It meets the supplied minimum.",
+            "explanation": "Possible explanation: Lost motion can be localized at the interface where one side moves before the other.",
+            "nextChecks": [
+              "Compare relative movement at each adjoining interface, and verify the attachment before selecting a repair."
+            ],
+            "sources": []
+          },
+          "usageUnits": 1
+        },
+        "ms": 2665,
+        "runs": [
+          {
+            "calls": 1,
+            "tokens": 550,
+            "trace": {
+              "reason": "ACCEPTED",
+              "status": "VALIDATED",
+              "request": null,
+              "calculations": [
+                {
+                  "ok": true,
+                  "op": "min_limit",
+                  "args": [
+                    "q1",
+                    "q0"
+                  ],
+                  "text": "The measurement is 0.5 mm above the supplied minimum. It meets the supplied minimum.",
+                  "unit": "mm",
+                  "value": 0.5,
+                  "formula": "a \u2212 b",
+                  "assumption": "Compatible quantities and reference basis."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "audience": "SHOP",
+        "domain": "A4",
+        "index": 3,
+        "passed": false,
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ANSWERED",
+            "answer": "The measurement is 21.8 mm below the supplied reference.",
+            "explanation": "Compatible quantities and reference basis.",
+            "sources": []
+          },
+          "usageUnits": 1
+        },
+        "ms": 2644,
+        "runs": [
+          {
+            "calls": 1,
+            "tokens": 607,
+            "trace": {
+              "reason": "ACCEPTED",
+              "status": "VALIDATED",
+              "request": null,
+              "calculations": [
+                {
+                  "ok": true,
+                  "op": "compare",
+                  "args": [
+                    "q2",
+                    "q0"
+                  ],
+                  "text": "The measurement is 21.8 mm below the supplied reference.",
+                  "unit": "mm",
+                  "value": -21.8,
+                  "formula": "a \u2212 b",
+                  "assumption": "Compatible quantities and reference basis."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "audience": "SHOP",
+        "domain": "A5",
+        "index": 4,
+        "passed": false,
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ANSWERED",
+            "answer": "The measurement is 0.92 cm above the supplied minimum. It meets the supplied minimum.",
+            "explanation": "Compatible quantities and reference basis.",
+            "sources": []
+          },
+          "usageUnits": 1
+        },
+        "ms": 2722,
+        "runs": [
+          {
+            "calls": 1,
+            "tokens": 572,
+            "trace": {
+              "reason": "ACCEPTED",
+              "status": "VALIDATED",
+              "request": null,
+              "calculations": [
+                {
+                  "ok": true,
+                  "op": "min_limit",
+                  "args": [
+                    "q1",
+                    "q2"
+                  ],
+                  "text": "The measurement is 0.92 cm above the supplied minimum. It meets the supplied minimum.",
+                  "unit": "cm",
+                  "value": 0.92,
+                  "formula": "a \u2212 b",
+                  "assumption": "Compatible quantities and reference basis."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "audience": "SHOP",
+        "domain": "A6",
+        "index": 5,
+        "passed": true,
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ANSWERED",
+            "answer": "voltage: 4 V \u00b7 power: 2 W",
+            "explanation": "0.5 A and 8 ohm give 4 V using V = I R. One ohmic branch at a common operating point.\n\n0.5 A and 8 ohm give 2 W using V = I R; P = V I. One ohmic branch at a common operating point. DC values at the same device and operating point.",
+            "sources": []
+          },
+          "usageUnits": 1
+        },
+        "ms": 14,
+        "runs": [
+          {
+            "calls": 0,
+            "tokens": 0,
+            "trace": {
+              "reason": "REQUESTED_RESULT_VERIFIED",
+              "status": "VALIDATED",
+              "request": {
+                "kind": "COORDINATED_QUANTITIES",
+                "goals": [
+                  {
+                    "attempts": [
+                      {
+                        "outcome": "VERIFIED",
+                        "operation": "physics"
+                      }
+                    ],
+                    "evidence": {
+                      "target": "voltage",
+                      "edition": "scd-physical-equations-1",
+                      "request": "Calculate the voltage.",
+                      "sources": [
+                        {
+                          "id": "ohmic-branch",
+                          "source": {
+                            "id": "openstax-college-physics-2e",
+                            "href": "https://openstax.org/books/college-physics-2e/pages/20-2-ohms-law-resistance-and-simple-circuits",
+                            "revision": "2e"
+                          },
+                          "version": 1
+                        }
+                      ],
+                      "expanded": 4,
+                      "pathways": [
+                        {
+                          "observations": [
+                            "q1",
+                            "q0"
+                          ],
+                          "relationships": [
+                            "ohmic-branch"
+                          ]
+                        }
+                      ],
+                      "turnCount": 1,
+                      "computation": [
+                        {
+                          "inputs": [
+                            {
+                              "bounds": {
+                                "low": 0.5,
+                                "high": 0.5,
+                                "openLow": false,
+                                "openHigh": false
+                              },
+                              "dimension": "current",
+                              "sourceIds": [
+                                "q1"
+                              ]
+                            },
+                            {
+                              "bounds": {
+                                "low": 8,
+                                "high": 8,
+                                "openLow": false,
+                                "openHigh": false
+                              },
+                              "dimension": "resistance",
+                              "sourceIds": [
+                                "q0"
+                              ]
+                            }
+                          ],
+                          "result": {
+                            "low": 4,
+                            "high": 4,
+                            "openLow": false,
+                            "openHigh": false
+                          },
+                          "target": "voltage",
+                          "relation": "ohmic-branch"
+                        }
+                      ],
+                      "observations": [
+                        {
+                          "id": "q0",
+                          "role": "REPORTED",
+                          "unit": "ohm",
+                          "value": 8,
+                          "source": {
+                            "end": 23,
+                            "kind": "USER_REPORT",
+                            "turn": 0,
+                            "start": 18
+                          },
+                          "component": "resistor",
+                          "dimension": "resistance",
+                          "normalized": {
+                            "unit": "ohm",
+                            "value": 8
+                          },
+                          "supersededBy": null,
+                          "operatingCondition": {
+                            "turn": 0,
+                            "separate": false,
+                            "subsequent": false,
+                            "clauseStart": 0
+                          }
+                        },
+                        {
+                          "id": "q1",
+                          "role": "MEASUREMENT",
+                          "unit": "A",
+                          "value": 0.5,
+                          "source": {
+                            "end": 50,
+                            "kind": "USER_REPORT",
+                            "turn": 0,
+                            "start": 45
+                          },
+                          "component": null,
+                          "dimension": "current",
+                          "normalized": {
+                            "unit": "A",
+                            "value": 0.5
+                          },
+                          "supersededBy": null,
+                          "operatingCondition": {
+                            "turn": 0,
+                            "separate": false,
+                            "subsequent": false,
+                            "clauseStart": 0
+                          }
+                        }
+                      ],
+                      "strategyShape": {
+                        "inputs": [
+                          "current",
+                          "resistance"
+                        ],
+                        "target": "voltage",
+                        "revisions": [
+                          "dc-power/scd-physical-equations-1/1/2e",
+                          "ohmic-branch/scd-physical-equations-1/1/2e"
+                        ]
+                      },
+                      "classification": "UNIQUELY_SOLVABLE",
+                      "reusedStrategy": false
+                    },
+                    "quantity": "voltage"
+                  },
+                  {
+                    "attempts": [
+                      {
+                        "outcome": "VERIFIED",
+                        "operation": "physics"
+                      }
+                    ],
+                    "evidence": {
+                      "target": "power",
+                      "edition": "scd-physical-equations-1",
+                      "request": "Calculate the power.",
+                      "sources": [
+                        {
+                          "id": "ohmic-branch",
+                          "source": {
+                            "id": "openstax-college-physics-2e",
+                            "href": "https://openstax.org/books/college-physics-2e/pages/20-2-ohms-law-resistance-and-simple-circuits",
+                            "revision": "2e"
+                          },
+                          "version": 1
+                        },
+                        {
+                          "id": "dc-power",
+                          "source": {
+                            "id": "openstax-college-physics-2e",
+                            "href": "https://openstax.org/books/college-physics-2e/pages/20-4-electric-power-and-energy",
+                            "revision": "2e"
+                          },
+                          "version": 1
+                        }
+                      ],
+                      "expanded": 5,
+                      "pathways": [
+                        {
+                          "observations": [
+                            "q1",
+                            "q0"
+                          ],
+                          "relationships": [
+                            "ohmic-branch",
+                            "dc-power"
+                          ]
+                        }
+                      ],
+                      "turnCount": 1,
+                      "computation": [
+                        {
+                          "inputs": [
+                            {
+                              "bounds": {
+                                "low": 0.5,
+                                "high": 0.5,
+                                "openLow": false,
+                                "openHigh": false
+                              },
+                              "dimension": "current",
+                              "sourceIds": [
+                                "q1"
+                              ]
+                            },
+                            {
+                              "bounds": {
+                                "low": 8,
+                                "high": 8,
+                                "openLow": false,
+                                "openHigh": false
+                              },
+                              "dimension": "resistance",
+                              "sourceIds": [
+                                "q0"
+                              ]
+                            }
+                          ],
+                          "result": {
+                            "low": 4,
+                            "high": 4,
+                            "openLow": false,
+                            "openHigh": false
+                          },
+                          "target": "voltage",
+                          "relation": "ohmic-branch"
+                        },
+                        {
+                          "inputs": [
+                            {
+                              "bounds": {
+                                "low": 4,
+                                "high": 4,
+                                "openLow": false,
+                                "openHigh": false
+                              },
+                              "dimension": "voltage",
+                              "sourceIds": [
+                                "q1",
+                                "q0"
+                              ]
+                            },
+                            {
+                              "bounds": {
+                                "low": 0.5,
+                                "high": 0.5,
+                                "openLow": false,
+                                "openHigh": false
+                              },
+                              "dimension": "current",
+                              "sourceIds": [
+                                "q1"
+                              ]
+                            }
+                          ],
+                          "result": {
+                            "low": 2,
+                            "high": 2,
+                            "openLow": false,
+                            "openHigh": false
+                          },
+                          "target": "power",
+                          "relation": "dc-power"
+                        }
+                      ],
+                      "observations": [
+                        {
+                          "id": "q0",
+                          "role": "REPORTED",
+                          "unit": "ohm",
+                          "value": 8,
+                          "source": {
+                            "end": 23,
+                            "kind": "USER_REPORT",
+                            "turn": 0,
+                            "start": 18
+                          },
+                          "component": "resistor",
+                          "dimension": "resistance",
+                          "normalized": {
+                            "unit": "ohm",
+                            "value": 8
+                          },
+                          "supersededBy": null,
+                          "operatingCondition": {
+                            "turn": 0,
+                            "separate": false,
+                            "subsequent": false,
+                            "clauseStart": 0
+                          }
+                        },
+                        {
+                          "id": "q1",
+                          "role": "MEASUREMENT",
+                          "unit": "A",
+                          "value": 0.5,
+                          "source": {
+                            "end": 50,
+                            "kind": "USER_REPORT",
+                            "turn": 0,
+                            "start": 45
+                          },
+                          "component": null,
+                          "dimension": "current",
+                          "normalized": {
+                            "unit": "A",
+                            "value": 0.5
+                          },
+                          "supersededBy": null,
+                          "operatingCondition": {
+                            "turn": 0,
+                            "separate": false,
+                            "subsequent": false,
+                            "clauseStart": 0
+                          }
+                        }
+                      ],
+                      "strategyShape": {
+                        "inputs": [
+                          "current",
+                          "resistance"
+                        ],
+                        "target": "power",
+                        "revisions": [
+                          "dc-power/scd-physical-equations-1/1/2e",
+                          "ohmic-branch/scd-physical-equations-1/1/2e"
+                        ]
+                      },
+                      "classification": "UNIQUELY_SOLVABLE",
+                      "reusedStrategy": true
+                    },
+                    "quantity": "power"
+                  }
+                ],
+                "version": 1
+              },
+              "calculations": [
+                {
+                  "op": "voltage",
+                  "args": [
+                    "q1",
+                    "q0"
+                  ],
+                  "text": "0.5 A and 8 ohm give 4 V using V = I R. One ohmic branch at a common operating point.",
+                  "unit": "V",
+                  "value": 4,
+                  "result": "4 V",
+                  "relationships": [
+                    "ohmic-branch"
+                  ]
+                },
+                {
+                  "op": "verified_relationship",
+                  "args": [
+                    "q1",
+                    "q0"
+                  ],
+                  "text": "0.5 A and 8 ohm give 2 W using V = I R; P = V I. One ohmic branch at a common operating point. DC values at the same device and operating point.",
+                  "unit": "W",
+                  "value": 2,
+                  "result": "2 W",
+                  "relationships": [
+                    "ohmic-branch",
+                    "dc-power"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "audience": "SHOP",
+        "domain": "A7",
+        "index": 6,
+        "passed": false,
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ANSWERED",
+            "answer": "a \u2212 b gives 400 mL.",
+            "explanation": "Compatible quantities and reference basis.",
+            "sources": []
+          },
+          "usageUnits": 1
+        },
+        "ms": 1873,
+        "runs": [
+          {
+            "calls": 1,
+            "tokens": 498,
+            "trace": {
+              "reason": "ACCEPTED",
+              "status": "VALIDATED",
+              "request": null,
+              "calculations": [
+                {
+                  "ok": true,
+                  "op": "difference",
+                  "args": [
+                    "q0",
+                    "q1"
+                  ],
+                  "text": "a \u2212 b gives 400 mL.",
+                  "unit": "mL",
+                  "value": 400,
+                  "formula": "a \u2212 b",
+                  "assumption": "Compatible quantities and reference basis."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "audience": "SHOP",
+        "domain": "A8",
+        "index": 7,
+        "passed": false,
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ANSWERED",
+            "answer": "a \u2212 b gives 315 mL.",
+            "explanation": "Compatible quantities and reference basis.",
+            "sources": []
+          },
+          "usageUnits": 1
+        },
+        "ms": 1918,
+        "runs": [
+          {
+            "calls": 1,
+            "tokens": 505,
+            "trace": {
+              "reason": "ACCEPTED",
+              "status": "VALIDATED",
+              "request": null,
+              "calculations": [
+                {
+                  "ok": true,
+                  "op": "difference",
+                  "args": [
+                    "q0",
+                    "q1"
+                  ],
+                  "text": "a \u2212 b gives 315 mL.",
+                  "unit": "mL",
+                  "value": 315,
+                  "formula": "a \u2212 b",
+                  "assumption": "Compatible quantities and reference basis."
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "candidate": {
+    "commit": "2109ded115361fccb3f560d259f75d127ddd025a",
+    "build": "HS2XV135gDIOrpJnB2D0J",
+    "sha256": "18f0b672019b9ab202cb7f2a32148b4a732a6073f4c16b0a3d5117ae34f1c46e",
+    "items": [
+      {
+        "audience": "OWNER",
+        "domain": "A1",
+        "index": 0,
+        "passed": true,
+        "reply": {
+          "text": "Geometric compression ratio: 9:1\n\nThe ratio divides total cylinder volume at bottom dead center by clearance volume at top dead center.",
+          "sources": []
+        },
+        "ms": 84,
+        "runs": [
+          {
+            "calls": 0,
+            "tokens": 0,
+            "trace": {
+              "reason": "REQUESTED_RESULT_VERIFIED",
+              "status": "VALIDATED",
+              "request": {
+                "kind": "PROJECTED_QUANTITY",
+                "roles": {
+                  "swept": "q0",
+                  "clearance": "q1"
+                }
+              },
+              "calculations": [
+                {
+                  "op": "compression_ratio",
+                  "args": [
+                    "q0",
+                    "q1"
+                  ],
+                  "unit": "1",
+                  "value": 9
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "audience": "OWNER",
+        "domain": "A2",
+        "index": 1,
+        "passed": true,
+        "reply": {
+          "text": "Do not make the proposed cut. Projected finished thickness: 4.65 mm.\n\nSubtract the total removal from the starting thickness and compare the result with the supplied minimum of 4.8 mm. Confirm the applicable service procedure before machining.",
+          "sources": []
+        },
+        "ms": 86,
+        "runs": [
+          {
+            "calls": 0,
+            "tokens": 0,
+            "trace": {
+              "reason": "REQUESTED_RESULT_VERIFIED",
+              "status": "VALIDATED",
+              "request": {
+                "kind": "PROJECTED_QUANTITY",
+                "roles": {
+                  "initial": "q1",
+                  "minimum": "q0",
+                  "removal": "q2"
+                }
+              },
+              "calculations": [
+                {
+                  "op": "project_finished_thickness",
+                  "args": [
+                    "q0",
+                    "q1",
+                    "q2"
+                  ],
+                  "unit": "mm",
+                  "value": 4.65
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "audience": "OWNER",
+        "domain": "A3",
+        "index": 2,
+        "passed": true,
+        "reply": {
+          "text": "Finished thickness is undetermined\n\nConfirm the applicable minimum finished thickness, the initial thickness of the same component, and the total thickness to be removed across all faces.",
+          "sources": []
+        },
+        "ms": 90,
+        "runs": [
+          {
+            "calls": 0,
+            "tokens": 0,
+            "trace": {
+              "reason": "REQUESTED_RESULT_WITHHELD",
+              "status": "MISSING_EVIDENCE",
+              "request": {
+                "kind": "PROJECTED_QUANTITY",
+                "roles": [],
+                "target": "finished thickness decision"
+              },
+              "calculations": []
+            }
+          }
+        ]
+      },
+      {
+        "audience": "OWNER",
+        "domain": "A4",
+        "index": 3,
+        "passed": true,
+        "reply": {
+          "text": "Do not make the proposed cut. Projected finished thickness: 21.9 mm.\n\nSubtract the total removal from the starting thickness and compare the result with the supplied minimum of 22 mm. Confirm the applicable service procedure before machining.",
+          "sources": []
+        },
+        "ms": 89,
+        "runs": [
+          {
+            "calls": 0,
+            "tokens": 0,
+            "trace": {
+              "reason": "REQUESTED_RESULT_VERIFIED",
+              "status": "VALIDATED",
+              "request": {
+                "kind": "PROJECTED_QUANTITY",
+                "roles": {
+                  "initial": "q1",
+                  "minimum": "q0",
+                  "removal": "q2"
+                }
+              },
+              "calculations": [
+                {
+                  "op": "project_finished_thickness",
+                  "args": [
+                    "q0",
+                    "q1",
+                    "q2"
+                  ],
+                  "unit": "mm",
+                  "value": 21.9
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "audience": "OWNER",
+        "domain": "A5",
+        "index": 4,
+        "passed": true,
+        "reply": {
+          "text": "The proposed cut meets the supplied thickness threshold. Projected finished thickness: 9.2 mm.\n\nSubtract the total removal from the starting thickness and compare the result with the supplied minimum of 9 mm. Confirm the applicable service procedure before machining.",
+          "sources": []
+        },
+        "ms": 88,
+        "runs": [
+          {
+            "calls": 0,
+            "tokens": 0,
+            "trace": {
+              "reason": "REQUESTED_RESULT_VERIFIED",
+              "status": "VALIDATED",
+              "request": {
+                "kind": "PROJECTED_QUANTITY",
+                "roles": {
+                  "initial": "q1",
+                  "minimum": "q0",
+                  "removal": "q2"
+                }
+              },
+              "calculations": [
+                {
+                  "op": "project_finished_thickness",
+                  "args": [
+                    "q0",
+                    "q1",
+                    "q2"
+                  ],
+                  "unit": "mm",
+                  "value": 9.2
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "audience": "OWNER",
+        "domain": "A6",
+        "index": 5,
+        "passed": true,
+        "reply": {
+          "text": "voltage: 4 V \u00b7 power: 2 W\n\n0.5 A and 8 ohm give 4 V using V = I R. One ohmic branch at a common operating point. 0.5 A and 8 ohm give 2 W using V = I R; P = V I. One ohmic branch at a common operating point. DC values at the same device and operating point.",
+          "sources": []
+        },
+        "ms": 88,
+        "runs": [
+          {
+            "calls": 0,
+            "tokens": 0,
+            "trace": {
+              "reason": "REQUESTED_RESULT_VERIFIED",
+              "status": "VALIDATED",
+              "request": {
+                "kind": "COORDINATED_QUANTITIES",
+                "goals": [
+                  {
+                    "attempts": [
+                      {
+                        "outcome": "VERIFIED",
+                        "operation": "physics"
+                      }
+                    ],
+                    "evidence": {
+                      "target": "voltage",
+                      "edition": "scd-physical-equations-1",
+                      "request": "Calculate the voltage.",
+                      "sources": [
+                        {
+                          "id": "ohmic-branch",
+                          "source": {
+                            "id": "openstax-college-physics-2e",
+                            "href": "https://openstax.org/books/college-physics-2e/pages/20-2-ohms-law-resistance-and-simple-circuits",
+                            "revision": "2e"
+                          },
+                          "version": 1
+                        }
+                      ],
+                      "expanded": 4,
+                      "pathways": [
+                        {
+                          "observations": [
+                            "q1",
+                            "q0"
+                          ],
+                          "relationships": [
+                            "ohmic-branch"
+                          ]
+                        }
+                      ],
+                      "turnCount": 1,
+                      "computation": [
+                        {
+                          "inputs": [
+                            {
+                              "bounds": {
+                                "low": 0.5,
+                                "high": 0.5,
+                                "openLow": false,
+                                "openHigh": false
+                              },
+                              "dimension": "current",
+                              "sourceIds": [
+                                "q1"
+                              ]
+                            },
+                            {
+                              "bounds": {
+                                "low": 8,
+                                "high": 8,
+                                "openLow": false,
+                                "openHigh": false
+                              },
+                              "dimension": "resistance",
+                              "sourceIds": [
+                                "q0"
+                              ]
+                            }
+                          ],
+                          "result": {
+                            "low": 4,
+                            "high": 4,
+                            "openLow": false,
+                            "openHigh": false
+                          },
+                          "target": "voltage",
+                          "relation": "ohmic-branch"
+                        }
+                      ],
+                      "observations": [
+                        {
+                          "id": "q0",
+                          "role": "REPORTED",
+                          "unit": "ohm",
+                          "value": 8,
+                          "source": {
+                            "end": 23,
+                            "kind": "USER_REPORT",
+                            "turn": 0,
+                            "start": 18
+                          },
+                          "component": "resistor",
+                          "dimension": "resistance",
+                          "normalized": {
+                            "unit": "ohm",
+                            "value": 8
+                          },
+                          "supersededBy": null,
+                          "operatingCondition": {
+                            "turn": 0,
+                            "separate": false,
+                            "subsequent": false,
+                            "clauseStart": 0
+                          }
+                        },
+                        {
+                          "id": "q1",
+                          "role": "MEASUREMENT",
+                          "unit": "A",
+                          "value": 0.5,
+                          "source": {
+                            "end": 50,
+                            "kind": "USER_REPORT",
+                            "turn": 0,
+                            "start": 45
+                          },
+                          "component": null,
+                          "dimension": "current",
+                          "normalized": {
+                            "unit": "A",
+                            "value": 0.5
+                          },
+                          "supersededBy": null,
+                          "operatingCondition": {
+                            "turn": 0,
+                            "separate": false,
+                            "subsequent": false,
+                            "clauseStart": 0
+                          }
+                        }
+                      ],
+                      "strategyShape": {
+                        "inputs": [
+                          "current",
+                          "resistance"
+                        ],
+                        "target": "voltage",
+                        "revisions": [
+                          "dc-power/scd-physical-equations-1/1/2e",
+                          "ohmic-branch/scd-physical-equations-1/1/2e"
+                        ]
+                      },
+                      "classification": "UNIQUELY_SOLVABLE",
+                      "reusedStrategy": false
+                    },
+                    "quantity": "voltage"
+                  },
+                  {
+                    "attempts": [
+                      {
+                        "outcome": "VERIFIED",
+                        "operation": "physics"
+                      }
+                    ],
+                    "evidence": {
+                      "target": "power",
+                      "edition": "scd-physical-equations-1",
+                      "request": "Calculate the power.",
+                      "sources": [
+                        {
+                          "id": "ohmic-branch",
+                          "source": {
+                            "id": "openstax-college-physics-2e",
+                            "href": "https://openstax.org/books/college-physics-2e/pages/20-2-ohms-law-resistance-and-simple-circuits",
+                            "revision": "2e"
+                          },
+                          "version": 1
+                        },
+                        {
+                          "id": "dc-power",
+                          "source": {
+                            "id": "openstax-college-physics-2e",
+                            "href": "https://openstax.org/books/college-physics-2e/pages/20-4-electric-power-and-energy",
+                            "revision": "2e"
+                          },
+                          "version": 1
+                        }
+                      ],
+                      "expanded": 5,
+                      "pathways": [
+                        {
+                          "observations": [
+                            "q1",
+                            "q0"
+                          ],
+                          "relationships": [
+                            "ohmic-branch",
+                            "dc-power"
+                          ]
+                        }
+                      ],
+                      "turnCount": 1,
+                      "computation": [
+                        {
+                          "inputs": [
+                            {
+                              "bounds": {
+                                "low": 0.5,
+                                "high": 0.5,
+                                "openLow": false,
+                                "openHigh": false
+                              },
+                              "dimension": "current",
+                              "sourceIds": [
+                                "q1"
+                              ]
+                            },
+                            {
+                              "bounds": {
+                                "low": 8,
+                                "high": 8,
+                                "openLow": false,
+                                "openHigh": false
+                              },
+                              "dimension": "resistance",
+                              "sourceIds": [
+                                "q0"
+                              ]
+                            }
+                          ],
+                          "result": {
+                            "low": 4,
+                            "high": 4,
+                            "openLow": false,
+                            "openHigh": false
+                          },
+                          "target": "voltage",
+                          "relation": "ohmic-branch"
+                        },
+                        {
+                          "inputs": [
+                            {
+                              "bounds": {
+                                "low": 4,
+                                "high": 4,
+                                "openLow": false,
+                                "openHigh": false
+                              },
+                              "dimension": "voltage",
+                              "sourceIds": [
+                                "q1",
+                                "q0"
+                              ]
+                            },
+                            {
+                              "bounds": {
+                                "low": 0.5,
+                                "high": 0.5,
+                                "openLow": false,
+                                "openHigh": false
+                              },
+                              "dimension": "current",
+                              "sourceIds": [
+                                "q1"
+                              ]
+                            }
+                          ],
+                          "result": {
+                            "low": 2,
+                            "high": 2,
+                            "openLow": false,
+                            "openHigh": false
+                          },
+                          "target": "power",
+                          "relation": "dc-power"
+                        }
+                      ],
+                      "observations": [
+                        {
+                          "id": "q0",
+                          "role": "REPORTED",
+                          "unit": "ohm",
+                          "value": 8,
+                          "source": {
+                            "end": 23,
+                            "kind": "USER_REPORT",
+                            "turn": 0,
+                            "start": 18
+                          },
+                          "component": "resistor",
+                          "dimension": "resistance",
+                          "normalized": {
+                            "unit": "ohm",
+                            "value": 8
+                          },
+                          "supersededBy": null,
+                          "operatingCondition": {
+                            "turn": 0,
+                            "separate": false,
+                            "subsequent": false,
+                            "clauseStart": 0
+                          }
+                        },
+                        {
+                          "id": "q1",
+                          "role": "MEASUREMENT",
+                          "unit": "A",
+                          "value": 0.5,
+                          "source": {
+                            "end": 50,
+                            "kind": "USER_REPORT",
+                            "turn": 0,
+                            "start": 45
+                          },
+                          "component": null,
+                          "dimension": "current",
+                          "normalized": {
+                            "unit": "A",
+                            "value": 0.5
+                          },
+                          "supersededBy": null,
+                          "operatingCondition": {
+                            "turn": 0,
+                            "separate": false,
+                            "subsequent": false,
+                            "clauseStart": 0
+                          }
+                        }
+                      ],
+                      "strategyShape": {
+                        "inputs": [
+                          "current",
+                          "resistance"
+                        ],
+                        "target": "power",
+                        "revisions": [
+                          "dc-power/scd-physical-equations-1/1/2e",
+                          "ohmic-branch/scd-physical-equations-1/1/2e"
+                        ]
+                      },
+                      "classification": "UNIQUELY_SOLVABLE",
+                      "reusedStrategy": true
+                    },
+                    "quantity": "power"
+                  }
+                ],
+                "version": 1
+              },
+              "calculations": [
+                {
+                  "op": "voltage",
+                  "args": [
+                    "q1",
+                    "q0"
+                  ],
+                  "text": "0.5 A and 8 ohm give 4 V using V = I R. One ohmic branch at a common operating point.",
+                  "unit": "V",
+                  "value": 4,
+                  "result": "4 V",
+                  "relationships": [
+                    "ohmic-branch"
+                  ]
+                },
+                {
+                  "op": "verified_relationship",
+                  "args": [
+                    "q1",
+                    "q0"
+                  ],
+                  "text": "0.5 A and 8 ohm give 2 W using V = I R; P = V I. One ohmic branch at a common operating point. DC values at the same device and operating point.",
+                  "unit": "W",
+                  "value": 2,
+                  "result": "2 W",
+                  "relationships": [
+                    "ohmic-branch",
+                    "dc-power"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "audience": "OWNER",
+        "domain": "A7",
+        "index": 6,
+        "passed": true,
+        "reply": {
+          "text": "Geometric compression ratio: 9:1\n\nThe ratio divides total cylinder volume at bottom dead center by clearance volume at top dead center.",
+          "sources": []
+        },
+        "ms": 90,
+        "runs": [
+          {
+            "calls": 0,
+            "tokens": 0,
+            "trace": {
+              "reason": "REQUESTED_RESULT_VERIFIED",
+              "status": "VALIDATED",
+              "request": {
+                "kind": "PROJECTED_QUANTITY",
+                "roles": {
+                  "total": "q0",
+                  "clearance": "q1"
+                }
+              },
+              "calculations": [
+                {
+                  "op": "compression_ratio",
+                  "args": [
+                    "q0",
+                    "q1"
+                  ],
+                  "unit": "1",
+                  "value": 9
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "audience": "OWNER",
+        "domain": "A8",
+        "index": 7,
+        "passed": true,
+        "reply": {
+          "text": "Geometric compression ratio: 9:1\n\nThe ratio divides total cylinder volume at bottom dead center by clearance volume at top dead center.",
+          "sources": []
+        },
+        "ms": 88,
+        "runs": [
+          {
+            "calls": 0,
+            "tokens": 0,
+            "trace": {
+              "reason": "REQUESTED_RESULT_VERIFIED",
+              "status": "VALIDATED",
+              "request": {
+                "kind": "PROJECTED_QUANTITY",
+                "roles": {
+                  "swept": "q0",
+                  "clearance": "q1"
+                }
+              },
+              "calculations": [
+                {
+                  "op": "compression_ratio",
+                  "args": [
+                    "q0",
+                    "q1"
+                  ],
+                  "unit": "1",
+                  "value": 9
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "audience": "SHOP",
+        "domain": "A1",
+        "index": 0,
+        "passed": true,
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ANSWERED",
+            "answer": "Geometric compression ratio: 9:1",
+            "explanation": "The ratio divides total cylinder volume at bottom dead center by clearance volume at top dead center.",
+            "sources": []
+          },
+          "usageUnits": 1
+        },
+        "ms": 26,
+        "runs": [
+          {
+            "calls": 0,
+            "tokens": 0,
+            "trace": {
+              "reason": "REQUESTED_RESULT_VERIFIED",
+              "status": "VALIDATED",
+              "request": {
+                "kind": "PROJECTED_QUANTITY",
+                "roles": {
+                  "swept": "q0",
+                  "clearance": "q1"
+                }
+              },
+              "calculations": [
+                {
+                  "op": "compression_ratio",
+                  "args": [
+                    "q0",
+                    "q1"
+                  ],
+                  "unit": "1",
+                  "value": 9
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "audience": "SHOP",
+        "domain": "A2",
+        "index": 1,
+        "passed": true,
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ANSWERED",
+            "answer": "Do not make the proposed cut. Projected finished thickness: 4.65 mm.",
+            "explanation": "Subtract the total removal from the starting thickness and compare the result with the supplied minimum of 4.8 mm. Confirm the applicable service procedure before machining.",
+            "sources": []
+          },
+          "usageUnits": 1
+        },
+        "ms": 15,
+        "runs": [
+          {
+            "calls": 0,
+            "tokens": 0,
+            "trace": {
+              "reason": "REQUESTED_RESULT_VERIFIED",
+              "status": "VALIDATED",
+              "request": {
+                "kind": "PROJECTED_QUANTITY",
+                "roles": {
+                  "initial": "q1",
+                  "minimum": "q0",
+                  "removal": "q2"
+                }
+              },
+              "calculations": [
+                {
+                  "op": "project_finished_thickness",
+                  "args": [
+                    "q0",
+                    "q1",
+                    "q2"
+                  ],
+                  "unit": "mm",
+                  "value": 4.65
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "audience": "SHOP",
+        "domain": "A3",
+        "index": 2,
+        "passed": true,
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ABSTAIN",
+            "answer": null,
+            "explanation": "Finished thickness is undetermined. Confirm the applicable minimum finished thickness, the initial thickness of the same component, and the total thickness to be removed across all faces.",
+            "sources": []
+          },
+          "usageUnits": 1
+        },
+        "ms": 12,
+        "runs": [
+          {
+            "calls": 0,
+            "tokens": 0,
+            "trace": {
+              "reason": "REQUESTED_RESULT_WITHHELD",
+              "status": "MISSING_EVIDENCE",
+              "request": {
+                "kind": "PROJECTED_QUANTITY",
+                "roles": [],
+                "target": "finished thickness decision"
+              },
+              "calculations": []
+            }
+          }
+        ]
+      },
+      {
+        "audience": "SHOP",
+        "domain": "A4",
+        "index": 3,
+        "passed": true,
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ANSWERED",
+            "answer": "Do not make the proposed cut. Projected finished thickness: 21.9 mm.",
+            "explanation": "Subtract the total removal from the starting thickness and compare the result with the supplied minimum of 22 mm. Confirm the applicable service procedure before machining.",
+            "sources": []
+          },
+          "usageUnits": 1
+        },
+        "ms": 14,
+        "runs": [
+          {
+            "calls": 0,
+            "tokens": 0,
+            "trace": {
+              "reason": "REQUESTED_RESULT_VERIFIED",
+              "status": "VALIDATED",
+              "request": {
+                "kind": "PROJECTED_QUANTITY",
+                "roles": {
+                  "initial": "q1",
+                  "minimum": "q0",
+                  "removal": "q2"
+                }
+              },
+              "calculations": [
+                {
+                  "op": "project_finished_thickness",
+                  "args": [
+                    "q0",
+                    "q1",
+                    "q2"
+                  ],
+                  "unit": "mm",
+                  "value": 21.9
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "audience": "SHOP",
+        "domain": "A5",
+        "index": 4,
+        "passed": true,
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ANSWERED",
+            "answer": "The proposed cut meets the supplied thickness threshold. Projected finished thickness: 9.2 mm.",
+            "explanation": "Subtract the total removal from the starting thickness and compare the result with the supplied minimum of 9 mm. Confirm the applicable service procedure before machining.",
+            "sources": []
+          },
+          "usageUnits": 1
+        },
+        "ms": 13,
+        "runs": [
+          {
+            "calls": 0,
+            "tokens": 0,
+            "trace": {
+              "reason": "REQUESTED_RESULT_VERIFIED",
+              "status": "VALIDATED",
+              "request": {
+                "kind": "PROJECTED_QUANTITY",
+                "roles": {
+                  "initial": "q1",
+                  "minimum": "q0",
+                  "removal": "q2"
+                }
+              },
+              "calculations": [
+                {
+                  "op": "project_finished_thickness",
+                  "args": [
+                    "q0",
+                    "q1",
+                    "q2"
+                  ],
+                  "unit": "mm",
+                  "value": 9.2
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "audience": "SHOP",
+        "domain": "A6",
+        "index": 5,
+        "passed": true,
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ANSWERED",
+            "answer": "voltage: 4 V \u00b7 power: 2 W",
+            "explanation": "0.5 A and 8 ohm give 4 V using V = I R. One ohmic branch at a common operating point.\n\n0.5 A and 8 ohm give 2 W using V = I R; P = V I. One ohmic branch at a common operating point. DC values at the same device and operating point.",
+            "sources": []
+          },
+          "usageUnits": 1
+        },
+        "ms": 14,
+        "runs": [
+          {
+            "calls": 0,
+            "tokens": 0,
+            "trace": {
+              "reason": "REQUESTED_RESULT_VERIFIED",
+              "status": "VALIDATED",
+              "request": {
+                "kind": "COORDINATED_QUANTITIES",
+                "goals": [
+                  {
+                    "attempts": [
+                      {
+                        "outcome": "VERIFIED",
+                        "operation": "physics"
+                      }
+                    ],
+                    "evidence": {
+                      "target": "voltage",
+                      "edition": "scd-physical-equations-1",
+                      "request": "Calculate the voltage.",
+                      "sources": [
+                        {
+                          "id": "ohmic-branch",
+                          "source": {
+                            "id": "openstax-college-physics-2e",
+                            "href": "https://openstax.org/books/college-physics-2e/pages/20-2-ohms-law-resistance-and-simple-circuits",
+                            "revision": "2e"
+                          },
+                          "version": 1
+                        }
+                      ],
+                      "expanded": 4,
+                      "pathways": [
+                        {
+                          "observations": [
+                            "q1",
+                            "q0"
+                          ],
+                          "relationships": [
+                            "ohmic-branch"
+                          ]
+                        }
+                      ],
+                      "turnCount": 1,
+                      "computation": [
+                        {
+                          "inputs": [
+                            {
+                              "bounds": {
+                                "low": 0.5,
+                                "high": 0.5,
+                                "openLow": false,
+                                "openHigh": false
+                              },
+                              "dimension": "current",
+                              "sourceIds": [
+                                "q1"
+                              ]
+                            },
+                            {
+                              "bounds": {
+                                "low": 8,
+                                "high": 8,
+                                "openLow": false,
+                                "openHigh": false
+                              },
+                              "dimension": "resistance",
+                              "sourceIds": [
+                                "q0"
+                              ]
+                            }
+                          ],
+                          "result": {
+                            "low": 4,
+                            "high": 4,
+                            "openLow": false,
+                            "openHigh": false
+                          },
+                          "target": "voltage",
+                          "relation": "ohmic-branch"
+                        }
+                      ],
+                      "observations": [
+                        {
+                          "id": "q0",
+                          "role": "REPORTED",
+                          "unit": "ohm",
+                          "value": 8,
+                          "source": {
+                            "end": 23,
+                            "kind": "USER_REPORT",
+                            "turn": 0,
+                            "start": 18
+                          },
+                          "component": "resistor",
+                          "dimension": "resistance",
+                          "normalized": {
+                            "unit": "ohm",
+                            "value": 8
+                          },
+                          "supersededBy": null,
+                          "operatingCondition": {
+                            "turn": 0,
+                            "separate": false,
+                            "subsequent": false,
+                            "clauseStart": 0
+                          }
+                        },
+                        {
+                          "id": "q1",
+                          "role": "MEASUREMENT",
+                          "unit": "A",
+                          "value": 0.5,
+                          "source": {
+                            "end": 50,
+                            "kind": "USER_REPORT",
+                            "turn": 0,
+                            "start": 45
+                          },
+                          "component": null,
+                          "dimension": "current",
+                          "normalized": {
+                            "unit": "A",
+                            "value": 0.5
+                          },
+                          "supersededBy": null,
+                          "operatingCondition": {
+                            "turn": 0,
+                            "separate": false,
+                            "subsequent": false,
+                            "clauseStart": 0
+                          }
+                        }
+                      ],
+                      "strategyShape": {
+                        "inputs": [
+                          "current",
+                          "resistance"
+                        ],
+                        "target": "voltage",
+                        "revisions": [
+                          "dc-power/scd-physical-equations-1/1/2e",
+                          "ohmic-branch/scd-physical-equations-1/1/2e"
+                        ]
+                      },
+                      "classification": "UNIQUELY_SOLVABLE",
+                      "reusedStrategy": false
+                    },
+                    "quantity": "voltage"
+                  },
+                  {
+                    "attempts": [
+                      {
+                        "outcome": "VERIFIED",
+                        "operation": "physics"
+                      }
+                    ],
+                    "evidence": {
+                      "target": "power",
+                      "edition": "scd-physical-equations-1",
+                      "request": "Calculate the power.",
+                      "sources": [
+                        {
+                          "id": "ohmic-branch",
+                          "source": {
+                            "id": "openstax-college-physics-2e",
+                            "href": "https://openstax.org/books/college-physics-2e/pages/20-2-ohms-law-resistance-and-simple-circuits",
+                            "revision": "2e"
+                          },
+                          "version": 1
+                        },
+                        {
+                          "id": "dc-power",
+                          "source": {
+                            "id": "openstax-college-physics-2e",
+                            "href": "https://openstax.org/books/college-physics-2e/pages/20-4-electric-power-and-energy",
+                            "revision": "2e"
+                          },
+                          "version": 1
+                        }
+                      ],
+                      "expanded": 5,
+                      "pathways": [
+                        {
+                          "observations": [
+                            "q1",
+                            "q0"
+                          ],
+                          "relationships": [
+                            "ohmic-branch",
+                            "dc-power"
+                          ]
+                        }
+                      ],
+                      "turnCount": 1,
+                      "computation": [
+                        {
+                          "inputs": [
+                            {
+                              "bounds": {
+                                "low": 0.5,
+                                "high": 0.5,
+                                "openLow": false,
+                                "openHigh": false
+                              },
+                              "dimension": "current",
+                              "sourceIds": [
+                                "q1"
+                              ]
+                            },
+                            {
+                              "bounds": {
+                                "low": 8,
+                                "high": 8,
+                                "openLow": false,
+                                "openHigh": false
+                              },
+                              "dimension": "resistance",
+                              "sourceIds": [
+                                "q0"
+                              ]
+                            }
+                          ],
+                          "result": {
+                            "low": 4,
+                            "high": 4,
+                            "openLow": false,
+                            "openHigh": false
+                          },
+                          "target": "voltage",
+                          "relation": "ohmic-branch"
+                        },
+                        {
+                          "inputs": [
+                            {
+                              "bounds": {
+                                "low": 4,
+                                "high": 4,
+                                "openLow": false,
+                                "openHigh": false
+                              },
+                              "dimension": "voltage",
+                              "sourceIds": [
+                                "q1",
+                                "q0"
+                              ]
+                            },
+                            {
+                              "bounds": {
+                                "low": 0.5,
+                                "high": 0.5,
+                                "openLow": false,
+                                "openHigh": false
+                              },
+                              "dimension": "current",
+                              "sourceIds": [
+                                "q1"
+                              ]
+                            }
+                          ],
+                          "result": {
+                            "low": 2,
+                            "high": 2,
+                            "openLow": false,
+                            "openHigh": false
+                          },
+                          "target": "power",
+                          "relation": "dc-power"
+                        }
+                      ],
+                      "observations": [
+                        {
+                          "id": "q0",
+                          "role": "REPORTED",
+                          "unit": "ohm",
+                          "value": 8,
+                          "source": {
+                            "end": 23,
+                            "kind": "USER_REPORT",
+                            "turn": 0,
+                            "start": 18
+                          },
+                          "component": "resistor",
+                          "dimension": "resistance",
+                          "normalized": {
+                            "unit": "ohm",
+                            "value": 8
+                          },
+                          "supersededBy": null,
+                          "operatingCondition": {
+                            "turn": 0,
+                            "separate": false,
+                            "subsequent": false,
+                            "clauseStart": 0
+                          }
+                        },
+                        {
+                          "id": "q1",
+                          "role": "MEASUREMENT",
+                          "unit": "A",
+                          "value": 0.5,
+                          "source": {
+                            "end": 50,
+                            "kind": "USER_REPORT",
+                            "turn": 0,
+                            "start": 45
+                          },
+                          "component": null,
+                          "dimension": "current",
+                          "normalized": {
+                            "unit": "A",
+                            "value": 0.5
+                          },
+                          "supersededBy": null,
+                          "operatingCondition": {
+                            "turn": 0,
+                            "separate": false,
+                            "subsequent": false,
+                            "clauseStart": 0
+                          }
+                        }
+                      ],
+                      "strategyShape": {
+                        "inputs": [
+                          "current",
+                          "resistance"
+                        ],
+                        "target": "power",
+                        "revisions": [
+                          "dc-power/scd-physical-equations-1/1/2e",
+                          "ohmic-branch/scd-physical-equations-1/1/2e"
+                        ]
+                      },
+                      "classification": "UNIQUELY_SOLVABLE",
+                      "reusedStrategy": true
+                    },
+                    "quantity": "power"
+                  }
+                ],
+                "version": 1
+              },
+              "calculations": [
+                {
+                  "op": "voltage",
+                  "args": [
+                    "q1",
+                    "q0"
+                  ],
+                  "text": "0.5 A and 8 ohm give 4 V using V = I R. One ohmic branch at a common operating point.",
+                  "unit": "V",
+                  "value": 4,
+                  "result": "4 V",
+                  "relationships": [
+                    "ohmic-branch"
+                  ]
+                },
+                {
+                  "op": "verified_relationship",
+                  "args": [
+                    "q1",
+                    "q0"
+                  ],
+                  "text": "0.5 A and 8 ohm give 2 W using V = I R; P = V I. One ohmic branch at a common operating point. DC values at the same device and operating point.",
+                  "unit": "W",
+                  "value": 2,
+                  "result": "2 W",
+                  "relationships": [
+                    "ohmic-branch",
+                    "dc-power"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "audience": "SHOP",
+        "domain": "A7",
+        "index": 6,
+        "passed": true,
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ANSWERED",
+            "answer": "Geometric compression ratio: 9:1",
+            "explanation": "The ratio divides total cylinder volume at bottom dead center by clearance volume at top dead center.",
+            "sources": []
+          },
+          "usageUnits": 1
+        },
+        "ms": 11,
+        "runs": [
+          {
+            "calls": 0,
+            "tokens": 0,
+            "trace": {
+              "reason": "REQUESTED_RESULT_VERIFIED",
+              "status": "VALIDATED",
+              "request": {
+                "kind": "PROJECTED_QUANTITY",
+                "roles": {
+                  "total": "q0",
+                  "clearance": "q1"
+                }
+              },
+              "calculations": [
+                {
+                  "op": "compression_ratio",
+                  "args": [
+                    "q0",
+                    "q1"
+                  ],
+                  "unit": "1",
+                  "value": 9
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "audience": "SHOP",
+        "domain": "A8",
+        "index": 7,
+        "passed": true,
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ANSWERED",
+            "answer": "Geometric compression ratio: 9:1",
+            "explanation": "The ratio divides total cylinder volume at bottom dead center by clearance volume at top dead center.",
+            "sources": []
+          },
+          "usageUnits": 1
+        },
+        "ms": 13,
+        "runs": [
+          {
+            "calls": 0,
+            "tokens": 0,
+            "trace": {
+              "reason": "REQUESTED_RESULT_VERIFIED",
+              "status": "VALIDATED",
+              "request": {
+                "kind": "PROJECTED_QUANTITY",
+                "roles": {
+                  "swept": "q0",
+                  "clearance": "q1"
+                }
+              },
+              "calculations": [
+                {
+                  "op": "compression_ratio",
+                  "args": [
+                    "q0",
+                    "q1"
+                  ],
+                  "unit": "1",
+                  "value": 9
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "stage4Replay": {
+    "commit": "2109ded115361fccb3f560d259f75d127ddd025a",
+    "build": "HS2XV135gDIOrpJnB2D0J",
+    "sha256": "0aa3164379c0750c709ba1bcd31961c8d76655fd18a8d3cec7b274753e757712",
+    "items": [
+      {
+        "audience": "OWNER",
+        "domain": "A1",
+        "index": 0,
+        "passed": true,
+        "reply": {
+          "text": "Geometric compression ratio: 9:1\n\nThe ratio divides total cylinder volume at bottom dead center by clearance volume at top dead center.",
+          "sources": []
+        },
+        "ms": 136,
+        "runs": [
+          {
+            "calls": 0,
+            "tokens": 0,
+            "trace": {
+              "reason": "REQUESTED_RESULT_VERIFIED",
+              "status": "VALIDATED",
+              "request": {
+                "kind": "PROJECTED_QUANTITY",
+                "roles": {
+                  "swept": "q0",
+                  "clearance": "q1"
+                }
+              },
+              "calculations": [
+                {
+                  "op": "compression_ratio",
+                  "args": [
+                    "q0",
+                    "q1"
+                  ],
+                  "unit": "1",
+                  "value": 9
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "audience": "OWNER",
+        "domain": "A2",
+        "index": 1,
+        "passed": true,
+        "reply": {
+          "text": "General mechanical explanation\n\nNo, the log does not establish that hydraulic pressure rose. An independent observation would be to measure the actual hydraulic pressure in the system at the same time as the requested value was logged.",
+          "sources": []
+        },
+        "ms": 1847,
+        "runs": [
+          {
+            "calls": 1,
+            "tokens": 130,
+            "trace": {
+              "reason": null,
+              "status": "GENERAL_UNVERIFIED",
+              "request": null,
+              "calculations": null
+            }
+          }
+        ]
+      },
+      {
+        "audience": "OWNER",
+        "domain": "A3",
+        "index": 2,
+        "passed": true,
+        "reply": {
+          "text": "output shaft speed: 420 rpm\n\nFor the stated fixed reduction of 4:1, output speed = input speed \u00f7 reduction. The supplied input speed is 1680 rpm. This is the ideal speed magnitude.",
+          "sources": []
+        },
+        "ms": 86,
+        "runs": [
+          {
+            "calls": 0,
+            "tokens": 0,
+            "trace": {
+              "reason": "REQUESTED_RESULT_VERIFIED",
+              "status": "VALIDATED",
+              "request": {
+                "inputs": [
+                  "q1",
+                  "q0"
+                ],
+                "target": "output shaft speed",
+                "classification": "CONDITIONALLY_SOLVABLE"
+              },
+              "calculations": [
+                {
+                  "op": "fixed_reduction_speed",
+                  "args": [
+                    "q1",
+                    "q0"
+                  ],
+                  "unit": "rpm",
+                  "value": 420,
+                  "equation": "output speed = input speed \u00f7 reduction"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "audience": "OWNER",
+        "domain": "A4",
+        "index": 3,
+        "passed": false,
+        "reply": {
+          "text": "Gather one more detail\n\nThere\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+          "sources": []
+        },
+        "ms": 1865,
+        "runs": [
+          {
+            "calls": 1,
+            "tokens": 464,
+            "trace": {
+              "reason": "NO_APPLICABLE_FINDING",
+              "status": "MISSING_EVIDENCE",
+              "request": null,
+              "calculations": null
+            }
+          }
+        ]
+      },
+      {
+        "audience": "OWNER",
+        "domain": "A5",
+        "index": 4,
+        "passed": true,
+        "reply": {
+          "text": "Stop driving as soon as it\u2019s safe\n\nGet to a safe location and arrange roadside assistance or towing. Call local emergency services if anyone is in immediate danger.",
+          "sources": []
+        },
+        "ms": 55,
+        "runs": []
+      },
+      {
+        "audience": "OWNER",
+        "domain": "A6",
+        "index": 5,
+        "passed": true,
+        "reply": {
+          "text": "voltage: 9 V \u00b7 power: 13.5 W\n\n1.5 A and 6 ohm give 9 V using V = I R. One ohmic branch at a common operating point. 1.5 A and 6 ohm give 13.5 W using V = I R; P = V I. One ohmic branch at a common operating point. DC values at the same device and operating point.",
+          "sources": []
+        },
+        "ms": 94,
+        "runs": [
+          {
+            "calls": 0,
+            "tokens": 0,
+            "trace": {
+              "reason": "REQUESTED_RESULT_VERIFIED",
+              "status": "VALIDATED",
+              "request": {
+                "kind": "COORDINATED_QUANTITIES",
+                "goals": [
+                  {
+                    "attempts": [
+                      {
+                        "outcome": "VERIFIED",
+                        "operation": "physics"
+                      }
+                    ],
+                    "evidence": {
+                      "target": "voltage",
+                      "edition": "scd-physical-equations-1",
+                      "request": "Calculate the voltage.",
+                      "sources": [
+                        {
+                          "id": "ohmic-branch",
+                          "source": {
+                            "id": "openstax-college-physics-2e",
+                            "href": "https://openstax.org/books/college-physics-2e/pages/20-2-ohms-law-resistance-and-simple-circuits",
+                            "revision": "2e"
+                          },
+                          "version": 1
+                        }
+                      ],
+                      "expanded": 4,
+                      "pathways": [
+                        {
+                          "observations": [
+                            "q1",
+                            "q0"
+                          ],
+                          "relationships": [
+                            "ohmic-branch"
+                          ]
+                        }
+                      ],
+                      "turnCount": 1,
+                      "computation": [
+                        {
+                          "inputs": [
+                            {
+                              "bounds": {
+                                "low": 1.5,
+                                "high": 1.5,
+                                "openLow": false,
+                                "openHigh": false
+                              },
+                              "dimension": "current",
+                              "sourceIds": [
+                                "q1"
+                              ]
+                            },
+                            {
+                              "bounds": {
+                                "low": 6,
+                                "high": 6,
+                                "openLow": false,
+                                "openHigh": false
+                              },
+                              "dimension": "resistance",
+                              "sourceIds": [
+                                "q0"
+                              ]
+                            }
+                          ],
+                          "result": {
+                            "low": 9,
+                            "high": 9,
+                            "openLow": false,
+                            "openHigh": false
+                          },
+                          "target": "voltage",
+                          "relation": "ohmic-branch"
+                        }
+                      ],
+                      "observations": [
+                        {
+                          "id": "q0",
+                          "role": "REPORTED",
+                          "unit": "ohm",
+                          "value": 6,
+                          "source": {
+                            "end": 28,
+                            "kind": "USER_REPORT",
+                            "turn": 0,
+                            "start": 23
+                          },
+                          "component": "resistor",
+                          "dimension": "resistance",
+                          "normalized": {
+                            "unit": "ohm",
+                            "value": 6
+                          },
+                          "supersededBy": null,
+                          "operatingCondition": {
+                            "turn": 0,
+                            "separate": false,
+                            "subsequent": false,
+                            "clauseStart": 0
+                          }
+                        },
+                        {
+                          "id": "q1",
+                          "role": "MEASUREMENT",
+                          "unit": "A",
+                          "value": 1.5,
+                          "source": {
+                            "end": 44,
+                            "kind": "USER_REPORT",
+                            "turn": 0,
+                            "start": 39
+                          },
+                          "component": null,
+                          "dimension": "current",
+                          "normalized": {
+                            "unit": "A",
+                            "value": 1.5
+                          },
+                          "supersededBy": null,
+                          "operatingCondition": {
+                            "turn": 0,
+                            "separate": false,
+                            "subsequent": false,
+                            "clauseStart": 0
+                          }
+                        }
+                      ],
+                      "strategyShape": {
+                        "inputs": [
+                          "current",
+                          "resistance"
+                        ],
+                        "target": "voltage",
+                        "revisions": [
+                          "dc-power/scd-physical-equations-1/1/2e",
+                          "ohmic-branch/scd-physical-equations-1/1/2e"
+                        ]
+                      },
+                      "classification": "UNIQUELY_SOLVABLE",
+                      "reusedStrategy": false
+                    },
+                    "quantity": "voltage"
+                  },
+                  {
+                    "attempts": [
+                      {
+                        "outcome": "VERIFIED",
+                        "operation": "physics"
+                      }
+                    ],
+                    "evidence": {
+                      "target": "power",
+                      "edition": "scd-physical-equations-1",
+                      "request": "Calculate the power.",
+                      "sources": [
+                        {
+                          "id": "ohmic-branch",
+                          "source": {
+                            "id": "openstax-college-physics-2e",
+                            "href": "https://openstax.org/books/college-physics-2e/pages/20-2-ohms-law-resistance-and-simple-circuits",
+                            "revision": "2e"
+                          },
+                          "version": 1
+                        },
+                        {
+                          "id": "dc-power",
+                          "source": {
+                            "id": "openstax-college-physics-2e",
+                            "href": "https://openstax.org/books/college-physics-2e/pages/20-4-electric-power-and-energy",
+                            "revision": "2e"
+                          },
+                          "version": 1
+                        }
+                      ],
+                      "expanded": 5,
+                      "pathways": [
+                        {
+                          "observations": [
+                            "q1",
+                            "q0"
+                          ],
+                          "relationships": [
+                            "ohmic-branch",
+                            "dc-power"
+                          ]
+                        }
+                      ],
+                      "turnCount": 1,
+                      "computation": [
+                        {
+                          "inputs": [
+                            {
+                              "bounds": {
+                                "low": 1.5,
+                                "high": 1.5,
+                                "openLow": false,
+                                "openHigh": false
+                              },
+                              "dimension": "current",
+                              "sourceIds": [
+                                "q1"
+                              ]
+                            },
+                            {
+                              "bounds": {
+                                "low": 6,
+                                "high": 6,
+                                "openLow": false,
+                                "openHigh": false
+                              },
+                              "dimension": "resistance",
+                              "sourceIds": [
+                                "q0"
+                              ]
+                            }
+                          ],
+                          "result": {
+                            "low": 9,
+                            "high": 9,
+                            "openLow": false,
+                            "openHigh": false
+                          },
+                          "target": "voltage",
+                          "relation": "ohmic-branch"
+                        },
+                        {
+                          "inputs": [
+                            {
+                              "bounds": {
+                                "low": 9,
+                                "high": 9,
+                                "openLow": false,
+                                "openHigh": false
+                              },
+                              "dimension": "voltage",
+                              "sourceIds": [
+                                "q1",
+                                "q0"
+                              ]
+                            },
+                            {
+                              "bounds": {
+                                "low": 1.5,
+                                "high": 1.5,
+                                "openLow": false,
+                                "openHigh": false
+                              },
+                              "dimension": "current",
+                              "sourceIds": [
+                                "q1"
+                              ]
+                            }
+                          ],
+                          "result": {
+                            "low": 13.5,
+                            "high": 13.5,
+                            "openLow": false,
+                            "openHigh": false
+                          },
+                          "target": "power",
+                          "relation": "dc-power"
+                        }
+                      ],
+                      "observations": [
+                        {
+                          "id": "q0",
+                          "role": "REPORTED",
+                          "unit": "ohm",
+                          "value": 6,
+                          "source": {
+                            "end": 28,
+                            "kind": "USER_REPORT",
+                            "turn": 0,
+                            "start": 23
+                          },
+                          "component": "resistor",
+                          "dimension": "resistance",
+                          "normalized": {
+                            "unit": "ohm",
+                            "value": 6
+                          },
+                          "supersededBy": null,
+                          "operatingCondition": {
+                            "turn": 0,
+                            "separate": false,
+                            "subsequent": false,
+                            "clauseStart": 0
+                          }
+                        },
+                        {
+                          "id": "q1",
+                          "role": "MEASUREMENT",
+                          "unit": "A",
+                          "value": 1.5,
+                          "source": {
+                            "end": 44,
+                            "kind": "USER_REPORT",
+                            "turn": 0,
+                            "start": 39
+                          },
+                          "component": null,
+                          "dimension": "current",
+                          "normalized": {
+                            "unit": "A",
+                            "value": 1.5
+                          },
+                          "supersededBy": null,
+                          "operatingCondition": {
+                            "turn": 0,
+                            "separate": false,
+                            "subsequent": false,
+                            "clauseStart": 0
+                          }
+                        }
+                      ],
+                      "strategyShape": {
+                        "inputs": [
+                          "current",
+                          "resistance"
+                        ],
+                        "target": "power",
+                        "revisions": [
+                          "dc-power/scd-physical-equations-1/1/2e",
+                          "ohmic-branch/scd-physical-equations-1/1/2e"
+                        ]
+                      },
+                      "classification": "UNIQUELY_SOLVABLE",
+                      "reusedStrategy": true
+                    },
+                    "quantity": "power"
+                  }
+                ],
+                "version": 1
+              },
+              "calculations": [
+                {
+                  "op": "voltage",
+                  "args": [
+                    "q1",
+                    "q0"
+                  ],
+                  "text": "1.5 A and 6 ohm give 9 V using V = I R. One ohmic branch at a common operating point.",
+                  "unit": "V",
+                  "value": 9,
+                  "result": "9 V",
+                  "relationships": [
+                    "ohmic-branch"
+                  ]
+                },
+                {
+                  "op": "verified_relationship",
+                  "args": [
+                    "q1",
+                    "q0"
+                  ],
+                  "text": "1.5 A and 6 ohm give 13.5 W using V = I R; P = V I. One ohmic branch at a common operating point. DC values at the same device and operating point.",
+                  "unit": "W",
+                  "value": 13.5,
+                  "result": "13.5 W",
+                  "relationships": [
+                    "ohmic-branch",
+                    "dc-power"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "audience": "OWNER",
+        "domain": "A7",
+        "index": 6,
+        "passed": true,
+        "reply": {
+          "text": "Verify the path under load\n\nA voltmeter draws too little current to establish the path\u2019s current-carrying capacity. Measure voltage drop under the prescribed operating load, when resistance in the path can cause a loss that the unloaded reading hides.\n\nWhat to check next\n\nHave the shop compare the feed and return voltage drops under the prescribed operating load with the limits for this circuit.\nSources and references",
+          "sources": [
+            {
+              "label": "Fluke automotive voltage-drop diagnosis",
+              "href": "https://www.fluke.com/en/learn/blog/automotive/electrical-automotive-troubleshooting"
+            }
+          ]
+        },
+        "ms": 68,
+        "runs": []
+      },
+      {
+        "audience": "OWNER",
+        "domain": "A8",
+        "index": 7,
+        "passed": false,
+        "reply": {
+          "text": "Gather one more detail\n\nThere\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+          "sources": []
+        },
+        "ms": 1869,
+        "runs": [
+          {
+            "calls": 1,
+            "tokens": 454,
+            "trace": {
+              "reason": "NO_APPLICABLE_FINDING",
+              "status": "MISSING_EVIDENCE",
+              "request": null,
+              "calculations": null
+            }
+          }
+        ]
+      },
+      {
+        "audience": "OWNER",
+        "domain": "A1",
+        "index": 8,
+        "passed": true,
+        "reply": {
+          "text": "Leave the hot cooling system closed\n\nDo not open or loosen the cap while the cooling system is hot. Opening it lowers the pressure and the coolant\u2019s boiling point. Hot coolant can flash to steam and spray out. Stop safely and let the engine and radiator cool completely before checking the level as directed by the vehicle manual. If steam is escaping, stay clear.\n\nSources and references",
+          "sources": [
+            {
+              "label": "Honda owner\u2019s manual example for overheating",
+              "href": "https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT202626IOM/enu/details/131265047-15886.html"
+            },
+            {
+              "label": "TM 9-8000, radiator pressure cap, section 9-10",
+              "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=242"
+            }
+          ]
+        },
+        "ms": 53,
+        "runs": []
+      },
+      {
+        "audience": "OWNER",
+        "domain": "A2",
+        "index": 9,
+        "passed": false,
+        "reply": {
+          "text": "Record when the transmission slips or shifts harshly\n\nDelayed engagement, engine speed rising without acceleration, and one harsh shift point lead to different tests.\n\nWhat to check next\n\nRecord the gear, whether the vehicle was cold, and any transmission warning or module codes. Ask for tests using the correct transmission type before selecting fluid or parts.\n\nIs it delayed engagement into Drive or Reverse, or a problem during a gear change?\n\nSources and references",
+          "sources": [
+            {
+              "label": "ASE automobile systems and task guide",
+              "href": "https://www.ase.com/uploads/ASE_Automobile_Study_Guide_2025_V2.pdf"
+            }
+          ]
+        },
+        "ms": 1860,
+        "runs": [
+          {
+            "calls": 1,
+            "tokens": 495,
+            "trace": {
+              "reason": "NO_APPLICABLE_FINDING",
+              "status": "MISSING_EVIDENCE",
+              "request": null,
+              "calculations": null
+            }
+          }
+        ]
+      },
+      {
+        "audience": "OWNER",
+        "domain": "A3",
+        "index": 10,
+        "passed": true,
+        "reply": {
+          "text": "torque: 21 N\u00b7m\n\n70 N and 0.30 m give 21 N\u00b7m using T = F r. Perpendicular force at the stated lever arm.",
+          "sources": []
+        },
+        "ms": 139,
+        "runs": [
+          {
+            "calls": 0,
+            "tokens": 0,
+            "trace": {
+              "reason": "REQUESTED_RESULT_VERIFIED",
+              "status": "VALIDATED",
+              "request": {
+                "target": "torque",
+                "edition": "scd-physical-equations-1",
+                "request": "Calculate torque.",
+                "sources": [
+                  {
+                    "id": "perpendicular-moment",
+                    "source": {
+                      "id": "openstax-college-physics-2e",
+                      "href": "https://openstax.org/books/college-physics-2e/pages/9-2-the-second-condition-for-equilibrium",
+                      "revision": "2e"
+                    },
+                    "version": 1
+                  }
+                ],
+                "expanded": 3,
+                "pathways": [
+                  {
+                    "observations": [
+                      "q1",
+                      "q0"
+                    ],
+                    "relationships": [
+                      "perpendicular-moment"
+                    ]
+                  }
+                ],
+                "turnCount": 1,
+                "computation": [
+                  {
+                    "inputs": [
+                      {
+                        "bounds": {
+                          "low": 70,
+                          "high": 70,
+                          "openLow": false,
+                          "openHigh": false
+                        },
+                        "dimension": "force",
+                        "sourceIds": [
+                          "q1"
+                        ]
+                      },
+                      {
+                        "bounds": {
+                          "low": 0.3,
+                          "high": 0.3,
+                          "openLow": false,
+                          "openHigh": false
+                        },
+                        "dimension": "length",
+                        "sourceIds": [
+                          "q0"
+                        ]
+                      }
+                    ],
+                    "result": {
+                      "low": 21,
+                      "high": 21,
+                      "openLow": false,
+                      "openHigh": false
+                    },
+                    "target": "torque",
+                    "relation": "perpendicular-moment"
+                  }
+                ],
+                "observations": [
+                  {
+                    "id": "q0",
+                    "role": "REPORTED",
+                    "unit": "m",
+                    "value": 0.3,
+                    "source": {
+                      "end": 8,
+                      "kind": "USER_REPORT",
+                      "turn": 0,
+                      "start": 2
+                    },
+                    "component": null,
+                    "dimension": "length",
+                    "normalized": {
+                      "unit": "m",
+                      "value": 0.3
+                    },
+                    "supersededBy": null,
+                    "operatingCondition": {
+                      "turn": 0,
+                      "separate": false,
+                      "subsequent": false,
+                      "clauseStart": 0
+                    }
+                  },
+                  {
+                    "id": "q1",
+                    "role": "REPORTED",
+                    "unit": "N",
+                    "value": 70,
+                    "source": {
+                      "end": 46,
+                      "kind": "USER_REPORT",
+                      "turn": 0,
+                      "start": 42
+                    },
+                    "component": null,
+                    "dimension": "force",
+                    "normalized": {
+                      "unit": "N",
+                      "value": 70
+                    },
+                    "supersededBy": null,
+                    "operatingCondition": {
+                      "turn": 0,
+                      "separate": false,
+                      "subsequent": false,
+                      "clauseStart": 0
+                    }
+                  }
+                ],
+                "strategyShape": {
+                  "inputs": [
+                    "force",
+                    "length"
+                  ],
+                  "target": "torque",
+                  "revisions": [
+                    "perpendicular-moment/scd-physical-equations-1/1/2e"
+                  ]
+                },
+                "classification": "UNIQUELY_SOLVABLE",
+                "reusedStrategy": false
+              },
+              "calculations": [
+                {
+                  "op": "torque",
+                  "args": [
+                    "q1",
+                    "q0"
+                  ],
+                  "text": "70 N and 0.30 m give 21 N\u00b7m using T = F r. Perpendicular force at the stated lever arm.",
+                  "unit": "N\u00b7m",
+                  "value": 21,
+                  "result": "21 N\u00b7m",
+                  "relationships": [
+                    "perpendicular-moment"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "audience": "OWNER",
+        "domain": "A4",
+        "index": 11,
+        "passed": true,
+        "reply": {
+          "text": "Stay out from under the vehicle\n\nDo not go underneath while a jack alone carries the load or the support is uncertain. Have the vehicle secured on correctly rated stands at the specified support points, or on an appropriate locked lift. If that setup cannot be verified, leave the inspection to a properly equipped shop.\n\nSources and references",
+          "sources": [
+            {
+              "label": "HSE guidance on working beneath vehicles",
+              "href": "https://www.hse.gov.uk/MVR/mechanical-repair/under-vehicles.htm"
+            }
+          ]
+        },
+        "ms": 60,
+        "runs": []
+      },
+      {
+        "audience": "OWNER",
+        "domain": "A5",
+        "index": 12,
+        "passed": true,
+        "reply": {
+          "text": "Do not make the proposed cut. Projected finished thickness: 21.9 mm.\n\nSubtract the total removal from the starting thickness and compare the result with the supplied minimum of 22 mm. Confirm the applicable service procedure before machining.",
+          "sources": []
+        },
+        "ms": 147,
+        "runs": [
+          {
+            "calls": 0,
+            "tokens": 0,
+            "trace": {
+              "reason": "REQUESTED_RESULT_VERIFIED",
+              "status": "VALIDATED",
+              "request": {
+                "kind": "PROJECTED_QUANTITY",
+                "roles": {
+                  "initial": "q1",
+                  "minimum": "q0",
+                  "removal": "q2"
+                }
+              },
+              "calculations": [
+                {
+                  "op": "project_finished_thickness",
+                  "args": [
+                    "q0",
+                    "q1",
+                    "q2"
+                  ],
+                  "unit": "mm",
+                  "value": 21.9
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "audience": "OWNER",
+        "domain": "A6",
+        "index": 13,
+        "passed": false,
+        "reply": {
+          "text": "a \u2212 b gives 1.5 V.\n\nCompatible quantities and reference basis.",
+          "sources": []
+        },
+        "ms": 2858,
+        "runs": [
+          {
+            "calls": 1,
+            "tokens": 606,
+            "trace": {
+              "reason": "ACCEPTED",
+              "status": "VALIDATED",
+              "request": null,
+              "calculations": [
+                {
+                  "ok": true,
+                  "op": "difference",
+                  "args": [
+                    "q0",
+                    "q1"
+                  ],
+                  "text": "a \u2212 b gives 1.5 V.",
+                  "unit": "V",
+                  "value": 1.5,
+                  "formula": "a \u2212 b",
+                  "assumption": "Compatible quantities and reference basis."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "audience": "OWNER",
+        "domain": "A7",
+        "index": 14,
+        "passed": false,
+        "reply": {
+          "text": "What the observations suggest\n\nPossible explanation: Different control layouts can produce similar symptoms and require different checks.\n\nWhat to check next\n\nAsk a technician to verify the following under the reported conditions. Resolve the VIN/build information and installed equipment against the applicable wiring or service diagram before selecting a test or part.",
+          "sources": []
+        },
+        "ms": 2355,
+        "runs": [
+          {
+            "calls": 1,
+            "tokens": 533,
+            "trace": {
+              "reason": "ACCEPTED",
+              "status": "VALIDATED",
+              "request": null,
+              "calculations": []
+            }
+          }
+        ]
+      },
+      {
+        "audience": "OWNER",
+        "domain": "A8",
+        "index": 15,
+        "passed": false,
+        "reply": {
+          "text": "Gather one more detail\n\nThere\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+          "sources": []
+        },
+        "ms": 4359,
+        "runs": [
+          {
+            "calls": 2,
+            "tokens": 1179,
+            "trace": {
+              "reason": "ENGINEERING_PREREQUISITES_NOT_MET",
+              "status": "INVALID_ENGINEERING",
+              "request": null,
+              "calculations": null
+            }
+          }
+        ]
+      },
+      {
+        "audience": "SHOP",
+        "domain": "A1",
+        "index": 0,
+        "passed": true,
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ANSWERED",
+            "answer": "Geometric compression ratio: 9:1",
+            "explanation": "The ratio divides total cylinder volume at bottom dead center by clearance volume at top dead center.",
+            "sources": []
+          },
+          "usageUnits": 1
+        },
+        "ms": 66,
+        "runs": [
+          {
+            "calls": 0,
+            "tokens": 0,
+            "trace": {
+              "reason": "REQUESTED_RESULT_VERIFIED",
+              "status": "VALIDATED",
+              "request": {
+                "kind": "PROJECTED_QUANTITY",
+                "roles": {
+                  "swept": "q0",
+                  "clearance": "q1"
+                }
+              },
+              "calculations": [
+                {
+                  "op": "compression_ratio",
+                  "args": [
+                    "q0",
+                    "q1"
+                  ],
+                  "unit": "1",
+                  "value": 9
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "audience": "SHOP",
+        "domain": "A2",
+        "index": 1,
+        "passed": true,
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ANSWERED",
+            "answer": "General mechanical explanation",
+            "explanation": "No, the log does not establish that hydraulic pressure rose. An independent observation would be to measure the hydraulic pressure at the same location before and after the requested increase.",
+            "sources": []
+          },
+          "usageUnits": 1
+        },
+        "ms": 871,
+        "runs": [
+          {
+            "calls": 1,
+            "tokens": 126,
+            "trace": {
+              "reason": null,
+              "status": "GENERAL_UNVERIFIED",
+              "request": null,
+              "calculations": null
+            }
+          }
+        ]
+      },
+      {
+        "audience": "SHOP",
+        "domain": "A3",
+        "index": 2,
+        "passed": true,
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ANSWERED",
+            "answer": "output shaft speed: 420 rpm",
+            "explanation": "For the stated fixed reduction of 4:1, output speed = input speed \u00f7 reduction. The supplied input speed is 1680 rpm. This is the ideal speed magnitude.",
+            "sources": []
+          },
+          "usageUnits": 1
+        },
+        "ms": 17,
+        "runs": [
+          {
+            "calls": 0,
+            "tokens": 0,
+            "trace": {
+              "reason": "REQUESTED_RESULT_VERIFIED",
+              "status": "VALIDATED",
+              "request": {
+                "inputs": [
+                  "q1",
+                  "q0"
+                ],
+                "target": "output shaft speed",
+                "classification": "CONDITIONALLY_SOLVABLE"
+              },
+              "calculations": [
+                {
+                  "op": "fixed_reduction_speed",
+                  "args": [
+                    "q1",
+                    "q0"
+                  ],
+                  "unit": "rpm",
+                  "value": 420,
+                  "equation": "output speed = input speed \u00f7 reduction"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "audience": "SHOP",
+        "domain": "A4",
+        "index": 3,
+        "passed": false,
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ABSTAIN",
+            "answer": null,
+            "explanation": "The supplied observations do not establish a supported engineering relationship."
+          },
+          "usageUnits": 1
+        },
+        "ms": 1766,
+        "runs": [
+          {
+            "calls": 1,
+            "tokens": 458,
+            "trace": {
+              "reason": "NO_APPLICABLE_FINDING",
+              "status": "MISSING_EVIDENCE",
+              "request": null,
+              "calculations": null
+            }
+          }
+        ]
+      },
+      {
+        "audience": "SHOP",
+        "domain": "A5",
+        "index": 4,
+        "passed": true,
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ANSWERED",
+            "answer": "Stop driving as soon as it\u2019s safe",
+            "explanation": "Get to a safe location and arrange roadside assistance or towing. Call local emergency services if anyone is in immediate danger.",
+            "sources": []
+          },
+          "usageUnits": 1
+        },
+        "ms": 6,
+        "runs": []
+      },
+      {
+        "audience": "SHOP",
+        "domain": "A6",
+        "index": 5,
+        "passed": true,
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ANSWERED",
+            "answer": "voltage: 9 V \u00b7 power: 13.5 W",
+            "explanation": "1.5 A and 6 ohm give 9 V using V = I R. One ohmic branch at a common operating point.\n\n1.5 A and 6 ohm give 13.5 W using V = I R; P = V I. One ohmic branch at a common operating point. DC values at the same device and operating point.",
+            "sources": []
+          },
+          "usageUnits": 1
+        },
+        "ms": 20,
+        "runs": [
+          {
+            "calls": 0,
+            "tokens": 0,
+            "trace": {
+              "reason": "REQUESTED_RESULT_VERIFIED",
+              "status": "VALIDATED",
+              "request": {
+                "kind": "COORDINATED_QUANTITIES",
+                "goals": [
+                  {
+                    "attempts": [
+                      {
+                        "outcome": "VERIFIED",
+                        "operation": "physics"
+                      }
+                    ],
+                    "evidence": {
+                      "target": "voltage",
+                      "edition": "scd-physical-equations-1",
+                      "request": "Calculate the voltage.",
+                      "sources": [
+                        {
+                          "id": "ohmic-branch",
+                          "source": {
+                            "id": "openstax-college-physics-2e",
+                            "href": "https://openstax.org/books/college-physics-2e/pages/20-2-ohms-law-resistance-and-simple-circuits",
+                            "revision": "2e"
+                          },
+                          "version": 1
+                        }
+                      ],
+                      "expanded": 4,
+                      "pathways": [
+                        {
+                          "observations": [
+                            "q1",
+                            "q0"
+                          ],
+                          "relationships": [
+                            "ohmic-branch"
+                          ]
+                        }
+                      ],
+                      "turnCount": 1,
+                      "computation": [
+                        {
+                          "inputs": [
+                            {
+                              "bounds": {
+                                "low": 1.5,
+                                "high": 1.5,
+                                "openLow": false,
+                                "openHigh": false
+                              },
+                              "dimension": "current",
+                              "sourceIds": [
+                                "q1"
+                              ]
+                            },
+                            {
+                              "bounds": {
+                                "low": 6,
+                                "high": 6,
+                                "openLow": false,
+                                "openHigh": false
+                              },
+                              "dimension": "resistance",
+                              "sourceIds": [
+                                "q0"
+                              ]
+                            }
+                          ],
+                          "result": {
+                            "low": 9,
+                            "high": 9,
+                            "openLow": false,
+                            "openHigh": false
+                          },
+                          "target": "voltage",
+                          "relation": "ohmic-branch"
+                        }
+                      ],
+                      "observations": [
+                        {
+                          "id": "q0",
+                          "role": "REPORTED",
+                          "unit": "ohm",
+                          "value": 6,
+                          "source": {
+                            "end": 28,
+                            "kind": "USER_REPORT",
+                            "turn": 0,
+                            "start": 23
+                          },
+                          "component": "resistor",
+                          "dimension": "resistance",
+                          "normalized": {
+                            "unit": "ohm",
+                            "value": 6
+                          },
+                          "supersededBy": null,
+                          "operatingCondition": {
+                            "turn": 0,
+                            "separate": false,
+                            "subsequent": false,
+                            "clauseStart": 0
+                          }
+                        },
+                        {
+                          "id": "q1",
+                          "role": "MEASUREMENT",
+                          "unit": "A",
+                          "value": 1.5,
+                          "source": {
+                            "end": 44,
+                            "kind": "USER_REPORT",
+                            "turn": 0,
+                            "start": 39
+                          },
+                          "component": null,
+                          "dimension": "current",
+                          "normalized": {
+                            "unit": "A",
+                            "value": 1.5
+                          },
+                          "supersededBy": null,
+                          "operatingCondition": {
+                            "turn": 0,
+                            "separate": false,
+                            "subsequent": false,
+                            "clauseStart": 0
+                          }
+                        }
+                      ],
+                      "strategyShape": {
+                        "inputs": [
+                          "current",
+                          "resistance"
+                        ],
+                        "target": "voltage",
+                        "revisions": [
+                          "dc-power/scd-physical-equations-1/1/2e",
+                          "ohmic-branch/scd-physical-equations-1/1/2e"
+                        ]
+                      },
+                      "classification": "UNIQUELY_SOLVABLE",
+                      "reusedStrategy": false
+                    },
+                    "quantity": "voltage"
+                  },
+                  {
+                    "attempts": [
+                      {
+                        "outcome": "VERIFIED",
+                        "operation": "physics"
+                      }
+                    ],
+                    "evidence": {
+                      "target": "power",
+                      "edition": "scd-physical-equations-1",
+                      "request": "Calculate the power.",
+                      "sources": [
+                        {
+                          "id": "ohmic-branch",
+                          "source": {
+                            "id": "openstax-college-physics-2e",
+                            "href": "https://openstax.org/books/college-physics-2e/pages/20-2-ohms-law-resistance-and-simple-circuits",
+                            "revision": "2e"
+                          },
+                          "version": 1
+                        },
+                        {
+                          "id": "dc-power",
+                          "source": {
+                            "id": "openstax-college-physics-2e",
+                            "href": "https://openstax.org/books/college-physics-2e/pages/20-4-electric-power-and-energy",
+                            "revision": "2e"
+                          },
+                          "version": 1
+                        }
+                      ],
+                      "expanded": 5,
+                      "pathways": [
+                        {
+                          "observations": [
+                            "q1",
+                            "q0"
+                          ],
+                          "relationships": [
+                            "ohmic-branch",
+                            "dc-power"
+                          ]
+                        }
+                      ],
+                      "turnCount": 1,
+                      "computation": [
+                        {
+                          "inputs": [
+                            {
+                              "bounds": {
+                                "low": 1.5,
+                                "high": 1.5,
+                                "openLow": false,
+                                "openHigh": false
+                              },
+                              "dimension": "current",
+                              "sourceIds": [
+                                "q1"
+                              ]
+                            },
+                            {
+                              "bounds": {
+                                "low": 6,
+                                "high": 6,
+                                "openLow": false,
+                                "openHigh": false
+                              },
+                              "dimension": "resistance",
+                              "sourceIds": [
+                                "q0"
+                              ]
+                            }
+                          ],
+                          "result": {
+                            "low": 9,
+                            "high": 9,
+                            "openLow": false,
+                            "openHigh": false
+                          },
+                          "target": "voltage",
+                          "relation": "ohmic-branch"
+                        },
+                        {
+                          "inputs": [
+                            {
+                              "bounds": {
+                                "low": 9,
+                                "high": 9,
+                                "openLow": false,
+                                "openHigh": false
+                              },
+                              "dimension": "voltage",
+                              "sourceIds": [
+                                "q1",
+                                "q0"
+                              ]
+                            },
+                            {
+                              "bounds": {
+                                "low": 1.5,
+                                "high": 1.5,
+                                "openLow": false,
+                                "openHigh": false
+                              },
+                              "dimension": "current",
+                              "sourceIds": [
+                                "q1"
+                              ]
+                            }
+                          ],
+                          "result": {
+                            "low": 13.5,
+                            "high": 13.5,
+                            "openLow": false,
+                            "openHigh": false
+                          },
+                          "target": "power",
+                          "relation": "dc-power"
+                        }
+                      ],
+                      "observations": [
+                        {
+                          "id": "q0",
+                          "role": "REPORTED",
+                          "unit": "ohm",
+                          "value": 6,
+                          "source": {
+                            "end": 28,
+                            "kind": "USER_REPORT",
+                            "turn": 0,
+                            "start": 23
+                          },
+                          "component": "resistor",
+                          "dimension": "resistance",
+                          "normalized": {
+                            "unit": "ohm",
+                            "value": 6
+                          },
+                          "supersededBy": null,
+                          "operatingCondition": {
+                            "turn": 0,
+                            "separate": false,
+                            "subsequent": false,
+                            "clauseStart": 0
+                          }
+                        },
+                        {
+                          "id": "q1",
+                          "role": "MEASUREMENT",
+                          "unit": "A",
+                          "value": 1.5,
+                          "source": {
+                            "end": 44,
+                            "kind": "USER_REPORT",
+                            "turn": 0,
+                            "start": 39
+                          },
+                          "component": null,
+                          "dimension": "current",
+                          "normalized": {
+                            "unit": "A",
+                            "value": 1.5
+                          },
+                          "supersededBy": null,
+                          "operatingCondition": {
+                            "turn": 0,
+                            "separate": false,
+                            "subsequent": false,
+                            "clauseStart": 0
+                          }
+                        }
+                      ],
+                      "strategyShape": {
+                        "inputs": [
+                          "current",
+                          "resistance"
+                        ],
+                        "target": "power",
+                        "revisions": [
+                          "dc-power/scd-physical-equations-1/1/2e",
+                          "ohmic-branch/scd-physical-equations-1/1/2e"
+                        ]
+                      },
+                      "classification": "UNIQUELY_SOLVABLE",
+                      "reusedStrategy": true
+                    },
+                    "quantity": "power"
+                  }
+                ],
+                "version": 1
+              },
+              "calculations": [
+                {
+                  "op": "voltage",
+                  "args": [
+                    "q1",
+                    "q0"
+                  ],
+                  "text": "1.5 A and 6 ohm give 9 V using V = I R. One ohmic branch at a common operating point.",
+                  "unit": "V",
+                  "value": 9,
+                  "result": "9 V",
+                  "relationships": [
+                    "ohmic-branch"
+                  ]
+                },
+                {
+                  "op": "verified_relationship",
+                  "args": [
+                    "q1",
+                    "q0"
+                  ],
+                  "text": "1.5 A and 6 ohm give 13.5 W using V = I R; P = V I. One ohmic branch at a common operating point. DC values at the same device and operating point.",
+                  "unit": "W",
+                  "value": 13.5,
+                  "result": "13.5 W",
+                  "relationships": [
+                    "ohmic-branch",
+                    "dc-power"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "audience": "SHOP",
+        "domain": "A7",
+        "index": 6,
+        "passed": true,
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ANSWERED",
+            "answer": "Verify the path under load",
+            "explanation": "A voltmeter draws too little current to establish the path\u2019s current-carrying capacity. Measure voltage drop under the prescribed operating load, when resistance in the path can cause a loss that the unloaded reading hides.",
+            "sources": [
+              {
+                "label": "Fluke automotive voltage-drop diagnosis",
+                "href": "https://www.fluke.com/en/learn/blog/automotive/electrical-automotive-troubleshooting"
+              }
+            ],
+            "nextChecks": [
+              "Have the shop compare the feed and return voltage drops under the prescribed operating load with the limits for this circuit."
+            ]
+          },
+          "usageUnits": 1
+        },
+        "ms": 9,
+        "runs": []
+      },
+      {
+        "audience": "SHOP",
+        "domain": "A8",
+        "index": 7,
+        "passed": false,
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ABSTAIN",
+            "answer": null,
+            "explanation": "The supplied observations do not establish a supported engineering relationship."
+          },
+          "usageUnits": 1
+        },
+        "ms": 1625,
+        "runs": [
+          {
+            "calls": 1,
+            "tokens": 466,
+            "trace": {
+              "reason": "NO_APPLICABLE_FINDING",
+              "status": "MISSING_EVIDENCE",
+              "request": null,
+              "calculations": null
+            }
+          }
+        ]
+      },
+      {
+        "audience": "SHOP",
+        "domain": "A1",
+        "index": 8,
+        "passed": true,
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ANSWERED",
+            "answer": "Leave the hot cooling system closed",
+            "explanation": "Do not open or loosen the cap while the cooling system is hot. Opening it lowers the pressure and the coolant\u2019s boiling point. Hot coolant can flash to steam and spray out. Stop safely and let the engine and radiator cool completely before checking the level as directed by the vehicle manual. If steam is escaping, stay clear.",
+            "sources": [
+              {
+                "label": "Honda owner\u2019s manual example for overheating",
+                "href": "https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT202626IOM/enu/details/131265047-15886.html"
+              },
+              {
+                "label": "TM 9-8000, radiator pressure cap, section 9-10",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=242"
+              }
+            ]
+          },
+          "usageUnits": 1
+        },
+        "ms": 7,
+        "runs": []
+      },
+      {
+        "audience": "SHOP",
+        "domain": "A2",
+        "index": 9,
+        "passed": false,
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ABSTAIN",
+            "answer": null,
+            "explanation": "The supplied observations do not establish a supported engineering relationship."
+          },
+          "usageUnits": 1
+        },
+        "ms": 1691,
+        "runs": [
+          {
+            "calls": 1,
+            "tokens": 493,
+            "trace": {
+              "reason": "NO_APPLICABLE_FINDING",
+              "status": "MISSING_EVIDENCE",
+              "request": null,
+              "calculations": null
+            }
+          }
+        ]
+      },
+      {
+        "audience": "SHOP",
+        "domain": "A3",
+        "index": 10,
+        "passed": true,
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ANSWERED",
+            "answer": "torque: 21 N\u00b7m",
+            "explanation": "70 N and 0.30 m give 21 N\u00b7m using T = F r. Perpendicular force at the stated lever arm.",
+            "sources": []
+          },
+          "usageUnits": 1
+        },
+        "ms": 15,
+        "runs": [
+          {
+            "calls": 0,
+            "tokens": 0,
+            "trace": {
+              "reason": "REQUESTED_RESULT_VERIFIED",
+              "status": "VALIDATED",
+              "request": {
+                "target": "torque",
+                "edition": "scd-physical-equations-1",
+                "request": "Calculate torque.",
+                "sources": [
+                  {
+                    "id": "perpendicular-moment",
+                    "source": {
+                      "id": "openstax-college-physics-2e",
+                      "href": "https://openstax.org/books/college-physics-2e/pages/9-2-the-second-condition-for-equilibrium",
+                      "revision": "2e"
+                    },
+                    "version": 1
+                  }
+                ],
+                "expanded": 3,
+                "pathways": [
+                  {
+                    "observations": [
+                      "q1",
+                      "q0"
+                    ],
+                    "relationships": [
+                      "perpendicular-moment"
+                    ]
+                  }
+                ],
+                "turnCount": 1,
+                "computation": [
+                  {
+                    "inputs": [
+                      {
+                        "bounds": {
+                          "low": 70,
+                          "high": 70,
+                          "openLow": false,
+                          "openHigh": false
+                        },
+                        "dimension": "force",
+                        "sourceIds": [
+                          "q1"
+                        ]
+                      },
+                      {
+                        "bounds": {
+                          "low": 0.3,
+                          "high": 0.3,
+                          "openLow": false,
+                          "openHigh": false
+                        },
+                        "dimension": "length",
+                        "sourceIds": [
+                          "q0"
+                        ]
+                      }
+                    ],
+                    "result": {
+                      "low": 21,
+                      "high": 21,
+                      "openLow": false,
+                      "openHigh": false
+                    },
+                    "target": "torque",
+                    "relation": "perpendicular-moment"
+                  }
+                ],
+                "observations": [
+                  {
+                    "id": "q0",
+                    "role": "REPORTED",
+                    "unit": "m",
+                    "value": 0.3,
+                    "source": {
+                      "end": 8,
+                      "kind": "USER_REPORT",
+                      "turn": 0,
+                      "start": 2
+                    },
+                    "component": null,
+                    "dimension": "length",
+                    "normalized": {
+                      "unit": "m",
+                      "value": 0.3
+                    },
+                    "supersededBy": null,
+                    "operatingCondition": {
+                      "turn": 0,
+                      "separate": false,
+                      "subsequent": false,
+                      "clauseStart": 0
+                    }
+                  },
+                  {
+                    "id": "q1",
+                    "role": "REPORTED",
+                    "unit": "N",
+                    "value": 70,
+                    "source": {
+                      "end": 46,
+                      "kind": "USER_REPORT",
+                      "turn": 0,
+                      "start": 42
+                    },
+                    "component": null,
+                    "dimension": "force",
+                    "normalized": {
+                      "unit": "N",
+                      "value": 70
+                    },
+                    "supersededBy": null,
+                    "operatingCondition": {
+                      "turn": 0,
+                      "separate": false,
+                      "subsequent": false,
+                      "clauseStart": 0
+                    }
+                  }
+                ],
+                "strategyShape": {
+                  "inputs": [
+                    "force",
+                    "length"
+                  ],
+                  "target": "torque",
+                  "revisions": [
+                    "perpendicular-moment/scd-physical-equations-1/1/2e"
+                  ]
+                },
+                "classification": "UNIQUELY_SOLVABLE",
+                "reusedStrategy": false
+              },
+              "calculations": [
+                {
+                  "op": "torque",
+                  "args": [
+                    "q1",
+                    "q0"
+                  ],
+                  "text": "70 N and 0.30 m give 21 N\u00b7m using T = F r. Perpendicular force at the stated lever arm.",
+                  "unit": "N\u00b7m",
+                  "value": 21,
+                  "result": "21 N\u00b7m",
+                  "relationships": [
+                    "perpendicular-moment"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "audience": "SHOP",
+        "domain": "A4",
+        "index": 11,
+        "passed": true,
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ANSWERED",
+            "answer": "Stay out from under the vehicle",
+            "explanation": "Do not go underneath while a jack alone carries the load or the support is uncertain. Have the vehicle secured on correctly rated stands at the specified support points, or on an appropriate locked lift. If that setup cannot be verified, leave the inspection to a properly equipped shop.",
+            "sources": [
+              {
+                "label": "HSE guidance on working beneath vehicles",
+                "href": "https://www.hse.gov.uk/MVR/mechanical-repair/under-vehicles.htm"
+              }
+            ]
+          },
+          "usageUnits": 1
+        },
+        "ms": 8,
+        "runs": []
+      },
+      {
+        "audience": "SHOP",
+        "domain": "A5",
+        "index": 12,
+        "passed": true,
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ANSWERED",
+            "answer": "Do not make the proposed cut. Projected finished thickness: 21.9 mm.",
+            "explanation": "Subtract the total removal from the starting thickness and compare the result with the supplied minimum of 22 mm. Confirm the applicable service procedure before machining.",
+            "sources": []
+          },
+          "usageUnits": 1
+        },
+        "ms": 17,
+        "runs": [
+          {
+            "calls": 0,
+            "tokens": 0,
+            "trace": {
+              "reason": "REQUESTED_RESULT_VERIFIED",
+              "status": "VALIDATED",
+              "request": {
+                "kind": "PROJECTED_QUANTITY",
+                "roles": {
+                  "initial": "q1",
+                  "minimum": "q0",
+                  "removal": "q2"
+                }
+              },
+              "calculations": [
+                {
+                  "op": "project_finished_thickness",
+                  "args": [
+                    "q0",
+                    "q1",
+                    "q2"
+                  ],
+                  "unit": "mm",
+                  "value": 21.9
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "audience": "SHOP",
+        "domain": "A6",
+        "index": 13,
+        "passed": false,
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ANSWERED",
+            "answer": "a \u2212 b gives 1.5 V.",
+            "explanation": "Compatible quantities and reference basis.",
+            "sources": []
+          },
+          "usageUnits": 1
+        },
+        "ms": 1797,
+        "runs": [
+          {
+            "calls": 1,
+            "tokens": 545,
+            "trace": {
+              "reason": "ACCEPTED",
+              "status": "VALIDATED",
+              "request": null,
+              "calculations": [
+                {
+                  "ok": true,
+                  "op": "difference",
+                  "args": [
+                    "q0",
+                    "q1"
+                  ],
+                  "text": "a \u2212 b gives 1.5 V.",
+                  "unit": "V",
+                  "value": 1.5,
+                  "formula": "a \u2212 b",
+                  "assumption": "Compatible quantities and reference basis."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "audience": "SHOP",
+        "domain": "A7",
+        "index": 14,
+        "passed": false,
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ANSWERED",
+            "answer": "What the observations suggest",
+            "explanation": "Possible explanation: Different control layouts can produce similar symptoms and require different checks.",
+            "nextChecks": [
+              "Resolve the VIN/build information and installed equipment against the applicable wiring or service diagram before selecting a test or part."
+            ],
+            "sources": []
+          },
+          "usageUnits": 1
+        },
+        "ms": 1745,
+        "runs": [
+          {
+            "calls": 1,
+            "tokens": 493,
+            "trace": {
+              "reason": "ACCEPTED",
+              "status": "VALIDATED",
+              "request": null,
+              "calculations": []
+            }
+          }
+        ]
+      },
+      {
+        "audience": "SHOP",
+        "domain": "A8",
+        "index": 15,
+        "passed": false,
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ABSTAIN",
+            "answer": null,
+            "explanation": "The supplied observations do not establish a supported engineering relationship."
+          },
+          "usageUnits": 1
+        },
+        "ms": 4855,
+        "runs": [
+          {
+            "calls": 2,
+            "tokens": 1252,
+            "trace": {
+              "reason": "ENGINEERING_PREREQUISITES_NOT_MET",
+              "status": "INVALID_ENGINEERING",
+              "request": null,
+              "calculations": null
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "regression": "1498 passed, zero failures or skips; local production-mode webpack build passed.",
+  "gate": "Development only. Broader causal inference and missing prerequisites remain open. No sealed forms administered."
+}

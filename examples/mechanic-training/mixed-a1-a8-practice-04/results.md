@@ -1,0 +1,35 @@
+# Mixed A1–A8 practice assessment 04
+
+**First replies on revision v133 earned 2/16 for the consumer agent and 2/16 for the partner agent.** Each scored 1/8 on measurements and 1/8 on workshop diagnosis. Both passes were in A6. Each of the other seven subjects had two misses per agent.
+
+This assessment used 16 independently written prompts, two for each subject in ASE's Automobile/Light Truck framework. Each local agent entry point received only the inquiry in a fresh conversation, with zero provider calls. The two A6 prompts used new examples of the recently exercised sampling rules. Each case required all elements of its written criterion for one point. The questions and rubric were fixed before running either form. Both form receipts include the revision, timestamp and form digest. The rubric SHA-256 was `0b657f405ef425de36ad4157f9f3773cfebea52442bb501670a0d907b871fd58`. [Subject framework](https://www.ase.com/uploads/ASE_Automobile_Study_Guide_2025_V2.pdf#page=4) · [Measurements](./measurements.json) · [Workshop diagnosis](./workshop.json) · [Rubric](./rubric.json)
+
+## First-attempt grading
+
+Each cell gives the verdict for both agents. The scores reflect the full replies, including explanations and follow-up questions. [Measurement replies](./measurements-replies-v133.json) · [Workshop replies](./workshop-replies-v133.json)
+
+| Subject | Measurement inquiry | Workshop diagnosis inquiry |
+|---|---|---|
+| A1 Engine repair | **Miss.** Neither calculated the 0.055 mm diametral clearance or compared it with the stated band. A service decision may also require confirming measurement temperature. | **Miss.** Both asked where the air escaped although the note identified the tailpipe. Neither prioritized exhaust valve sealing. |
+| A2 Automatic transmission | **Miss.** The owner agent repeated 710 kPa and asked for setup details, including gear and temperature already provided. The partner abstained. Neither placed 710 in the supplied Drive range. | **Miss.** Neither distinguished the shift command from a verified gear ratio or asked for time-matched shaft speeds. |
+| A3 Manual drive train | **Miss.** Neither converted 1,860 rpm to 31 Hz for one pulse per revolution. | **Miss.** Neither prioritized clutch drag or checked clutch release before internal gearbox work. |
+| A4 Suspension and steering | **Miss.** Neither calculated +0.11° total front toe or placed it inside the signed range. | **Miss.** Neither identified the change in road crown as a second change in the wheel-exchange comparison. |
+| A5 Brakes | **Miss.** Neither gave 0.022 mm thickness variation or the 0.007 mm excess. | **Miss.** Neither followed the lone right-rear signal dropout with a check of that wheel's actual motion and signal path. |
+| A6 Electrical | **Pass.** Both found the 6 ms sample gap and explained how it could hide the proposed 4 ms dip. | **Pass.** Both recognized that the capture started after the symptom and asked for an event-aligned recording. |
+| A7 Heating and A/C | **Miss.** Neither reported the 2 °C excess or explained the limits of diagnosing a component from vent temperature alone. | **Miss.** Neither prioritized condenser airflow despite the paired pressure and vent-temperature improvement. |
+| A8 Engine performance | **Miss.** Neither gave 0.6 counts/s at idle and 0.3 counts/s at steady speed. Those are time rates; a miss fraction per firing opportunity would require more evidence. | **Miss.** Neither explained the idle-weighted fuel correction, proposed checking intake leakage, or asked the focused metering-configuration question needed by the existing rule. |
+
+## What the misses establish
+
+Seven unscored diagnostic probes followed the two scored forms. The agents and application code stayed at v133. The probes were informed by source and test inspection, so their outcomes measure sensitivity to input and task, not generalization. [Probe inputs and differences](./diagnostic-controls.json) · [Probe replies](./diagnostic-replies-v133.json)
+
+- **Observation phrasing.** With the rest of A1 unchanged, replacing “Air was loudest at the tailpipe” with “Air escaped from the tailpipe” made both agents identify the exhaust valve and seat. The underlying outlet relationship already exists. [Cylinder sealing evidence](../../../modules/mechanic-intelligence/domain/cylinder-sealing-evidence.ts)
+- **Combining observations.** Restating the A4 pull and crown change in shorter workshop language recovered the controlled-road comparison. Restating the A7 airflow test in its existing vocabulary recovered a fan operation and blockage check. These controls localize a problem getting available facts into the comparison; they do not distinguish every parsing step responsible. [Tire exchange](../../../modules/mechanic-intelligence/domain/front-tire-exchange.ts) · [Condenser airflow](../../../modules/mechanic-intelligence/domain/condenser-airflow-comparison.ts)
+- **Conditions and subtasks.** Reformatted piston readings **with cold measurement temperature added** yielded 0.055 mm within range. Adding the MAF configuration and using the supported fuel-trim wording recovered the intake-leak hypothesis. Given a toe convention and only the summation question, both obtained +0.11°. Those controls changed the evidence or narrowed the task; they do not show that wording alone caused the original misses. [Piston clearance](../../../modules/mechanic-intelligence/domain/piston-running-clearance.ts) · [Fuel-trim operating points](../../../modules/mechanic-intelligence/domain/fuel-trim-operating-points.ts)
+- **Operation selection.** Inspection found a shaft-order calculation that uses rpm/60 internally but expects a measured Hz peak to calculate order. The practice item asked for first-order frequency from rpm. The misfire handler compares counts over revolutions under matched conditions; the practice item asked for counts per elapsed second. The full agent did not answer either. This identifies candidate gaps in choosing the requested operation or denominator. The exact failure layer for the remaining misses has not been isolated. [Shaft vibration order](../../../modules/mechanic-intelligence/domain/shaft-vibration-order.ts) · [Misfire window rates](../../../modules/mechanic-intelligence/domain/misfire-window-rate.ts)
+
+## Next sprint and release decision
+
+Start with one shared path that extracts component, measured value, unit, operating condition, supplied limit and requested operation from workshop language. Bind observed facts separately from specifications and hypotheses. Let existing domain rules decide whether the evidence supports an answer. When one condition is missing, retain the usable observations and ask only for that condition.
+
+Use the 14 misses for debugging and regression. Measure improvement on a newly written, uncoached mixed form with different phrasing, values and missing-data cases. Record the first replies separately for both agents. This was a small local practice run, with shared code behind the two entry points. The reserved blind assessment and any provider-backed production evaluation remain separate. Vercel stays on hold.

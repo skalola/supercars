@@ -1,0 +1,132 @@
+{
+  "relative-cross": {
+    "manifest": {
+      "applicationCommit": "71c7cba119fad6194f02535cee060ec741bbf465",
+      "questionsSha256": "3f41c2fb960e5b00ca25e5bf424d944f8cde76d7a1fa74fc2386518568920816",
+      "keySha256": "fffea00b318f09b4977659f1a3bc3efdb7956954365449548460e2510bdcb21b"
+    },
+    "unchangedReplies": 28,
+    "items": [
+      {
+        "question": {
+          "domain": "A8",
+          "question": "One cylinder misfires. After swapping its ignition coil with a good cylinder the misfire moves with that coil. What does the swap support?",
+          "reference": "Original cross-system development inquiry"
+        },
+        "replies": {
+          "OWNER": {
+            "text": "The misfire followed the coil\n\nThe misfire moved with the exchanged coil, making that coil a stronger suspect. Verify the association on a repeat test under comparable conditions or confirm that the misfire no longer recurs after correction.\n\nSources and references",
+            "sources": [
+              {
+                "label": "Honda service example for isolating a cylinder misfire",
+                "href": "https://static.nhtsa.gov/odi/tsbs/2016/SB-10084296-2280.pdf#page=3"
+              }
+            ]
+          },
+          "SHOP": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "The misfire followed the coil",
+              "explanation": "The misfire moved with the exchanged coil, making that coil a stronger suspect. Verify the association on a repeat test under comparable conditions or confirm that the misfire no longer recurs after correction.",
+              "sources": [
+                {
+                  "label": "Honda service example for isolating a cylinder misfire",
+                  "href": "https://static.nhtsa.gov/odi/tsbs/2016/SB-10084296-2280.pdf#page=3"
+                }
+              ]
+            },
+            "usageUnits": 1
+          }
+        }
+      },
+      {
+        "question": {
+          "domain": "A8",
+          "question": "Both oxygen sensor and exhaust gasket were changed together. The lean code vanished. Can I credit the sensor specifically?",
+          "reference": "Original cross-system development inquiry"
+        },
+        "replies": {
+          "OWNER": {
+            "text": "The visit does not isolate which service helped\n\nBoth services were completed before the improvement was observed. Either change, or their combined effect, could explain it. An observation under comparable conditions after the first change and before the second would help distinguish them.",
+            "sources": []
+          },
+          "SHOP": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "The visit does not isolate which service helped",
+              "explanation": "Both services were completed before the improvement was observed. Either change, or their combined effect, could explain it. An observation under comparable conditions after the first change and before the second would help distinguish them."
+            },
+            "usageUnits": 1
+          }
+        }
+      }
+    ]
+  },
+  "relative-transfer": {
+    "manifest": {
+      "applicationCommit": "71c7cba119fad6194f02535cee060ec741bbf465",
+      "questionsSha256": "46b499dae1788ed5ac105e78f18841659b7533b41d1cf20bc79d614cdd087be3",
+      "keySha256": "169538787b1a012f4939751de7ba5222435bcd1732b54ec5a90946d9c6892dc3"
+    },
+    "unchangedReplies": 12,
+    "items": [
+      {
+        "question": {
+          "domain": "A8",
+          "question": "A cylinder is misfiring. After exchanging its spark plug with another cylinder, the misfire followed the plug. What does this suggest?",
+          "reference": "Original internal development inquiry"
+        },
+        "replies": {
+          "OWNER": {
+            "text": "The misfire followed the plug\n\nThe misfire moved with the exchanged plug, making that plug a stronger suspect. Verify the association on a repeat test under comparable conditions or confirm that the misfire no longer recurs after correction.\n\nSources and references",
+            "sources": [
+              {
+                "label": "Honda service example for isolating a cylinder misfire",
+                "href": "https://static.nhtsa.gov/odi/tsbs/2016/SB-10084296-2280.pdf#page=3"
+              }
+            ]
+          },
+          "SHOP": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "The misfire followed the plug",
+              "explanation": "The misfire moved with the exchanged plug, making that plug a stronger suspect. Verify the association on a repeat test under comparable conditions or confirm that the misfire no longer recurs after correction.",
+              "sources": [
+                {
+                  "label": "Honda service example for isolating a cylinder misfire",
+                  "href": "https://static.nhtsa.gov/odi/tsbs/2016/SB-10084296-2280.pdf#page=3"
+                }
+              ]
+            },
+            "usageUnits": 1
+          }
+        }
+      },
+      {
+        "question": {
+          "domain": "A4",
+          "question": "Both mount and bracket were replaced together. The rattle stopped. Which repair helped?",
+          "reference": "Original internal development inquiry"
+        },
+        "replies": {
+          "OWNER": {
+            "text": "The visit does not isolate which service helped\n\nBoth services were completed before the improvement was observed. Either change, or their combined effect, could explain it. An observation under comparable conditions after the first change and before the second would help distinguish them.",
+            "sources": []
+          },
+          "SHOP": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "The visit does not isolate which service helped",
+              "explanation": "Both services were completed before the improvement was observed. Either change, or their combined effect, could explain it. An observation under comparable conditions after the first change and before the second would help distinguish them."
+            },
+            "usageUnits": 1
+          }
+        }
+      }
+    ]
+  }
+}

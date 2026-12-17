@@ -1,3 +1,5 @@
+import { intakeClosingExplanation } from "./valve-motion-guidance";
+import { rotorMachiningScope } from "./workshop-measured-limits";
 import { commandResponseInquiry } from "./command-response-inquiry";
 import { timedVolumeCalculation } from "./timed-volume";
 import { continuedWorkshopComparison } from "./workshop-comparison-pair";
@@ -19,6 +21,9 @@ import { unloadedPathReport } from "./unloaded-path-report";
 import { pistonRunningClearance } from "./piston-running-clearance";
 import { shaftVibrationOrder } from "./shaft-vibration-order";
 import { linePressureRangeSelection } from "./line-pressure-range-selection";
+import { outletSelectionInquiry } from "./hvac-family-guidance";
+import { qualitativeIdleTrimInquiry } from "./fuel-trim-operating-points";
+import { ventTemperatureChargeInquiry } from "./refrigerant-charge-review";
 import { ventPerformanceChart } from "./vent-performance-chart";
 import { misfireWindowRate } from "./misfire-window-rate";
 import { drivelineOperatingAngle } from "./driveline-operating-angle";
@@ -38,7 +43,7 @@ import { continueToeReading, completeInstrumentReading, isInstrumentConvention, 
 import { completeSpecifiedTest, isTestObservationReply, specifiedTestCondition } from "./specified-test-condition";
 import { crankingControllerSupply, completeCrankingSupply } from "./cranking-controller-supply";
 import { condenserAir } from "./condenser-air";
-import { compressionInquiry, cylinderLeakReportInquiry } from "./cylinder-sealing-guidance";
+import { compressionInquiry, crankingLeakLocalization, cylinderLeakReportInquiry } from "./cylinder-sealing-guidance";
 import { terminalVoltageInquiry } from "./voltage-path-guidance";
 import { transmissionServiceInquiry } from "./transmission-service-window";
 import { wheelGeometry } from "./wheel-geometry";
@@ -310,6 +315,14 @@ export function continueEngineeringCalculation(message: string, previous: string
 
 export function engineeringCalculation(raw: string, previous?: string): ConsumerGuidance | undefined {
   raw = continuedWorkshopComparison(previous, raw) ?? raw;
+  const qualitative = qualitativeIdleTrimInquiry(raw) ?? outletSelectionInquiry(raw);
+  if (qualitative) return qualitative;
+  const charge = ventTemperatureChargeInquiry(raw);
+  if (charge) return charge;
+  const localization = crankingLeakLocalization(raw);
+  if (localization) return localization;
+  const timing = intakeClosingExplanation(raw);
+  if (timing) return timing;
   const balance = workshopQuantityBalance(raw);
   if (balance) return balance;
   const shift = (previous ? interpretTransmissionInquiry(previous, [raw]) : undefined) ?? interpretTransmissionInquiry(raw);
@@ -324,7 +337,7 @@ export function engineeringCalculation(raw: string, previous?: string): Consumer
   if (!input) return interpretDiagnosticTest(raw, previous) ?? (previous ? continueEngineeringCalculation(raw, previous) : undefined);
   const { report, question } = input;
   const normalized = report.toLowerCase(), ask = question.toLowerCase();
-  const comparison = workshopComparison(report, question) ?? unmatchedOperatingPoint(report, question);
+  const comparison = rotorMachiningScope(report, question) ?? workshopComparison(report, question) ?? unmatchedOperatingPoint(report, question);
   if (comparison) return comparison;
   const result = timedVolumeCalculation(report, question) ?? interpretMeasurementSeries(normalized, ask) ?? resistiveCircuit(report, question) ?? rotatingSystem(normalized, ask) ?? linkedShaftSpeed(normalized, ask)
     ?? hydraulicPiston(report, question) ?? proportionalDamper(normalized, ask) ?? openCircuit(normalized, ask)

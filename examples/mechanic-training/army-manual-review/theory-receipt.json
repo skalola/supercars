@@ -1,0 +1,218 @@
+{
+  "revision": "consumer-investigation-routing-v146",
+  "formSha256": "5b72d9479e993dc288071ae4cd72905f62c98852c72f8c0742326f439b351a40",
+  "capturedAt": "2026-12-05T22:47:23.807Z",
+  "results": [
+    {
+      "subject": "A1",
+      "inquiry": "What is the function of piston rings?",
+      "owner": {
+        "text": "Piston Rings\nThe purpose of it is to divert some of the intense heat that is absorbed by the piston head away from the top ring.",
+        "sources": [
+          {
+            "label": "TM 9-8000 (1985, Change 1), §3-6, PDF p. 87",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=87"
+          }
+        ],
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "sources": [
+          {
+            "label": "TM 9-8000 (1985, Change 1), §3-6, PDF p. 87",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=87"
+          }
+        ],
+        "text": "Piston Rings\nThe purpose of it is to divert some of the intense heat that is absorbed by the piston head away from the top ring.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A2",
+      "inquiry": "What is the purpose of a planetary gear set in an automatic transmission?",
+      "owner": {
+        "text": "Planetary Gear Systems\nThe planetary gear system consists of three rotating members: the internal gear (or ring gear); the sun gear; and the planet pinion set, consisting of the planet pinions and the planet\u0002pinion carrier, or cage.",
+        "sources": [
+          {
+            "label": "TM 9-8000 (1985, Change 1), §19-5, PDF p. 425",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=425"
+          }
+        ],
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "sources": [
+          {
+            "label": "TM 9-8000 (1985, Change 1), §19-5, PDF p. 425",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=425"
+          }
+        ],
+        "text": "Planetary Gear Systems\nThe planetary gear system consists of three rotating members: the internal gear (or ring gear); the sun gear; and the planet pinion set, consisting of the planet pinions and the planet\u0002pinion carrier, or cage.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A3",
+      "inquiry": "What does a differential do when the car turns?",
+      "owner": {
+        "text": "Multifuel Engine Authorized Fuels\nThis will cause a pressure differential that Increases proportionally with viscosity, that in turn will cause the piston to seek a position In Its bore that becomes higher as viscosity increases.",
+        "sources": [
+          {
+            "label": "TM 9-8000 (1985, Change 1), §5-6, PDF p. 167",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=167"
+          }
+        ],
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "sources": [
+          {
+            "label": "TM 9-8000 (1985, Change 1), §5-6, PDF p. 167",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=167"
+          }
+        ],
+        "text": "Multifuel Engine Authorized Fuels\nThis will cause a pressure differential that Increases proportionally with viscosity, that in turn will cause the piston to seek a position In Its bore that becomes higher as viscosity increases.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A4",
+      "inquiry": "What is the purpose of a stabilizer bar?",
+      "owner": {
+        "text": "Spring Configurations\nThe torsion bar consists of a steel rod usually made of spring steel.",
+        "sources": [
+          {
+            "label": "TM 9-8000 (1985, Change 1), §30-2, PDF p. 588",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=588"
+          }
+        ],
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "sources": [
+          {
+            "label": "TM 9-8000 (1985, Change 1), §30-2, PDF p. 588",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=588"
+          }
+        ],
+        "text": "Spring Configurations\nThe torsion bar consists of a steel rod usually made of spring steel.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A5",
+      "inquiry": "What is the function of a brake master cylinder?",
+      "owner": {
+        "text": "Master Cylinder\nThe dual master cylinder contains two brake circuits that are separated hydraulically.",
+        "sources": [
+          {
+            "label": "TM 9-8000 (1985, Change 1), §34-25, PDF p. 671",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=671"
+          }
+        ],
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "sources": [
+          {
+            "label": "TM 9-8000 (1985, Change 1), §34-25, PDF p. 671",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=671"
+          }
+        ],
+        "text": "Master Cylinder\nThe dual master cylinder contains two brake circuits that are separated hydraulically.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A6",
+      "inquiry": "What does an alternator rectifier do?",
+      "owner": {
+        "text": "The Basic Alternator\nBecause most automotive alternators have three outputs (three-phase stator), the rectifier bridge will consist of six diodes (three positive and three negative).",
+        "sources": [
+          {
+            "label": "TM 9-8000 (1985, Change 1), §13-21, PDF p. 316",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=316"
+          }
+        ],
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "sources": [
+          {
+            "label": "TM 9-8000 (1985, Change 1), §13-21, PDF p. 316",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=316"
+          }
+        ],
+        "text": "The Basic Alternator\nBecause most automotive alternators have three outputs (three-phase stator), the rectifier bridge will consist of six diodes (three positive and three negative).",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A7",
+      "inquiry": "What does a refrigerant condenser do?",
+      "owner": {
+        "text": "Heating, ventilation, and air conditioning\nThe blower moves air. The heater or refrigerant circuit changes its temperature, and air doors control where the air goes and how much heating or cooling reaches a vent.",
+        "sources": [
+          {
+            "label": "EPA motor-vehicle A/C service options",
+            "href": "https://www.epa.gov/mvac/options-recharging-your-air-conditioner"
+          }
+        ],
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "sources": [],
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A8",
+      "inquiry": "What is the function of a carburetor choke?",
+      "owner": {
+        "text": "Choke System\nThe carburetor is fitted with a choke system to provide this richer mixture.",
+        "sources": [
+          {
+            "label": "TM 9-8000 (1985, Change 1), §4-19, PDF p. 133",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=133"
+          }
+        ],
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "sources": [
+          {
+            "label": "TM 9-8000 (1985, Change 1), §4-19, PDF p. 133",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=133"
+          }
+        ],
+        "text": "Choke System\nThe carburetor is fitted with a choke system to provide this richer mixture.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    }
+  ]
+}

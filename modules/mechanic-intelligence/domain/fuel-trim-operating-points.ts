@@ -2,6 +2,8 @@ import { fuelTrimChannelComparison, hasIndividualFuelTrim, incompleteFuelTrimRec
 import type { ConsumerGuidance } from "./consumer-guidance";
 import { mechanic100Sources } from "./mechanic-100-sources";
 
+import { workshopReport } from "./workshop-report";
+
 const source = mechanic100Sources.fordIdleTrim;
 const sources = [{ label: source.title, href: source.href }];
 const metricName = /\b(?:total|combined) (?:fuel )?(?:trim|correction)\b/g;
@@ -11,6 +13,31 @@ const operatingPoint = "(idle|(?:a steady |steady )?(\\d+(?:,\\d{3})*)\\s*rpm)";
 const valueFirst = new RegExp("^" + percent + " at " + operatingPoint + "$");
 const pointFirst = new RegExp("^at " + operatingPoint + "[,:]? +(?:(?:it|correction|trim) (?:is|was|reads) |i (?:recorded|measured|wrote down) )?" + percent + "$");
 type Sample = { value: number; resolution: number; rpm?: number; steady: boolean; unitKnown: boolean; bank?: string };
+
+export function qualitativeIdleTrimInquiry(inquiry: string): ConsumerGuidance | undefined {
+  if (/\b(?:safe|drive home|smoke from|fire|overheat\w*)\b/i.test(inquiry)) return;
+  const report = workshopReport(inquiry);
+  const objective = report.filter(row => row.role === "question").map(row => row.text).join(" ");
+  if (!/\b(?:vacuum leak|intake[- ](?:side|leak|fault|hypothesis)|unmetered air)\b/.test(objective)) return;
+  const evidence = report.filter(row => row.role !== "question");
+  if (!evidence.length || evidence.some(row => row.role !== "observation")) return;
+  const text = evidence.map(row => row.text).join(" ");
+  if (/\b(?:not|never|no|unchanged|smoke|repaired|replaced)\b|n't|%/.test(text)) return;
+  const idle = /\b(?:lean|positive (?:fuel )?trims?|(?:fuel )?trims? (?:is|was|are|were) positive)\b[^.!?]{0,45}\bidle\b/.exec(text);
+  if (!idle) return;
+  const afterIdle = text.slice(idle.index + idle[0].length);
+  // Bind both the direction of correction and the change in engine speed.
+  // A second bank, another sensor or an opposite trend breaks that inference.
+  if (/\b(?:bank|sensor|pressure|voltage|temperature|flow|throttle|negative|worse|worsens|unchanged|rich)\b/.test(afterIdle)) return;
+  const improvement = /\b(?:improves?|improved|drops?|dropped|returns? to normal|normalizes?|(?:approach(?:es)?|falls? (?:toward|towards)|moves? (?:toward|towards)) zero)\s+(?:at|with|as) (?:a )?(?:(?:raised|higher|increased|elevated) (?:rpm|revs|engine speed)|(?:rpm|engine speed|revs) (?:increases?|rises?))\b/;
+  if (!improvement.test(afterIdle)) return;
+  return {
+    urgency: "UNDETERMINED", informationalObjective: true,
+    title: "Test the intake for unmetered air",
+    detail: "Positive fuel trim means fuel is being added. An idle lean condition that improves at higher RPM is consistent with unmetered intake air. A leak can account for a larger share of intake airflow at idle. The pattern alone cannot confirm a leak or identify a failed injector. Use the manufacturer’s intake smoke-test procedure and inspect for smoke escaping at a point that should be sealed. After correcting a verified leak, compare same-bank fuel trims again under the original conditions.",
+    sources
+  };
+}
 
 function parsePoint(field: string, bank?: string): Sample | undefined {
   const ids = [...field.matchAll(bankName)];

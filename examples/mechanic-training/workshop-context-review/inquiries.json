@@ -1,0 +1,42 @@
+[
+  {
+    "id": "range",
+    "area": "A2",
+    "inquiry": "At idle the trans gauge read 540 kPa. ATF was at 60 C. At that temperature the manual gives 480-560 kPa for D and 790-900 kPa for R. I forgot to write down the gear. Can I sign off on that reading?"
+  },
+  {
+    "id": "toe",
+    "area": "A4",
+    "inquiry": "Front axle toe: left -0.12 deg, right +0.05 deg. The printout says negative is toe-in. What is the total front toe?"
+  },
+  {
+    "id": "relay",
+    "area": "A6",
+    "inquiry": "With the blower running, both probes were sampled simultaneously against battery negative. Relay input was 11.9 V. Its output was 11.4 V. What is the drop across the relay?"
+  },
+  {
+    "id": "misfire",
+    "area": "A8",
+    "inquiry": "Load and engine speed stayed steady. Cylinder 4 logged 3 misses in its first 300 revolutions and 9 in its next 450 revolutions. Did its miss rate rise or fall?"
+  },
+  {
+    "id": "range-reversed",
+    "area": "A2",
+    "inquiry": "Line pressure was 850 kPa at idle with the fluid at 72 C. The table for that temperature lists 800-900 kPa in R and 500-650 kPa in D. The selector was in D. Can I call the pressure good?"
+  },
+  {
+    "id": "mixed-axles",
+    "area": "A4",
+    "inquiry": "Left front toe is +0.14 degrees and right rear toe is +0.09 degrees. What is the total front toe?"
+  },
+  {
+    "id": "timing",
+    "area": "A6",
+    "inquiry": "The pump is running. Relative to battery negative, relay input is 12.3 V and switched output is 11.8 V. How much does the relay lose?"
+  },
+  {
+    "id": "unequal-cylinders",
+    "area": "A8",
+    "inquiry": "At the same load and speed, cylinder 1 recorded 3 misfires in 200 revolutions and cylinder 5 recorded 6 misfires in 200 revolutions. Did the misfire rate on cylinder 1 double?"
+  }
+]

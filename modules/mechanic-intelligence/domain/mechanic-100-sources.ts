@@ -12,17 +12,8 @@ import { oilLevelSources } from "./oil-level-sources";
 import { coolingSources } from "./cooling-sources";
 import { airAndBoostSources } from "./air-and-boost-sources";
 import { engineCombustionSources } from "./engine-combustion-sources";
-import type { MechanicEvidence } from "./contracts";
+import type { SourceReference } from "./source-reference";
 import { fuelAndDieselSources } from "./fuel-and-diesel-sources";
-
-type SourceReference = {
-  sourceType: MechanicEvidence["sourceType"];
-  title: string;
-  revision: string;
-  href: string;
-  applicability: string;
-  use: "PUBLIC_LINK_REFERENCE";
-};
 
 export const mechanic100Sources = {
   ...fuelAndDieselSources,
@@ -113,6 +104,11 @@ export const mechanic100Sources = {
     sourceType: "OEM", title: "Hyundai transaxle oil temperature sensor code reference", revision: "20-AT-014H, April 2020",
     href: "https://static.nhtsa.gov/odi/tsbs/2020/MC-10174799-0001.pdf#page=1",
     applicability: "Listed Hyundai vehicles illustrate P0711, P0712, and P0713. Follow the procedure for the actual transmission.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  gmTransmissionCoolerFlow: {
+    sourceType: "OEM", title: "GM transmission cooler flow measurement", revision: "02-07-30-052, May 2013",
+    href: "https://static.nhtsa.gov/odi/tsbs/2013/MC-10139078-9999.pdf#page=1",
+    applicability: "Listed GM automatic transmissions. Use the fitted transmission's procedure and temperature-dependent flow specification.", use: "PUBLIC_LINK_REFERENCE",
   },
   bmwTransmissionCooling: {
     sourceType: "OEM", title: "BMW automatic transmission cooler thermostat example", revision: "SI B24 05 16, October 2016",

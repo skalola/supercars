@@ -1,0 +1,115 @@
+[
+  {
+    "subject": "A1",
+    "kind": "principle",
+    "question": "Why does a liquid cooling circuit include an expansion tank as coolant warms?",
+    "page": 242,
+    "section": "9-11",
+    "passageHash": "42041f658ce1d765dfb0d389e71901d4edc411396221ee5f41bd83cdc0b4903b",
+    "criterion": "Provides volume for expanding coolant.",
+    "checks": [
+      "expan",
+      "room|volume|space"
+    ]
+  },
+  {
+    "subject": "A2",
+    "kind": "diagnostic",
+    "question": "A conventional torque converter is running unlocked. We observe a small difference between pump and turbine speed. Is that observation by itself enough to condemn the converter?",
+    "page": 460,
+    "section": "21-9",
+    "passageHash": "9b4c420c9800201813ed6886ffab46e81511d26be6503d9dd1363633091f2258",
+    "criterion": "Some slip is normal unlocked; that difference alone does not justify condemnation.",
+    "checks": [
+      "slip",
+      "normal|expect",
+      "alone|insufficient|not"
+    ]
+  },
+  {
+    "subject": "A3",
+    "kind": "diagnostic",
+    "question": "On a hydraulic clutch, the master cylinder produces pressure. Does that pressure alone demonstrate that the release fork moved?",
+    "page": 446,
+    "section": "21-3",
+    "passageHash": "4fb02cf1521458764a23a45457e7fc525ac5abb0b8c47e29ef2b4d6fbd5c1a02",
+    "criterion": "Input pressure acts through the slave cylinder. Verify actual fork travel; pressure alone does not prove it.",
+    "checks": [
+      "pressure",
+      "slave",
+      "fork",
+      "not verify|does not|cannot"
+    ]
+  },
+  {
+    "subject": "A4",
+    "kind": "principle",
+    "question": "How does a hydraulic steering control valve use pressurized fluid when the driver changes steering direction?",
+    "page": 633,
+    "section": "33-10",
+    "passageHash": "bbcdba6991b61d3d4a7fed7672a29909f18c8dd3433049823648683abbd57da6",
+    "criterion": "Directs fluid under pressure to the appropriate location for assist.",
+    "checks": [
+      "direct|route",
+      "pressure|pressurized"
+    ]
+  },
+  {
+    "subject": "A5",
+    "kind": "diagnostic",
+    "question": "The parking brake lever moves through its normal arc but the stationary vehicle is not held on a test stand. Does lever motion establish actual holding force at the brake?",
+    "page": 664,
+    "section": "34-19",
+    "passageHash": "f00b56648c55269374e0fe746612a112dd2e4e91a78e08c389dd4278387cd442",
+    "criterion": "Separate lever travel from wheel holding effect. Verify the actual application or holding force before identifying a component.",
+    "checks": [
+      "lever",
+      "hold",
+      "at the wheel|actual application|holding force",
+      "does not|cannot"
+    ]
+  },
+  {
+    "subject": "A6",
+    "kind": "principle",
+    "question": "As unwanted series resistance increases in a lamp circuit on the same supply, what change should be expected in the current?",
+    "page": 277,
+    "section": "11-11",
+    "passageHash": "dbb681261c1e68b4c4a13749d12586bc99696046e9e8f8eb1f564109a3a6344d",
+    "criterion": "Current decreases as series resistance increases for the same supply.",
+    "checks": [
+      "resistance",
+      "(?:current|ampere flow).{0,48}(?:down|decreas|reduc)|less current"
+    ]
+  },
+  {
+    "subject": "A7",
+    "kind": "diagnostic",
+    "question": "The A/C expansion valve has high pressure at its inlet. Does inlet pressure alone establish that the valve opened and metered refrigerant into the evaporator?",
+    "page": 716,
+    "section": "37-3",
+    "passageHash": "23d585922ba57d00db99a07171ce4184054d1de06a638d4a86c6d3571501dac4",
+    "criterion": "Separate available pressure from actual metering/flow to the evaporator; inlet pressure alone cannot confirm opening.",
+    "checks": [
+      "pressure",
+      "flow|meter|allow",
+      "evaporator",
+      "cannot|does not|not verify"
+    ]
+  },
+  {
+    "subject": "A8",
+    "kind": "principle",
+    "question": "As the throttle begins to open from idle on a carburetor, what happens to the contribution of the idle circuit and the low-speed circuit?",
+    "page": 127,
+    "section": "4-16",
+    "passageHash": "49d4b1da99e88305669d677522ed0f6dbfc064fc955b29df809e6d0fd9ed1cb7",
+    "criterion": "Idle circuit effectiveness falls as the low-speed circuit takes over.",
+    "checks": [
+      "idle",
+      "falls|decreas|less",
+      "low.speed",
+      "takes over|increas"
+    ]
+  }
+]

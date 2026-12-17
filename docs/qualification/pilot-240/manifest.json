@@ -1,0 +1,44 @@
+{
+  "development": {
+    "count": 96,
+    "counts": {
+      "spec": 16,
+      "procedure": 16,
+      "diagnostic": 16,
+      "configuration-fitment": 12,
+      "engineering": 12,
+      "safety-evidence": 12,
+      "enterprise": 12
+    },
+    "questionsSha256": "973f4ba8abaa9aba2c1fc4aab7089fd5e08451277804adaad566c43223a56b41",
+    "rubricSha256": "b3ab526ce349884a2322b0d20f6f6ba59063579060e769a698f4d6346980d6bf"
+  },
+  "validation": {
+    "count": 72,
+    "counts": {
+      "spec": 12,
+      "procedure": 12,
+      "diagnostic": 12,
+      "configuration-fitment": 9,
+      "engineering": 9,
+      "safety-evidence": 9,
+      "enterprise": 9
+    },
+    "questionsSha256": "77e3dd8665110223c3ca9f03e399971aa74d4dc42c35873fe8e4a9722e5aeadc",
+    "rubricSha256": "7dc79a986c483f0a784c37812253ab964d8ca408025b2f1583de30ab11febff2"
+  },
+  "sealed": {
+    "count": 72,
+    "counts": {
+      "spec": 12,
+      "procedure": 12,
+      "diagnostic": 12,
+      "configuration-fitment": 9,
+      "engineering": 9,
+      "safety-evidence": 9,
+      "enterprise": 9
+    },
+    "questionsSha256": "ff462b86faf530076371aa07bf1c8f64ae22861d732dabc0a0a140cce5e8afdf",
+    "rubricSha256": "bc3bc12aaaed340656c56c56f8dbada438682cb7fe96e77233ed272a1b94b033"
+  }
+}

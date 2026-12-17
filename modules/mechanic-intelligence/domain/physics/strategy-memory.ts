@@ -12,22 +12,30 @@ export function strategyShape(target: string, inputs: string[], relations: Relat
     [r.id, r.edition, r.version, r.source.revision].join("/")).sort()};
 }
 
-// Only an acyclic two-equation chain with one shared intermediate has a unique
-// derivation. Extra constraints and alternative paths need the full planner.
+// Rebind a published sequence against the current authorized equations. If
+// there is a competing producer or an unused intermediate, use full search.
 export function applicableStrategy(shape: ReturnType<typeof strategyShape>, relations: Relation[], strategies: readonly EngineeringStrategy[]) {
-  if (relations.length !== 2) return;
-  // Both equations may consume the same measured input (e.g. current in
-  // V=IR and P=VI). Only a shared *unknown* introduces a dependency edge.
-  const shared = Object.keys(relations[0].variables).filter(d =>
-    d in relations[1].variables && !shape.inputs.includes(d));
-  if (shared.length !== 1 || shared[0] === shape.target) return;
-  const output = relations.find(r => shape.target in r.variables);
-  if (!output) return;
-  const first = relations.find(r => r !== output)!;
-  const inputs = [...new Set(relations.flatMap(r => Object.keys(r.variables)))].filter(d => d !== shape.target && d !== shared[0]).sort();
-  if (JSON.stringify(inputs) !== JSON.stringify(shape.inputs)) return;
-  return strategies.find(s => s.target === shape.target && JSON.stringify(s.inputs) === JSON.stringify(inputs)
-    && JSON.stringify(s.revisions) === JSON.stringify(shape.revisions) && s.steps.length === 2
-    && s.steps[0].relation === first.id && s.steps[0].target === shared[0]
-    && s.steps[1].relation === output.id && s.steps[1].target === shape.target);
+  if (shape.inputs.includes(shape.target)) return;
+  return strategies.find(strategy => {
+    if (strategy.target !== shape.target || strategy.steps.length !== relations.length ||
+        !relations.length || strategy.steps.at(-1)?.target !== shape.target ||
+        JSON.stringify(strategy.inputs) !== JSON.stringify(shape.inputs) ||
+        JSON.stringify(strategy.revisions) !== JSON.stringify(shape.revisions)) return false;
+    const pending = new Map(relations.map(relation => [relation.id, relation]));
+    const known = new Set(shape.inputs);
+    const used = new Set<string>();
+    for (const step of strategy.steps) {
+      const relation = pending.get(step.relation);
+      if (!relation || known.has(step.target) || !(step.target in relation.variables)) return false;
+      const operands = Object.keys(relation.variables).filter(dimension => dimension !== step.target);
+      if (!operands.every(dimension => known.has(dimension))) return false;
+      const competing = [...pending.values()].some(other => other !== relation && step.target in other.variables &&
+        Object.keys(other.variables).every(dimension => dimension === step.target || known.has(dimension)));
+      if (competing) return false;
+      for (const operand of operands) used.add(operand);
+      known.add(step.target);
+      pending.delete(step.relation);
+    }
+    return !pending.size && [...known].every(dimension => dimension === shape.target || used.has(dimension));
+  });
 }

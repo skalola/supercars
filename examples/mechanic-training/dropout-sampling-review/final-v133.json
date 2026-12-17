@@ -1,0 +1,116 @@
+{
+  "revision": "consumer-investigation-routing-v133",
+  "formSha256": "d02f58d8c2eb33da39ee86c2c167c3f970051d6657cf99136182d80cc8641519",
+  "results": [
+    {
+      "id": "slow-logger",
+      "inquiry": "Across the fuel pump, the logger saved raw voltage samples at 100 Hz throughout the stumble. All samples looked normal. Could it have missed a 3 ms dropout?",
+      "owner": {
+        "text": "The dropout could fit between samples\nThe reported saved rate corresponds to one raw voltage sample every 10 ms. A 3 ms dropout can fall entirely between two sample instants, leaving normal recorded values.\nIs there a faster raw capture across the fuel pump during the symptom?",
+        "questions": [
+          "Is there a faster raw capture across the fuel pump during the symptom?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The reported saved rate corresponds to one raw voltage sample every 10 ms. A 3 ms dropout can fall entirely between two sample instants, leaving normal recorded values. Is there a faster raw capture across the fuel pump during the symptom?",
+        "questions": [
+          "Is there a faster raw capture across the fuel pump during the symptom?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "fast-logger",
+      "inquiry": "Across the blower motor, the logger saved raw voltage samples at 2 kHz throughout the stumble. All samples looked normal. Could it have missed a 4 ms dropout?",
+      "owner": {
+        "text": "Sample spacing alone would not hide the whole dropout\nThe reported saved rate corresponds to one raw voltage sample every 0.5 ms. A 4 ms sustained dip entirely inside this span would include a sample instant. This assumes the stated timing holds throughout the interval, with instantaneous samples and sufficient analog bandwidth. Filtering or averaging can still suppress the measured dip.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Sample spacing alone would not hide the whole dropout\nThe reported saved rate corresponds to one raw voltage sample every 0.5 ms. A 4 ms sustained dip entirely inside this span would include a sample instant. This assumes the stated timing holds throughout the interval, with instantaneous samples and sufficient analog bandwidth. Filtering or averaging can still suppress the measured dip.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "irregular",
+      "inquiry": "Across the cooling fan, consecutive raw voltage samples during the stumble were at 0 ms, 1 ms, 9 ms and 10 ms. All samples looked normal. Can that trace rule out a 5 ms dropout?",
+      "owner": {
+        "text": "The dropout could fit between samples\nThe longest gap between the supplied raw voltage samples is 8 ms. A 5 ms dropout can fall entirely between two sample instants, leaving normal recorded values.\nIs there a faster raw capture across the cooling fan during the symptom?",
+        "questions": [
+          "Is there a faster raw capture across the cooling fan during the symptom?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The longest gap between the supplied raw voltage samples is 8 ms. A 5 ms dropout can fall entirely between two sample instants, leaving normal recorded values. Is there a faster raw capture across the cooling fan during the symptom?",
+        "questions": [
+          "Is there a faster raw capture across the cooling fan during the symptom?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "setting-only",
+      "inquiry": "The recorder was set to 5 kHz for the fuel pump voltage channel. Can that rule out a 1 ms dropout?",
+      "owner": {
+        "text": "Check the saved channel timing\nThe recorder setting corresponds to a nominal 0.2 ms interval. The actual spacing and any gaps on the saved fuel pump channel are unknown.\nWhat were the consecutive raw voltage sample timestamps across the fuel pump during the symptom?",
+        "questions": [
+          "What were the consecutive raw voltage sample timestamps across the fuel pump during the symptom?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The recorder setting corresponds to a nominal 0.2 ms interval. The actual spacing and any gaps on the saved fuel pump channel are unknown. What were the consecutive raw voltage sample timestamps across the fuel pump during the symptom?",
+        "questions": [
+          "What were the consecutive raw voltage sample timestamps across the fuel pump during the symptom?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "mean-bins",
+      "inquiry": "Across the headlamp, the recorder saved one mean voltage every 10 ms throughout the flicker. All rows looked normal. Could it have missed a 2 ms dip?",
+      "owner": {
+        "text": "An averaged row can hide a brief dip\nThe recorder saved mean voltage every 10 ms. Row spacing does not establish the minimum voltage or the averaging window. A 2 ms dip can be diluted in an average.\nIs there a raw voltage trace or a minimum/peak capture across the headlamp with sufficient time resolution during the symptom?",
+        "questions": [
+          "Is there a raw voltage trace or a minimum/peak capture across the headlamp with sufficient time resolution during the symptom?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The recorder saved mean voltage every 10 ms. Row spacing does not establish the minimum voltage or the averaging window. A 2 ms dip can be diluted in an average. Is there a raw voltage trace or a minimum/peak capture across the headlamp with sufficient time resolution during the symptom?",
+        "questions": [
+          "Is there a raw voltage trace or a minimum/peak capture across the headlamp with sufficient time resolution during the symptom?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "outside-run",
+      "inquiry": "Across the washer pump, the logger saved raw voltage samples at 4 kHz. The recording ended before the stumble. Can that rule out a 3 ms dropout during the stumble?",
+      "owner": {
+        "text": "The recording missed the symptom window\nThe washer pump recording did not cover the symptom. Its sampling speed cannot establish the voltage during that event.\nCan you capture the voltage across the washer pump through the symptom?",
+        "questions": [
+          "Can you capture the voltage across the washer pump through the symptom?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The washer pump recording did not cover the symptom. Its sampling speed cannot establish the voltage during that event. Can you capture the voltage across the washer pump through the symptom?",
+        "questions": [
+          "Can you capture the voltage across the washer pump through the symptom?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    }
+  ]
+}

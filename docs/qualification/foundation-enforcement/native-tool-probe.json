@@ -1,0 +1,262 @@
+[
+  {
+    "model": "openai/gpt-oss-20b",
+    "effort": "low",
+    "index": 0,
+    "answer": "At 1000\u202frpm input, the 30\u2011tooth pulley drives the 75\u2011tooth pulley at 400\u202frpm, and with no slip the torque is indeed transmitted (increasing by the 75/30\u202f\u2248\u202f2.5\u00d7 ratio).",
+    "finish": "stop",
+    "executions": [],
+    "calls": [
+      {
+        "queue_time": 0.074717746,
+        "prompt_tokens": 211,
+        "prompt_time": 0.010403977,
+        "completion_tokens": 135,
+        "completion_time": 0.140000607,
+        "total_tokens": 346,
+        "total_time": 0.150404584,
+        "completion_tokens_details": {
+          "reasoning_tokens": 70
+        }
+      }
+    ],
+    "ms": 413,
+    "pass": false
+  },
+  {
+    "model": "openai/gpt-oss-20b",
+    "effort": "low",
+    "index": 1,
+    "answer": "- **Outlet\u2011to\u2011inlet pressure ratio:** 2.5\u202f(400\u202fkPa\u202f/\u202f160\u202fkPa)  \n- **Pressure increase:** 240\u202fkPa (400\u202fkPa\u202f\u2013\u202f160\u202fkPa)",
+    "finish": "stop",
+    "executions": [
+      {
+        "name": "arithmetic",
+        "arguments": "{\"left\":400,\"operation\":\"divide\",\"right\":160}",
+        "result": {
+          "value": 2.5
+        }
+      }
+    ],
+    "calls": [
+      {
+        "queue_time": 0.074618999,
+        "prompt_tokens": 207,
+        "prompt_time": 0.01161227,
+        "completion_tokens": 69,
+        "completion_time": 0.071451967,
+        "total_tokens": 276,
+        "total_time": 0.083064237,
+        "completion_tokens_details": {
+          "reasoning_tokens": 38
+        }
+      },
+      {
+        "queue_time": 0.169473776,
+        "prompt_tokens": 247,
+        "prompt_time": 0.016743524,
+        "completion_tokens": 88,
+        "completion_time": 0.090801443,
+        "total_tokens": 335,
+        "total_time": 0.107544967,
+        "completion_tokens_details": {
+          "reasoning_tokens": 26
+        }
+      }
+    ],
+    "ms": 607,
+    "pass": true
+  },
+  {
+    "model": "openai/gpt-oss-20b",
+    "effort": "medium",
+    "index": 0,
+    "answer": "At 1000\u202frpm input, the 30\u2011tooth pulley drives the 75\u2011tooth pulley at 400\u202frpm, and because there is no slip the belt transmits torque.",
+    "finish": "stop",
+    "executions": [],
+    "calls": [
+      {
+        "queue_time": 0.136634232,
+        "prompt_tokens": 211,
+        "prompt_time": 0.010240713,
+        "completion_tokens": 132,
+        "completion_time": 0.133277136,
+        "total_tokens": 343,
+        "total_time": 0.143517849,
+        "completion_tokens_details": {
+          "reasoning_tokens": 82
+        }
+      }
+    ],
+    "ms": 422,
+    "pass": false
+  },
+  {
+    "model": "openai/gpt-oss-20b",
+    "effort": "medium",
+    "index": 1,
+    "answer": "Outlet\u2011to\u2011inlet pressure ratio: **2.5** (dimensionless)  \nPressure increase: **240\u202fkPa** (kPa)",
+    "finish": "stop",
+    "executions": [],
+    "calls": [
+      {
+        "queue_time": 0.136387346,
+        "prompt_tokens": 207,
+        "prompt_time": 0.010268872,
+        "completion_tokens": 120,
+        "completion_time": 0.130382015,
+        "total_tokens": 327,
+        "total_time": 0.140650887,
+        "completion_tokens_details": {
+          "reasoning_tokens": 79
+        }
+      }
+    ],
+    "ms": 346,
+    "pass": true
+  },
+  {
+    "model": "openai/gpt-oss-20b",
+    "effort": "high",
+    "index": 0,
+    "answer": "At 1000\u202frpm input the output turns at 400\u202frpm, and because there is no slip the belt drive does transmit torque.",
+    "finish": "stop",
+    "executions": [],
+    "calls": [
+      {
+        "queue_time": 0.075042527,
+        "prompt_tokens": 211,
+        "prompt_time": 0.010371139,
+        "completion_tokens": 413,
+        "completion_time": 0.431361926,
+        "total_tokens": 624,
+        "total_time": 0.441733065,
+        "completion_tokens_details": {
+          "reasoning_tokens": 375
+        }
+      }
+    ],
+    "ms": 601,
+    "pass": false
+  },
+  {
+    "model": "openai/gpt-oss-20b",
+    "effort": "high",
+    "index": 1,
+    "answer": "Outlet\u2011to\u2011inlet pressure ratio: **2.5** (dimensionless)  \nPressure increase: **240\u202fkPa**",
+    "finish": "stop",
+    "executions": [],
+    "calls": [
+      {
+        "queue_time": 0.075095127,
+        "prompt_tokens": 207,
+        "prompt_time": 0.01241238,
+        "completion_tokens": 489,
+        "completion_time": 0.549518135,
+        "total_tokens": 696,
+        "total_time": 0.561930515,
+        "completion_tokens_details": {
+          "reasoning_tokens": 452
+        }
+      }
+    ],
+    "ms": 779,
+    "pass": true
+  },
+  {
+    "model": "openai/gpt-oss-120b",
+    "effort": "medium",
+    "index": 0,
+    "answer": "The output runs at 400\u202frpm (1000\u202f\u00d7\u202f30/75) and, with no slip, this belt drive does transmit torque.",
+    "finish": "stop",
+    "executions": [],
+    "calls": [
+      {
+        "queue_time": 0.144004131,
+        "prompt_tokens": 211,
+        "prompt_time": 0.049329267,
+        "completion_tokens": 118,
+        "completion_time": 0.248715081,
+        "total_tokens": 329,
+        "total_time": 0.298044348,
+        "completion_tokens_details": {
+          "reasoning_tokens": 78
+        }
+      }
+    ],
+    "ms": 513,
+    "pass": false
+  },
+  {
+    "model": "openai/gpt-oss-120b",
+    "effort": "medium",
+    "index": 1,
+    "answer": "- Outlet\u2011to\u2011inlet pressure ratio: **2.5** (dimensionless)  \n- Pressure increase: **240\u202fkPa**.",
+    "finish": "stop",
+    "executions": [],
+    "calls": [
+      {
+        "queue_time": 0.142880748,
+        "prompt_tokens": 207,
+        "prompt_time": 0.057601419,
+        "completion_tokens": 103,
+        "completion_time": 0.217117128,
+        "total_tokens": 310,
+        "total_time": 0.274718547,
+        "completion_tokens_details": {
+          "reasoning_tokens": 63
+        }
+      }
+    ],
+    "ms": 483,
+    "pass": true
+  },
+  {
+    "model": "openai/gpt-oss-120b",
+    "effort": "high",
+    "index": 0,
+    "answer": "",
+    "finish": "length",
+    "executions": [],
+    "calls": [
+      {
+        "queue_time": 0.005118448,
+        "prompt_tokens": 211,
+        "prompt_time": 0.008634438,
+        "completion_tokens": 850,
+        "completion_time": 1.79880397,
+        "total_tokens": 1061,
+        "total_time": 1.8074384079999999,
+        "completion_tokens_details": {
+          "reasoning_tokens": 848
+        }
+      }
+    ],
+    "ms": 1884,
+    "pass": false
+  },
+  {
+    "model": "openai/gpt-oss-120b",
+    "effort": "high",
+    "index": 1,
+    "answer": "- Outlet\u2011to\u2011inlet pressure ratio: **2.5** (dimensionless)  \n- Pressure increase: **240\u202fkPa**.",
+    "finish": "stop",
+    "executions": [],
+    "calls": [
+      {
+        "queue_time": 0.076612642,
+        "prompt_tokens": 207,
+        "prompt_time": 0.008320737,
+        "completion_tokens": 286,
+        "completion_time": 0.601507779,
+        "total_tokens": 493,
+        "total_time": 0.609828516,
+        "completion_tokens_details": {
+          "reasoning_tokens": 246
+        }
+      }
+    ],
+    "ms": 883,
+    "pass": true
+  }
+]

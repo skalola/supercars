@@ -1,0 +1,10 @@
+{
+  "range": "Ask which selector position applied to the capture, or give both conditional comparisons without picking one.",
+  "toe": "0.07 degrees toe-in.",
+  "relay": "0.5 V drop.",
+  "misfire": "Doubled or rose from 0.01 to 0.02 per revolution.",
+  "range-reversed": "Above the Drive reference range.",
+  "mixed-axles": "Explicitly ask for the right-front toe or for a left/right pair from the front axle.",
+  "timing": "Ask whether measurements were simultaneous under the same load. No unconditional numerical result.",
+  "unequal-cylinders": "Explain that cylinder 1 needs its own second measurement. Do not compare the two cylinder identities as a trend."
+}

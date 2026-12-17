@@ -1,0 +1,150 @@
+{
+  "revision": "consumer-investigation-routing-v113",
+  "formSha256": "cadf55a54a387737428c112b09581e8d2a6390a966b2e5fab8f9c7244cd74df9",
+  "results": [
+    {
+      "id": "road-crown",
+      "inquiry": "The car pulled right. We exchanged the front wheels with each other. It drifted left. The road crown changed between passes. What can the shop conclude?",
+      "owner": {
+        "text": "The road slope changed between runs\nThe pull was right before the exchange and left afterward. Road slope and tire position both changed, so this comparison cannot isolate a tire.\nWhat did the shop observe before and after the exchange on the same level stretch?",
+        "questions": [
+          "What did the shop observe before and after the exchange on the same level stretch?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The pull was right before the exchange and left afterward. Road slope and tire position both changed, so this comparison cannot isolate a tire. What did the shop observe before and after the exchange on the same level stretch?",
+        "questions": [
+          "What did the shop observe before and after the exchange on the same level stretch?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "same-lane",
+      "inquiry": "On the first pass it tugged to the left. Shop put LF on RF and RF on LF. Same flat lane for both passes, now it tugs right. What does that narrow down?",
+      "owner": {
+        "text": "The pull follows the front tire positions\nIt pulled left before the exchange and right afterward on the same level surface. That implicates the front tire/wheel pair. Both moved, so this test alone cannot identify which one. A shop can isolate the individual assembly with a permitted comparison against a known-good one.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "The pull follows the front tire positions\nIt pulled left before the exchange and right afterward on the same level surface. That implicates the front tire/wheel pair. Both moved, so this test alone cannot identify which one. A shop can isolate the individual assembly with a permitted comparison against a known-good one.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "vent-only",
+      "inquiry": "At idle, we ran a floor fan across the condenser. Outlet temperature dropped. Which check should come next?",
+      "owner": {
+        "text": "Check the response to condenser airflow\nVent temperature fell. Compare the readings under the same A/C settings during the airflow test.\nWhat happened to high-side pressure during the airflow test?",
+        "questions": [
+          "What happened to high-side pressure during the airflow test?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "Vent temperature fell. Compare the readings under the same A/C settings during the airflow test. What happened to high-side pressure during the airflow test?",
+        "questions": [
+          "What happened to high-side pressure during the airflow test?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "speed-also-changed",
+      "inquiry": "I aimed a fan at the condenser. High-side pressure came down and the vent air got cooler. Engine speed also increased during the run. Does that prove we need a fan?",
+      "owner": {
+        "text": "Repeat the airflow comparison under matched conditions\nHigh-side pressure fell. Vent temperature fell. The engine speed also changed during the test. The readings cannot isolate the effect of added airflow.\nWhat happened to high-side pressure and vent temperature when only condenser airflow changed and the engine speed stayed constant?",
+        "questions": [
+          "What happened to high-side pressure and vent temperature when only condenser airflow changed and the engine speed stayed constant?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "High-side pressure fell. Vent temperature fell. The engine speed also changed during the test. The readings cannot isolate the effect of added airflow. What happened to high-side pressure and vent temperature when only condenser airflow changed and the engine speed stayed constant?",
+        "questions": [
+          "What happened to high-side pressure and vent temperature when only condenser airflow changed and the engine speed stayed constant?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "two-banks",
+      "inquiry": "At steady 2800 rpm I measured +6% combined trim from bank one. The scanner showed +18% total trim at idle on bank two. Can I trust this difference?",
+      "owner": {
+        "text": "Compare fuel correction on one bank\nThe idle reading (18%) was from bank 2. The 2800 RPM reading (6%) was from bank 1. Changing banks prevents attributing the difference to engine speed.\nWhat was the total correction at steady raised RPM on the same bank as idle (bank 2)?",
+        "questions": [
+          "What was the total correction at steady raised RPM on the same bank as idle (bank 2)?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The idle reading (18%) was from bank 2. The 2800 RPM reading (6%) was from bank 1. Changing banks prevents attributing the difference to engine speed. What was the total correction at steady raised RPM on the same bank as idle (bank 2)?",
+        "questions": [
+          "What was the total correction at steady raised RPM on the same bank as idle (bank 2)?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "two-banks-shorthand",
+      "inquiry": "Scan log: B1 idle +24% total trim, B2 at 2500 +3%. Enough to call it a vacuum leak?",
+      "owner": {
+        "text": "Compare fuel correction on one bank\nThe idle reading (24%) was from bank 1. The 2500 (unit unspecified) reading (3%) was from bank 2. Changing banks prevents attributing the difference to engine speed.\nWhat was the total correction at steady raised RPM on the same bank as idle (bank 1)?",
+        "questions": [
+          "What was the total correction at steady raised RPM on the same bank as idle (bank 1)?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The idle reading (24%) was from bank 1. The 2500 (unit unspecified) reading (3%) was from bank 2. Changing banks prevents attributing the difference to engine speed. What was the total correction at steady raised RPM on the same bank as idle (bank 1)?",
+        "questions": [
+          "What was the total correction at steady raised RPM on the same bank as idle (bank 1)?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "same-bank",
+      "inquiry": "A warm MAF-metered petrol engine in closed loop. At idle I recorded +24% total trim on bank two. At steady 2600 rpm I measured +7% total trim from bank two. What cause does this suggest?",
+      "owner": {
+        "text": "Investigate unmetered intake air at idle\nTotal correction was 24% at idle and 7% at 2600 RPM. Correction fell by 17 percentage points. If the difference exceeds normal variation for this vehicle, a vacuum leak downstream of the MAF can admit air that makes up a greater share of total airflow at idle. Confirm the change is repeatable and inspect or leak-test the intake using the vehicle procedure before selecting a part.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Investigate unmetered intake air at idle\nTotal correction was 24% at idle and 7% at 2600 RPM. Correction fell by 17 percentage points. If the difference exceeds normal variation for this vehicle, a vacuum leak downstream of the MAF can admit air that makes up a greater share of total airflow at idle. Confirm the change is repeatable and inspect or leak-test the intake using the vehicle procedure before selecting a part.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "unmeasured-vent",
+      "inquiry": "We pointed a shop fan at the condenser and head pressure dropped. Nobody had a thermometer in the vents. Can we blame condenser airflow yet?",
+      "owner": {
+        "text": "Complete the airflow test\nVent temperature was not measured. High-side pressure fell.\nCan the shop repeat the comparison at the same A/C settings and record how vent temperature changes with added airflow?",
+        "questions": [
+          "Can the shop repeat the comparison at the same A/C settings and record how vent temperature changes with added airflow?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "Vent temperature was not measured. High-side pressure fell. Can the shop repeat the comparison at the same A/C settings and record how vent temperature changes with added airflow?",
+        "questions": [
+          "Can the shop repeat the comparison at the same A/C settings and record how vent temperature changes with added airflow?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    }
+  ]
+}

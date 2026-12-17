@@ -1,0 +1,127 @@
+{
+  "revision": "consumer-investigation-routing-v119",
+  "formSha256": "86abe4629d29fd5ab0de895ad055c88edbed3a120213c7236be171366f045cc9",
+  "capturedAt": "2026-12-05T19:32:15.996Z",
+  "results": [
+    {
+      "subject": "A1",
+      "inquiry": "The shop repeated a leak-down test on cylinder 3 at compression TDC. Air was distinctly audible at the throttle opening; the exhaust outlet was quiet. Which sealing path should they investigate first?",
+      "owner": {
+        "text": "Check intake valve sealing\nAir reaching the intake directs attention to the intake valve and its seat.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Check intake valve sealing\nAir reaching the intake directs attention to the intake valve and its seat.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A2",
+      "inquiry": "Our fill sheet says the final level on this automatic is checked between 32 and 42 C with the engine idling. The car is level, engine idling, but the scan tool read 56 C when the plug only dripped. Is that enough to sign off the level?",
+      "owner": {
+        "text": "Repeat the level check in the specified temperature window\nThe measurement is 56 °C. The supplied interval is 32–42 °C. Let the transmission fluid cool into the specified window and repeat the level check. Temperature is one prerequisite. Verify the remaining vehicle-specific conditions before interpreting fluid level.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Repeat the level check in the specified temperature window\nThe measurement is 56 °C. The supplied interval is 32–42 °C. Let the transmission fluid cool into the specified window and repeat the level check. Temperature is one prerequisite. Verify the remaining vehicle-specific conditions before interpreting fluid level.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A3",
+      "inquiry": "Viewed from the side the gearbox output and propshaft both slope down by 2 degrees. Looking from above, the propshaft also angles to the right of the output. Is zero degrees a defensible front U-joint operating angle from these readings?",
+      "owner": {
+        "text": "The top-view directions rule out a zero joint angle\nThe adjoining shafts point in different directions when viewed from above. Side-view slopes alone cannot establish their true operating angle. The horizontal directions or included angle and the vertical inclinations are needed to quantify it.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "The top-view directions rule out a zero joint angle\nThe adjoining shafts point in different directions when viewed from above. Side-view slopes alone cannot establish their true operating angle. The horizontal directions or included angle and the vertical inclinations are needed to quantify it.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A4",
+      "inquiry": "The steering pulled left on a level test surface. Pressures and alignment are in spec. A shop swapped just the two matching non-directional front wheels side to side. Now it pulls right on the same surface. What has that swap isolated so far?",
+      "owner": {
+        "text": "The pull follows the front tire positions\nIt pulled left before the exchange and right afterward on the same level surface. That implicates the front tire/wheel pair. Both moved, so this test alone cannot identify which one. A shop can isolate the individual assembly with a permitted comparison against a known-good one.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "The pull follows the front tire positions\nIt pulled left before the exchange and right afterward on the same level surface. That implicates the front tire/wheel pair. Both moved, so this test alone cannot identify which one. A shop can isolate the individual assembly with a permitted comparison against a known-good one.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A5",
+      "inquiry": "I have a rotor stamped 25.00 mm minimum. My four valid readings from the swept surface are 25.18, 25.12, 24.96 and 25.10 mm. The average looks okay. Does the rotor meet the stated thickness limit?",
+      "owner": {
+        "text": "Below minimum by 0.04 mm\nThe thinnest measured point is 24.96 mm against a minimum of 25 mm. This comparison covers the sampled points only.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Below minimum by 0.04 mm\nThe thinnest measured point is 24.96 mm against a minimum of 25 mm. This comparison covers the sampled points only.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A6",
+      "inquiry": "A shop measured zero volts across a headlamp ground strap while the lamp was disconnected. They marked the strap good under load. Does that reading support the conclusion, and what measurement would settle it?",
+      "owner": {
+        "text": "Repeat the voltage-drop test under load\nA zero reading across the ground strap without operating current cannot establish its current-carrying capacity. Measure voltage drop across the same ground strap while the circuit carries its prescribed operating load and compare with the applicable limit.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Repeat the voltage-drop test under load\nA zero reading across the ground strap without operating current cannot establish its current-carrying capacity. Measure voltage drop across the same ground strap while the circuit carries its prescribed operating load and compare with the applicable limit.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A7",
+      "inquiry": "My A/C gets warm in the queue but cools on the move. In the bay, adding external airflow across the condenser brings the high-side pressure down and the vent gets colder. Which system check would you prioritize before changing the refrigerant charge?",
+      "owner": {
+        "text": "Check condenser airflow at low vehicle speed\nAdded airflow lowered both high-side pressure and vent temperature. Check actual fan operation, speed and direction against fan command, and inspect the condenser for blocked airflow. This test alone establishes neither refrigerant quantity nor a failed fan.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Check condenser airflow at low vehicle speed\nAdded airflow lowered both high-side pressure and vent temperature. Check actual fan operation, speed and direction against fan command, and inspect the condenser for blocked airflow. This test alone establishes neither refrigerant quantity nor a failed fan.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A8",
+      "inquiry": "On a warm MAF-equipped gas engine in closed loop, total fuel correction on the same bank is +27% at idle and +5% at a steady 2500 rpm. No parts have been changed. What air-metering fault would you investigate first, and why does the change with rpm matter?",
+      "owner": {
+        "text": "Investigate unmetered intake air at idle\nTotal correction was 27% at idle and 5% at 2500 RPM. Correction fell by 22 percentage points. If the difference exceeds normal variation for this vehicle, a vacuum leak downstream of the MAF can admit air that makes up a greater share of total airflow at idle. Confirm the change is repeatable and inspect or leak-test the intake using the vehicle procedure before selecting a part.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Investigate unmetered intake air at idle\nTotal correction was 27% at idle and 5% at 2500 RPM. Correction fell by 22 percentage points. If the difference exceeds normal variation for this vehicle, a vacuum leak downstream of the MAF can admit air that makes up a greater share of total airflow at idle. Confirm the change is repeatable and inspect or leak-test the intake using the vehicle procedure before selecting a part.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    }
+  ]
+}

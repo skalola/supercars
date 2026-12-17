@@ -1,0 +1,34 @@
+[
+  {
+    "subject": "A1",
+    "inquiry": "Cylinder 2 was held at compression TDC for a leak-down test. Air was loudest at the tailpipe. Which sealing path would you investigate first?"
+  },
+  {
+    "subject": "A2",
+    "inquiry": "Customer says the 2–3 shift flares. The scan log shows the 2–3 shift command but contains no turbine or output-speed data. Does that command alone verify that the transmission actually reached third gear?"
+  },
+  {
+    "subject": "A3",
+    "inquiry": "Manual gearbox selects every gear with the engine off. With it idling, reverse grinds and the car creeps with the clutch pedal fully down. What would you check before opening the gearbox?"
+  },
+  {
+    "subject": "A4",
+    "inquiry": "The car pulled left on a level road. We exchanged the front wheels side to side. On the second pass it pulled right, but that pass was on the opposite road crown. Can we blame one tire from those passes?"
+  },
+  {
+    "subject": "A5",
+    "inquiry": "ABS intervenes just before the car stops on dry pavement. At that instant only the right rear speed trace drops to zero while the other three still read 6 km/h. Where would you check first?"
+  },
+  {
+    "subject": "A6",
+    "inquiry": "Across the headlamp, the scope saved raw voltage samples every 1 ms. The capture started after the symptom. Could this recording exclude a 5 ms dropout?"
+  },
+  {
+    "subject": "A7",
+    "inquiry": "At idle the A/C vent was warm. With engine speed and controls fixed, the shop blew a fan through the condenser. High-side pressure dropped and the vent got cooler. Which system should we check first?"
+  },
+  {
+    "subject": "A8",
+    "inquiry": "Warm gasoline engine, closed loop: combined trim on bank 1 is +22% at idle, then +3% at steady 2500 rpm. What would you investigate first and why?"
+  }
+]

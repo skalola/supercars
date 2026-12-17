@@ -1,0 +1,195 @@
+{
+  "revision": "consumer-investigation-routing-v146",
+  "formSha256": "b6ceef7bf3d5b56cb103e0427360c962925072c51ed58af8e16c2876e71c1026",
+  "capturedAt": "2026-12-05T22:47:23.938Z",
+  "results": [
+    {
+      "subject": "A1",
+      "inquiry": "One cylinder measures low during a dry compression test. Repeating under the same conditions with a little oil in that cylinder raises its reading close to its neighbors. Which leakage path does that favor, and what would independently check the inference?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat did you observe that suggested a leak?",
+        "sources": [],
+        "questions": [
+          "What did you observe that suggested a leak?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "sources": [],
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A2",
+      "inquiry": "A conventional automatic stays in second. The scan tool displays a request for third, but there is no ratio change. Does the request establish that the applying clutch received pressure? Identify an independent observation that separates the request from hydraulic application.",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive. General operating principle: When a force is exerted on the piston in the small jar, the piston in the large jar will receive four times as much force because the hydraulic pressure acts on four times the area.\nWhat do you notice when you start, idle, or drive the car?",
+        "sources": [
+          {
+            "label": "TM 9-8000 (1985, Change 1), §34-23, PDF p. 669",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=669"
+          }
+        ],
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "sources": [
+          {
+            "label": "TM 9-8000 (1985, Change 1), §34-23, PDF p. 669",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=669"
+          }
+        ],
+        "text": "The supplied observations do not establish a supported engineering relationship. General operating principle: When a force is exerted on the piston in the small jar, the piston in the large jar will receive four times as much force because the hydraulic pressure acts on four times the area.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A3",
+      "inquiry": "On a manual driveline a technician marks both sides of a slip joint. As the rear axle moves through its normal suspension travel, the marks move closer and farther apart. What is the joint accommodating, and is that movement by itself evidence of worn splines?",
+      "owner": {
+        "text": "Driveline, axles, and differentials and Steering and suspension\nAxles and shafts transmit torque. CV joints allow that torque transfer while the wheels move and steer. Differentials allow wheels to rotate at different speeds. Steering changes wheel direction. Springs support the vehicle, dampers control motion, and alignment sets wheel angles that affect handling and wear. General operating principle: As the axle housing moves forward and backward, the slip joint gives freedom of movement in a horizontal direction and yet is capable of transmitting rotary motion.",
+        "sources": [
+          {
+            "label": "ASE automobile systems and task guide",
+            "href": "https://www.ase.com/uploads/ASE_Automobile_Study_Guide_2025_V2.pdf"
+          },
+          {
+            "label": "Michelin handling and vibration guide",
+            "href": "https://www.michelinman.com/auto/auto-tips-and-advice/tire-damage/handling-problems"
+          },
+          {
+            "label": "TM 9-8000 (1985, Change 1), §28-2, PDF p. 554",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=554"
+          }
+        ],
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "sources": [
+          {
+            "label": "TM 9-8000 (1985, Change 1), §28-2, PDF p. 554",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=554"
+          }
+        ],
+        "text": "The supplied observations do not establish a supported engineering relationship. General operating principle: As the axle housing moves forward and backward, the slip joint gives freedom of movement in a horizontal direction and yet is capable of transmitting rotary motion.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A4",
+      "inquiry": "Both front corners sit at their specified static ride height. After the same small bump, one side continues bouncing for several cycles. Which suspension function is weak, and does the static height alone verify that function?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "sources": [],
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "sources": [],
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A5",
+      "inquiry": "A shop holds constant force on a hydraulic brake pedal with assist depleted. The pedal slowly sinks. No external wetness is visible. Does that prove the master cylinder is bypassing, and what needs to be distinguished before replacement?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive. General operating principle: As the brake pedal Is depressed under normal operating conditions, it forces the primary piston forward to cover the primary compensating port.\nWhat do you notice when you start, idle, or drive the car?",
+        "sources": [
+          {
+            "label": "TM 9-8000 (1985, Change 1), §34-25, PDF p. 671",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=671"
+          }
+        ],
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "sources": [
+          {
+            "label": "TM 9-8000 (1985, Change 1), §34-25, PDF p. 671",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=671"
+          }
+        ],
+        "text": "The supplied observations do not establish a supported engineering relationship. General operating principle: As the brake pedal Is depressed under normal operating conditions, it forces the primary piston forward to cover the primary compensating port.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A6",
+      "inquiry": "A lamp's supply terminal reads battery voltage with its connector unplugged. When plugged back in the lamp is dim. What does the unplugged reading fail to establish, and under what condition should the feed and ground drops be measured?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "sources": [],
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "sources": [],
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A7",
+      "inquiry": "With the car parked the condenser fan is stationary while cooling is requested. A shop fan directed across the condenser improves cabin cooling. What does this suggest, and can that observation alone establish which fan circuit component failed?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "sources": [],
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "sources": [],
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A8",
+      "inquiry": "The upstream oxygen reading stays lean after a commanded enrichment. An independent exhaust measurement made at the same time confirms the mixture actually went rich. Does this support a fuel delivery failure or a disagreement in the sensing path, and does it identify the failed part?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "sources": [],
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "sources": [],
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    }
+  ]
+}

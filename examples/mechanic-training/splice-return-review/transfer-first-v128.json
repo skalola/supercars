@@ -1,0 +1,104 @@
+{
+  "revision": "consumer-investigation-routing-v128",
+  "formSha256": "d8ce73fa621b3bbfab2a7fc3b0acfb05ad3b896dea78c0d1efcbca4cc18f54ce",
+  "results": [
+    {
+      "id": "two-paths-not-half",
+      "inquiry": "The washer pump has two known ground paths: the white wire and the chassis strap. I read 120 mV across the white wire. During that test the washer pump drew 4 A and the white wire carried 500 mA. What is the resistance of the white wire?",
+      "owner": {
+        "text": "Approximately 240 mΩ across the white wire\nThe measured drop across the white wire was 0.12 V. Use the measured current in the white wire branch for its own wire. Dividing 0.12 V by 0.5 A gives 240 mΩ for that section under the reported load.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Approximately 240 mΩ across the white wire\nThe measured drop across the white wire was 0.12 V. Use the measured current in the white wire branch for its own wire. Dividing 0.12 V by 0.5 A gives 240 mΩ for that section under the reported load.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "third-return",
+      "inquiry": "The blower has only three ground paths: the green wire, the body strap and the black wire. I read 0.18 V across the green wire. During that reading the blower drew 7 A, the black wire carried 2 A and the body strap carried 2 A. What is the resistance?",
+      "owner": {
+        "text": "Approximately 60 mΩ across the green wire\nThe measured drop across the green wire was 0.18 V. The shared section carries 7 A. Subtracting 4 A in the other branches leaves 3 A in the green wire branch. Dividing 0.18 V by 3 A gives 60 mΩ for that section under the reported load.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Approximately 60 mΩ across the green wire\nThe measured drop across the green wire was 0.18 V. The shared section carries 7 A. Subtracting 4 A in the other branches leaves 3 A in the green wire branch. Dividing 0.18 V by 3 A gives 60 mΩ for that section under the reported load.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "different-straps",
+      "inquiry": "The starter has only two return paths: the braided strap and the secondary cable. We recorded 0.4 V across the braided strap. During that reading the secondary cable carried 20 A. What is the resistance of the secondary cable?",
+      "owner": {
+        "text": "Match the voltage drop to the requested section\nThe reported 0.4 V spans the braided strap. Calculating resistance for the secondary cable requires its own voltage drop and current.\nWhat voltage drop and current were measured together on the secondary cable?",
+        "questions": [
+          "What voltage drop and current were measured together on the secondary cable?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The reported 0.4 V spans the braided strap. Calculating resistance for the secondary cable requires its own voltage drop and current. What voltage drop and current were measured together on the secondary cable?",
+        "questions": [
+          "What voltage drop and current were measured together on the secondary cable?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "card-shorthand",
+      "inquiry": "Job card: blower returns via the black wire and the body strap. Drop across black wire: 240 mV. Clamp on black wire at the same time: 3 A. What is the resistance of the black wire?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "which-leg",
+      "inquiry": "Only the washer pump and horn share a supply cable. I read 200 mV across the wire beside the splice. The probes spanned the common feed cable. During that test the shared feed carried 5 A. How much resistance did we measure?",
+      "owner": {
+        "text": "Approximately 40 mΩ across the common feed cable\nThe measured drop across the common feed cable was 0.2 V. The shared-wire reading already includes the branch currents. Dividing 0.2 V by 5 A gives 40 mΩ for that section under the reported load.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Approximately 40 mΩ across the common feed cable\nThe measured drop across the common feed cable was 0.2 V. The shared-wire reading already includes the branch currents. Dividing 0.2 V by 5 A gives 40 mΩ for that section under the reported load.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "same-unmarked-wire",
+      "inquiry": "The headlamp and blower share a feed wire. We measured 0.18 V across the wire near the splice. At the same time the clamp around that same wire read 3 A. What can we conclude?",
+      "owner": {
+        "text": "Interpret the cabin blower circuit reading\nThe meaning depends on where the meter leads were placed and whether current was flowing. A voltage at one terminal alone cannot locate a loss. Excess resistance in a supply or return connection can leave too little voltage at the load.\nAsk the shop to compare feed and return losses at the affected fan setting with the service limits for this vehicle and the fitted circuit. Loss above the vehicle’s specified limit under the specified load points toward resistance on the measured path.\nA drop within the limit weakens that explanation for the tested path during that measurement. If both paths pass and blower speed is still low, check the speed-control signal and the blower wheel.\nWas the cabin blower connected and drawing current, and where were the meter leads?",
+        "questions": [
+          "Was the cabin blower connected and drawing current, and where were the meter leads?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    }
+  ]
+}

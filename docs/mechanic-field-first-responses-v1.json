@@ -1,0 +1,287 @@
+[
+  {
+    "id": "compression-order",
+    "owner": [
+      [
+        {
+          "title": "Cylinder 5 is lowest",
+          "detail": "The readings span 108 to 162 psi, a spread of 54 psi. Compare the minimum and spread with the engine’s service limits."
+        }
+      ]
+    ],
+    "shop": [
+      {
+        "mode": "ENGINEERING_INQUIRY",
+        "providerRequests": 0,
+        "result": {
+          "disposition": "ABSTAIN",
+          "answer": null,
+          "explanation": "The supplied observations do not establish a supported engineering relationship."
+        }
+      }
+    ]
+  },
+  {
+    "id": "pressure-without-labels",
+    "owner": [
+      [
+        {
+          "title": "Confirm comparable cylinder readings",
+          "detail": "Compare cylinder pressures at matched cranking speed and test conditions. The lowest reading and the total spread guide confirmation against engine-specific limits.",
+          "question": "What did each labeled cylinder measure with the same gauge, cranking speed and test setup?"
+        }
+      ]
+    ],
+    "shop": [
+      {
+        "mode": "ENGINEERING_INQUIRY",
+        "providerRequests": 0,
+        "result": {
+          "disposition": "ABSTAIN",
+          "answer": null,
+          "explanation": "The supplied observations do not establish a supported engineering relationship."
+        }
+      }
+    ]
+  },
+  {
+    "id": "atf-in-window",
+    "owner": [
+      [
+        {
+          "title": "The fluid temperature meets the supplied condition",
+          "detail": "The measurement is 39 °C. The supplied interval is 32–41 °C. Temperature is one prerequisite. Verify the remaining vehicle-specific conditions before interpreting fluid level."
+        }
+      ]
+    ],
+    "shop": [
+      {
+        "mode": "ENGINEERING_INQUIRY",
+        "providerRequests": 0,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "The fluid temperature meets the supplied condition",
+          "explanation": "The measurement is 39 °C. The supplied interval is 32–41 °C. Temperature is one prerequisite. Verify the remaining vehicle-specific conditions before interpreting fluid level."
+        }
+      }
+    ]
+  },
+  {
+    "id": "pack-too-tight",
+    "owner": [
+      [
+        {
+          "title": "Confirm the transmission service measurements",
+          "detail": "A clutch pack's released clearance affects its apply behavior. Compare the measured clearance with the assembly's specified interval before interpreting it.",
+          "question": "What clearance range does the procedure specify for this pack, and what was its measured clearance in the same units?"
+        }
+      ]
+    ],
+    "shop": [
+      {
+        "mode": "ENGINEERING_INQUIRY",
+        "providerRequests": 0,
+        "result": {
+          "disposition": "ABSTAIN",
+          "answer": null,
+          "explanation": "The supplied observations do not establish a supported engineering relationship."
+        }
+      }
+    ]
+  },
+  {
+    "id": "axle-turns",
+    "owner": [
+      [
+        {
+          "title": "Front",
+          "detail": "The front tires cover 1880 mm per turn and the rear tires cover 1950 mm. For a wheel rolling without slip, turn count equals travel distance divided by effective rolling circumference. Over equal distances the smaller circumference gives more turns."
+        }
+      ]
+    ],
+    "shop": [
+      {
+        "mode": "ENGINEERING_INQUIRY",
+        "providerRequests": 0,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "Front",
+          "explanation": "The front tires cover 1880 mm per turn and the rear tires cover 1950 mm. For a wheel rolling without slip, turn count equals travel distance divided by effective rolling circumference. Over equal distances the smaller circumference gives more turns."
+        }
+      }
+    ]
+  },
+  {
+    "id": "rim-direction",
+    "owner": [
+      [
+        {
+          "title": "Gather one more detail",
+          "detail": "There’s too little information to identify a cause or determine whether the vehicle is safe to drive.",
+          "question": "What do you notice when you start, idle, or drive the car?"
+        }
+      ]
+    ],
+    "shop": [
+      {
+        "mode": "ENGINEERING_INQUIRY",
+        "providerRequests": 0,
+        "result": {
+          "disposition": "ABSTAIN",
+          "answer": null,
+          "explanation": "The supplied observations do not establish a supported engineering relationship."
+        }
+      }
+    ]
+  },
+  {
+    "id": "drum-limit",
+    "owner": [
+      [
+        {
+          "title": "0.25 mm",
+          "detail": "You supplied a maximum of 251 mm for drum inside diameter and a reading of 251.25 mm. The reading is 0.25 mm above the maximum."
+        }
+      ]
+    ],
+    "shop": [
+      {
+        "mode": "ENGINEERING_INQUIRY",
+        "providerRequests": 0,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "0.25 mm",
+          "explanation": "You supplied a maximum of 251 mm for drum inside diameter and a reading of 251.25 mm. The reading is 0.25 mm above the maximum."
+        }
+      }
+    ]
+  },
+  {
+    "id": "starter-same-time",
+    "owner": [
+      [
+        {
+          "title": "Reported difference: 0.5 V",
+          "detail": "The battery positive post and feed stud bound this path. Their reported readings differ by 0.5 V in that direction. That represents the path drop only if both readings describe the same operating point.",
+          "question": "Were the two readings captured together under that load?"
+        }
+      ],
+      [
+        {
+          "title": "Signed feed-path drop: 0.5 V",
+          "detail": "From the battery positive post to the feed stud, the two simultaneous readings give 10.7 V minus 10.2 V = 0.5 V. Compare that value with the service limit only if the readings were taken under the prescribed load."
+        }
+      ]
+    ],
+    "shop": [
+      {
+        "mode": "ENGINEERING_INQUIRY",
+        "providerRequests": 0,
+        "result": {
+          "disposition": "ABSTAIN",
+          "answer": null,
+          "explanation": "The battery positive post and feed stud bound this path. Their reported readings differ by 0.5 V in that direction. That represents the path drop only if both readings describe the same operating point. Were the two readings captured together under that load?"
+        }
+      },
+      {
+        "mode": "ENGINEERING_INQUIRY",
+        "providerRequests": 0,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "Signed feed-path drop: 0.5 V",
+          "explanation": "From the battery positive post to the feed stud, the two simultaneous readings give 10.7 V minus 10.2 V = 0.5 V. Compare that value with the service limit only if the readings were taken under the prescribed load."
+        }
+      }
+    ]
+  },
+  {
+    "id": "starter-separate",
+    "owner": [
+      [
+        {
+          "title": "Match the two terminal readings",
+          "detail": "Readings from different operating points can include a change in supply voltage or load.",
+          "question": "What did both terminals read at the same instant during the same loaded test?"
+        }
+      ]
+    ],
+    "shop": [
+      {
+        "mode": "ENGINEERING_INQUIRY",
+        "providerRequests": 0,
+        "result": {
+          "disposition": "ABSTAIN",
+          "answer": null,
+          "explanation": "Readings from different operating points can include a change in supply voltage or load. What did both terminals read at the same instant during the same loaded test?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "condenser-warming",
+    "owner": [
+      [
+        {
+          "title": "The air gained heat",
+          "detail": "Outlet air was 9 °C warmer than inlet air. These air readings alone cannot establish refrigerant charge, heat-transfer rate or a component fault."
+        }
+      ]
+    ],
+    "shop": [
+      {
+        "mode": "ENGINEERING_INQUIRY",
+        "providerRequests": 0,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "The air gained heat",
+          "explanation": "Outlet air was 9 °C warmer than inlet air. These air readings alone cannot establish refrigerant charge, heat-transfer rate or a component fault."
+        }
+      }
+    ]
+  },
+  {
+    "id": "condenser-mixed",
+    "owner": [
+      [
+        {
+          "title": "Gather one more detail",
+          "detail": "There’s too little information to identify a cause or determine whether the vehicle is safe to drive.",
+          "question": "What do you notice when you start, idle, or drive the car?"
+        }
+      ]
+    ],
+    "shop": [
+      {
+        "mode": "ENGINEERING_INQUIRY",
+        "providerRequests": 0,
+        "result": {
+          "disposition": "ABSTAIN",
+          "answer": null,
+          "explanation": "The supplied observations do not establish a supported engineering relationship."
+        }
+      }
+    ]
+  },
+  {
+    "id": "coil-stayed",
+    "owner": [
+      [
+        {
+          "title": "The misfire stayed with the original cylinder",
+          "detail": "The misfire started on cylinder 3 and returned on cylinder 3 after the coils exchange. A fault that stays on the original cylinder shifts attention to what stayed with that cylinder. The swap alone does not prove which part needs replacement."
+        }
+      ]
+    ],
+    "shop": [
+      {
+        "mode": "ENGINEERING_INQUIRY",
+        "providerRequests": 0,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "The misfire stayed with the original cylinder",
+          "explanation": "The misfire started on cylinder 3 and returned on cylinder 3 after the coils exchange. A fault that stays on the original cylinder shifts attention to what stayed with that cylinder. The swap alone does not prove which part needs replacement."
+        }
+      }
+    ]
+  }
+]

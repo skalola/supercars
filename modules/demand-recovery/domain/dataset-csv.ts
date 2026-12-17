@@ -24,15 +24,26 @@ const columnAliases: Record<string, string[]> = {
   unitsPerPackage: ["pack quantity", "pack size", "units per pack"],
   checkedAt: ["stock updated", "last stock check", "inventory timestamp"],
   unitPriceMinor: ["price minor units", "price cents", "package price cents"],
+  yearStart: ["from year", "start year"],
+  yearEnd: ["through year", "end year"],
+  requiredVariant: ["required trim", "vehicle trim"],
+  requiredEngine: ["required engine code"],
+  requiredTransmission: ["required transmission code"],
+  fitmentDecision: ["application decision", "fitment status"],
+  supersedesProductReference: ["supersedes part number", "supersedes sku"],
   evidenceReference: ["evidence id", "application source", "source reference"],
 };
 
+function matchingHeaders(csv: DatasetCsv, field: string) {
+  const normalize = (text: string) => text.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const options = [field, ...(columnAliases[field] ?? [])].map(normalize);
+  return csv.headers.filter((header) => options.includes(normalize(header)));
+}
+
 export function suggestDatasetCsvMapping(csv: DatasetCsv, kind: DatasetCsvKind) {
   const fields = datasetCsvFields[kind];
-  const normalize = (text: string) => text.toLowerCase().replace(/[^a-z0-9]/g, "");
   return Object.fromEntries([...fields.required, ...fields.optional].map((field) => {
-    const options = [field, ...(columnAliases[field] ?? [])].map(normalize);
-    const matches = csv.headers.filter((header) => options.includes(normalize(header)));
+    const matches = matchingHeaders(csv, field);
     return [field, matches.length === 1 ? matches[0] : ""];
   }));
 }
@@ -49,6 +60,15 @@ export function readDatasetCsv(text: string): DatasetCsv {
 export function mapDatasetCsv(csv: DatasetCsv, kind: DatasetCsvKind, mapping: Record<string, string>) {
   const { required, optional } = datasetCsvFields[kind];
   for (const field of required) if (!csv.headers.includes(mapping[field])) throw new Error(`Map the required field ${field}.`);
+  if (kind === "APPLICATION") {
+    for (const field of ["yearStart", "yearEnd", "requiredConfiguration", "requiredVariant", "requiredEngine", "requiredTransmission", "fitmentDecision"]) {
+      if (csv.headers.includes(mapping[field])) continue;
+      const columns = matchingHeaders(csv, field).map(header => csv.headers.indexOf(header));
+      if (csv.rows.some(row => columns.some(index => row[index]?.trim()))) {
+        throw new Error(`Map the catalog restriction ${field} before previewing fitment.`);
+      }
+    }
+  }
   return csv.rows.map((row) => {
     const record: Record<string, string | number> = { kind };
     for (const field of [...required, ...optional]) {

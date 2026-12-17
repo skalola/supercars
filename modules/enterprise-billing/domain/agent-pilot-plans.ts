@@ -1,3 +1,4 @@
+import type { PartnerExperienceSlug } from "@/modules/enterprise/domain/partner-experiences";
 export const sharedIntelligenceFeatures = [
   "Vehicle configuration intelligence",
   "Factory and modified vehicles",
@@ -53,6 +54,9 @@ export function agentCheckoutPath(plan: AgentPilotPlan) {
 
 export const agentTokenRate = (plan: AgentPilotPlan) => `$${(plan.tokenRateCentsPerMillion / 100).toFixed(2)}`;
 
-export function enterprisePilotPath(plan: ReturnType<typeof findAgentPilotPlan>, basePath = "/developers/pricing") {
-  return plan ? `${basePath}?plan=${plan.id}#enterprise-signup` : `${basePath}#enterprise-plans`;
+export function enterprisePilotPath(plan: ReturnType<typeof findAgentPilotPlan>, basePath = "/developers/pricing", partner?: PartnerExperienceSlug) {
+  const params = new URLSearchParams();
+  if (plan) params.set("plan", plan.id);
+  if (partner) params.set("partner", partner);
+  return `${basePath}${params.size ? "?" + params : ""}#${plan ? "enterprise-signup" : "enterprise-plans"}`;
 }

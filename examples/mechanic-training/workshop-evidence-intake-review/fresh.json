@@ -1,0 +1,10 @@
+[
+ {"subject":"A1","inquiry":"Leak-down on cylinder 6 at compression TDC. Air was loudest at the oil filler. Which sealing path should we investigate?"},
+ {"subject":"A2","inquiry":"Line pressure in Reverse at hot idle was 780 kPa. The service sheet gives 650 to 720 kPa in Drive and 810 to 880 kPa in Reverse at hot idle. Is the gauge reading in range?"},
+ {"subject":"A3","inquiry":"Driveshaft speed is 2,460 rpm. At one vibration cycle per shaft revolution, what frequency would you expect in Hz?"},
+ {"subject":"A4","inquiry":"The truck pulled right on a flat lane. We crossed the front tires. Now it pulls left on the same lane. Both front tire pressures were corrected between passes. Can we conclude which tire is causing the pull?"},
+ {"subject":"A5","inquiry":"At the same radius the measured rotor thickness ranged from 25.152 to 25.160 mm. The maximum allowed thickness variation is 0.012 mm. How much margin is there?"},
+ {"subject":"A6","inquiry":"The recorder was set to 8 kHz for the headlamp voltage channel. Could it have missed a 1 ms dip?"},
+ {"subject":"A7","inquiry":"At the center vent we measured 8 °C. The shop test card for these conditions lists 4 to 8 °C at the center vent. Is this reading within range?"},
+ {"subject":"A8","inquiry":"At steady cruise the misfire counter gained 21 counts in 70 seconds. At idle it gained 9 counts in 15 seconds. Which time interval had the higher rate per second?"}
+]

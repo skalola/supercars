@@ -28,10 +28,13 @@ test("both metered services can explain unfamiliar principles without evidence, 
       const result = JSON.parse(JSON.stringify(run?.result ?? {}));
       console.log("RECOVERY_SERVICE",JSON.stringify({audience,turns:item.turns,run:run?.runId,calls:run?.providerRequests,
         input:run?.promptTokens,output:run?.completionTokens,status:result.reasoningTrace?.status,mode:result.reasoningTrace?.mode,
-        answer:result.guidance?.detail}));
+        reason:result.reasoningTrace?.reason,finding:result.reasoningTrace?.finding,answer:result.guidance?.detail}));
       assert.equal(result.reasoningTrace?.mode,item.mode);
       assert.equal(run?.providerRequests,1);
-      assert.equal(result.reasoningTrace.status,"GENERAL_UNVERIFIED");
+      const hypothesis = item === panel[2];
+      assert.equal(result.reasoningTrace.status,hypothesis ? "HYPOTHESIS" : "GENERAL_UNVERIFIED");
+      if (hypothesis) assert.equal(result.reasoningTrace.reason,"UNCONFIRMED_CAUSAL_HYPOTHESIS");
+      else assert.match(result.guidance.title,/unverified/i);
       assert.match(result.guidance.detail,item.expected);
       assert.deepEqual(result.guidance.sources,[]);
     }

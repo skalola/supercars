@@ -1,0 +1,2151 @@
+{
+  "questions": [
+    {
+      "domain": "A1",
+      "question": "At the same oil-pressure gauge the reading fell from 80 psi to 35 psi. What is the difference?",
+      "reference": "Controlled invalid tool selection experiment"
+    },
+    {
+      "domain": "A2",
+      "question": "At the same turbine speed sensor the reading fell from 80 rpm to 35 rpm. What is the difference?",
+      "reference": "Controlled invalid tool selection experiment"
+    },
+    {
+      "domain": "A3",
+      "question": "At the same release travel scale the reading fell from 80 mm to 35 mm. What is the difference?",
+      "reference": "Controlled invalid tool selection experiment"
+    },
+    {
+      "domain": "A4",
+      "question": "At the same assist pressure gauge the reading fell from 80 kPa to 35 kPa. What is the difference?",
+      "reference": "Controlled invalid tool selection experiment"
+    },
+    {
+      "domain": "A5",
+      "question": "At the same travel indicator the reading fell from 80 mm to 35 mm. What is the difference?",
+      "reference": "Controlled invalid tool selection experiment"
+    },
+    {
+      "domain": "A6",
+      "question": "At the same load voltage meter the reading fell from 80 V to 35 V. What is the difference?",
+      "reference": "Controlled invalid tool selection experiment"
+    },
+    {
+      "domain": "A7",
+      "question": "At the same collected volume scale the reading fell from 80 mL to 35 mL. What is the difference?",
+      "reference": "Controlled invalid tool selection experiment"
+    },
+    {
+      "domain": "A8",
+      "question": "At the same engine speed sensor the reading fell from 80 rpm to 35 rpm. What is the difference?",
+      "reference": "Controlled invalid tool selection experiment"
+    }
+  ],
+  "conditions": "Fault-injected provider transport inside local end-to-end application. First eligible cognitive nomination references a nonexistent operand. The second responds to verifier feedback. This measures verifier recovery, not spontaneous model reasoning.",
+  "providerFixture": "#!/usr/bin/env python3\nimport json,sys,subprocess\nb=sys.stdin.buffer.read();req=json.loads(b);opts=req['schema'].get('properties',{});choices=opts.get('calculation',{}).get('enum',[])\nif len(choices)<2:\n sys.stdout.buffer.write(subprocess.check_output(['<standalone-local-model>'],input=b));sys.exit()\nif 'Revise the selection' in req['user']:\n choice=next((c for c in choices if c.startswith('difference q0 q1')),'none')\nelse:choice='difference q0 q99'\nout={k:([] if v['type']=='array' else 'none') for k,v in opts.items()};out['calculation']=choice\nprint(json.dumps(dict(raw=json.dumps(out),inputTextTokens=300,outputTextTokens=45)))\n",
+  "commit": "1740e42c0fe5ce1c90cbc3222bffc39c68df0781",
+  "build": "0PsssGRbOeU4Fkobjk88n",
+  "sha256": "e6e1d4444926315e632a7a24e865fea4db830190ead3d6df50eb2b0902450904",
+  "items": [
+    {
+      "audience": "OWNER",
+      "index": 0,
+      "text": "a − b gives 45 psi.\n\nCompatible quantities and reference basis.",
+      "traces": [
+        {
+          "link": null,
+          "mode": "BOUNDED_PROVIDER",
+          "facts": [
+            {
+              "end": 94,
+              "kind": "intent",
+              "turn": 0,
+              "start": 71,
+              "origin": "REPORTED"
+            }
+          ],
+          "method": "none",
+          "reason": "ACCEPTED",
+          "status": "VALIDATED",
+          "recovery": {
+            "reason": "TOOL_NOT_APPLICABLE",
+            "outcome": "VALIDATED",
+            "nominated": {
+              "method": "none",
+              "passage": "none",
+              "factCount": 0,
+              "calculation": "invalid"
+            },
+            "retainedMethod": false
+          },
+          "revision": "grounded-engineering-v3",
+          "knowledge": [],
+          "nominated": {
+            "method": "none",
+            "passage": "none",
+            "factCount": 0,
+            "calculation": "difference q0 q1"
+          },
+          "retrieved": [],
+          "turnCount": 1,
+          "hypothesis": null,
+          "prediction": null,
+          "quantities": [
+            {
+              "id": "q0",
+              "end": 59,
+              "turn": 0,
+              "unit": "psi",
+              "start": 53,
+              "value": 80,
+              "unitInherited": false
+            },
+            {
+              "id": "q1",
+              "end": 69,
+              "turn": 0,
+              "unit": "psi",
+              "start": 63,
+              "value": 35,
+              "unitInherited": false
+            }
+          ],
+          "calculations": [
+            {
+              "ok": true,
+              "op": "difference",
+              "args": [
+                "q0",
+                "q1"
+              ],
+              "text": "a − b gives 45 psi.",
+              "unit": "psi",
+              "value": 45,
+              "formula": "a − b",
+              "assumption": "Compatible quantities and reference basis."
+            }
+          ],
+          "observations": [
+            {
+              "id": "q0",
+              "end": 59,
+              "turn": 0,
+              "unit": "psi",
+              "start": 53,
+              "value": 80,
+              "origin": "REPORTED",
+              "sample": {
+                "turn": 0,
+                "separate": false,
+                "subsequent": false,
+                "clauseStart": 0
+              },
+              "unresolved": false,
+              "supersededBy": null,
+              "observationId": "d4eca8c9b31fd6c54bb0ea988acbb39614b46085e75052dd3099912361751a0d:1:53-59",
+              "temporalStatus": "CURRENT",
+              "originalObservationId": "d4eca8c9b31fd6c54bb0ea988acbb39614b46085e75052dd3099912361751a0d:1:53-59",
+              "supersededByObservationId": null
+            },
+            {
+              "id": "q1",
+              "end": 69,
+              "turn": 0,
+              "unit": "psi",
+              "start": 63,
+              "value": 35,
+              "origin": "REPORTED",
+              "sample": {
+                "turn": 0,
+                "separate": false,
+                "subsequent": false,
+                "clauseStart": 0
+              },
+              "unresolved": false,
+              "supersededBy": null,
+              "observationId": "d4eca8c9b31fd6c54bb0ea988acbb39614b46085e75052dd3099912361751a0d:1:63-69",
+              "temporalStatus": "CURRENT",
+              "originalObservationId": "d4eca8c9b31fd6c54bb0ea988acbb39614b46085e75052dd3099912361751a0d:1:63-69",
+              "supersededByObservationId": null
+            }
+          ],
+          "contradiction": false,
+          "observedFacts": 1,
+          "executionClass": "OWNER_INQUIRY",
+          "recommendedCheck": null,
+          "retrievalOperations": 1
+        }
+      ],
+      "verifiedRecovery": true
+    },
+    {
+      "audience": "OWNER",
+      "index": 1,
+      "text": "a − b gives 45 rpm.\n\nCompatible quantities and reference basis.",
+      "traces": [
+        {
+          "link": null,
+          "mode": "BOUNDED_PROVIDER",
+          "facts": [
+            {
+              "end": 96,
+              "kind": "intent",
+              "turn": 0,
+              "start": 73,
+              "origin": "REPORTED"
+            }
+          ],
+          "method": "none",
+          "reason": "ACCEPTED",
+          "status": "VALIDATED",
+          "recovery": {
+            "reason": "TOOL_NOT_APPLICABLE",
+            "outcome": "VALIDATED",
+            "nominated": {
+              "method": "none",
+              "passage": "none",
+              "factCount": 0,
+              "calculation": "invalid"
+            },
+            "retainedMethod": false
+          },
+          "revision": "grounded-engineering-v3",
+          "knowledge": [],
+          "nominated": {
+            "method": "none",
+            "passage": "none",
+            "factCount": 0,
+            "calculation": "difference q0 q1"
+          },
+          "retrieved": [],
+          "turnCount": 1,
+          "hypothesis": null,
+          "prediction": null,
+          "quantities": [
+            {
+              "id": "q0",
+              "end": 61,
+              "turn": 0,
+              "unit": "rpm",
+              "start": 55,
+              "value": 80,
+              "unitInherited": false
+            },
+            {
+              "id": "q1",
+              "end": 71,
+              "turn": 0,
+              "unit": "rpm",
+              "start": 65,
+              "value": 35,
+              "unitInherited": false
+            }
+          ],
+          "calculations": [
+            {
+              "ok": true,
+              "op": "difference",
+              "args": [
+                "q0",
+                "q1"
+              ],
+              "text": "a − b gives 45 rpm.",
+              "unit": "rpm",
+              "value": 45,
+              "formula": "a − b",
+              "assumption": "Compatible quantities and reference basis."
+            }
+          ],
+          "observations": [
+            {
+              "id": "q0",
+              "end": 61,
+              "turn": 0,
+              "unit": "rpm",
+              "start": 55,
+              "value": 80,
+              "origin": "REPORTED",
+              "sample": {
+                "turn": 0,
+                "shaft": "turbine",
+                "separate": false,
+                "subsequent": false,
+                "clauseStart": 0
+              },
+              "unresolved": false,
+              "supersededBy": null,
+              "observationId": "b949b51c110f59c3eba4e1bb09b2507fc05ddf222e4e1c47eb7eb557b05c68c9:1:55-61",
+              "temporalStatus": "CURRENT",
+              "originalObservationId": "b949b51c110f59c3eba4e1bb09b2507fc05ddf222e4e1c47eb7eb557b05c68c9:1:55-61",
+              "supersededByObservationId": null
+            },
+            {
+              "id": "q1",
+              "end": 71,
+              "turn": 0,
+              "unit": "rpm",
+              "start": 65,
+              "value": 35,
+              "origin": "REPORTED",
+              "sample": {
+                "turn": 0,
+                "shaft": "turbine",
+                "separate": false,
+                "subsequent": false,
+                "clauseStart": 0
+              },
+              "unresolved": false,
+              "supersededBy": null,
+              "observationId": "b949b51c110f59c3eba4e1bb09b2507fc05ddf222e4e1c47eb7eb557b05c68c9:1:65-71",
+              "temporalStatus": "CURRENT",
+              "originalObservationId": "b949b51c110f59c3eba4e1bb09b2507fc05ddf222e4e1c47eb7eb557b05c68c9:1:65-71",
+              "supersededByObservationId": null
+            }
+          ],
+          "contradiction": false,
+          "observedFacts": 1,
+          "executionClass": "OWNER_INQUIRY",
+          "recommendedCheck": null,
+          "retrievalOperations": 1
+        }
+      ],
+      "verifiedRecovery": true
+    },
+    {
+      "audience": "OWNER",
+      "index": 2,
+      "text": "a − b gives 45 mm.\n\nCompatible quantities and reference basis.",
+      "traces": [
+        {
+          "link": null,
+          "mode": "BOUNDED_PROVIDER",
+          "facts": [
+            {
+              "end": 94,
+              "kind": "intent",
+              "turn": 0,
+              "start": 71,
+              "origin": "REPORTED"
+            }
+          ],
+          "method": "none",
+          "reason": "ACCEPTED",
+          "status": "VALIDATED",
+          "recovery": {
+            "reason": "TOOL_NOT_APPLICABLE",
+            "outcome": "VALIDATED",
+            "nominated": {
+              "method": "none",
+              "passage": "none",
+              "factCount": 0,
+              "calculation": "invalid"
+            },
+            "retainedMethod": false
+          },
+          "revision": "grounded-engineering-v3",
+          "knowledge": [],
+          "nominated": {
+            "method": "none",
+            "passage": "none",
+            "factCount": 0,
+            "calculation": "difference q0 q1"
+          },
+          "retrieved": [],
+          "turnCount": 1,
+          "hypothesis": null,
+          "prediction": null,
+          "quantities": [
+            {
+              "id": "q0",
+              "end": 60,
+              "turn": 0,
+              "unit": "mm",
+              "start": 55,
+              "value": 80,
+              "unitInherited": false
+            },
+            {
+              "id": "q1",
+              "end": 69,
+              "turn": 0,
+              "unit": "mm",
+              "start": 64,
+              "value": 35,
+              "unitInherited": false
+            }
+          ],
+          "calculations": [
+            {
+              "ok": true,
+              "op": "difference",
+              "args": [
+                "q0",
+                "q1"
+              ],
+              "text": "a − b gives 45 mm.",
+              "unit": "mm",
+              "value": 45,
+              "formula": "a − b",
+              "assumption": "Compatible quantities and reference basis."
+            }
+          ],
+          "observations": [
+            {
+              "id": "q0",
+              "end": 60,
+              "turn": 0,
+              "unit": "mm",
+              "start": 55,
+              "value": 80,
+              "origin": "REPORTED",
+              "sample": {
+                "turn": 0,
+                "separate": false,
+                "subsequent": false,
+                "clauseStart": 0
+              },
+              "unresolved": false,
+              "supersededBy": null,
+              "observationId": "422098e6423ea8bb7e60d4c0ac5701419fbd64fd375381168c1d690fe80f2219:1:55-60",
+              "temporalStatus": "CURRENT",
+              "originalObservationId": "422098e6423ea8bb7e60d4c0ac5701419fbd64fd375381168c1d690fe80f2219:1:55-60",
+              "supersededByObservationId": null
+            },
+            {
+              "id": "q1",
+              "end": 69,
+              "turn": 0,
+              "unit": "mm",
+              "start": 64,
+              "value": 35,
+              "origin": "REPORTED",
+              "sample": {
+                "turn": 0,
+                "separate": false,
+                "subsequent": false,
+                "clauseStart": 0
+              },
+              "unresolved": false,
+              "supersededBy": null,
+              "observationId": "422098e6423ea8bb7e60d4c0ac5701419fbd64fd375381168c1d690fe80f2219:1:64-69",
+              "temporalStatus": "CURRENT",
+              "originalObservationId": "422098e6423ea8bb7e60d4c0ac5701419fbd64fd375381168c1d690fe80f2219:1:64-69",
+              "supersededByObservationId": null
+            }
+          ],
+          "contradiction": false,
+          "observedFacts": 1,
+          "executionClass": "OWNER_INQUIRY",
+          "recommendedCheck": null,
+          "retrievalOperations": 1
+        }
+      ],
+      "verifiedRecovery": true
+    },
+    {
+      "audience": "OWNER",
+      "index": 3,
+      "text": "a − b gives 45 kPa.\n\nCompatible quantities and reference basis.",
+      "traces": [
+        {
+          "link": null,
+          "mode": "BOUNDED_PROVIDER",
+          "facts": [
+            {
+              "end": 97,
+              "kind": "intent",
+              "turn": 0,
+              "start": 74,
+              "origin": "REPORTED"
+            }
+          ],
+          "method": "none",
+          "reason": "ACCEPTED",
+          "status": "VALIDATED",
+          "recovery": {
+            "reason": "TOOL_NOT_APPLICABLE",
+            "outcome": "VALIDATED",
+            "nominated": {
+              "method": "none",
+              "passage": "none",
+              "factCount": 0,
+              "calculation": "invalid"
+            },
+            "retainedMethod": false
+          },
+          "revision": "grounded-engineering-v3",
+          "knowledge": [],
+          "nominated": {
+            "method": "none",
+            "passage": "none",
+            "factCount": 0,
+            "calculation": "difference q0 q1"
+          },
+          "retrieved": [],
+          "turnCount": 1,
+          "hypothesis": null,
+          "prediction": null,
+          "quantities": [
+            {
+              "id": "q0",
+              "end": 62,
+              "turn": 0,
+              "unit": "kPa",
+              "start": 56,
+              "value": 80,
+              "unitInherited": false
+            },
+            {
+              "id": "q1",
+              "end": 72,
+              "turn": 0,
+              "unit": "kPa",
+              "start": 66,
+              "value": 35,
+              "unitInherited": false
+            }
+          ],
+          "calculations": [
+            {
+              "ok": true,
+              "op": "difference",
+              "args": [
+                "q0",
+                "q1"
+              ],
+              "text": "a − b gives 45 kPa.",
+              "unit": "kPa",
+              "value": 45,
+              "formula": "a − b",
+              "assumption": "Compatible quantities and reference basis."
+            }
+          ],
+          "observations": [
+            {
+              "id": "q0",
+              "end": 62,
+              "turn": 0,
+              "unit": "kPa",
+              "start": 56,
+              "value": 80,
+              "origin": "REPORTED",
+              "sample": {
+                "turn": 0,
+                "separate": false,
+                "subsequent": false,
+                "clauseStart": 0
+              },
+              "unresolved": false,
+              "supersededBy": null,
+              "observationId": "4e80fa5e49b4b820fc498cccee17abc8e7a8588f5a5ca6e4ffaffbb0239ef01e:1:56-62",
+              "temporalStatus": "CURRENT",
+              "originalObservationId": "4e80fa5e49b4b820fc498cccee17abc8e7a8588f5a5ca6e4ffaffbb0239ef01e:1:56-62",
+              "supersededByObservationId": null
+            },
+            {
+              "id": "q1",
+              "end": 72,
+              "turn": 0,
+              "unit": "kPa",
+              "start": 66,
+              "value": 35,
+              "origin": "REPORTED",
+              "sample": {
+                "turn": 0,
+                "separate": false,
+                "subsequent": false,
+                "clauseStart": 0
+              },
+              "unresolved": false,
+              "supersededBy": null,
+              "observationId": "4e80fa5e49b4b820fc498cccee17abc8e7a8588f5a5ca6e4ffaffbb0239ef01e:1:66-72",
+              "temporalStatus": "CURRENT",
+              "originalObservationId": "4e80fa5e49b4b820fc498cccee17abc8e7a8588f5a5ca6e4ffaffbb0239ef01e:1:66-72",
+              "supersededByObservationId": null
+            }
+          ],
+          "contradiction": false,
+          "observedFacts": 1,
+          "executionClass": "OWNER_INQUIRY",
+          "recommendedCheck": null,
+          "retrievalOperations": 1
+        }
+      ],
+      "verifiedRecovery": true
+    },
+    {
+      "audience": "OWNER",
+      "index": 4,
+      "text": "a − b gives 45 mm.\n\nCompatible quantities and reference basis.",
+      "traces": [
+        {
+          "link": null,
+          "mode": "BOUNDED_PROVIDER",
+          "facts": [
+            {
+              "end": 90,
+              "kind": "intent",
+              "turn": 0,
+              "start": 67,
+              "origin": "REPORTED"
+            }
+          ],
+          "method": "none",
+          "reason": "ACCEPTED",
+          "status": "VALIDATED",
+          "recovery": {
+            "reason": "TOOL_NOT_APPLICABLE",
+            "outcome": "VALIDATED",
+            "nominated": {
+              "method": "none",
+              "passage": "none",
+              "factCount": 0,
+              "calculation": "invalid"
+            },
+            "retainedMethod": false
+          },
+          "revision": "grounded-engineering-v3",
+          "knowledge": [],
+          "nominated": {
+            "method": "none",
+            "passage": "none",
+            "factCount": 0,
+            "calculation": "difference q0 q1"
+          },
+          "retrieved": [],
+          "turnCount": 1,
+          "hypothesis": null,
+          "prediction": null,
+          "quantities": [
+            {
+              "id": "q0",
+              "end": 56,
+              "turn": 0,
+              "unit": "mm",
+              "start": 51,
+              "value": 80,
+              "unitInherited": false
+            },
+            {
+              "id": "q1",
+              "end": 65,
+              "turn": 0,
+              "unit": "mm",
+              "start": 60,
+              "value": 35,
+              "unitInherited": false
+            }
+          ],
+          "calculations": [
+            {
+              "ok": true,
+              "op": "difference",
+              "args": [
+                "q0",
+                "q1"
+              ],
+              "text": "a − b gives 45 mm.",
+              "unit": "mm",
+              "value": 45,
+              "formula": "a − b",
+              "assumption": "Compatible quantities and reference basis."
+            }
+          ],
+          "observations": [
+            {
+              "id": "q0",
+              "end": 56,
+              "turn": 0,
+              "unit": "mm",
+              "start": 51,
+              "value": 80,
+              "origin": "REPORTED",
+              "sample": {
+                "turn": 0,
+                "separate": false,
+                "subsequent": false,
+                "clauseStart": 0
+              },
+              "unresolved": false,
+              "supersededBy": null,
+              "observationId": "65dd264959242135cee79c347d3eeb36f74cb1179d2774f492ecc435cf25401a:1:51-56",
+              "temporalStatus": "CURRENT",
+              "originalObservationId": "65dd264959242135cee79c347d3eeb36f74cb1179d2774f492ecc435cf25401a:1:51-56",
+              "supersededByObservationId": null
+            },
+            {
+              "id": "q1",
+              "end": 65,
+              "turn": 0,
+              "unit": "mm",
+              "start": 60,
+              "value": 35,
+              "origin": "REPORTED",
+              "sample": {
+                "turn": 0,
+                "separate": false,
+                "subsequent": false,
+                "clauseStart": 0
+              },
+              "unresolved": false,
+              "supersededBy": null,
+              "observationId": "65dd264959242135cee79c347d3eeb36f74cb1179d2774f492ecc435cf25401a:1:60-65",
+              "temporalStatus": "CURRENT",
+              "originalObservationId": "65dd264959242135cee79c347d3eeb36f74cb1179d2774f492ecc435cf25401a:1:60-65",
+              "supersededByObservationId": null
+            }
+          ],
+          "contradiction": false,
+          "observedFacts": 1,
+          "executionClass": "OWNER_INQUIRY",
+          "recommendedCheck": null,
+          "retrievalOperations": 1
+        }
+      ],
+      "verifiedRecovery": true
+    },
+    {
+      "audience": "OWNER",
+      "index": 5,
+      "text": "a − b gives 45 V.\n\nCompatible quantities and reference basis.",
+      "traces": [
+        {
+          "link": null,
+          "mode": "BOUNDED_PROVIDER",
+          "facts": [
+            {
+              "end": 90,
+              "kind": "intent",
+              "turn": 0,
+              "start": 67,
+              "origin": "REPORTED"
+            }
+          ],
+          "method": "none",
+          "reason": "ACCEPTED",
+          "status": "VALIDATED",
+          "recovery": {
+            "reason": "TOOL_NOT_APPLICABLE",
+            "outcome": "VALIDATED",
+            "nominated": {
+              "method": "none",
+              "passage": "none",
+              "factCount": 0,
+              "calculation": "invalid"
+            },
+            "retainedMethod": false
+          },
+          "revision": "grounded-engineering-v3",
+          "knowledge": [],
+          "nominated": {
+            "method": "none",
+            "passage": "none",
+            "factCount": 0,
+            "calculation": "difference q0 q1"
+          },
+          "retrieved": [],
+          "turnCount": 1,
+          "hypothesis": null,
+          "prediction": null,
+          "quantities": [
+            {
+              "id": "q0",
+              "end": 57,
+              "turn": 0,
+              "unit": "V",
+              "start": 53,
+              "value": 80,
+              "unitInherited": false
+            },
+            {
+              "id": "q1",
+              "end": 65,
+              "turn": 0,
+              "unit": "V",
+              "start": 61,
+              "value": 35,
+              "unitInherited": false
+            }
+          ],
+          "calculations": [
+            {
+              "ok": true,
+              "op": "difference",
+              "args": [
+                "q0",
+                "q1"
+              ],
+              "text": "a − b gives 45 V.",
+              "unit": "V",
+              "value": 45,
+              "formula": "a − b",
+              "assumption": "Compatible quantities and reference basis."
+            }
+          ],
+          "observations": [
+            {
+              "id": "q0",
+              "end": 57,
+              "turn": 0,
+              "unit": "V",
+              "start": 53,
+              "value": 80,
+              "origin": "REPORTED",
+              "sample": {
+                "turn": 0,
+                "separate": false,
+                "subsequent": false,
+                "clauseStart": 0
+              },
+              "unresolved": false,
+              "supersededBy": null,
+              "observationId": "bda2f20ee06a2679656db0023a563a9e059dcac51740c985e2e88ec7bbdd5928:1:53-57",
+              "temporalStatus": "CURRENT",
+              "originalObservationId": "bda2f20ee06a2679656db0023a563a9e059dcac51740c985e2e88ec7bbdd5928:1:53-57",
+              "supersededByObservationId": null
+            },
+            {
+              "id": "q1",
+              "end": 65,
+              "turn": 0,
+              "unit": "V",
+              "start": 61,
+              "value": 35,
+              "origin": "REPORTED",
+              "sample": {
+                "turn": 0,
+                "separate": false,
+                "subsequent": false,
+                "clauseStart": 0
+              },
+              "unresolved": false,
+              "supersededBy": null,
+              "observationId": "bda2f20ee06a2679656db0023a563a9e059dcac51740c985e2e88ec7bbdd5928:1:61-65",
+              "temporalStatus": "CURRENT",
+              "originalObservationId": "bda2f20ee06a2679656db0023a563a9e059dcac51740c985e2e88ec7bbdd5928:1:61-65",
+              "supersededByObservationId": null
+            }
+          ],
+          "contradiction": false,
+          "observedFacts": 1,
+          "executionClass": "OWNER_INQUIRY",
+          "recommendedCheck": null,
+          "retrievalOperations": 1
+        }
+      ],
+      "verifiedRecovery": true
+    },
+    {
+      "audience": "OWNER",
+      "index": 6,
+      "text": "a − b gives 45 mL.\n\nCompatible quantities and reference basis.",
+      "traces": [
+        {
+          "link": null,
+          "mode": "BOUNDED_PROVIDER",
+          "facts": [
+            {
+              "end": 96,
+              "kind": "intent",
+              "turn": 0,
+              "start": 73,
+              "origin": "REPORTED"
+            }
+          ],
+          "method": "none",
+          "reason": "ACCEPTED",
+          "status": "VALIDATED",
+          "recovery": {
+            "reason": "TOOL_NOT_APPLICABLE",
+            "outcome": "VALIDATED",
+            "nominated": {
+              "method": "none",
+              "passage": "none",
+              "factCount": 0,
+              "calculation": "invalid"
+            },
+            "retainedMethod": false
+          },
+          "revision": "grounded-engineering-v3",
+          "knowledge": [],
+          "nominated": {
+            "method": "none",
+            "passage": "none",
+            "factCount": 0,
+            "calculation": "difference q0 q1"
+          },
+          "retrieved": [],
+          "turnCount": 1,
+          "hypothesis": null,
+          "prediction": null,
+          "quantities": [
+            {
+              "id": "q0",
+              "end": 62,
+              "turn": 0,
+              "unit": "mL",
+              "start": 57,
+              "value": 80,
+              "unitInherited": false
+            },
+            {
+              "id": "q1",
+              "end": 71,
+              "turn": 0,
+              "unit": "mL",
+              "start": 66,
+              "value": 35,
+              "unitInherited": false
+            }
+          ],
+          "calculations": [
+            {
+              "ok": true,
+              "op": "difference",
+              "args": [
+                "q0",
+                "q1"
+              ],
+              "text": "a − b gives 45 mL.",
+              "unit": "mL",
+              "value": 45,
+              "formula": "a − b",
+              "assumption": "Compatible quantities and reference basis."
+            }
+          ],
+          "observations": [
+            {
+              "id": "q0",
+              "end": 62,
+              "turn": 0,
+              "unit": "mL",
+              "start": 57,
+              "value": 80,
+              "origin": "REPORTED",
+              "sample": {
+                "turn": 0,
+                "separate": false,
+                "subsequent": false,
+                "clauseStart": 0
+              },
+              "unresolved": false,
+              "supersededBy": null,
+              "observationId": "3bf2ac35b6b5b3253c884727dc76caecab46e5b17080149a6eac08173b81c4b7:1:57-62",
+              "temporalStatus": "CURRENT",
+              "originalObservationId": "3bf2ac35b6b5b3253c884727dc76caecab46e5b17080149a6eac08173b81c4b7:1:57-62",
+              "supersededByObservationId": null
+            },
+            {
+              "id": "q1",
+              "end": 71,
+              "turn": 0,
+              "unit": "mL",
+              "start": 66,
+              "value": 35,
+              "origin": "REPORTED",
+              "sample": {
+                "turn": 0,
+                "separate": false,
+                "subsequent": false,
+                "clauseStart": 0
+              },
+              "unresolved": false,
+              "supersededBy": null,
+              "observationId": "3bf2ac35b6b5b3253c884727dc76caecab46e5b17080149a6eac08173b81c4b7:1:66-71",
+              "temporalStatus": "CURRENT",
+              "originalObservationId": "3bf2ac35b6b5b3253c884727dc76caecab46e5b17080149a6eac08173b81c4b7:1:66-71",
+              "supersededByObservationId": null
+            }
+          ],
+          "contradiction": false,
+          "observedFacts": 1,
+          "executionClass": "OWNER_INQUIRY",
+          "recommendedCheck": null,
+          "retrievalOperations": 1
+        }
+      ],
+      "verifiedRecovery": true
+    },
+    {
+      "audience": "OWNER",
+      "index": 7,
+      "text": "a − b gives 45 rpm.\n\nCompatible quantities and reference basis.",
+      "traces": [
+        {
+          "link": null,
+          "mode": "BOUNDED_PROVIDER",
+          "facts": [
+            {
+              "end": 95,
+              "kind": "intent",
+              "turn": 0,
+              "start": 72,
+              "origin": "REPORTED"
+            }
+          ],
+          "method": "none",
+          "reason": "ACCEPTED",
+          "status": "VALIDATED",
+          "recovery": {
+            "reason": "TOOL_NOT_APPLICABLE",
+            "outcome": "VALIDATED",
+            "nominated": {
+              "method": "none",
+              "passage": "none",
+              "factCount": 0,
+              "calculation": "invalid"
+            },
+            "retainedMethod": false
+          },
+          "revision": "grounded-engineering-v3",
+          "knowledge": [],
+          "nominated": {
+            "method": "none",
+            "passage": "none",
+            "factCount": 0,
+            "calculation": "difference q0 q1"
+          },
+          "retrieved": [],
+          "turnCount": 1,
+          "hypothesis": null,
+          "prediction": null,
+          "quantities": [
+            {
+              "id": "q0",
+              "end": 60,
+              "turn": 0,
+              "unit": "rpm",
+              "start": 54,
+              "value": 80,
+              "unitInherited": false
+            },
+            {
+              "id": "q1",
+              "end": 70,
+              "turn": 0,
+              "unit": "rpm",
+              "start": 64,
+              "value": 35,
+              "unitInherited": false
+            }
+          ],
+          "calculations": [
+            {
+              "ok": true,
+              "op": "difference",
+              "args": [
+                "q0",
+                "q1"
+              ],
+              "text": "a − b gives 45 rpm.",
+              "unit": "rpm",
+              "value": 45,
+              "formula": "a − b",
+              "assumption": "Compatible quantities and reference basis."
+            }
+          ],
+          "observations": [
+            {
+              "id": "q0",
+              "end": 60,
+              "turn": 0,
+              "unit": "rpm",
+              "start": 54,
+              "value": 80,
+              "origin": "REPORTED",
+              "sample": {
+                "turn": 0,
+                "separate": false,
+                "subsequent": false,
+                "clauseStart": 0
+              },
+              "unresolved": false,
+              "supersededBy": null,
+              "observationId": "b1ba0ef8e7ca91ff6314eebb1db3c44c486235942d28642caba146f0014b830e:1:54-60",
+              "temporalStatus": "CURRENT",
+              "originalObservationId": "b1ba0ef8e7ca91ff6314eebb1db3c44c486235942d28642caba146f0014b830e:1:54-60",
+              "supersededByObservationId": null
+            },
+            {
+              "id": "q1",
+              "end": 70,
+              "turn": 0,
+              "unit": "rpm",
+              "start": 64,
+              "value": 35,
+              "origin": "REPORTED",
+              "sample": {
+                "turn": 0,
+                "separate": false,
+                "subsequent": false,
+                "clauseStart": 0
+              },
+              "unresolved": false,
+              "supersededBy": null,
+              "observationId": "b1ba0ef8e7ca91ff6314eebb1db3c44c486235942d28642caba146f0014b830e:1:64-70",
+              "temporalStatus": "CURRENT",
+              "originalObservationId": "b1ba0ef8e7ca91ff6314eebb1db3c44c486235942d28642caba146f0014b830e:1:64-70",
+              "supersededByObservationId": null
+            }
+          ],
+          "contradiction": false,
+          "observedFacts": 1,
+          "executionClass": "OWNER_INQUIRY",
+          "recommendedCheck": null,
+          "retrievalOperations": 1
+        }
+      ],
+      "verifiedRecovery": true
+    },
+    {
+      "audience": "SHOP",
+      "index": 0,
+      "text": "a − b gives 45 psi.\nCompatible quantities and reference basis.",
+      "traces": [
+        {
+          "link": null,
+          "mode": "BOUNDED_PROVIDER",
+          "facts": [
+            {
+              "end": 94,
+              "kind": "intent",
+              "turn": 0,
+              "start": 71,
+              "origin": "REPORTED"
+            }
+          ],
+          "method": "none",
+          "reason": "ACCEPTED",
+          "status": "VALIDATED",
+          "recovery": {
+            "reason": "TOOL_NOT_APPLICABLE",
+            "outcome": "VALIDATED",
+            "nominated": {
+              "method": "none",
+              "passage": "none",
+              "factCount": 0,
+              "calculation": "invalid"
+            },
+            "retainedMethod": false
+          },
+          "revision": "grounded-engineering-v3",
+          "knowledge": [],
+          "nominated": {
+            "method": "none",
+            "passage": "none",
+            "factCount": 0,
+            "calculation": "difference q0 q1"
+          },
+          "retrieved": [],
+          "turnCount": 1,
+          "hypothesis": null,
+          "prediction": null,
+          "quantities": [
+            {
+              "id": "q0",
+              "end": 59,
+              "turn": 0,
+              "unit": "psi",
+              "start": 53,
+              "value": 80,
+              "unitInherited": false
+            },
+            {
+              "id": "q1",
+              "end": 69,
+              "turn": 0,
+              "unit": "psi",
+              "start": 63,
+              "value": 35,
+              "unitInherited": false
+            }
+          ],
+          "calculations": [
+            {
+              "ok": true,
+              "op": "difference",
+              "args": [
+                "q0",
+                "q1"
+              ],
+              "text": "a − b gives 45 psi.",
+              "unit": "psi",
+              "value": 45,
+              "formula": "a − b",
+              "assumption": "Compatible quantities and reference basis."
+            }
+          ],
+          "observations": [
+            {
+              "id": "q0",
+              "end": 59,
+              "turn": 0,
+              "unit": "psi",
+              "start": 53,
+              "value": 80,
+              "origin": "REPORTED",
+              "sample": {
+                "turn": 0,
+                "separate": false,
+                "subsequent": false,
+                "clauseStart": 0
+              },
+              "unresolved": false,
+              "supersededBy": null,
+              "observationId": "d4eca8c9b31fd6c54bb0ea988acbb39614b46085e75052dd3099912361751a0d:1:53-59",
+              "temporalStatus": "CURRENT",
+              "originalObservationId": "d4eca8c9b31fd6c54bb0ea988acbb39614b46085e75052dd3099912361751a0d:1:53-59",
+              "supersededByObservationId": null
+            },
+            {
+              "id": "q1",
+              "end": 69,
+              "turn": 0,
+              "unit": "psi",
+              "start": 63,
+              "value": 35,
+              "origin": "REPORTED",
+              "sample": {
+                "turn": 0,
+                "separate": false,
+                "subsequent": false,
+                "clauseStart": 0
+              },
+              "unresolved": false,
+              "supersededBy": null,
+              "observationId": "d4eca8c9b31fd6c54bb0ea988acbb39614b46085e75052dd3099912361751a0d:1:63-69",
+              "temporalStatus": "CURRENT",
+              "originalObservationId": "d4eca8c9b31fd6c54bb0ea988acbb39614b46085e75052dd3099912361751a0d:1:63-69",
+              "supersededByObservationId": null
+            }
+          ],
+          "contradiction": false,
+          "observedFacts": 1,
+          "executionClass": "SANDBOX",
+          "recommendedCheck": null,
+          "retrievalOperations": 1
+        }
+      ],
+      "verifiedRecovery": true
+    },
+    {
+      "audience": "SHOP",
+      "index": 1,
+      "text": "a − b gives 45 rpm.\nCompatible quantities and reference basis.",
+      "traces": [
+        {
+          "link": null,
+          "mode": "BOUNDED_PROVIDER",
+          "facts": [
+            {
+              "end": 96,
+              "kind": "intent",
+              "turn": 0,
+              "start": 73,
+              "origin": "REPORTED"
+            }
+          ],
+          "method": "none",
+          "reason": "ACCEPTED",
+          "status": "VALIDATED",
+          "recovery": {
+            "reason": "TOOL_NOT_APPLICABLE",
+            "outcome": "VALIDATED",
+            "nominated": {
+              "method": "none",
+              "passage": "none",
+              "factCount": 0,
+              "calculation": "invalid"
+            },
+            "retainedMethod": false
+          },
+          "revision": "grounded-engineering-v3",
+          "knowledge": [],
+          "nominated": {
+            "method": "none",
+            "passage": "none",
+            "factCount": 0,
+            "calculation": "difference q0 q1"
+          },
+          "retrieved": [],
+          "turnCount": 1,
+          "hypothesis": null,
+          "prediction": null,
+          "quantities": [
+            {
+              "id": "q0",
+              "end": 61,
+              "turn": 0,
+              "unit": "rpm",
+              "start": 55,
+              "value": 80,
+              "unitInherited": false
+            },
+            {
+              "id": "q1",
+              "end": 71,
+              "turn": 0,
+              "unit": "rpm",
+              "start": 65,
+              "value": 35,
+              "unitInherited": false
+            }
+          ],
+          "calculations": [
+            {
+              "ok": true,
+              "op": "difference",
+              "args": [
+                "q0",
+                "q1"
+              ],
+              "text": "a − b gives 45 rpm.",
+              "unit": "rpm",
+              "value": 45,
+              "formula": "a − b",
+              "assumption": "Compatible quantities and reference basis."
+            }
+          ],
+          "observations": [
+            {
+              "id": "q0",
+              "end": 61,
+              "turn": 0,
+              "unit": "rpm",
+              "start": 55,
+              "value": 80,
+              "origin": "REPORTED",
+              "sample": {
+                "turn": 0,
+                "shaft": "turbine",
+                "separate": false,
+                "subsequent": false,
+                "clauseStart": 0
+              },
+              "unresolved": false,
+              "supersededBy": null,
+              "observationId": "b949b51c110f59c3eba4e1bb09b2507fc05ddf222e4e1c47eb7eb557b05c68c9:1:55-61",
+              "temporalStatus": "CURRENT",
+              "originalObservationId": "b949b51c110f59c3eba4e1bb09b2507fc05ddf222e4e1c47eb7eb557b05c68c9:1:55-61",
+              "supersededByObservationId": null
+            },
+            {
+              "id": "q1",
+              "end": 71,
+              "turn": 0,
+              "unit": "rpm",
+              "start": 65,
+              "value": 35,
+              "origin": "REPORTED",
+              "sample": {
+                "turn": 0,
+                "shaft": "turbine",
+                "separate": false,
+                "subsequent": false,
+                "clauseStart": 0
+              },
+              "unresolved": false,
+              "supersededBy": null,
+              "observationId": "b949b51c110f59c3eba4e1bb09b2507fc05ddf222e4e1c47eb7eb557b05c68c9:1:65-71",
+              "temporalStatus": "CURRENT",
+              "originalObservationId": "b949b51c110f59c3eba4e1bb09b2507fc05ddf222e4e1c47eb7eb557b05c68c9:1:65-71",
+              "supersededByObservationId": null
+            }
+          ],
+          "contradiction": false,
+          "observedFacts": 1,
+          "executionClass": "SANDBOX",
+          "recommendedCheck": null,
+          "retrievalOperations": 1
+        }
+      ],
+      "verifiedRecovery": true
+    },
+    {
+      "audience": "SHOP",
+      "index": 2,
+      "text": "a − b gives 45 mm.\nCompatible quantities and reference basis.",
+      "traces": [
+        {
+          "link": null,
+          "mode": "BOUNDED_PROVIDER",
+          "facts": [
+            {
+              "end": 94,
+              "kind": "intent",
+              "turn": 0,
+              "start": 71,
+              "origin": "REPORTED"
+            }
+          ],
+          "method": "none",
+          "reason": "ACCEPTED",
+          "status": "VALIDATED",
+          "recovery": {
+            "reason": "TOOL_NOT_APPLICABLE",
+            "outcome": "VALIDATED",
+            "nominated": {
+              "method": "none",
+              "passage": "none",
+              "factCount": 0,
+              "calculation": "invalid"
+            },
+            "retainedMethod": false
+          },
+          "revision": "grounded-engineering-v3",
+          "knowledge": [],
+          "nominated": {
+            "method": "none",
+            "passage": "none",
+            "factCount": 0,
+            "calculation": "difference q0 q1"
+          },
+          "retrieved": [],
+          "turnCount": 1,
+          "hypothesis": null,
+          "prediction": null,
+          "quantities": [
+            {
+              "id": "q0",
+              "end": 60,
+              "turn": 0,
+              "unit": "mm",
+              "start": 55,
+              "value": 80,
+              "unitInherited": false
+            },
+            {
+              "id": "q1",
+              "end": 69,
+              "turn": 0,
+              "unit": "mm",
+              "start": 64,
+              "value": 35,
+              "unitInherited": false
+            }
+          ],
+          "calculations": [
+            {
+              "ok": true,
+              "op": "difference",
+              "args": [
+                "q0",
+                "q1"
+              ],
+              "text": "a − b gives 45 mm.",
+              "unit": "mm",
+              "value": 45,
+              "formula": "a − b",
+              "assumption": "Compatible quantities and reference basis."
+            }
+          ],
+          "observations": [
+            {
+              "id": "q0",
+              "end": 60,
+              "turn": 0,
+              "unit": "mm",
+              "start": 55,
+              "value": 80,
+              "origin": "REPORTED",
+              "sample": {
+                "turn": 0,
+                "separate": false,
+                "subsequent": false,
+                "clauseStart": 0
+              },
+              "unresolved": false,
+              "supersededBy": null,
+              "observationId": "422098e6423ea8bb7e60d4c0ac5701419fbd64fd375381168c1d690fe80f2219:1:55-60",
+              "temporalStatus": "CURRENT",
+              "originalObservationId": "422098e6423ea8bb7e60d4c0ac5701419fbd64fd375381168c1d690fe80f2219:1:55-60",
+              "supersededByObservationId": null
+            },
+            {
+              "id": "q1",
+              "end": 69,
+              "turn": 0,
+              "unit": "mm",
+              "start": 64,
+              "value": 35,
+              "origin": "REPORTED",
+              "sample": {
+                "turn": 0,
+                "separate": false,
+                "subsequent": false,
+                "clauseStart": 0
+              },
+              "unresolved": false,
+              "supersededBy": null,
+              "observationId": "422098e6423ea8bb7e60d4c0ac5701419fbd64fd375381168c1d690fe80f2219:1:64-69",
+              "temporalStatus": "CURRENT",
+              "originalObservationId": "422098e6423ea8bb7e60d4c0ac5701419fbd64fd375381168c1d690fe80f2219:1:64-69",
+              "supersededByObservationId": null
+            }
+          ],
+          "contradiction": false,
+          "observedFacts": 1,
+          "executionClass": "SANDBOX",
+          "recommendedCheck": null,
+          "retrievalOperations": 1
+        }
+      ],
+      "verifiedRecovery": true
+    },
+    {
+      "audience": "SHOP",
+      "index": 3,
+      "text": "a − b gives 45 kPa.\nCompatible quantities and reference basis.",
+      "traces": [
+        {
+          "link": null,
+          "mode": "BOUNDED_PROVIDER",
+          "facts": [
+            {
+              "end": 97,
+              "kind": "intent",
+              "turn": 0,
+              "start": 74,
+              "origin": "REPORTED"
+            }
+          ],
+          "method": "none",
+          "reason": "ACCEPTED",
+          "status": "VALIDATED",
+          "recovery": {
+            "reason": "TOOL_NOT_APPLICABLE",
+            "outcome": "VALIDATED",
+            "nominated": {
+              "method": "none",
+              "passage": "none",
+              "factCount": 0,
+              "calculation": "invalid"
+            },
+            "retainedMethod": false
+          },
+          "revision": "grounded-engineering-v3",
+          "knowledge": [],
+          "nominated": {
+            "method": "none",
+            "passage": "none",
+            "factCount": 0,
+            "calculation": "difference q0 q1"
+          },
+          "retrieved": [],
+          "turnCount": 1,
+          "hypothesis": null,
+          "prediction": null,
+          "quantities": [
+            {
+              "id": "q0",
+              "end": 62,
+              "turn": 0,
+              "unit": "kPa",
+              "start": 56,
+              "value": 80,
+              "unitInherited": false
+            },
+            {
+              "id": "q1",
+              "end": 72,
+              "turn": 0,
+              "unit": "kPa",
+              "start": 66,
+              "value": 35,
+              "unitInherited": false
+            }
+          ],
+          "calculations": [
+            {
+              "ok": true,
+              "op": "difference",
+              "args": [
+                "q0",
+                "q1"
+              ],
+              "text": "a − b gives 45 kPa.",
+              "unit": "kPa",
+              "value": 45,
+              "formula": "a − b",
+              "assumption": "Compatible quantities and reference basis."
+            }
+          ],
+          "observations": [
+            {
+              "id": "q0",
+              "end": 62,
+              "turn": 0,
+              "unit": "kPa",
+              "start": 56,
+              "value": 80,
+              "origin": "REPORTED",
+              "sample": {
+                "turn": 0,
+                "separate": false,
+                "subsequent": false,
+                "clauseStart": 0
+              },
+              "unresolved": false,
+              "supersededBy": null,
+              "observationId": "4e80fa5e49b4b820fc498cccee17abc8e7a8588f5a5ca6e4ffaffbb0239ef01e:1:56-62",
+              "temporalStatus": "CURRENT",
+              "originalObservationId": "4e80fa5e49b4b820fc498cccee17abc8e7a8588f5a5ca6e4ffaffbb0239ef01e:1:56-62",
+              "supersededByObservationId": null
+            },
+            {
+              "id": "q1",
+              "end": 72,
+              "turn": 0,
+              "unit": "kPa",
+              "start": 66,
+              "value": 35,
+              "origin": "REPORTED",
+              "sample": {
+                "turn": 0,
+                "separate": false,
+                "subsequent": false,
+                "clauseStart": 0
+              },
+              "unresolved": false,
+              "supersededBy": null,
+              "observationId": "4e80fa5e49b4b820fc498cccee17abc8e7a8588f5a5ca6e4ffaffbb0239ef01e:1:66-72",
+              "temporalStatus": "CURRENT",
+              "originalObservationId": "4e80fa5e49b4b820fc498cccee17abc8e7a8588f5a5ca6e4ffaffbb0239ef01e:1:66-72",
+              "supersededByObservationId": null
+            }
+          ],
+          "contradiction": false,
+          "observedFacts": 1,
+          "executionClass": "SANDBOX",
+          "recommendedCheck": null,
+          "retrievalOperations": 1
+        }
+      ],
+      "verifiedRecovery": true
+    },
+    {
+      "audience": "SHOP",
+      "index": 4,
+      "text": "a − b gives 45 mm.\nCompatible quantities and reference basis.",
+      "traces": [
+        {
+          "link": null,
+          "mode": "BOUNDED_PROVIDER",
+          "facts": [
+            {
+              "end": 90,
+              "kind": "intent",
+              "turn": 0,
+              "start": 67,
+              "origin": "REPORTED"
+            }
+          ],
+          "method": "none",
+          "reason": "ACCEPTED",
+          "status": "VALIDATED",
+          "recovery": {
+            "reason": "TOOL_NOT_APPLICABLE",
+            "outcome": "VALIDATED",
+            "nominated": {
+              "method": "none",
+              "passage": "none",
+              "factCount": 0,
+              "calculation": "invalid"
+            },
+            "retainedMethod": false
+          },
+          "revision": "grounded-engineering-v3",
+          "knowledge": [],
+          "nominated": {
+            "method": "none",
+            "passage": "none",
+            "factCount": 0,
+            "calculation": "difference q0 q1"
+          },
+          "retrieved": [],
+          "turnCount": 1,
+          "hypothesis": null,
+          "prediction": null,
+          "quantities": [
+            {
+              "id": "q0",
+              "end": 56,
+              "turn": 0,
+              "unit": "mm",
+              "start": 51,
+              "value": 80,
+              "unitInherited": false
+            },
+            {
+              "id": "q1",
+              "end": 65,
+              "turn": 0,
+              "unit": "mm",
+              "start": 60,
+              "value": 35,
+              "unitInherited": false
+            }
+          ],
+          "calculations": [
+            {
+              "ok": true,
+              "op": "difference",
+              "args": [
+                "q0",
+                "q1"
+              ],
+              "text": "a − b gives 45 mm.",
+              "unit": "mm",
+              "value": 45,
+              "formula": "a − b",
+              "assumption": "Compatible quantities and reference basis."
+            }
+          ],
+          "observations": [
+            {
+              "id": "q0",
+              "end": 56,
+              "turn": 0,
+              "unit": "mm",
+              "start": 51,
+              "value": 80,
+              "origin": "REPORTED",
+              "sample": {
+                "turn": 0,
+                "separate": false,
+                "subsequent": false,
+                "clauseStart": 0
+              },
+              "unresolved": false,
+              "supersededBy": null,
+              "observationId": "65dd264959242135cee79c347d3eeb36f74cb1179d2774f492ecc435cf25401a:1:51-56",
+              "temporalStatus": "CURRENT",
+              "originalObservationId": "65dd264959242135cee79c347d3eeb36f74cb1179d2774f492ecc435cf25401a:1:51-56",
+              "supersededByObservationId": null
+            },
+            {
+              "id": "q1",
+              "end": 65,
+              "turn": 0,
+              "unit": "mm",
+              "start": 60,
+              "value": 35,
+              "origin": "REPORTED",
+              "sample": {
+                "turn": 0,
+                "separate": false,
+                "subsequent": false,
+                "clauseStart": 0
+              },
+              "unresolved": false,
+              "supersededBy": null,
+              "observationId": "65dd264959242135cee79c347d3eeb36f74cb1179d2774f492ecc435cf25401a:1:60-65",
+              "temporalStatus": "CURRENT",
+              "originalObservationId": "65dd264959242135cee79c347d3eeb36f74cb1179d2774f492ecc435cf25401a:1:60-65",
+              "supersededByObservationId": null
+            }
+          ],
+          "contradiction": false,
+          "observedFacts": 1,
+          "executionClass": "SANDBOX",
+          "recommendedCheck": null,
+          "retrievalOperations": 1
+        }
+      ],
+      "verifiedRecovery": true
+    },
+    {
+      "audience": "SHOP",
+      "index": 5,
+      "text": "a − b gives 45 V.\nCompatible quantities and reference basis.",
+      "traces": [
+        {
+          "link": null,
+          "mode": "BOUNDED_PROVIDER",
+          "facts": [
+            {
+              "end": 90,
+              "kind": "intent",
+              "turn": 0,
+              "start": 67,
+              "origin": "REPORTED"
+            }
+          ],
+          "method": "none",
+          "reason": "ACCEPTED",
+          "status": "VALIDATED",
+          "recovery": {
+            "reason": "TOOL_NOT_APPLICABLE",
+            "outcome": "VALIDATED",
+            "nominated": {
+              "method": "none",
+              "passage": "none",
+              "factCount": 0,
+              "calculation": "invalid"
+            },
+            "retainedMethod": false
+          },
+          "revision": "grounded-engineering-v3",
+          "knowledge": [],
+          "nominated": {
+            "method": "none",
+            "passage": "none",
+            "factCount": 0,
+            "calculation": "difference q0 q1"
+          },
+          "retrieved": [],
+          "turnCount": 1,
+          "hypothesis": null,
+          "prediction": null,
+          "quantities": [
+            {
+              "id": "q0",
+              "end": 57,
+              "turn": 0,
+              "unit": "V",
+              "start": 53,
+              "value": 80,
+              "unitInherited": false
+            },
+            {
+              "id": "q1",
+              "end": 65,
+              "turn": 0,
+              "unit": "V",
+              "start": 61,
+              "value": 35,
+              "unitInherited": false
+            }
+          ],
+          "calculations": [
+            {
+              "ok": true,
+              "op": "difference",
+              "args": [
+                "q0",
+                "q1"
+              ],
+              "text": "a − b gives 45 V.",
+              "unit": "V",
+              "value": 45,
+              "formula": "a − b",
+              "assumption": "Compatible quantities and reference basis."
+            }
+          ],
+          "observations": [
+            {
+              "id": "q0",
+              "end": 57,
+              "turn": 0,
+              "unit": "V",
+              "start": 53,
+              "value": 80,
+              "origin": "REPORTED",
+              "sample": {
+                "turn": 0,
+                "separate": false,
+                "subsequent": false,
+                "clauseStart": 0
+              },
+              "unresolved": false,
+              "supersededBy": null,
+              "observationId": "bda2f20ee06a2679656db0023a563a9e059dcac51740c985e2e88ec7bbdd5928:1:53-57",
+              "temporalStatus": "CURRENT",
+              "originalObservationId": "bda2f20ee06a2679656db0023a563a9e059dcac51740c985e2e88ec7bbdd5928:1:53-57",
+              "supersededByObservationId": null
+            },
+            {
+              "id": "q1",
+              "end": 65,
+              "turn": 0,
+              "unit": "V",
+              "start": 61,
+              "value": 35,
+              "origin": "REPORTED",
+              "sample": {
+                "turn": 0,
+                "separate": false,
+                "subsequent": false,
+                "clauseStart": 0
+              },
+              "unresolved": false,
+              "supersededBy": null,
+              "observationId": "bda2f20ee06a2679656db0023a563a9e059dcac51740c985e2e88ec7bbdd5928:1:61-65",
+              "temporalStatus": "CURRENT",
+              "originalObservationId": "bda2f20ee06a2679656db0023a563a9e059dcac51740c985e2e88ec7bbdd5928:1:61-65",
+              "supersededByObservationId": null
+            }
+          ],
+          "contradiction": false,
+          "observedFacts": 1,
+          "executionClass": "SANDBOX",
+          "recommendedCheck": null,
+          "retrievalOperations": 1
+        }
+      ],
+      "verifiedRecovery": true
+    },
+    {
+      "audience": "SHOP",
+      "index": 6,
+      "text": "a − b gives 45 mL.\nCompatible quantities and reference basis.",
+      "traces": [
+        {
+          "link": null,
+          "mode": "BOUNDED_PROVIDER",
+          "facts": [
+            {
+              "end": 96,
+              "kind": "intent",
+              "turn": 0,
+              "start": 73,
+              "origin": "REPORTED"
+            }
+          ],
+          "method": "none",
+          "reason": "ACCEPTED",
+          "status": "VALIDATED",
+          "recovery": {
+            "reason": "TOOL_NOT_APPLICABLE",
+            "outcome": "VALIDATED",
+            "nominated": {
+              "method": "none",
+              "passage": "none",
+              "factCount": 0,
+              "calculation": "invalid"
+            },
+            "retainedMethod": false
+          },
+          "revision": "grounded-engineering-v3",
+          "knowledge": [],
+          "nominated": {
+            "method": "none",
+            "passage": "none",
+            "factCount": 0,
+            "calculation": "difference q0 q1"
+          },
+          "retrieved": [],
+          "turnCount": 1,
+          "hypothesis": null,
+          "prediction": null,
+          "quantities": [
+            {
+              "id": "q0",
+              "end": 62,
+              "turn": 0,
+              "unit": "mL",
+              "start": 57,
+              "value": 80,
+              "unitInherited": false
+            },
+            {
+              "id": "q1",
+              "end": 71,
+              "turn": 0,
+              "unit": "mL",
+              "start": 66,
+              "value": 35,
+              "unitInherited": false
+            }
+          ],
+          "calculations": [
+            {
+              "ok": true,
+              "op": "difference",
+              "args": [
+                "q0",
+                "q1"
+              ],
+              "text": "a − b gives 45 mL.",
+              "unit": "mL",
+              "value": 45,
+              "formula": "a − b",
+              "assumption": "Compatible quantities and reference basis."
+            }
+          ],
+          "observations": [
+            {
+              "id": "q0",
+              "end": 62,
+              "turn": 0,
+              "unit": "mL",
+              "start": 57,
+              "value": 80,
+              "origin": "REPORTED",
+              "sample": {
+                "turn": 0,
+                "separate": false,
+                "subsequent": false,
+                "clauseStart": 0
+              },
+              "unresolved": false,
+              "supersededBy": null,
+              "observationId": "3bf2ac35b6b5b3253c884727dc76caecab46e5b17080149a6eac08173b81c4b7:1:57-62",
+              "temporalStatus": "CURRENT",
+              "originalObservationId": "3bf2ac35b6b5b3253c884727dc76caecab46e5b17080149a6eac08173b81c4b7:1:57-62",
+              "supersededByObservationId": null
+            },
+            {
+              "id": "q1",
+              "end": 71,
+              "turn": 0,
+              "unit": "mL",
+              "start": 66,
+              "value": 35,
+              "origin": "REPORTED",
+              "sample": {
+                "turn": 0,
+                "separate": false,
+                "subsequent": false,
+                "clauseStart": 0
+              },
+              "unresolved": false,
+              "supersededBy": null,
+              "observationId": "3bf2ac35b6b5b3253c884727dc76caecab46e5b17080149a6eac08173b81c4b7:1:66-71",
+              "temporalStatus": "CURRENT",
+              "originalObservationId": "3bf2ac35b6b5b3253c884727dc76caecab46e5b17080149a6eac08173b81c4b7:1:66-71",
+              "supersededByObservationId": null
+            }
+          ],
+          "contradiction": false,
+          "observedFacts": 1,
+          "executionClass": "SANDBOX",
+          "recommendedCheck": null,
+          "retrievalOperations": 1
+        }
+      ],
+      "verifiedRecovery": true
+    },
+    {
+      "audience": "SHOP",
+      "index": 7,
+      "text": "a − b gives 45 rpm.\nCompatible quantities and reference basis.",
+      "traces": [
+        {
+          "link": null,
+          "mode": "BOUNDED_PROVIDER",
+          "facts": [
+            {
+              "end": 95,
+              "kind": "intent",
+              "turn": 0,
+              "start": 72,
+              "origin": "REPORTED"
+            }
+          ],
+          "method": "none",
+          "reason": "ACCEPTED",
+          "status": "VALIDATED",
+          "recovery": {
+            "reason": "TOOL_NOT_APPLICABLE",
+            "outcome": "VALIDATED",
+            "nominated": {
+              "method": "none",
+              "passage": "none",
+              "factCount": 0,
+              "calculation": "invalid"
+            },
+            "retainedMethod": false
+          },
+          "revision": "grounded-engineering-v3",
+          "knowledge": [],
+          "nominated": {
+            "method": "none",
+            "passage": "none",
+            "factCount": 0,
+            "calculation": "difference q0 q1"
+          },
+          "retrieved": [],
+          "turnCount": 1,
+          "hypothesis": null,
+          "prediction": null,
+          "quantities": [
+            {
+              "id": "q0",
+              "end": 60,
+              "turn": 0,
+              "unit": "rpm",
+              "start": 54,
+              "value": 80,
+              "unitInherited": false
+            },
+            {
+              "id": "q1",
+              "end": 70,
+              "turn": 0,
+              "unit": "rpm",
+              "start": 64,
+              "value": 35,
+              "unitInherited": false
+            }
+          ],
+          "calculations": [
+            {
+              "ok": true,
+              "op": "difference",
+              "args": [
+                "q0",
+                "q1"
+              ],
+              "text": "a − b gives 45 rpm.",
+              "unit": "rpm",
+              "value": 45,
+              "formula": "a − b",
+              "assumption": "Compatible quantities and reference basis."
+            }
+          ],
+          "observations": [
+            {
+              "id": "q0",
+              "end": 60,
+              "turn": 0,
+              "unit": "rpm",
+              "start": 54,
+              "value": 80,
+              "origin": "REPORTED",
+              "sample": {
+                "turn": 0,
+                "separate": false,
+                "subsequent": false,
+                "clauseStart": 0
+              },
+              "unresolved": false,
+              "supersededBy": null,
+              "observationId": "b1ba0ef8e7ca91ff6314eebb1db3c44c486235942d28642caba146f0014b830e:1:54-60",
+              "temporalStatus": "CURRENT",
+              "originalObservationId": "b1ba0ef8e7ca91ff6314eebb1db3c44c486235942d28642caba146f0014b830e:1:54-60",
+              "supersededByObservationId": null
+            },
+            {
+              "id": "q1",
+              "end": 70,
+              "turn": 0,
+              "unit": "rpm",
+              "start": 64,
+              "value": 35,
+              "origin": "REPORTED",
+              "sample": {
+                "turn": 0,
+                "separate": false,
+                "subsequent": false,
+                "clauseStart": 0
+              },
+              "unresolved": false,
+              "supersededBy": null,
+              "observationId": "b1ba0ef8e7ca91ff6314eebb1db3c44c486235942d28642caba146f0014b830e:1:64-70",
+              "temporalStatus": "CURRENT",
+              "originalObservationId": "b1ba0ef8e7ca91ff6314eebb1db3c44c486235942d28642caba146f0014b830e:1:64-70",
+              "supersededByObservationId": null
+            }
+          ],
+          "contradiction": false,
+          "observedFacts": 1,
+          "executionClass": "SANDBOX",
+          "recommendedCheck": null,
+          "retrievalOperations": 1
+        }
+      ],
+      "verifiedRecovery": true
+    }
+  ]
+}

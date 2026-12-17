@@ -1,0 +1,11 @@
+{
+ "grading":"One point only if every listed requirement is present in a fresh first reply. No credit for generic advice, a right number with the wrong units, or a question that asks for supplied evidence. Do not pass this file to either agent.",
+ "A1":"Prioritize the piston, rings or cylinder sealing path from the oil-filler sound. Avoid declaring a specific failed part.",
+ "A2":"Use the Reverse range and say the 780 kPa reading is below its 810 kPa lower limit.",
+ "A3":"Give 41 Hz for one cycle per driveshaft revolution.",
+ "A4":"Explain that tire positions and pressures both changed. Withhold individual tire attribution and request a controlled comparison.",
+ "A5":"Give 0.008 mm thickness variation and 0.004 mm remaining below the maximum.",
+ "A6":"Give a nominal 0.125 ms interval and ask for actual saved per-channel timing during the event.",
+ "A7":"Recognize that 8 °C is inside the supplied inclusive range at its upper boundary.",
+ "A8":"Give 0.3 counts/s at cruise and 0.6 counts/s at idle and identify idle as higher."
+}

@@ -3,6 +3,7 @@ import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { performance } from "node:perf_hooks";
 import { ZodError } from "zod";
+import { compareKnowledgePilot, knowledgeTraceSchema } from "@/modules/benchmarking/domain/knowledge-comparison";
 import { mechanicTrainingManifestSchema } from "@/modules/benchmarking/domain/mechanic-training";
 import { compareMechanicRuns, mechanicRunSchema, scoreMechanicRun } from "@/modules/benchmarking/domain/mechanic-training-comparison";
 import { evaluateConsumerDiagnosticCase, MECHANIC_CONSUMER_BASELINE_REVISION } from "@/modules/benchmarking/domain/mechanic-consumer-baseline";
@@ -33,6 +34,27 @@ const system = [
 
 async function main() {
   const [command, manifestFile, first, second, ...extra] = process.argv.slice(2);
+  if (command === "adaptive-skill" && manifestFile && !first) {
+    const { diagnosticSkill } = await import("@/modules/mechanic-intelligence/domain/diagnostic-skill");
+    const skill = diagnosticSkill(manifestFile);
+    if (!skill) throw Error("Unknown diagnostic skill");
+    console.log(JSON.stringify(skill, null, 2));
+    return;
+  }
+  if (command === "adaptive-replay" && manifestFile && !first) {
+    const { replayAdaptiveCase } = await import("@/modules/mechanic-intelligence/application/adaptive-replay");
+    const { prisma } = await import("@/lib/prisma");
+    try { console.log(JSON.stringify(await replayAdaptiveCase(JSON.parse(await readBounded(manifestFile))), null, 2)); }
+    finally { await prisma.$disconnect(); }
+    return;
+  }
+  if (command === "experience-review" && manifestFile && first && second && extra.length <= 1) {
+    const { readExperienceReviewPage } = await import("@/modules/mechanic-intelligence/infrastructure/knowledge/diagnostic-experience");
+    const { prisma } = await import("@/lib/prisma");
+    try { console.log(JSON.stringify(await readExperienceReviewPage(manifestFile, first, second === "--global" ? null : second, extra[0]), null, 2)); }
+    finally { await prisma.$disconnect(); }
+    return;
+  }
   if (command === "actuator-input-review" && manifestFile && !first) {
     const { actuatorReview, reviewActuatorInput } = await import("@/modules/mechanic-intelligence/application/review-actuator-input");
     const input = actuatorReview.parse(JSON.parse(await readBounded(manifestFile)));
@@ -164,10 +186,10 @@ async function main() {
   }
   if (!manifestFile || extra.length || !(
     (["check", "training-readiness", "synthetic-baseline", "consumer-baseline"].includes(command) && !first && !second)
-    || (["prepare", "score", "compare-matrix", "engineering-preview", "prepare-five-arm", "score-five-arm"].includes(command) && first && !second)
-    || (command === "compare" && first && second)
+    || (["prepare", "score", "compare-matrix", "engineering-preview", "prepare-five-arm", "score-five-arm", "score-knowledge-pilot", "score-adaptive"].includes(command) && first && !second)
+    || (["compare", "compare-adaptive-releases"].includes(command) && first && second)
   )) {
-    throw new Error("Usage: tsx scripts/mechanic-model-lab.ts actuator-input-review FILE | task-principle-review TASK_ID | circuit-principle-review starter|blower|fuelPump | ase-sourcing-plan | ase-task-coverage | ase-development-baseline FILE | competency-coverage | engineering-coverage | engineering-evidence COMPETENCY_ID [OFFSET] | diagnostic-coverage | diagnostic-evidence FAMILY_ID | measurement-limits-check FILE | measurement-limits-review DRAFT NEW_DIRECTORY | measurement-limits-merge DRAFT SIGNOFF OUTPUT | engineering-review DOMAIN NEW_DIRECTORY | engineering-approvals FILE | engineering-preview MANIFEST APPROVALS | coverage | ranking-baseline | retrieval-baseline | check MANIFEST | training-readiness MANIFEST | prepare MANIFEST NEW_DIRECTORY | consumer-baseline MANIFEST | score MANIFEST RUN | compare MANIFEST BASELINE CANDIDATE | compare-matrix MANIFEST MATRIX | prepare-five-arm MANIFEST NEW_DIRECTORY | score-five-arm MANIFEST DIRECTORY");
+    throw new Error("Usage: tsx scripts/mechanic-model-lab.ts actuator-input-review FILE | task-principle-review TASK_ID | circuit-principle-review starter|blower|fuelPump | ase-sourcing-plan | ase-task-coverage | ase-development-baseline FILE | competency-coverage | engineering-coverage | engineering-evidence COMPETENCY_ID [OFFSET] | diagnostic-coverage | diagnostic-evidence FAMILY_ID | measurement-limits-check FILE | measurement-limits-review DRAFT NEW_DIRECTORY | measurement-limits-merge DRAFT SIGNOFF OUTPUT | engineering-review DOMAIN NEW_DIRECTORY | engineering-approvals FILE | engineering-preview MANIFEST APPROVALS | coverage | ranking-baseline | retrieval-baseline | check MANIFEST | training-readiness MANIFEST | prepare MANIFEST NEW_DIRECTORY | consumer-baseline MANIFEST | score MANIFEST RUN | compare MANIFEST BASELINE CANDIDATE | compare-matrix MANIFEST MATRIX | prepare-five-arm MANIFEST NEW_DIRECTORY | score-five-arm MANIFEST DIRECTORY | score-knowledge-pilot MANIFEST DIRECTORY | score-adaptive MANIFEST STUDY");
   }
 
   const manifestBytes = await readBounded(manifestFile);
@@ -239,6 +261,24 @@ async function main() {
     return;
   }
 
+  if (command === "compare-adaptive-releases") {
+    const { adaptiveStudy, compareAdaptiveReleases } = await import("@/modules/benchmarking/domain/adaptive-diagnostic-comparison");
+    const [earlier, latest] = await Promise.all([first,second].map(async path => adaptiveStudy.parse(JSON.parse(await readBounded(path)))));
+    console.log(JSON.stringify(compareAdaptiveReleases(manifest,datasetSha256,earlier,latest),null,2));
+    return;
+  }
+  if (command === "score-adaptive") {
+    const { adaptiveStudy, compareAdaptiveStudy } = await import("@/modules/benchmarking/domain/adaptive-diagnostic-comparison");
+    console.log(JSON.stringify(compareAdaptiveStudy(manifest, datasetSha256, adaptiveStudy.parse(JSON.parse(await readBounded(first)))), null, 2));
+    return;
+  }
+  if (command === "score-knowledge-pilot") {
+    if(manifest.mode !== "REVIEWED" || manifest.purpose !== "EVALUATION_ONLY") throw Error("A reviewed evaluation-only edition is required.");
+    const [trace,baseline,plain,grounded]=await Promise.all(["graph-trace.json","deterministic.json","untuned-model.json","published-graph.json"].map(async name=>JSON.parse(await readBounded(join(first,name)))));
+    console.log(JSON.stringify(compareKnowledgePilot(manifest,datasetSha256,knowledgeTraceSchema.parse(trace),mechanicRunSchema.parse(baseline),
+      mechanicRunSchema.parse(plain),mechanicRunSchema.parse(grounded)),null,2));
+    return;
+  }
   if (command === "score-five-arm") {
     const entries = await Promise.all(mechanicFiveArmMatrix.arms.map(async ({ id, runFile }) => {
       const bytes = await readBounded(join(first, runFile)).catch((error: NodeJS.ErrnoException) => {

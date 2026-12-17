@@ -1,0 +1,564 @@
+{
+  "theory": [
+    {
+      "subject": "A1",
+      "owner": {
+        "text": "Piston Rings\nPiston rings are secured on the pistons by fitting Into grooves. They are split to allow for installation and expan sion, and they exert an outward pressure on the cylinder wall when installed. They fit into grooves that are cut into the piston, and are allowed to float freely in these grooves.",
+        "sources": [
+          {
+            "label": "TM 9-8000 (1985, Change 1), §3-6, PDF p. 86",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=86"
+          }
+        ],
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "sources": [
+          {
+            "label": "TM 9-8000 (1985, Change 1), §3-6, PDF p. 86",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=86"
+          }
+        ],
+        "text": "Piston Rings\nPiston rings are secured on the pistons by fitting Into grooves. They are split to allow for installation and expan sion, and they exert an outward pressure on the cylinder wall when installed. They fit into grooves that are cut into the piston, and are allowed to float freely in these grooves.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A2",
+      "owner": {
+        "text": "Transmission and clutch\nThe transmission changes the relationship between engine speed and wheel speed. A clutch, torque converter, or other coupling transmits torque according to the design. The manual explains: The planetary gear system consists of three rotating members: the internal gear (or ring gear); the sun gear; and the planet pinion set, consisting of the planet pinions and the planet pinion carrier, or cage.",
+        "sources": [
+          {
+            "label": "ASE automobile systems and task guide",
+            "href": "https://www.ase.com/uploads/ASE_Automobile_Study_Guide_2025_V2.pdf"
+          },
+          {
+            "label": "TM 9-8000 (1985, Change 1), §19-5, PDF p. 425",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=425"
+          }
+        ],
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "sources": [
+          {
+            "label": "TM 9-8000 (1985, Change 1), §19-5, PDF p. 425",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=425"
+          }
+        ],
+        "text": "Planetary Gear Systems\nThe planetary gear system consists of three rotating members: the internal gear (or ring gear); the sun gear; and the planet pinion set, consisting of the planet pinions and the planet pinion carrier, or cage.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A3",
+      "owner": {
+        "text": "Driveline, axles, and differentials\nAxles and shafts transmit torque. CV joints allow that torque transfer while the wheels move and steer. Differentials allow wheels to rotate at different speeds. The manual explains: The differential-type transfer assembly provides full-time four-wheel drive by the incorporation of differential gears between the front and rear driving axles. The differential action between the front and rear driving axles allows four-wheel drive operation at all times, without the component wear problems that are associated with conventional transfer assemblies. For off-road use, a sliding clutch is provided to lock out the differential unit, providing positive four wheel drive.",
+        "sources": [
+          {
+            "label": "ASE automobile systems and task guide",
+            "href": "https://www.ase.com/uploads/ASE_Automobile_Study_Guide_2025_V2.pdf"
+          },
+          {
+            "label": "TM 9-8000 (1985, Change 1), §27-5, PDF p. 546",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=546"
+          }
+        ],
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "sources": [
+          {
+            "label": "TM 9-8000 (1985, Change 1), §27-5, PDF p. 546",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=546"
+          }
+        ],
+        "text": "General\nThe differential-type transfer assembly provides full-time four-wheel drive by the incorporation of differential gears between the front and rear driving axles. The differential action between the front and rear driving axles allows four-wheel drive operation at all times, without the component wear problems that are associated with conventional transfer assemblies. For off-road use, a sliding clutch is provided to lock out the differential unit, providing positive four wheel drive.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A4",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "sources": [],
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "sources": [],
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A5",
+      "owner": {
+        "text": "Brakes, ABS, and stability control\nHydraulic braking applies friction at the wheels. ABS changes brake pressure during impending wheel lock, while stability control can selectively brake wheels to help correct the vehicle’s path. The manual explains: The master cylinder housing is an aluminum or iron casting that may have an integral reservoir, in which case, it usually is made of the same material the cylinder is made of, or a detachable nylon or steel reservoir. The reservoir carries sufficient reserve fluid to allow for expansion and contraction of brake fluid and brake lining wear. The reservoir is filled at the top and is well sealed by a removable filler cap containing a vent.",
+        "sources": [
+          {
+            "label": "ASE automobile systems and task guide",
+            "href": "https://www.ase.com/uploads/ASE_Automobile_Study_Guide_2025_V2.pdf"
+          },
+          {
+            "label": "TM 9-8000 (1985, Change 1), §34-25, PDF p. 671",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=671"
+          }
+        ],
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "sources": [
+          {
+            "label": "TM 9-8000 (1985, Change 1), §34-25, PDF p. 671",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=671"
+          }
+        ],
+        "text": "Master Cylinder\nThe master cylinder housing is an aluminum or iron casting that may have an integral reservoir, in which case, it usually is made of the same material the cylinder is made of, or a detachable nylon or steel reservoir. The reservoir carries sufficient reserve fluid to allow for expansion and contraction of brake fluid and brake lining wear. The reservoir is filled at the top and is well sealed by a removable filler cap containing a vent.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A6",
+      "owner": {
+        "text": "12-volt starting and charging\nThe 12-volt battery supplies electrical power before the vehicle starts. Many combustion vehicles recharge it with an alternator, while hybrids and EVs commonly use a DC-to-DC converter. The manual explains: The usual arrangement consists of a fan that forces air through the alternator to cool the rotor, stator, and rectifier. The major advantage of air cooling Is that the generator and cooling are self-contained, drawing air from the environment. However, fan power requirements can become excessive at high speeds because fan designs usually are structured to provide sufficient cooling at the lowest speed corresponding to rated output.",
+        "sources": [
+          {
+            "label": "ASE automobile systems and task guide",
+            "href": "https://www.ase.com/uploads/ASE_Automobile_Study_Guide_2025_V2.pdf"
+          },
+          {
+            "label": "TM 9-8000 (1985, Change 1), §13-25, PDF p. 323",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=323"
+          }
+        ],
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "sources": [
+          {
+            "label": "TM 9-8000 (1985, Change 1), §13-25, PDF p. 323",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=323"
+          }
+        ],
+        "text": "Cooling Generators\nThe usual arrangement consists of a fan that forces air through the alternator to cool the rotor, stator, and rectifier. The major advantage of air cooling Is that the generator and cooling are self-contained, drawing air from the environment. However, fan power requirements can become excessive at high speeds because fan designs usually are structured to provide sufficient cooling at the lowest speed corresponding to rated output.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A7",
+      "owner": {
+        "text": "Heating, ventilation, and air conditioning\nThe blower moves air. The heater or refrigerant circuit changes its temperature, and air doors control where the air goes and how much heating or cooling reaches a vent.",
+        "sources": [
+          {
+            "label": "EPA motor-vehicle A/C service options",
+            "href": "https://www.epa.gov/mvac/options-recharging-your-air-conditioner"
+          }
+        ],
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "sources": [],
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A8",
+      "owner": {
+        "text": "Choke System\nThe carburetor is fitted with a choke system to provide this richer mixture. The choke system provides a very rich mixture to start the cold engine. It then gradually makes the mixture less rich as the en gine reaches operating temperature.",
+        "sources": [
+          {
+            "label": "TM 9-8000 (1985, Change 1), §4-19, PDF p. 133",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=133"
+          }
+        ],
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "sources": [
+          {
+            "label": "TM 9-8000 (1985, Change 1), §4-19, PDF p. 133",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=133"
+          }
+        ],
+        "text": "Choke System\nThe carburetor is fitted with a choke system to provide this richer mixture. The choke system provides a very rich mixture to start the cold engine. It then gradually makes the mixture less rich as the en gine reaches operating temperature.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    }
+  ],
+  "workshop": [
+    {
+      "subject": "A1",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat did you observe that suggested a leak?",
+        "sources": [],
+        "questions": [
+          "What did you observe that suggested a leak?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "sources": [],
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A2",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "sources": [],
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "sources": [],
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A3",
+      "owner": {
+        "text": "Driveline, axles, and differentials and Steering and suspension\nAxles and shafts transmit torque. CV joints allow that torque transfer while the wheels move and steer. Differentials allow wheels to rotate at different speeds. Steering changes wheel direction. Springs support the vehicle, dampers control motion, and alignment sets wheel angles that affect handling and wear.",
+        "sources": [
+          {
+            "label": "ASE automobile systems and task guide",
+            "href": "https://www.ase.com/uploads/ASE_Automobile_Study_Guide_2025_V2.pdf"
+          },
+          {
+            "label": "Michelin handling and vibration guide",
+            "href": "https://www.michelinman.com/auto/auto-tips-and-advice/tire-damage/handling-problems"
+          },
+          {
+            "label": "TM 9-8000 (1985, Change 1), §28-2, PDF p. 554",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=554"
+          }
+        ],
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "sources": [
+          {
+            "label": "TM 9-8000 (1985, Change 1), §28-2, PDF p. 554",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=554"
+          }
+        ],
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A4",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "sources": [],
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "sources": [],
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A5",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "sources": [
+          {
+            "label": "TM 9-8000 (1985, Change 1), §34-25, PDF p. 671",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=671"
+          }
+        ],
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "sources": [
+          {
+            "label": "TM 9-8000 (1985, Change 1), §34-25, PDF p. 671",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=671"
+          }
+        ],
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A6",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "sources": [],
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "sources": [],
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A7",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "sources": [],
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "sources": [],
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A8",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "sources": [],
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "sources": [],
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    }
+  ],
+  "confirmation": [
+    {
+      "subject": "A1",
+      "owner": {
+        "text": "Engine temperature rises at idle\nUse the conditions from the previous trip. Note whether the temperature fell when the vehicle started moving.\nAsk the shop to verify the temperature, fan demand and response, and airflow through the radiator at low speed.\nA stopped fan by itself can be normal. Keep clear of fans, keep hot caps closed and avoid idling to recreate the problem.",
+        "sources": [
+          {
+            "label": "HELLA engine cooling system checks",
+            "href": "https://www.hella.com/techworld/in/technical/car-cooling-system/cooling-system-check/"
+          },
+          {
+            "label": "GM intermittent cooling fan and control circuit example",
+            "href": "https://static.nhtsa.gov/odi/tsbs/2012/SB-10043844-5593.pdf"
+          }
+        ],
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "sources": [],
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A2",
+      "owner": {
+        "text": "Record when the transmission slips or shifts harshly\nDelayed engagement, engine speed rising without acceleration, and one harsh shift point lead to different tests.\nRecord the gear, whether the vehicle was cold, and any transmission warning or module codes. Ask for tests using the correct transmission type before selecting fluid or parts.\nIs it delayed engagement into Drive or Reverse, or a problem during a gear change?",
+        "sources": [
+          {
+            "label": "ASE automobile systems and task guide",
+            "href": "https://www.ase.com/uploads/ASE_Automobile_Study_Guide_2025_V2.pdf"
+          }
+        ],
+        "questions": [
+          "Is it delayed engagement into Drive or Reverse, or a problem during a gear change?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "sources": [],
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A3",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "sources": [
+          {
+            "label": "TM 9-8000 (1985, Change 1), §29-3, PDF p. 563",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=563"
+          }
+        ],
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "sources": [
+          {
+            "label": "TM 9-8000 (1985, Change 1), §29-3, PDF p. 563",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=563"
+          }
+        ],
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A4",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "sources": [],
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "sources": [],
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A5",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "sources": [],
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "sources": [],
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A6",
+      "owner": {
+        "text": "Interpret the starter circuit reading\nVoltage measured across a feed or ground connection is the loss along that path. Voltage measured across the motor is the voltage available to drive it. Excess resistance in a supply or return connection can leave too little voltage at the load.\nAsk the shop to compare feed and return losses during cranking with the service limits for this vehicle and the fitted circuit. Loss above the vehicle’s specified limit under the specified load points toward resistance on the measured path.\nA drop within the limit weakens that explanation for the tested path during that measurement. If both paths pass and cranking speed is still low, check the start command, starter draw and mechanical load.\nWhich two points were measured, and what limit does the service procedure give for that path and load?",
+        "sources": [
+          {
+            "label": "Fluke automotive voltage-drop diagnosis",
+            "href": "https://www.fluke.com/en/learn/blog/automotive/electrical-automotive-troubleshooting"
+          },
+          {
+            "label": "DENSO starter troubleshooting",
+            "href": "https://www.denso-am.eu/news/starter-troubleshooting"
+          }
+        ],
+        "questions": [
+          "Which two points were measured, and what limit does the service procedure give for that path and load?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "sources": [],
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A7",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhen do you notice it most, such as at startup, while braking, or at a particular speed?",
+        "sources": [],
+        "questions": [
+          "When do you notice it most, such as at startup, while braking, or at a particular speed?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "sources": [],
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A8",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "sources": [],
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "sources": [],
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    }
+  ]
+}

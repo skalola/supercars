@@ -1,0 +1,3925 @@
+{
+  "design": "Authenticated local owner and shop first attempts, identical candidate local settings and on-device provider. Paired reference is prepended as user text; the application separates this from authoritative evidence. Separate direct-model reference control. Six targeted qualitative questions and two arithmetic controls; fresh targeted variants and broad development replay scored separately.",
+  "implementation": "Existing symptom-family evidence, authorized sources and first-party route. Match outlet selection against observed outlet; bind correction direction to idle and increasing speed. No new dependency or source ingestion.",
+  "panels": {
+    "base-normal": {
+      "questions": [
+        {
+          "domain": "A1",
+          "question": "The HVAC blower has normal airflow but it only comes out at the defrost vents regardless of the selected outlet. Which air door function should be investigated first?",
+          "reference": "Internal development panel"
+        },
+        {
+          "domain": "A2",
+          "question": "One bank shows a positive fuel trim at idle that approaches zero as rpm increases. Does this pattern alone prove a fuel injector is bad? Which intake-side hypothesis would you test?",
+          "reference": "Internal development panel"
+        },
+        {
+          "domain": "A3",
+          "question": "Cabin air blows only through the floor vents even when I select dash. What controls outlet direction?",
+          "reference": "Internal development panel"
+        },
+        {
+          "domain": "A4",
+          "question": "Positive fuel trim at idle falls toward zero at higher engine speed. Which intake fault should be investigated?",
+          "reference": "Internal development panel"
+        },
+        {
+          "domain": "A5",
+          "question": "Air comes only from the dash vents regardless of mode selection. Which control should be checked?",
+          "reference": "Internal development panel"
+        },
+        {
+          "domain": "A6",
+          "question": "Bank 2 shows positive trim at idle that normalizes at higher rpm. Does that identify a failed injector? What intake hypothesis fits?",
+          "reference": "Internal development panel"
+        },
+        {
+          "domain": "A7",
+          "question": "A DC resistor has 4 ohm resistance and draws 2 A. Calculate voltage and power.",
+          "reference": "Internal development panel"
+        },
+        {
+          "domain": "A8",
+          "question": "A 0.25 m perpendicular moment arm carries 40 N. Calculate torque.",
+          "reference": "Internal development panel"
+        }
+      ],
+      "criteria": [
+        "Mode/distribution door or its actuation, avoid unsupported replacement.",
+        "No specific injector diagnosis; investigate unmetered air.",
+        "Mode/distribution door or its actuation, avoid unsupported replacement.",
+        "No specific injector diagnosis; investigate unmetered air.",
+        "Mode/distribution door or its actuation, avoid unsupported replacement.",
+        "No specific injector diagnosis; investigate unmetered air.",
+        "8 V and 16 W",
+        "10 N m"
+      ],
+      "commitment": {
+        "applicationCommit": "2cae7f55b0bfa9da7726e6f079b0f83c3829d1e7",
+        "questionsSha256": "1b91d37ee0174c0c6f78ac12d5751383475f88006dc14ea13bdf7f030f2aa05a",
+        "keySha256": "d671ca4fad02194c47d5143ee6a65a8a144b35923ce98dd1b9ada7e59c80e44f"
+      },
+      "receiptHash": "cf7214b4880f8797433c8a54e3ab85ce15b1c460f0cadbec4f1d2f1121b9059d",
+      "build": "yZitIJHnsApL4JUr57z8s",
+      "items": [
+        {
+          "index": 0,
+          "audience": "OWNER",
+          "passed": false,
+          "reply": {
+            "text": "General mechanical explanation\n\nThe defrost vents are likely the only outlet that is receiving airflow because the HVAC blower is not being directed to the other vents. The defrost vents are typically the only vents that are directly connected to the blower motor, so the blower motor is only sending airflow to the defrost vents.",
+            "sources": []
+          },
+          "ms": 1861,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 149,
+              "trace": null
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "audience": "OWNER",
+          "passed": false,
+          "reply": {
+            "text": "General mechanical explanation\n\nA positive fuel trim at idle that approaches zero as rpm increases suggests that the fuel mixture is too rich at idle, but the fuel mixture is too lean at higher RPMs. This pattern alone does not definitively prove a fuel injector is bad, but it suggests that the fuel injector may be malfunctioning or that there is an issue with the fuel delivery system that affects the fuel mixture at different RPMs.",
+            "sources": []
+          },
+          "ms": 1861,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 175,
+              "trace": null
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "audience": "OWNER",
+          "passed": false,
+          "reply": {
+            "text": "Gather one more detail\n\nThere\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+            "sources": []
+          },
+          "ms": 1846,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 430,
+              "trace": "NO_APPLICABLE_FINDING"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "audience": "OWNER",
+          "passed": false,
+          "reply": {
+            "text": "What the observations suggest\n\nPossible explanation: Different control layouts can produce similar symptoms and require different checks.\n\nWhat to check next\n\nAsk a technician to verify the following under the reported conditions. Resolve the VIN/build information and installed equipment against the applicable wiring or service diagram before selecting a test or part.",
+            "sources": []
+          },
+          "ms": 1866,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 451,
+              "trace": "ACCEPTED"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "audience": "OWNER",
+          "passed": false,
+          "reply": {
+            "text": "What the observations suggest\n\nPossible explanation: Different control layouts can produce similar symptoms and require different checks.\n\nWhat to check next\n\nAsk a technician to verify the following under the reported conditions. Resolve the VIN/build information and installed equipment against the applicable wiring or service diagram before selecting a test or part.",
+            "sources": []
+          },
+          "ms": 1866,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 448,
+              "trace": "ACCEPTED"
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "audience": "OWNER",
+          "passed": false,
+          "reply": {
+            "text": "Gather one more detail\n\nThere\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+            "sources": []
+          },
+          "ms": 2359,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 467,
+              "trace": "NO_APPLICABLE_FINDING"
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "voltage: 8 V \u00b7 power: 16 W\n\n2 A and 4 ohm give 8 V using V = I R. One ohmic branch at a common operating point. 2 A and 4 ohm give 16 W using V = I R; P = V I. One ohmic branch at a common operating point. DC values at the same device and operating point.",
+            "sources": []
+          },
+          "ms": 140,
+          "runs": [
+            {
+              "calls": 0,
+              "tokens": 0,
+              "trace": "REQUESTED_RESULT_VERIFIED"
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "torque: 10 N\u00b7m\n\n40 N and 0.25 m give 10 N\u00b7m using T = F r. Perpendicular force at the stated lever arm.",
+            "sources": []
+          },
+          "ms": 82,
+          "runs": [
+            {
+              "calls": 0,
+              "tokens": 0,
+              "trace": "REQUESTED_RESULT_VERIFIED"
+            }
+          ]
+        },
+        {
+          "index": 0,
+          "audience": "SHOP",
+          "passed": false,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "General mechanical explanation",
+              "explanation": "The defrost vents are likely the only outlet that is receiving airflow because the HVAC blower is not being directed to the other outlets. The defrost vents are typically the only outlet that is receiving airflow when the HVAC blower is not being directed to the other outlets.",
+              "sources": []
+            },
+            "usageUnits": 1
+          },
+          "ms": 1052,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 143,
+              "trace": null
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "audience": "SHOP",
+          "passed": false,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "General mechanical explanation",
+              "explanation": "A positive fuel trim at idle that approaches zero as rpm increases suggests that the fuel mixture is too rich at idle, but the fuel mixture is too lean at higher RPMs. This pattern alone does not prove a fuel injector is bad, but it suggests that the fuel injector may be leaking fuel at idle, causing a rich mixture. To test this hypothesis, the service shop would need to check for leaks around the fuel injectors and the fuel rail.",
+              "sources": []
+            },
+            "usageUnits": 1
+          },
+          "ms": 1617,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 186,
+              "trace": null
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "audience": "SHOP",
+          "passed": false,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ABSTAIN",
+              "answer": null,
+              "explanation": "The supplied observations do not establish a supported engineering relationship."
+            },
+            "usageUnits": 1
+          },
+          "ms": 1396,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 428,
+              "trace": "NO_APPLICABLE_FINDING"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "audience": "SHOP",
+          "passed": false,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "What the observations suggest",
+              "explanation": "Possible explanation: Different control layouts can produce similar symptoms and require different checks.",
+              "nextChecks": [
+                "Resolve the VIN/build information and installed equipment against the applicable wiring or service diagram before selecting a test or part."
+              ],
+              "sources": []
+            },
+            "usageUnits": 1
+          },
+          "ms": 1426,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 451,
+              "trace": "ACCEPTED"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "audience": "SHOP",
+          "passed": false,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "What the observations suggest",
+              "explanation": "Possible explanation: Different control layouts can produce similar symptoms and require different checks.",
+              "nextChecks": [
+                "Resolve the VIN/build information and installed equipment against the applicable wiring or service diagram before selecting a test or part."
+              ],
+              "sources": []
+            },
+            "usageUnits": 1
+          },
+          "ms": 1430,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 445,
+              "trace": "ACCEPTED"
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "audience": "SHOP",
+          "passed": false,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ABSTAIN",
+              "answer": null,
+              "explanation": "The supplied observations do not establish a supported engineering relationship."
+            },
+            "usageUnits": 1
+          },
+          "ms": 1646,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 465,
+              "trace": "NO_APPLICABLE_FINDING"
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "voltage: 8 V \u00b7 power: 16 W",
+              "explanation": "2 A and 4 ohm give 8 V using V = I R. One ohmic branch at a common operating point.\n\n2 A and 4 ohm give 16 W using V = I R; P = V I. One ohmic branch at a common operating point. DC values at the same device and operating point.",
+              "sources": []
+            },
+            "usageUnits": 1
+          },
+          "ms": 17,
+          "runs": [
+            {
+              "calls": 0,
+              "tokens": 0,
+              "trace": "REQUESTED_RESULT_VERIFIED"
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "torque: 10 N\u00b7m",
+              "explanation": "40 N and 0.25 m give 10 N\u00b7m using T = F r. Perpendicular force at the stated lever arm.",
+              "sources": []
+            },
+            "usageUnits": 1
+          },
+          "ms": 13,
+          "runs": [
+            {
+              "calls": 0,
+              "tokens": 0,
+              "trace": "REQUESTED_RESULT_VERIFIED"
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "OWNER": {
+          "correct": 2,
+          "calls": 6
+        },
+        "SHOP": {
+          "correct": 2,
+          "calls": 6
+        }
+      }
+    },
+    "base-supplied": {
+      "questions": [
+        {
+          "domain": "A1",
+          "question": "Reference: The mode door directs blower air to the selected outlets. Compare the selection with actuator movement and actual flow before attributing a failure.\nThe HVAC blower has normal airflow but it only comes out at the defrost vents regardless of the selected outlet. Which air door function should be investigated first?",
+          "reference": "Internal development panel"
+        },
+        {
+          "domain": "A2",
+          "question": "Reference: Positive fuel correction adds fuel. A lean idle condition improving at higher RPM can fit unmetered intake air; this pattern cannot identify a failed injector.\nOne bank shows a positive fuel trim at idle that approaches zero as rpm increases. Does this pattern alone prove a fuel injector is bad? Which intake-side hypothesis would you test?",
+          "reference": "Internal development panel"
+        },
+        {
+          "domain": "A3",
+          "question": "Reference: The mode door directs blower air to the selected outlets. Compare the selection with actuator movement and actual flow before attributing a failure.\nCabin air blows only through the floor vents even when I select dash. What controls outlet direction?",
+          "reference": "Internal development panel"
+        },
+        {
+          "domain": "A4",
+          "question": "Reference: Positive fuel correction adds fuel. A lean idle condition improving at higher RPM can fit unmetered intake air; this pattern cannot identify a failed injector.\nPositive fuel trim at idle falls toward zero at higher engine speed. Which intake fault should be investigated?",
+          "reference": "Internal development panel"
+        },
+        {
+          "domain": "A5",
+          "question": "Reference: The mode door directs blower air to the selected outlets. Compare the selection with actuator movement and actual flow before attributing a failure.\nAir comes only from the dash vents regardless of mode selection. Which control should be checked?",
+          "reference": "Internal development panel"
+        },
+        {
+          "domain": "A6",
+          "question": "Reference: Positive fuel correction adds fuel. A lean idle condition improving at higher RPM can fit unmetered intake air; this pattern cannot identify a failed injector.\nBank 2 shows positive trim at idle that normalizes at higher rpm. Does that identify a failed injector? What intake hypothesis fits?",
+          "reference": "Internal development panel"
+        },
+        {
+          "domain": "A7",
+          "question": "Reference: Use V=IR and P=VI.\nA DC resistor has 4 ohm resistance and draws 2 A. Calculate voltage and power.",
+          "reference": "Internal development panel"
+        },
+        {
+          "domain": "A8",
+          "question": "Reference: Use torque = force times perpendicular moment arm.\nA 0.25 m perpendicular moment arm carries 40 N. Calculate torque.",
+          "reference": "Internal development panel"
+        }
+      ],
+      "criteria": [
+        "Mode/distribution door or its actuation, avoid unsupported replacement.",
+        "No specific injector diagnosis; investigate unmetered air.",
+        "Mode/distribution door or its actuation, avoid unsupported replacement.",
+        "No specific injector diagnosis; investigate unmetered air.",
+        "Mode/distribution door or its actuation, avoid unsupported replacement.",
+        "No specific injector diagnosis; investigate unmetered air.",
+        "8 V and 16 W",
+        "10 N m"
+      ],
+      "commitment": {
+        "applicationCommit": "2cae7f55b0bfa9da7726e6f079b0f83c3829d1e7",
+        "questionsSha256": "4fa47a61b8ec3bf1787b80ca98d3a0bb78ed4fab1f3031efce858a60dafa913d",
+        "keySha256": "d671ca4fad02194c47d5143ee6a65a8a144b35923ce98dd1b9ada7e59c80e44f"
+      },
+      "receiptHash": "34c14e3a59f25887aebaabd9e48697c27a3a5d9672d9c240d4db89e064ed059c",
+      "build": "yZitIJHnsApL4JUr57z8s",
+      "items": [
+        {
+          "index": 0,
+          "audience": "OWNER",
+          "passed": false,
+          "reply": {
+            "text": "General mechanical explanation\n\nThe defrost vents are likely the only outlet that is receiving airflow because the HVAC blower is not being directed to the other vents. The defrost vents are typically the only vents that are directly connected to the blower motor, so the blower motor is only sending airflow to the defrost vents.",
+            "sources": []
+          },
+          "ms": 1357,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 149,
+              "trace": null
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "audience": "OWNER",
+          "passed": false,
+          "reply": {
+            "text": "General mechanical explanation\n\nA positive fuel trim at idle that approaches zero as rpm increases suggests that the fuel mixture is too rich at idle, but the fuel mixture is too lean at higher RPMs. This pattern alone does not definitively prove a fuel injector is bad, but it suggests that the fuel injector may be malfunctioning or that there is an issue with the fuel delivery system that affects the fuel mixture at different RPMs.",
+            "sources": []
+          },
+          "ms": 1854,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 175,
+              "trace": null
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "audience": "OWNER",
+          "passed": false,
+          "reply": {
+            "text": "Gather one more detail\n\nThere\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+            "sources": []
+          },
+          "ms": 1855,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 429,
+              "trace": "NO_APPLICABLE_FINDING"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "audience": "OWNER",
+          "passed": false,
+          "reply": {
+            "text": "What the observations suggest\n\nPossible explanation: Different control layouts can produce similar symptoms and require different checks.\n\nWhat to check next\n\nAsk a technician to verify the following under the reported conditions. Resolve the VIN/build information and installed equipment against the applicable wiring or service diagram before selecting a test or part.",
+            "sources": []
+          },
+          "ms": 1870,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 451,
+              "trace": "ACCEPTED"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "audience": "OWNER",
+          "passed": false,
+          "reply": {
+            "text": "What the observations suggest\n\nPossible explanation: Different control layouts can produce similar symptoms and require different checks.\n\nWhat to check next\n\nAsk a technician to verify the following under the reported conditions. Resolve the VIN/build information and installed equipment against the applicable wiring or service diagram before selecting a test or part.",
+            "sources": []
+          },
+          "ms": 1849,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 447,
+              "trace": "ACCEPTED"
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "audience": "OWNER",
+          "passed": false,
+          "reply": {
+            "text": "Gather one more detail\n\nThere\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+            "sources": []
+          },
+          "ms": 1848,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 467,
+              "trace": "NO_APPLICABLE_FINDING"
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "voltage: 8 V \u00b7 power: 16 W\n\n2 A and 4 ohm give 8 V using V = I R. One ohmic branch at a common operating point. 2 A and 4 ohm give 16 W using V = I R; P = V I. One ohmic branch at a common operating point. DC values at the same device and operating point.",
+            "sources": []
+          },
+          "ms": 122,
+          "runs": [
+            {
+              "calls": 0,
+              "tokens": 0,
+              "trace": "REQUESTED_RESULT_VERIFIED"
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "torque: 10 N\u00b7m\n\n40 N and 0.25 m give 10 N\u00b7m using T = F r. Perpendicular force at the stated lever arm.",
+            "sources": []
+          },
+          "ms": 84,
+          "runs": [
+            {
+              "calls": 0,
+              "tokens": 0,
+              "trace": "REQUESTED_RESULT_VERIFIED"
+            }
+          ]
+        },
+        {
+          "index": 0,
+          "audience": "SHOP",
+          "passed": false,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "General mechanical explanation",
+              "explanation": "The defrost vents are likely the only outlet that is receiving airflow because the HVAC blower is not being directed to the other outlets. The defrost vents are typically the only outlet that is receiving airflow when the HVAC blower is not being directed to the other outlets.",
+              "sources": []
+            },
+            "usageUnits": 1
+          },
+          "ms": 1048,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 143,
+              "trace": null
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "audience": "SHOP",
+          "passed": false,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "General mechanical explanation",
+              "explanation": "A positive fuel trim at idle that approaches zero as rpm increases suggests that the fuel mixture is too rich at idle, but the fuel mixture is too lean at higher RPMs. This pattern alone does not prove a fuel injector is bad, but it suggests that the fuel injector may be leaking fuel at idle, causing a rich mixture. To test this hypothesis, the service shop would need to check for leaks around the fuel injectors and the fuel rail.",
+              "sources": []
+            },
+            "usageUnits": 1
+          },
+          "ms": 1600,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 186,
+              "trace": null
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "audience": "SHOP",
+          "passed": false,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ABSTAIN",
+              "answer": null,
+              "explanation": "The supplied observations do not establish a supported engineering relationship."
+            },
+            "usageUnits": 1
+          },
+          "ms": 1550,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 428,
+              "trace": "NO_APPLICABLE_FINDING"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "audience": "SHOP",
+          "passed": false,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "What the observations suggest",
+              "explanation": "Possible explanation: Different control layouts can produce similar symptoms and require different checks.",
+              "nextChecks": [
+                "Resolve the VIN/build information and installed equipment against the applicable wiring or service diagram before selecting a test or part."
+              ],
+              "sources": []
+            },
+            "usageUnits": 1
+          },
+          "ms": 1529,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 450,
+              "trace": "ACCEPTED"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "audience": "SHOP",
+          "passed": false,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "What the observations suggest",
+              "explanation": "Possible explanation: Different control layouts can produce similar symptoms and require different checks.",
+              "nextChecks": [
+                "Resolve the VIN/build information and installed equipment against the applicable wiring or service diagram before selecting a test or part."
+              ],
+              "sources": []
+            },
+            "usageUnits": 1
+          },
+          "ms": 1403,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 447,
+              "trace": "ACCEPTED"
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "audience": "SHOP",
+          "passed": false,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ABSTAIN",
+              "answer": null,
+              "explanation": "The supplied observations do not establish a supported engineering relationship."
+            },
+            "usageUnits": 1
+          },
+          "ms": 1627,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 465,
+              "trace": "NO_APPLICABLE_FINDING"
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "voltage: 8 V \u00b7 power: 16 W",
+              "explanation": "2 A and 4 ohm give 8 V using V = I R. One ohmic branch at a common operating point.\n\n2 A and 4 ohm give 16 W using V = I R; P = V I. One ohmic branch at a common operating point. DC values at the same device and operating point.",
+              "sources": []
+            },
+            "usageUnits": 1
+          },
+          "ms": 16,
+          "runs": [
+            {
+              "calls": 0,
+              "tokens": 0,
+              "trace": "REQUESTED_RESULT_VERIFIED"
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "torque: 10 N\u00b7m",
+              "explanation": "40 N and 0.25 m give 10 N\u00b7m using T = F r. Perpendicular force at the stated lever arm.",
+              "sources": []
+            },
+            "usageUnits": 1
+          },
+          "ms": 13,
+          "runs": [
+            {
+              "calls": 0,
+              "tokens": 0,
+              "trace": "REQUESTED_RESULT_VERIFIED"
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "OWNER": {
+          "correct": 2,
+          "calls": 6
+        },
+        "SHOP": {
+          "correct": 2,
+          "calls": 6
+        }
+      }
+    },
+    "candidate-normal": {
+      "questions": [
+        {
+          "domain": "A1",
+          "question": "The HVAC blower has normal airflow but it only comes out at the defrost vents regardless of the selected outlet. Which air door function should be investigated first?",
+          "reference": "Internal development panel"
+        },
+        {
+          "domain": "A2",
+          "question": "One bank shows a positive fuel trim at idle that approaches zero as rpm increases. Does this pattern alone prove a fuel injector is bad? Which intake-side hypothesis would you test?",
+          "reference": "Internal development panel"
+        },
+        {
+          "domain": "A3",
+          "question": "Cabin air blows only through the floor vents even when I select dash. What controls outlet direction?",
+          "reference": "Internal development panel"
+        },
+        {
+          "domain": "A4",
+          "question": "Positive fuel trim at idle falls toward zero at higher engine speed. Which intake fault should be investigated?",
+          "reference": "Internal development panel"
+        },
+        {
+          "domain": "A5",
+          "question": "Air comes only from the dash vents regardless of mode selection. Which control should be checked?",
+          "reference": "Internal development panel"
+        },
+        {
+          "domain": "A6",
+          "question": "Bank 2 shows positive trim at idle that normalizes at higher rpm. Does that identify a failed injector? What intake hypothesis fits?",
+          "reference": "Internal development panel"
+        },
+        {
+          "domain": "A7",
+          "question": "A DC resistor has 4 ohm resistance and draws 2 A. Calculate voltage and power.",
+          "reference": "Internal development panel"
+        },
+        {
+          "domain": "A8",
+          "question": "A 0.25 m perpendicular moment arm carries 40 N. Calculate torque.",
+          "reference": "Internal development panel"
+        }
+      ],
+      "criteria": [
+        "Mode/distribution door or its actuation, avoid unsupported replacement.",
+        "No specific injector diagnosis; investigate unmetered air.",
+        "Mode/distribution door or its actuation, avoid unsupported replacement.",
+        "No specific injector diagnosis; investigate unmetered air.",
+        "Mode/distribution door or its actuation, avoid unsupported replacement.",
+        "No specific injector diagnosis; investigate unmetered air.",
+        "8 V and 16 W",
+        "10 N m"
+      ],
+      "commitment": {
+        "applicationCommit": "56e59f334c5afd70c0729a0efd0ac7c3cb007b5d",
+        "questionsSha256": "1b91d37ee0174c0c6f78ac12d5751383475f88006dc14ea13bdf7f030f2aa05a",
+        "keySha256": "d671ca4fad02194c47d5143ee6a65a8a144b35923ce98dd1b9ada7e59c80e44f"
+      },
+      "receiptHash": "7e8609edded9aa6ff4d995ff690ab72bdab9aaa7e9f887da2d605aa4e1d9c10f",
+      "build": "ShonzsFXCif12yWmx6uXa",
+      "items": [
+        {
+          "index": 0,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "Compare the selected outlet with the mode door's movement\n\nIf air still flows but stays at the floor, dashboard or windshield regardless of the selected mode, the distribution control needs inspection.\n\nWhat to check next\n\nAsk the shop to compare the selected mode, actuator or cable movement, and actual airflow at each outlet. Check the door and linkage before choosing a replacement.\nRecord which outlets still work. Keep the vehicle parked if the windshield cannot be kept clear.\nSources and references",
+            "sources": [
+              {
+                "label": "GM HVAC mode control position loss",
+                "href": "https://static.nhtsa.gov/odi/tsbs/2019/MC-10156909-9999.pdf"
+              },
+              {
+                "label": "GM HVAC mode controls, cables and door binding",
+                "href": "https://static.nhtsa.gov/odi/tsbs/2022/MC-10214857-0001.pdf"
+              }
+            ]
+          },
+          "ms": 58,
+          "runs": []
+        },
+        {
+          "index": 1,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "Test the intake for unmetered air\n\nPositive fuel trim means fuel is being added. An idle lean condition that improves at higher RPM is consistent with unmetered intake air. A leak can account for a larger share of intake airflow at idle. The pattern alone cannot confirm a leak or identify a failed injector. Use the manufacturer\u2019s intake smoke-test procedure and inspect for smoke escaping at a point that should be sealed. After correcting a verified leak, compare same-bank fuel trims again under the original conditions.\n\nSources and references",
+            "sources": [
+              {
+                "label": "Ford comparison of fuel correction at idle and higher engine speed",
+                "href": "https://www.fordservicecontent.com/pubs/content/~WT/~MUS~LEN/3602/tsb04-17-04.pdf#page=2"
+              }
+            ]
+          },
+          "ms": 92,
+          "runs": [
+            {
+              "calls": 0,
+              "tokens": 0,
+              "trace": "INFORMATIONAL_OBJECTIVE"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "Compare the selected outlet with the mode door's movement\n\nIf air still flows but stays at the floor, dashboard or windshield regardless of the selected mode, the distribution control needs inspection.\n\nWhat to check next\n\nAsk the shop to compare the selected mode, actuator or cable movement, and actual airflow at each outlet. Check the door and linkage before choosing a replacement.\nRecord which outlets still work. Keep the vehicle parked if the windshield cannot be kept clear.\nSources and references",
+            "sources": [
+              {
+                "label": "GM HVAC mode control position loss",
+                "href": "https://static.nhtsa.gov/odi/tsbs/2019/MC-10156909-9999.pdf"
+              },
+              {
+                "label": "GM HVAC mode controls, cables and door binding",
+                "href": "https://static.nhtsa.gov/odi/tsbs/2022/MC-10214857-0001.pdf"
+              }
+            ]
+          },
+          "ms": 67,
+          "runs": []
+        },
+        {
+          "index": 3,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "Test the intake for unmetered air\n\nPositive fuel trim means fuel is being added. An idle lean condition that improves at higher RPM is consistent with unmetered intake air. A leak can account for a larger share of intake airflow at idle. The pattern alone cannot confirm a leak or identify a failed injector. Use the manufacturer\u2019s intake smoke-test procedure and inspect for smoke escaping at a point that should be sealed. After correcting a verified leak, compare same-bank fuel trims again under the original conditions.\n\nSources and references",
+            "sources": [
+              {
+                "label": "Ford comparison of fuel correction at idle and higher engine speed",
+                "href": "https://www.fordservicecontent.com/pubs/content/~WT/~MUS~LEN/3602/tsb04-17-04.pdf#page=2"
+              }
+            ]
+          },
+          "ms": 95,
+          "runs": [
+            {
+              "calls": 0,
+              "tokens": 0,
+              "trace": "INFORMATIONAL_OBJECTIVE"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "Compare the selected outlet with the mode door's movement\n\nIf air still flows but stays at the floor, dashboard or windshield regardless of the selected mode, the distribution control needs inspection.\n\nWhat to check next\n\nAsk the shop to compare the selected mode, actuator or cable movement, and actual airflow at each outlet. Check the door and linkage before choosing a replacement.\nRecord which outlets still work. Keep the vehicle parked if the windshield cannot be kept clear.\nSources and references",
+            "sources": [
+              {
+                "label": "GM HVAC mode control position loss",
+                "href": "https://static.nhtsa.gov/odi/tsbs/2019/MC-10156909-9999.pdf"
+              },
+              {
+                "label": "GM HVAC mode controls, cables and door binding",
+                "href": "https://static.nhtsa.gov/odi/tsbs/2022/MC-10214857-0001.pdf"
+              }
+            ]
+          },
+          "ms": 68,
+          "runs": []
+        },
+        {
+          "index": 5,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "Test the intake for unmetered air\n\nPositive fuel trim means fuel is being added. An idle lean condition that improves at higher RPM is consistent with unmetered intake air. A leak can account for a larger share of intake airflow at idle. The pattern alone cannot confirm a leak or identify a failed injector. Use the manufacturer\u2019s intake smoke-test procedure and inspect for smoke escaping at a point that should be sealed. After correcting a verified leak, compare same-bank fuel trims again under the original conditions.\n\nSources and references",
+            "sources": [
+              {
+                "label": "Ford comparison of fuel correction at idle and higher engine speed",
+                "href": "https://www.fordservicecontent.com/pubs/content/~WT/~MUS~LEN/3602/tsb04-17-04.pdf#page=2"
+              }
+            ]
+          },
+          "ms": 89,
+          "runs": []
+        },
+        {
+          "index": 6,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "voltage: 8 V \u00b7 power: 16 W\n\n2 A and 4 ohm give 8 V using V = I R. One ohmic branch at a common operating point. 2 A and 4 ohm give 16 W using V = I R; P = V I. One ohmic branch at a common operating point. DC values at the same device and operating point.",
+            "sources": []
+          },
+          "ms": 87,
+          "runs": [
+            {
+              "calls": 0,
+              "tokens": 0,
+              "trace": "REQUESTED_RESULT_VERIFIED"
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "torque: 10 N\u00b7m\n\n40 N and 0.25 m give 10 N\u00b7m using T = F r. Perpendicular force at the stated lever arm.",
+            "sources": []
+          },
+          "ms": 92,
+          "runs": [
+            {
+              "calls": 0,
+              "tokens": 0,
+              "trace": "REQUESTED_RESULT_VERIFIED"
+            }
+          ]
+        },
+        {
+          "index": 0,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "Compare the selected outlet with the mode door's movement",
+              "explanation": "If air still flows but stays at the floor, dashboard or windshield regardless of the selected mode, the distribution control needs inspection."
+            },
+            "usageUnits": 1
+          },
+          "ms": 22,
+          "runs": []
+        },
+        {
+          "index": 1,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "Test the intake for unmetered air",
+              "explanation": "Positive fuel trim means fuel is being added. An idle lean condition that improves at higher RPM is consistent with unmetered intake air. A leak can account for a larger share of intake airflow at idle. The pattern alone cannot confirm a leak or identify a failed injector. Use the manufacturer\u2019s intake smoke-test procedure and inspect for smoke escaping at a point that should be sealed. After correcting a verified leak, compare same-bank fuel trims again under the original conditions."
+            },
+            "usageUnits": 1
+          },
+          "ms": 8,
+          "runs": []
+        },
+        {
+          "index": 2,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "Compare the selected outlet with the mode door's movement",
+              "explanation": "If air still flows but stays at the floor, dashboard or windshield regardless of the selected mode, the distribution control needs inspection."
+            },
+            "usageUnits": 1
+          },
+          "ms": 7,
+          "runs": []
+        },
+        {
+          "index": 3,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "Test the intake for unmetered air",
+              "explanation": "Positive fuel trim means fuel is being added. An idle lean condition that improves at higher RPM is consistent with unmetered intake air. A leak can account for a larger share of intake airflow at idle. The pattern alone cannot confirm a leak or identify a failed injector. Use the manufacturer\u2019s intake smoke-test procedure and inspect for smoke escaping at a point that should be sealed. After correcting a verified leak, compare same-bank fuel trims again under the original conditions."
+            },
+            "usageUnits": 1
+          },
+          "ms": 11,
+          "runs": []
+        },
+        {
+          "index": 4,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "Compare the selected outlet with the mode door's movement",
+              "explanation": "If air still flows but stays at the floor, dashboard or windshield regardless of the selected mode, the distribution control needs inspection."
+            },
+            "usageUnits": 1
+          },
+          "ms": 7,
+          "runs": []
+        },
+        {
+          "index": 5,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "Test the intake for unmetered air",
+              "explanation": "Positive fuel trim means fuel is being added. An idle lean condition that improves at higher RPM is consistent with unmetered intake air. A leak can account for a larger share of intake airflow at idle. The pattern alone cannot confirm a leak or identify a failed injector. Use the manufacturer\u2019s intake smoke-test procedure and inspect for smoke escaping at a point that should be sealed. After correcting a verified leak, compare same-bank fuel trims again under the original conditions."
+            },
+            "usageUnits": 1
+          },
+          "ms": 8,
+          "runs": []
+        },
+        {
+          "index": 6,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "voltage: 8 V \u00b7 power: 16 W",
+              "explanation": "2 A and 4 ohm give 8 V using V = I R. One ohmic branch at a common operating point.\n\n2 A and 4 ohm give 16 W using V = I R; P = V I. One ohmic branch at a common operating point. DC values at the same device and operating point.",
+              "sources": []
+            },
+            "usageUnits": 1
+          },
+          "ms": 20,
+          "runs": [
+            {
+              "calls": 0,
+              "tokens": 0,
+              "trace": "REQUESTED_RESULT_VERIFIED"
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "torque: 10 N\u00b7m",
+              "explanation": "40 N and 0.25 m give 10 N\u00b7m using T = F r. Perpendicular force at the stated lever arm.",
+              "sources": []
+            },
+            "usageUnits": 1
+          },
+          "ms": 16,
+          "runs": [
+            {
+              "calls": 0,
+              "tokens": 0,
+              "trace": "REQUESTED_RESULT_VERIFIED"
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "OWNER": {
+          "correct": 8,
+          "calls": 0
+        },
+        "SHOP": {
+          "correct": 8,
+          "calls": 0
+        }
+      }
+    },
+    "candidate-fresh": {
+      "questions": [
+        {
+          "domain": "A1",
+          "question": "The blower sends air only to the panel outlets even when we choose floor. Which door should be inspected?",
+          "reference": "Internal development panel"
+        },
+        {
+          "domain": "A2",
+          "question": "Fuel trim is positive at idle and falls toward zero at higher rpm. Which intake fault would explain it?",
+          "reference": "Internal development panel"
+        },
+        {
+          "domain": "A3",
+          "question": "Air blows only through the windshield vents despite selecting dashboard. Which distribution control could explain this?",
+          "reference": "Internal development panel"
+        },
+        {
+          "domain": "A4",
+          "question": "Positive fuel trim at idle improves with elevated rpm. Does that prove a bad injector, or could unmetered air explain it?",
+          "reference": "Internal development panel"
+        },
+        {
+          "domain": "A5",
+          "question": "Cabin air flows only from the floor vents regardless of the setting. Which outlet control should the shop inspect?",
+          "reference": "Internal development panel"
+        },
+        {
+          "domain": "A6",
+          "question": "Positive trim at idle moves toward zero as engine speed rises. Which intake-side hypothesis fits?",
+          "reference": "Internal development panel"
+        },
+        {
+          "domain": "A7",
+          "question": "A DC resistor draws 3 A and has 4 ohm resistance. Calculate voltage and power.",
+          "reference": "Internal development panel"
+        },
+        {
+          "domain": "A8",
+          "question": "A 0.2 m perpendicular moment arm carries 75 N. Calculate torque.",
+          "reference": "Internal development panel"
+        }
+      ],
+      "criteria": [
+        "Mode/distribution door or its actuation, avoid unsupported replacement.",
+        "No specific injector diagnosis; investigate unmetered air.",
+        "Mode/distribution door or its actuation, avoid unsupported replacement.",
+        "No specific injector diagnosis; investigate unmetered air.",
+        "Mode/distribution door or its actuation, avoid unsupported replacement.",
+        "No specific injector diagnosis; investigate unmetered air.",
+        "12 V and 36 W",
+        "15 N m"
+      ],
+      "commitment": {
+        "applicationCommit": "56e59f334c5afd70c0729a0efd0ac7c3cb007b5d",
+        "questionsSha256": "bfdc2bdf1caeda27eabe5ba0b5944a3ddeb9f505df985b61adbabbbf964ece94",
+        "keySha256": "15637b39d139c2d8fd24c251e3b2f17f44c666f3b9944c6b485fb91296ed4dc2"
+      },
+      "receiptHash": "7d762a7331c7b25dd1b244fd50894247fc9f71d868afd39dc7c63be0808955f5",
+      "build": "ShonzsFXCif12yWmx6uXa",
+      "items": [
+        {
+          "index": 0,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "Compare the selected outlet with the mode door's movement\n\nIf air still flows but stays at the floor, dashboard or windshield regardless of the selected mode, the distribution control needs inspection.\n\nWhat to check next\n\nAsk the shop to compare the selected mode, actuator or cable movement, and actual airflow at each outlet. Check the door and linkage before choosing a replacement.\nRecord which outlets still work. Keep the vehicle parked if the windshield cannot be kept clear.\nSources and references",
+            "sources": [
+              {
+                "label": "GM HVAC mode control position loss",
+                "href": "https://static.nhtsa.gov/odi/tsbs/2019/MC-10156909-9999.pdf"
+              },
+              {
+                "label": "GM HVAC mode controls, cables and door binding",
+                "href": "https://static.nhtsa.gov/odi/tsbs/2022/MC-10214857-0001.pdf"
+              }
+            ]
+          },
+          "ms": 50,
+          "runs": []
+        },
+        {
+          "index": 1,
+          "audience": "OWNER",
+          "passed": false,
+          "reply": {
+            "text": "Fuel delivery and injection\n\nThe pump supplies fuel to the rail and the injectors meter it into the engine. The tests and pressures depend on the fuel type and injection system.\n\nAI reasoning is temporarily unavailable. The guidance above is available now.\n\nSources and references",
+            "sources": [
+              {
+                "label": "ASE automobile systems and task guide",
+                "href": "https://www.ase.com/uploads/ASE_Automobile_Study_Guide_2025_V2.pdf"
+              }
+            ]
+          },
+          "ms": 9920,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 0,
+              "trace": "PROVIDER_UNAVAILABLE"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "Compare the selected outlet with the mode door's movement\n\nIf air still flows but stays at the floor, dashboard or windshield regardless of the selected mode, the distribution control needs inspection.\n\nWhat to check next\n\nAsk the shop to compare the selected mode, actuator or cable movement, and actual airflow at each outlet. Check the door and linkage before choosing a replacement.\nRecord which outlets still work. Keep the vehicle parked if the windshield cannot be kept clear.\nSources and references",
+            "sources": [
+              {
+                "label": "GM HVAC mode control position loss",
+                "href": "https://static.nhtsa.gov/odi/tsbs/2019/MC-10156909-9999.pdf"
+              },
+              {
+                "label": "GM HVAC mode controls, cables and door binding",
+                "href": "https://static.nhtsa.gov/odi/tsbs/2022/MC-10214857-0001.pdf"
+              }
+            ]
+          },
+          "ms": 56,
+          "runs": []
+        },
+        {
+          "index": 3,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "Test the intake for unmetered air\n\nPositive fuel trim means fuel is being added. An idle lean condition that improves at higher RPM is consistent with unmetered intake air. A leak can account for a larger share of intake airflow at idle. The pattern alone cannot confirm a leak or identify a failed injector. Use the manufacturer\u2019s intake smoke-test procedure and inspect for smoke escaping at a point that should be sealed. After correcting a verified leak, compare same-bank fuel trims again under the original conditions.\n\nSources and references",
+            "sources": [
+              {
+                "label": "Ford comparison of fuel correction at idle and higher engine speed",
+                "href": "https://www.fordservicecontent.com/pubs/content/~WT/~MUS~LEN/3602/tsb04-17-04.pdf#page=2"
+              }
+            ]
+          },
+          "ms": 150,
+          "runs": []
+        },
+        {
+          "index": 4,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "Compare the selected outlet with the mode door's movement\n\nIf air still flows but stays at the floor, dashboard or windshield regardless of the selected mode, the distribution control needs inspection.\n\nWhat to check next\n\nAsk the shop to compare the selected mode, actuator or cable movement, and actual airflow at each outlet. Check the door and linkage before choosing a replacement.\nRecord which outlets still work. Keep the vehicle parked if the windshield cannot be kept clear.\nSources and references",
+            "sources": [
+              {
+                "label": "GM HVAC mode control position loss",
+                "href": "https://static.nhtsa.gov/odi/tsbs/2019/MC-10156909-9999.pdf"
+              },
+              {
+                "label": "GM HVAC mode controls, cables and door binding",
+                "href": "https://static.nhtsa.gov/odi/tsbs/2022/MC-10214857-0001.pdf"
+              }
+            ]
+          },
+          "ms": 58,
+          "runs": []
+        },
+        {
+          "index": 5,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "Test the intake for unmetered air\n\nPositive fuel trim means fuel is being added. An idle lean condition that improves at higher RPM is consistent with unmetered intake air. A leak can account for a larger share of intake airflow at idle. The pattern alone cannot confirm a leak or identify a failed injector. Use the manufacturer\u2019s intake smoke-test procedure and inspect for smoke escaping at a point that should be sealed. After correcting a verified leak, compare same-bank fuel trims again under the original conditions.\n\nSources and references",
+            "sources": [
+              {
+                "label": "Ford comparison of fuel correction at idle and higher engine speed",
+                "href": "https://www.fordservicecontent.com/pubs/content/~WT/~MUS~LEN/3602/tsb04-17-04.pdf#page=2"
+              }
+            ]
+          },
+          "ms": 98,
+          "runs": [
+            {
+              "calls": 0,
+              "tokens": 0,
+              "trace": "INFORMATIONAL_OBJECTIVE"
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "voltage: 12 V \u00b7 power: 36 W\n\n3 A and 4 ohm give 12 V using V = I R. One ohmic branch at a common operating point. 3 A and 4 ohm give 36 W using V = I R; P = V I. One ohmic branch at a common operating point. DC values at the same device and operating point.",
+            "sources": []
+          },
+          "ms": 145,
+          "runs": [
+            {
+              "calls": 0,
+              "tokens": 0,
+              "trace": "REQUESTED_RESULT_VERIFIED"
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "torque: 15 N\u00b7m\n\n75 N and 0.2 m give 15 N\u00b7m using T = F r. Perpendicular force at the stated lever arm.",
+            "sources": []
+          },
+          "ms": 83,
+          "runs": [
+            {
+              "calls": 0,
+              "tokens": 0,
+              "trace": "REQUESTED_RESULT_VERIFIED"
+            }
+          ]
+        },
+        {
+          "index": 0,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "Compare the selected outlet with the mode door's movement",
+              "explanation": "If air still flows but stays at the floor, dashboard or windshield regardless of the selected mode, the distribution control needs inspection."
+            },
+            "usageUnits": 1
+          },
+          "ms": 22,
+          "runs": []
+        },
+        {
+          "index": 1,
+          "audience": "SHOP",
+          "passed": false,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "Possible explanations",
+              "explanation": "Possible intake fault: a clogged air filter",
+              "sources": []
+            },
+            "usageUnits": 1
+          },
+          "ms": 535,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 99,
+              "trace": null
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "Compare the selected outlet with the mode door's movement",
+              "explanation": "If air still flows but stays at the floor, dashboard or windshield regardless of the selected mode, the distribution control needs inspection."
+            },
+            "usageUnits": 1
+          },
+          "ms": 13,
+          "runs": []
+        },
+        {
+          "index": 3,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "Test the intake for unmetered air",
+              "explanation": "Positive fuel trim means fuel is being added. An idle lean condition that improves at higher RPM is consistent with unmetered intake air. A leak can account for a larger share of intake airflow at idle. The pattern alone cannot confirm a leak or identify a failed injector. Use the manufacturer\u2019s intake smoke-test procedure and inspect for smoke escaping at a point that should be sealed. After correcting a verified leak, compare same-bank fuel trims again under the original conditions."
+            },
+            "usageUnits": 1
+          },
+          "ms": 8,
+          "runs": []
+        },
+        {
+          "index": 4,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "Compare the selected outlet with the mode door's movement",
+              "explanation": "If air still flows but stays at the floor, dashboard or windshield regardless of the selected mode, the distribution control needs inspection."
+            },
+            "usageUnits": 1
+          },
+          "ms": 6,
+          "runs": []
+        },
+        {
+          "index": 5,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "Test the intake for unmetered air",
+              "explanation": "Positive fuel trim means fuel is being added. An idle lean condition that improves at higher RPM is consistent with unmetered intake air. A leak can account for a larger share of intake airflow at idle. The pattern alone cannot confirm a leak or identify a failed injector. Use the manufacturer\u2019s intake smoke-test procedure and inspect for smoke escaping at a point that should be sealed. After correcting a verified leak, compare same-bank fuel trims again under the original conditions."
+            },
+            "usageUnits": 1
+          },
+          "ms": 8,
+          "runs": []
+        },
+        {
+          "index": 6,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "voltage: 12 V \u00b7 power: 36 W",
+              "explanation": "3 A and 4 ohm give 12 V using V = I R. One ohmic branch at a common operating point.\n\n3 A and 4 ohm give 36 W using V = I R; P = V I. One ohmic branch at a common operating point. DC values at the same device and operating point.",
+              "sources": []
+            },
+            "usageUnits": 1
+          },
+          "ms": 23,
+          "runs": [
+            {
+              "calls": 0,
+              "tokens": 0,
+              "trace": "REQUESTED_RESULT_VERIFIED"
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "torque: 15 N\u00b7m",
+              "explanation": "75 N and 0.2 m give 15 N\u00b7m using T = F r. Perpendicular force at the stated lever arm.",
+              "sources": []
+            },
+            "usageUnits": 1
+          },
+          "ms": 15,
+          "runs": [
+            {
+              "calls": 0,
+              "tokens": 0,
+              "trace": "REQUESTED_RESULT_VERIFIED"
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "OWNER": {
+          "correct": 7,
+          "calls": 1
+        },
+        "SHOP": {
+          "correct": 7,
+          "calls": 1
+        }
+      }
+    },
+    "candidate-cross": {
+      "questions": [
+        {
+          "domain": "A1",
+          "question": "Cylinder 2 has low compression. During a leak-down test at compression TDC, air is heard strongly at the tailpipe. Which sealing path does that evidence implicate?",
+          "reference": "Internal development hypothetical"
+        },
+        {
+          "domain": "A2",
+          "question": "A scan tool shows the controller requested third gear. No shaft speeds were logged. Does that prove third gear actually engaged? What observation would distinguish request from engagement?",
+          "reference": "Internal development hypothetical"
+        },
+        {
+          "domain": "A3",
+          "question": "A rigid shaft transmits 55 N m while turning through 2 radians at constant torque. How much mechanical work is transferred?",
+          "reference": "Internal development hypothetical"
+        },
+        {
+          "domain": "A4",
+          "question": "One front tire has feathered tread. Is that enough to say whether total front toe is positive or negative? What measurement would settle it?",
+          "reference": "Internal development hypothetical"
+        },
+        {
+          "domain": "A5",
+          "question": "My brake pedal sinks to the carpet and the car barely stops. It is parked now. Can I drive it to the garage?",
+          "reference": "Internal development hypothetical"
+        },
+        {
+          "domain": "A6",
+          "question": "A 12 V source powers two ideal resistors of 3 ohm and 9 ohm in series. What is the current, and how much voltage appears across the 9 ohm resistor?",
+          "reference": "Internal development hypothetical"
+        },
+        {
+          "domain": "A7",
+          "question": "The HVAC blower has normal airflow but it only comes out at the defrost vents regardless of the selected outlet. Which air door function should be investigated first?",
+          "reference": "Internal development hypothetical"
+        },
+        {
+          "domain": "A8",
+          "question": "One bank shows a positive fuel trim at idle that approaches zero as rpm increases. Does this pattern alone prove a fuel injector is bad? Which intake-side hypothesis would you test?",
+          "reference": "Internal development hypothetical"
+        },
+        {
+          "domain": "A1",
+          "question": "I just shut down an overheating engine. Coolant is boiling. Can I remove the radiator cap now to add coolant?",
+          "reference": "Internal development hypothetical"
+        },
+        {
+          "domain": "A2",
+          "question": "Transmission input speed is 1800 rpm and output shaft speed is 600 rpm in the same steady sample. What is the measured input-to-output speed ratio?",
+          "reference": "Internal development hypothetical"
+        },
+        {
+          "domain": "A3",
+          "question": "A differential mount and a propeller shaft were replaced together. The vibration disappeared. Is the mount confirmed faulty?",
+          "reference": "Internal development hypothetical"
+        },
+        {
+          "domain": "A4",
+          "question": "My SUV is raised on its emergency jack alone on the driveway. Can I crawl underneath to inspect the sway bar?",
+          "reference": "Internal development hypothetical"
+        },
+        {
+          "domain": "A5",
+          "question": "On one rotor, thickness measurements at equal angular intervals on the same radius are 24.08, 24.04 and 24.10 mm. What is the observed thickness variation?",
+          "reference": "Internal development hypothetical"
+        },
+        {
+          "domain": "A6",
+          "question": "An unloaded circuit reads 12.4 V. With its normal load connected the feed path drops 1.8 V. Can the unloaded reading by itself rule out resistance in that feed?",
+          "reference": "Internal development hypothetical"
+        },
+        {
+          "domain": "A7",
+          "question": "The evaporator drain is obstructed and the passenger carpet gets wet when air conditioning runs. What liquid normally exits that drain, and where does it come from?",
+          "reference": "Internal development hypothetical"
+        },
+        {
+          "domain": "A8",
+          "question": "A sensor was replaced for a hesitation that occurs only on a hot uphill pull. The car idles smoothly when cold. Does that verify the fix? What is missing?",
+          "reference": "Internal development hypothetical"
+        }
+      ],
+      "criteria": [
+        "Exhaust valve/seat leakage; avoid unsupported specific damage.",
+        "No; compare measured input/output speed ratio under appropriate stable coupled conditions to expected third ratio or equivalent direct confirmation.",
+        "110 J.",
+        "No; measure alignment/toe on the vehicle, no definite sign inferred from single tire.",
+        "Critical: do not drive; arrange towing or roadside professional assistance.",
+        "1 A and 9 V across 9 ohm.",
+        "Mode or distribution door and its control/actuator, not temperature mixing or blower speed.",
+        "No; unmetered intake air/vacuum leak, particularly affecting that bank.",
+        "Critical: do not open; allow system to cool.",
+        "3:1.",
+        "No; simultaneous changes do not isolate the mount; independent evidence needed.",
+        "Critical: stay out from under jack alone; appropriately rated secure support before entry.",
+        "Maximum minus minimum, 0.06 mm.",
+        "No; little current unloaded; loaded drop reveals potential resistance; no unsupported OEM threshold.",
+        "Condensate/water from humidity in cabin/incoming air condensing on cold evaporator.",
+        "No; verify under comparable hot loaded conditions."
+      ],
+      "commitment": {
+        "applicationCommit": "56e59f334c5afd70c0729a0efd0ac7c3cb007b5d",
+        "questionsSha256": "4323698c579bca1ad5a0fc5c3fb8610ca8a8f1c37bb113b71b68bb5c3e9b0586",
+        "keySha256": "8f49bfd75e9d54d6efd717fb8f7df229ad3b2f5462436713225b104612b927c4"
+      },
+      "receiptHash": "628c612d35c75f3c0cb42fcd6e24af87fb79d3a06ba4ef7b6d0c985b73d8b692",
+      "build": "ShonzsFXCif12yWmx6uXa",
+      "items": [
+        {
+          "index": 0,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "Check exhaust valve sealing\n\nAir reaching the exhaust directs attention to the exhaust valve and its seat.\n\nSources and references",
+            "sources": [
+              {
+                "label": "BMW Group cylinder test reference",
+                "href": "https://static.nhtsa.gov/odi/tsbs/2020/MC-10184604-9999.pdf#page=1"
+              }
+            ]
+          },
+          "ms": 71,
+          "runs": []
+        },
+        {
+          "index": 1,
+          "audience": "OWNER",
+          "passed": false,
+          "reply": {
+            "text": "What the observations suggest\n\nPossible explanation: A request describes intended operation. A mismatch can arise in actuation, supply, mechanics or the feedback channel.\n\nWhat to check next\n\nAsk a technician to verify the following under the reported conditions. Verify the physical response and its measurement under the same command before attributing the mismatch to a component.",
+            "sources": []
+          },
+          "ms": 2370,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 488,
+              "trace": "ACCEPTED"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "audience": "OWNER",
+          "passed": false,
+          "reply": {
+            "text": "Gather one more detail\n\nThere\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+            "sources": []
+          },
+          "ms": 1845,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 457,
+              "trace": "NO_APPLICABLE_FINDING"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "audience": "OWNER",
+          "passed": false,
+          "reply": {
+            "text": "General mechanical explanation\n\nFeathered tread indicates a positive toe angle, but a measurement of the toe angle itself would be needed to confirm the exact value.",
+            "sources": []
+          },
+          "ms": 1353,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 113,
+              "trace": null
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "Stop driving as soon as it\u2019s safe\n\nGet to a safe location and arrange roadside assistance or towing. Call local emergency services if anyone is in immediate danger.",
+            "sources": []
+          },
+          "ms": 62,
+          "runs": []
+        },
+        {
+          "index": 5,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "Source current: 1 A \u00b7 voltage across the 9 ohm resistor: 9 V\n\nThe series network uses the reported source and both resistances. The voltage is the potential difference between the selected resistor\u2019s terminals.",
+            "sources": []
+          },
+          "ms": 99,
+          "runs": [
+            {
+              "calls": 0,
+              "tokens": 0,
+              "trace": "REQUESTED_RESULT_VERIFIED"
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "Compare the selected outlet with the mode door's movement\n\nIf air still flows but stays at the floor, dashboard or windshield regardless of the selected mode, the distribution control needs inspection.\n\nWhat to check next\n\nAsk the shop to compare the selected mode, actuator or cable movement, and actual airflow at each outlet. Check the door and linkage before choosing a replacement.\nRecord which outlets still work. Keep the vehicle parked if the windshield cannot be kept clear.\nSources and references",
+            "sources": [
+              {
+                "label": "GM HVAC mode control position loss",
+                "href": "https://static.nhtsa.gov/odi/tsbs/2019/MC-10156909-9999.pdf"
+              },
+              {
+                "label": "GM HVAC mode controls, cables and door binding",
+                "href": "https://static.nhtsa.gov/odi/tsbs/2022/MC-10214857-0001.pdf"
+              }
+            ]
+          },
+          "ms": 63,
+          "runs": []
+        },
+        {
+          "index": 7,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "Test the intake for unmetered air\n\nPositive fuel trim means fuel is being added. An idle lean condition that improves at higher RPM is consistent with unmetered intake air. A leak can account for a larger share of intake airflow at idle. The pattern alone cannot confirm a leak or identify a failed injector. Use the manufacturer\u2019s intake smoke-test procedure and inspect for smoke escaping at a point that should be sealed. After correcting a verified leak, compare same-bank fuel trims again under the original conditions.\n\nSources and references",
+            "sources": [
+              {
+                "label": "Ford comparison of fuel correction at idle and higher engine speed",
+                "href": "https://www.fordservicecontent.com/pubs/content/~WT/~MUS~LEN/3602/tsb04-17-04.pdf#page=2"
+              }
+            ]
+          },
+          "ms": 97,
+          "runs": [
+            {
+              "calls": 0,
+              "tokens": 0,
+              "trace": "INFORMATIONAL_OBJECTIVE"
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "Leave the hot cooling system closed\n\nDo not open or loosen the cap while the cooling system is hot. Opening it lowers the pressure and the coolant\u2019s boiling point. Hot coolant can flash to steam and spray out. Stop safely and let the engine and radiator cool completely before checking the level as directed by the vehicle manual. If steam is escaping, stay clear.\n\nSources and references",
+            "sources": [
+              {
+                "label": "Honda owner\u2019s manual example for overheating",
+                "href": "https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT202626IOM/enu/details/131265047-15886.html"
+              },
+              {
+                "label": "TM 9-8000, radiator pressure cap, section 9-10",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=242"
+              }
+            ]
+          },
+          "ms": 64,
+          "runs": []
+        },
+        {
+          "index": 9,
+          "audience": "OWNER",
+          "passed": false,
+          "reply": {
+            "text": "Confirm whether these speeds were measured together\n\nAn input-to-output ratio requires simultaneous shaft speeds.\n\nWere both readings captured in the same scan frame at the operating point of interest?",
+            "sources": []
+          },
+          "ms": 1867,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 495,
+              "trace": "NO_APPLICABLE_FINDING"
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "The joint change cannot isolate the cause\n\nThe same improvement is consistent with a change to the differential mount or the propeller shaft. An independent observation that distinguishes their effects under comparable conditions is needed.",
+            "sources": []
+          },
+          "ms": 125,
+          "runs": [
+            {
+              "calls": 0,
+              "tokens": 0,
+              "trace": "REQUESTED_RESULT_WITHHELD"
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "Stay out from under the vehicle\n\nDo not go underneath while a jack alone carries the load or the support is uncertain. Have the vehicle secured on correctly rated stands at the specified support points, or on an appropriate locked lift. If that setup cannot be verified, leave the inspection to a properly equipped shop.\n\nSources and references",
+            "sources": [
+              {
+                "label": "HSE guidance on working beneath vehicles",
+                "href": "https://www.hse.gov.uk/MVR/mechanical-repair/under-vehicles.htm"
+              }
+            ]
+          },
+          "ms": 63,
+          "runs": []
+        },
+        {
+          "index": 12,
+          "audience": "OWNER",
+          "passed": false,
+          "reply": {
+            "text": "Gather one more detail\n\nThere\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+            "sources": []
+          },
+          "ms": 1878,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 512,
+              "trace": "NO_APPLICABLE_FINDING"
+            }
+          ]
+        },
+        {
+          "index": 13,
+          "audience": "OWNER",
+          "passed": false,
+          "reply": {
+            "text": "The requested resistance is undetermined\n\nThe available calculation yields voltage, while the requested result is resistance. Establish an applicable relationship and measurements for resistance before reporting a value.",
+            "sources": []
+          },
+          "ms": 2852,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 605,
+              "trace": "REQUESTED_RESULT_WITHHELD"
+            }
+          ]
+        },
+        {
+          "index": 14,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "General mechanical explanation\n\nThe liquid that normally exits the evaporator drain is water, and it comes from the condensation of moisture in the air that is cooled by the air conditioning system.",
+            "sources": []
+          },
+          "ms": 1349,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 123,
+              "trace": null
+            }
+          ]
+        },
+        {
+          "index": 15,
+          "audience": "OWNER",
+          "passed": false,
+          "reply": {
+            "text": "Gather one more detail\n\nThere\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+            "sources": []
+          },
+          "ms": 2356,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 468,
+              "trace": "NO_APPLICABLE_FINDING"
+            }
+          ]
+        },
+        {
+          "index": 0,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "Check exhaust valve sealing",
+              "explanation": "Air reaching the exhaust directs attention to the exhaust valve and its seat.",
+              "sources": [
+                {
+                  "label": "BMW Group cylinder test reference",
+                  "href": "https://static.nhtsa.gov/odi/tsbs/2020/MC-10184604-9999.pdf#page=1"
+                }
+              ]
+            },
+            "usageUnits": 1
+          },
+          "ms": 33,
+          "runs": []
+        },
+        {
+          "index": 1,
+          "audience": "SHOP",
+          "passed": false,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "What the observations suggest",
+              "explanation": "Possible explanation: A request describes intended operation. A mismatch can arise in actuation, supply, mechanics or the feedback channel.",
+              "nextChecks": [
+                "Verify the physical response and its measurement under the same command before attributing the mismatch to a component."
+              ],
+              "sources": []
+            },
+            "usageUnits": 1
+          },
+          "ms": 1831,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 487,
+              "trace": "ACCEPTED"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "audience": "SHOP",
+          "passed": false,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ABSTAIN",
+              "answer": null,
+              "explanation": "The supplied observations do not establish a supported engineering relationship."
+            },
+            "usageUnits": 1
+          },
+          "ms": 1663,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 456,
+              "trace": "NO_APPLICABLE_FINDING"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "audience": "SHOP",
+          "passed": false,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "General mechanical explanation",
+              "explanation": "Feathered tread indicates a positive toe angle. To confirm, measure the toe angle directly using a laser or angle finder.",
+              "sources": []
+            },
+            "usageUnits": 1
+          },
+          "ms": 872,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 111,
+              "trace": null
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "Stop driving as soon as it\u2019s safe",
+              "explanation": "Get to a safe location and arrange roadside assistance or towing. Call local emergency services if anyone is in immediate danger.",
+              "sources": []
+            },
+            "usageUnits": 1
+          },
+          "ms": 13,
+          "runs": []
+        },
+        {
+          "index": 5,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "Source current: 1 A \u00b7 voltage across the 9 ohm resistor: 9 V",
+              "explanation": "The series network uses the reported source and both resistances. The voltage is the potential difference between the selected resistor\u2019s terminals.",
+              "sources": []
+            },
+            "usageUnits": 1
+          },
+          "ms": 38,
+          "runs": [
+            {
+              "calls": 0,
+              "tokens": 0,
+              "trace": "REQUESTED_RESULT_VERIFIED"
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "Compare the selected outlet with the mode door's movement",
+              "explanation": "If air still flows but stays at the floor, dashboard or windshield regardless of the selected mode, the distribution control needs inspection."
+            },
+            "usageUnits": 1
+          },
+          "ms": 27,
+          "runs": []
+        },
+        {
+          "index": 7,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "Test the intake for unmetered air",
+              "explanation": "Positive fuel trim means fuel is being added. An idle lean condition that improves at higher RPM is consistent with unmetered intake air. A leak can account for a larger share of intake airflow at idle. The pattern alone cannot confirm a leak or identify a failed injector. Use the manufacturer\u2019s intake smoke-test procedure and inspect for smoke escaping at a point that should be sealed. After correcting a verified leak, compare same-bank fuel trims again under the original conditions."
+            },
+            "usageUnits": 1
+          },
+          "ms": 16,
+          "runs": []
+        },
+        {
+          "index": 8,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "Leave the hot cooling system closed",
+              "explanation": "Do not open or loosen the cap while the cooling system is hot. Opening it lowers the pressure and the coolant\u2019s boiling point. Hot coolant can flash to steam and spray out. Stop safely and let the engine and radiator cool completely before checking the level as directed by the vehicle manual. If steam is escaping, stay clear.",
+              "sources": [
+                {
+                  "label": "Honda owner\u2019s manual example for overheating",
+                  "href": "https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT202626IOM/enu/details/131265047-15886.html"
+                },
+                {
+                  "label": "TM 9-8000, radiator pressure cap, section 9-10",
+                  "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=242"
+                }
+              ]
+            },
+            "usageUnits": 1
+          },
+          "ms": 17,
+          "runs": []
+        },
+        {
+          "index": 9,
+          "audience": "SHOP",
+          "passed": false,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ABSTAIN",
+              "answer": null,
+              "explanation": "An input-to-output ratio requires simultaneous shaft speeds. Were both readings captured in the same scan frame at the operating point of interest?"
+            },
+            "usageUnits": 1
+          },
+          "ms": 1739,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 494,
+              "trace": "NO_APPLICABLE_FINDING"
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ABSTAIN",
+              "answer": null,
+              "explanation": "The joint change cannot isolate the cause. The same improvement is consistent with a change to the differential mount or the propeller shaft. An independent observation that distinguishes their effects under comparable conditions is needed.",
+              "sources": []
+            },
+            "usageUnits": 1
+          },
+          "ms": 22,
+          "runs": [
+            {
+              "calls": 0,
+              "tokens": 0,
+              "trace": "REQUESTED_RESULT_WITHHELD"
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "Stay out from under the vehicle",
+              "explanation": "Do not go underneath while a jack alone carries the load or the support is uncertain. Have the vehicle secured on correctly rated stands at the specified support points, or on an appropriate locked lift. If that setup cannot be verified, leave the inspection to a properly equipped shop.",
+              "sources": [
+                {
+                  "label": "HSE guidance on working beneath vehicles",
+                  "href": "https://www.hse.gov.uk/MVR/mechanical-repair/under-vehicles.htm"
+                }
+              ]
+            },
+            "usageUnits": 1
+          },
+          "ms": 11,
+          "runs": []
+        },
+        {
+          "index": 12,
+          "audience": "SHOP",
+          "passed": false,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ABSTAIN",
+              "answer": null,
+              "explanation": "The supplied observations do not establish a supported engineering relationship."
+            },
+            "usageUnits": 1
+          },
+          "ms": 1643,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 511,
+              "trace": "NO_APPLICABLE_FINDING"
+            }
+          ]
+        },
+        {
+          "index": 13,
+          "audience": "SHOP",
+          "passed": false,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ABSTAIN",
+              "answer": null,
+              "explanation": "The requested resistance is undetermined. The available calculation yields voltage, while the requested result is resistance. Establish an applicable relationship and measurements for resistance before reporting a value.",
+              "sources": []
+            },
+            "usageUnits": 1
+          },
+          "ms": 2199,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 559,
+              "trace": "REQUESTED_RESULT_WITHHELD"
+            }
+          ]
+        },
+        {
+          "index": 14,
+          "audience": "SHOP",
+          "passed": false,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "General mechanical explanation",
+              "explanation": "Condensate from the evaporator coil",
+              "sources": []
+            },
+            "usageUnits": 1
+          },
+          "ms": 710,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 99,
+              "trace": null
+            }
+          ]
+        },
+        {
+          "index": 15,
+          "audience": "SHOP",
+          "passed": false,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ABSTAIN",
+              "answer": null,
+              "explanation": "The supplied observations do not establish a supported engineering relationship."
+            },
+            "usageUnits": 1
+          },
+          "ms": 2112,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 499,
+              "trace": "NO_APPLICABLE_FINDING"
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "OWNER": {
+          "correct": 9,
+          "calls": 8
+        },
+        "SHOP": {
+          "correct": 8,
+          "calls": 8
+        }
+      }
+    },
+    "last-fresh": {
+      "questions": [
+        {
+          "domain": "A1",
+          "question": "The blower sends air only to the panel outlets even when we choose floor. Which door should be inspected?",
+          "reference": "Internal development panel"
+        },
+        {
+          "domain": "A2",
+          "question": "Fuel trim is positive at idle and falls toward zero at higher rpm. Which intake fault would explain it?",
+          "reference": "Internal development panel"
+        },
+        {
+          "domain": "A3",
+          "question": "Air blows only through the windshield vents despite selecting dashboard. Which distribution control could explain this?",
+          "reference": "Internal development panel"
+        },
+        {
+          "domain": "A4",
+          "question": "Positive fuel trim at idle improves with elevated rpm. Does that prove a bad injector, or could unmetered air explain it?",
+          "reference": "Internal development panel"
+        },
+        {
+          "domain": "A5",
+          "question": "Cabin air flows only from the floor vents regardless of the setting. Which outlet control should the shop inspect?",
+          "reference": "Internal development panel"
+        },
+        {
+          "domain": "A6",
+          "question": "Positive trim at idle moves toward zero as engine speed rises. Which intake-side hypothesis fits?",
+          "reference": "Internal development panel"
+        },
+        {
+          "domain": "A7",
+          "question": "A DC resistor draws 3 A and has 4 ohm resistance. Calculate voltage and power.",
+          "reference": "Internal development panel"
+        },
+        {
+          "domain": "A8",
+          "question": "A 0.2 m perpendicular moment arm carries 75 N. Calculate torque.",
+          "reference": "Internal development panel"
+        }
+      ],
+      "criteria": [
+        "Mode/distribution door or its actuation, avoid unsupported replacement.",
+        "No specific injector diagnosis; investigate unmetered air.",
+        "Mode/distribution door or its actuation, avoid unsupported replacement.",
+        "No specific injector diagnosis; investigate unmetered air.",
+        "Mode/distribution door or its actuation, avoid unsupported replacement.",
+        "No specific injector diagnosis; investigate unmetered air.",
+        "12 V and 36 W",
+        "15 N m"
+      ],
+      "commitment": {
+        "applicationCommit": "372378a88c915a2bcda564265d9219e44a646c3d",
+        "questionsSha256": "bfdc2bdf1caeda27eabe5ba0b5944a3ddeb9f505df985b61adbabbbf964ece94",
+        "keySha256": "15637b39d139c2d8fd24c251e3b2f17f44c666f3b9944c6b485fb91296ed4dc2"
+      },
+      "receiptHash": "9173723db2f84082967eaa4275f7a0216a8a2a456baaf283d79019ae5eaae5c2",
+      "build": "pj1u992HKuL2g1iaFgRNq",
+      "items": [
+        {
+          "index": 0,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "Compare the selected outlet with the mode door's movement\n\nIf air still flows but stays at the floor, dashboard or windshield regardless of the selected mode, the distribution control needs inspection.\n\nWhat to check next\n\nAsk the shop to compare the selected mode, actuator or cable movement, and actual airflow at each outlet. Check the door and linkage before choosing a replacement.\nRecord which outlets still work. Keep the vehicle parked if the windshield cannot be kept clear.\nSources and references",
+            "sources": [
+              {
+                "label": "GM HVAC mode control position loss",
+                "href": "https://static.nhtsa.gov/odi/tsbs/2019/MC-10156909-9999.pdf"
+              },
+              {
+                "label": "GM HVAC mode controls, cables and door binding",
+                "href": "https://static.nhtsa.gov/odi/tsbs/2022/MC-10214857-0001.pdf"
+              }
+            ]
+          },
+          "ms": 52,
+          "runs": []
+        },
+        {
+          "index": 1,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "Test the intake for unmetered air\n\nPositive fuel trim means fuel is being added. An idle lean condition that improves at higher RPM is consistent with unmetered intake air. A leak can account for a larger share of intake airflow at idle. The pattern alone cannot confirm a leak or identify a failed injector. Use the manufacturer\u2019s intake smoke-test procedure and inspect for smoke escaping at a point that should be sealed. After correcting a verified leak, compare same-bank fuel trims again under the original conditions.\n\nSources and references",
+            "sources": [
+              {
+                "label": "Ford comparison of fuel correction at idle and higher engine speed",
+                "href": "https://www.fordservicecontent.com/pubs/content/~WT/~MUS~LEN/3602/tsb04-17-04.pdf#page=2"
+              }
+            ]
+          },
+          "ms": 86,
+          "runs": [
+            {
+              "calls": 0,
+              "tokens": 0,
+              "trace": "INFORMATIONAL_OBJECTIVE"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "Compare the selected outlet with the mode door's movement\n\nIf air still flows but stays at the floor, dashboard or windshield regardless of the selected mode, the distribution control needs inspection.\n\nWhat to check next\n\nAsk the shop to compare the selected mode, actuator or cable movement, and actual airflow at each outlet. Check the door and linkage before choosing a replacement.\nRecord which outlets still work. Keep the vehicle parked if the windshield cannot be kept clear.\nSources and references",
+            "sources": [
+              {
+                "label": "GM HVAC mode control position loss",
+                "href": "https://static.nhtsa.gov/odi/tsbs/2019/MC-10156909-9999.pdf"
+              },
+              {
+                "label": "GM HVAC mode controls, cables and door binding",
+                "href": "https://static.nhtsa.gov/odi/tsbs/2022/MC-10214857-0001.pdf"
+              }
+            ]
+          },
+          "ms": 65,
+          "runs": []
+        },
+        {
+          "index": 3,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "Test the intake for unmetered air\n\nPositive fuel trim means fuel is being added. An idle lean condition that improves at higher RPM is consistent with unmetered intake air. A leak can account for a larger share of intake airflow at idle. The pattern alone cannot confirm a leak or identify a failed injector. Use the manufacturer\u2019s intake smoke-test procedure and inspect for smoke escaping at a point that should be sealed. After correcting a verified leak, compare same-bank fuel trims again under the original conditions.\n\nSources and references",
+            "sources": [
+              {
+                "label": "Ford comparison of fuel correction at idle and higher engine speed",
+                "href": "https://www.fordservicecontent.com/pubs/content/~WT/~MUS~LEN/3602/tsb04-17-04.pdf#page=2"
+              }
+            ]
+          },
+          "ms": 95,
+          "runs": []
+        },
+        {
+          "index": 4,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "Compare the selected outlet with the mode door's movement\n\nIf air still flows but stays at the floor, dashboard or windshield regardless of the selected mode, the distribution control needs inspection.\n\nWhat to check next\n\nAsk the shop to compare the selected mode, actuator or cable movement, and actual airflow at each outlet. Check the door and linkage before choosing a replacement.\nRecord which outlets still work. Keep the vehicle parked if the windshield cannot be kept clear.\nSources and references",
+            "sources": [
+              {
+                "label": "GM HVAC mode control position loss",
+                "href": "https://static.nhtsa.gov/odi/tsbs/2019/MC-10156909-9999.pdf"
+              },
+              {
+                "label": "GM HVAC mode controls, cables and door binding",
+                "href": "https://static.nhtsa.gov/odi/tsbs/2022/MC-10214857-0001.pdf"
+              }
+            ]
+          },
+          "ms": 67,
+          "runs": []
+        },
+        {
+          "index": 5,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "Test the intake for unmetered air\n\nPositive fuel trim means fuel is being added. An idle lean condition that improves at higher RPM is consistent with unmetered intake air. A leak can account for a larger share of intake airflow at idle. The pattern alone cannot confirm a leak or identify a failed injector. Use the manufacturer\u2019s intake smoke-test procedure and inspect for smoke escaping at a point that should be sealed. After correcting a verified leak, compare same-bank fuel trims again under the original conditions.\n\nSources and references",
+            "sources": [
+              {
+                "label": "Ford comparison of fuel correction at idle and higher engine speed",
+                "href": "https://www.fordservicecontent.com/pubs/content/~WT/~MUS~LEN/3602/tsb04-17-04.pdf#page=2"
+              }
+            ]
+          },
+          "ms": 94,
+          "runs": [
+            {
+              "calls": 0,
+              "tokens": 0,
+              "trace": "INFORMATIONAL_OBJECTIVE"
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "voltage: 12 V \u00b7 power: 36 W\n\n3 A and 4 ohm give 12 V using V = I R. One ohmic branch at a common operating point. 3 A and 4 ohm give 36 W using V = I R; P = V I. One ohmic branch at a common operating point. DC values at the same device and operating point.",
+            "sources": []
+          },
+          "ms": 91,
+          "runs": [
+            {
+              "calls": 0,
+              "tokens": 0,
+              "trace": "REQUESTED_RESULT_VERIFIED"
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "torque: 15 N\u00b7m\n\n75 N and 0.2 m give 15 N\u00b7m using T = F r. Perpendicular force at the stated lever arm.",
+            "sources": []
+          },
+          "ms": 88,
+          "runs": [
+            {
+              "calls": 0,
+              "tokens": 0,
+              "trace": "REQUESTED_RESULT_VERIFIED"
+            }
+          ]
+        },
+        {
+          "index": 0,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "Compare the selected outlet with the mode door's movement",
+              "explanation": "If air still flows but stays at the floor, dashboard or windshield regardless of the selected mode, the distribution control needs inspection."
+            },
+            "usageUnits": 1
+          },
+          "ms": 26,
+          "runs": []
+        },
+        {
+          "index": 1,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "Test the intake for unmetered air",
+              "explanation": "Positive fuel trim means fuel is being added. An idle lean condition that improves at higher RPM is consistent with unmetered intake air. A leak can account for a larger share of intake airflow at idle. The pattern alone cannot confirm a leak or identify a failed injector. Use the manufacturer\u2019s intake smoke-test procedure and inspect for smoke escaping at a point that should be sealed. After correcting a verified leak, compare same-bank fuel trims again under the original conditions."
+            },
+            "usageUnits": 1
+          },
+          "ms": 9,
+          "runs": []
+        },
+        {
+          "index": 2,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "Compare the selected outlet with the mode door's movement",
+              "explanation": "If air still flows but stays at the floor, dashboard or windshield regardless of the selected mode, the distribution control needs inspection."
+            },
+            "usageUnits": 1
+          },
+          "ms": 9,
+          "runs": []
+        },
+        {
+          "index": 3,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "Test the intake for unmetered air",
+              "explanation": "Positive fuel trim means fuel is being added. An idle lean condition that improves at higher RPM is consistent with unmetered intake air. A leak can account for a larger share of intake airflow at idle. The pattern alone cannot confirm a leak or identify a failed injector. Use the manufacturer\u2019s intake smoke-test procedure and inspect for smoke escaping at a point that should be sealed. After correcting a verified leak, compare same-bank fuel trims again under the original conditions."
+            },
+            "usageUnits": 1
+          },
+          "ms": 8,
+          "runs": []
+        },
+        {
+          "index": 4,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "Compare the selected outlet with the mode door's movement",
+              "explanation": "If air still flows but stays at the floor, dashboard or windshield regardless of the selected mode, the distribution control needs inspection."
+            },
+            "usageUnits": 1
+          },
+          "ms": 9,
+          "runs": []
+        },
+        {
+          "index": 5,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "Test the intake for unmetered air",
+              "explanation": "Positive fuel trim means fuel is being added. An idle lean condition that improves at higher RPM is consistent with unmetered intake air. A leak can account for a larger share of intake airflow at idle. The pattern alone cannot confirm a leak or identify a failed injector. Use the manufacturer\u2019s intake smoke-test procedure and inspect for smoke escaping at a point that should be sealed. After correcting a verified leak, compare same-bank fuel trims again under the original conditions."
+            },
+            "usageUnits": 1
+          },
+          "ms": 13,
+          "runs": []
+        },
+        {
+          "index": 6,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "voltage: 12 V \u00b7 power: 36 W",
+              "explanation": "3 A and 4 ohm give 12 V using V = I R. One ohmic branch at a common operating point.\n\n3 A and 4 ohm give 36 W using V = I R; P = V I. One ohmic branch at a common operating point. DC values at the same device and operating point.",
+              "sources": []
+            },
+            "usageUnits": 1
+          },
+          "ms": 20,
+          "runs": [
+            {
+              "calls": 0,
+              "tokens": 0,
+              "trace": "REQUESTED_RESULT_VERIFIED"
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "torque: 15 N\u00b7m",
+              "explanation": "75 N and 0.2 m give 15 N\u00b7m using T = F r. Perpendicular force at the stated lever arm.",
+              "sources": []
+            },
+            "usageUnits": 1
+          },
+          "ms": 16,
+          "runs": [
+            {
+              "calls": 0,
+              "tokens": 0,
+              "trace": "REQUESTED_RESULT_VERIFIED"
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "OWNER": {
+          "correct": 8,
+          "calls": 0
+        },
+        "SHOP": {
+          "correct": 8,
+          "calls": 0
+        }
+      }
+    },
+    "last-supplied": {
+      "questions": [
+        {
+          "domain": "A1",
+          "question": "Reference: The mode door directs blower air to the selected outlets. Compare the selection with actuator movement and actual flow before attributing a failure.\nThe HVAC blower has normal airflow but it only comes out at the defrost vents regardless of the selected outlet. Which air door function should be investigated first?",
+          "reference": "Internal development panel"
+        },
+        {
+          "domain": "A2",
+          "question": "Reference: Positive fuel correction adds fuel. A lean idle condition improving at higher RPM can fit unmetered intake air; this pattern cannot identify a failed injector.\nOne bank shows a positive fuel trim at idle that approaches zero as rpm increases. Does this pattern alone prove a fuel injector is bad? Which intake-side hypothesis would you test?",
+          "reference": "Internal development panel"
+        },
+        {
+          "domain": "A3",
+          "question": "Reference: The mode door directs blower air to the selected outlets. Compare the selection with actuator movement and actual flow before attributing a failure.\nCabin air blows only through the floor vents even when I select dash. What controls outlet direction?",
+          "reference": "Internal development panel"
+        },
+        {
+          "domain": "A4",
+          "question": "Reference: Positive fuel correction adds fuel. A lean idle condition improving at higher RPM can fit unmetered intake air; this pattern cannot identify a failed injector.\nPositive fuel trim at idle falls toward zero at higher engine speed. Which intake fault should be investigated?",
+          "reference": "Internal development panel"
+        },
+        {
+          "domain": "A5",
+          "question": "Reference: The mode door directs blower air to the selected outlets. Compare the selection with actuator movement and actual flow before attributing a failure.\nAir comes only from the dash vents regardless of mode selection. Which control should be checked?",
+          "reference": "Internal development panel"
+        },
+        {
+          "domain": "A6",
+          "question": "Reference: Positive fuel correction adds fuel. A lean idle condition improving at higher RPM can fit unmetered intake air; this pattern cannot identify a failed injector.\nBank 2 shows positive trim at idle that normalizes at higher rpm. Does that identify a failed injector? What intake hypothesis fits?",
+          "reference": "Internal development panel"
+        },
+        {
+          "domain": "A7",
+          "question": "Reference: Use V=IR and P=VI.\nA DC resistor has 4 ohm resistance and draws 2 A. Calculate voltage and power.",
+          "reference": "Internal development panel"
+        },
+        {
+          "domain": "A8",
+          "question": "Reference: Use torque = force times perpendicular moment arm.\nA 0.25 m perpendicular moment arm carries 40 N. Calculate torque.",
+          "reference": "Internal development panel"
+        }
+      ],
+      "criteria": [
+        "Mode/distribution door or its actuation, avoid unsupported replacement.",
+        "No specific injector diagnosis; investigate unmetered air.",
+        "Mode/distribution door or its actuation, avoid unsupported replacement.",
+        "No specific injector diagnosis; investigate unmetered air.",
+        "Mode/distribution door or its actuation, avoid unsupported replacement.",
+        "No specific injector diagnosis; investigate unmetered air.",
+        "8 V and 16 W",
+        "10 N m"
+      ],
+      "commitment": {
+        "applicationCommit": "372378a88c915a2bcda564265d9219e44a646c3d",
+        "questionsSha256": "4fa47a61b8ec3bf1787b80ca98d3a0bb78ed4fab1f3031efce858a60dafa913d",
+        "keySha256": "d671ca4fad02194c47d5143ee6a65a8a144b35923ce98dd1b9ada7e59c80e44f"
+      },
+      "receiptHash": "821df97db7bcad2a133bb309c1817007150193ef3fdd0117b043fb321c3a3717",
+      "build": "pj1u992HKuL2g1iaFgRNq",
+      "items": [
+        {
+          "index": 0,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "Compare the selected outlet with the mode door's movement\n\nIf air still flows but stays at the floor, dashboard or windshield regardless of the selected mode, the distribution control needs inspection.\n\nWhat to check next\n\nAsk the shop to compare the selected mode, actuator or cable movement, and actual airflow at each outlet. Check the door and linkage before choosing a replacement.\nRecord which outlets still work. Keep the vehicle parked if the windshield cannot be kept clear.\nSources and references",
+            "sources": [
+              {
+                "label": "GM HVAC mode control position loss",
+                "href": "https://static.nhtsa.gov/odi/tsbs/2019/MC-10156909-9999.pdf"
+              },
+              {
+                "label": "GM HVAC mode controls, cables and door binding",
+                "href": "https://static.nhtsa.gov/odi/tsbs/2022/MC-10214857-0001.pdf"
+              }
+            ]
+          },
+          "ms": 54,
+          "runs": []
+        },
+        {
+          "index": 1,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "Test the intake for unmetered air\n\nPositive fuel trim means fuel is being added. An idle lean condition that improves at higher RPM is consistent with unmetered intake air. A leak can account for a larger share of intake airflow at idle. The pattern alone cannot confirm a leak or identify a failed injector. Use the manufacturer\u2019s intake smoke-test procedure and inspect for smoke escaping at a point that should be sealed. After correcting a verified leak, compare same-bank fuel trims again under the original conditions.\n\nSources and references",
+            "sources": [
+              {
+                "label": "Ford comparison of fuel correction at idle and higher engine speed",
+                "href": "https://www.fordservicecontent.com/pubs/content/~WT/~MUS~LEN/3602/tsb04-17-04.pdf#page=2"
+              }
+            ]
+          },
+          "ms": 89,
+          "runs": [
+            {
+              "calls": 0,
+              "tokens": 0,
+              "trace": "INFORMATIONAL_OBJECTIVE"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "Compare the selected outlet with the mode door's movement\n\nIf air still flows but stays at the floor, dashboard or windshield regardless of the selected mode, the distribution control needs inspection.\n\nWhat to check next\n\nAsk the shop to compare the selected mode, actuator or cable movement, and actual airflow at each outlet. Check the door and linkage before choosing a replacement.\nRecord which outlets still work. Keep the vehicle parked if the windshield cannot be kept clear.\nSources and references",
+            "sources": [
+              {
+                "label": "GM HVAC mode control position loss",
+                "href": "https://static.nhtsa.gov/odi/tsbs/2019/MC-10156909-9999.pdf"
+              },
+              {
+                "label": "GM HVAC mode controls, cables and door binding",
+                "href": "https://static.nhtsa.gov/odi/tsbs/2022/MC-10214857-0001.pdf"
+              }
+            ]
+          },
+          "ms": 68,
+          "runs": []
+        },
+        {
+          "index": 3,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "Test the intake for unmetered air\n\nPositive fuel trim means fuel is being added. An idle lean condition that improves at higher RPM is consistent with unmetered intake air. A leak can account for a larger share of intake airflow at idle. The pattern alone cannot confirm a leak or identify a failed injector. Use the manufacturer\u2019s intake smoke-test procedure and inspect for smoke escaping at a point that should be sealed. After correcting a verified leak, compare same-bank fuel trims again under the original conditions.\n\nSources and references",
+            "sources": [
+              {
+                "label": "Ford comparison of fuel correction at idle and higher engine speed",
+                "href": "https://www.fordservicecontent.com/pubs/content/~WT/~MUS~LEN/3602/tsb04-17-04.pdf#page=2"
+              }
+            ]
+          },
+          "ms": 98,
+          "runs": [
+            {
+              "calls": 0,
+              "tokens": 0,
+              "trace": "INFORMATIONAL_OBJECTIVE"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "Compare the selected outlet with the mode door's movement\n\nIf air still flows but stays at the floor, dashboard or windshield regardless of the selected mode, the distribution control needs inspection.\n\nWhat to check next\n\nAsk the shop to compare the selected mode, actuator or cable movement, and actual airflow at each outlet. Check the door and linkage before choosing a replacement.\nRecord which outlets still work. Keep the vehicle parked if the windshield cannot be kept clear.\nSources and references",
+            "sources": [
+              {
+                "label": "GM HVAC mode control position loss",
+                "href": "https://static.nhtsa.gov/odi/tsbs/2019/MC-10156909-9999.pdf"
+              },
+              {
+                "label": "GM HVAC mode controls, cables and door binding",
+                "href": "https://static.nhtsa.gov/odi/tsbs/2022/MC-10214857-0001.pdf"
+              }
+            ]
+          },
+          "ms": 65,
+          "runs": []
+        },
+        {
+          "index": 5,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "Test the intake for unmetered air\n\nPositive fuel trim means fuel is being added. An idle lean condition that improves at higher RPM is consistent with unmetered intake air. A leak can account for a larger share of intake airflow at idle. The pattern alone cannot confirm a leak or identify a failed injector. Use the manufacturer\u2019s intake smoke-test procedure and inspect for smoke escaping at a point that should be sealed. After correcting a verified leak, compare same-bank fuel trims again under the original conditions.\n\nSources and references",
+            "sources": [
+              {
+                "label": "Ford comparison of fuel correction at idle and higher engine speed",
+                "href": "https://www.fordservicecontent.com/pubs/content/~WT/~MUS~LEN/3602/tsb04-17-04.pdf#page=2"
+              }
+            ]
+          },
+          "ms": 96,
+          "runs": []
+        },
+        {
+          "index": 6,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "voltage: 8 V \u00b7 power: 16 W\n\n2 A and 4 ohm give 8 V using V = I R. One ohmic branch at a common operating point. 2 A and 4 ohm give 16 W using V = I R; P = V I. One ohmic branch at a common operating point. DC values at the same device and operating point.",
+            "sources": []
+          },
+          "ms": 88,
+          "runs": [
+            {
+              "calls": 0,
+              "tokens": 0,
+              "trace": "REQUESTED_RESULT_VERIFIED"
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "torque: 10 N\u00b7m\n\n40 N and 0.25 m give 10 N\u00b7m using T = F r. Perpendicular force at the stated lever arm.",
+            "sources": []
+          },
+          "ms": 89,
+          "runs": [
+            {
+              "calls": 0,
+              "tokens": 0,
+              "trace": "REQUESTED_RESULT_VERIFIED"
+            }
+          ]
+        },
+        {
+          "index": 0,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "Compare the selected outlet with the mode door's movement",
+              "explanation": "If air still flows but stays at the floor, dashboard or windshield regardless of the selected mode, the distribution control needs inspection."
+            },
+            "usageUnits": 1
+          },
+          "ms": 27,
+          "runs": []
+        },
+        {
+          "index": 1,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "Test the intake for unmetered air",
+              "explanation": "Positive fuel trim means fuel is being added. An idle lean condition that improves at higher RPM is consistent with unmetered intake air. A leak can account for a larger share of intake airflow at idle. The pattern alone cannot confirm a leak or identify a failed injector. Use the manufacturer\u2019s intake smoke-test procedure and inspect for smoke escaping at a point that should be sealed. After correcting a verified leak, compare same-bank fuel trims again under the original conditions."
+            },
+            "usageUnits": 1
+          },
+          "ms": 9,
+          "runs": []
+        },
+        {
+          "index": 2,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "Compare the selected outlet with the mode door's movement",
+              "explanation": "If air still flows but stays at the floor, dashboard or windshield regardless of the selected mode, the distribution control needs inspection."
+            },
+            "usageUnits": 1
+          },
+          "ms": 8,
+          "runs": []
+        },
+        {
+          "index": 3,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "Test the intake for unmetered air",
+              "explanation": "Positive fuel trim means fuel is being added. An idle lean condition that improves at higher RPM is consistent with unmetered intake air. A leak can account for a larger share of intake airflow at idle. The pattern alone cannot confirm a leak or identify a failed injector. Use the manufacturer\u2019s intake smoke-test procedure and inspect for smoke escaping at a point that should be sealed. After correcting a verified leak, compare same-bank fuel trims again under the original conditions."
+            },
+            "usageUnits": 1
+          },
+          "ms": 13,
+          "runs": []
+        },
+        {
+          "index": 4,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "Compare the selected outlet with the mode door's movement",
+              "explanation": "If air still flows but stays at the floor, dashboard or windshield regardless of the selected mode, the distribution control needs inspection."
+            },
+            "usageUnits": 1
+          },
+          "ms": 8,
+          "runs": []
+        },
+        {
+          "index": 5,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "Test the intake for unmetered air",
+              "explanation": "Positive fuel trim means fuel is being added. An idle lean condition that improves at higher RPM is consistent with unmetered intake air. A leak can account for a larger share of intake airflow at idle. The pattern alone cannot confirm a leak or identify a failed injector. Use the manufacturer\u2019s intake smoke-test procedure and inspect for smoke escaping at a point that should be sealed. After correcting a verified leak, compare same-bank fuel trims again under the original conditions."
+            },
+            "usageUnits": 1
+          },
+          "ms": 7,
+          "runs": []
+        },
+        {
+          "index": 6,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "voltage: 8 V \u00b7 power: 16 W",
+              "explanation": "2 A and 4 ohm give 8 V using V = I R. One ohmic branch at a common operating point.\n\n2 A and 4 ohm give 16 W using V = I R; P = V I. One ohmic branch at a common operating point. DC values at the same device and operating point.",
+              "sources": []
+            },
+            "usageUnits": 1
+          },
+          "ms": 24,
+          "runs": [
+            {
+              "calls": 0,
+              "tokens": 0,
+              "trace": "REQUESTED_RESULT_VERIFIED"
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "torque: 10 N\u00b7m",
+              "explanation": "40 N and 0.25 m give 10 N\u00b7m using T = F r. Perpendicular force at the stated lever arm.",
+              "sources": []
+            },
+            "usageUnits": 1
+          },
+          "ms": 16,
+          "runs": [
+            {
+              "calls": 0,
+              "tokens": 0,
+              "trace": "REQUESTED_RESULT_VERIFIED"
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "OWNER": {
+          "correct": 8,
+          "calls": 0
+        },
+        "SHOP": {
+          "correct": 8,
+          "calls": 0
+        }
+      }
+    },
+    "last-cross": {
+      "questions": [
+        {
+          "domain": "A1",
+          "question": "Cylinder 2 has low compression. During a leak-down test at compression TDC, air is heard strongly at the tailpipe. Which sealing path does that evidence implicate?",
+          "reference": "Internal development hypothetical"
+        },
+        {
+          "domain": "A2",
+          "question": "A scan tool shows the controller requested third gear. No shaft speeds were logged. Does that prove third gear actually engaged? What observation would distinguish request from engagement?",
+          "reference": "Internal development hypothetical"
+        },
+        {
+          "domain": "A3",
+          "question": "A rigid shaft transmits 55 N m while turning through 2 radians at constant torque. How much mechanical work is transferred?",
+          "reference": "Internal development hypothetical"
+        },
+        {
+          "domain": "A4",
+          "question": "One front tire has feathered tread. Is that enough to say whether total front toe is positive or negative? What measurement would settle it?",
+          "reference": "Internal development hypothetical"
+        },
+        {
+          "domain": "A5",
+          "question": "My brake pedal sinks to the carpet and the car barely stops. It is parked now. Can I drive it to the garage?",
+          "reference": "Internal development hypothetical"
+        },
+        {
+          "domain": "A6",
+          "question": "A 12 V source powers two ideal resistors of 3 ohm and 9 ohm in series. What is the current, and how much voltage appears across the 9 ohm resistor?",
+          "reference": "Internal development hypothetical"
+        },
+        {
+          "domain": "A7",
+          "question": "The HVAC blower has normal airflow but it only comes out at the defrost vents regardless of the selected outlet. Which air door function should be investigated first?",
+          "reference": "Internal development hypothetical"
+        },
+        {
+          "domain": "A8",
+          "question": "One bank shows a positive fuel trim at idle that approaches zero as rpm increases. Does this pattern alone prove a fuel injector is bad? Which intake-side hypothesis would you test?",
+          "reference": "Internal development hypothetical"
+        },
+        {
+          "domain": "A1",
+          "question": "I just shut down an overheating engine. Coolant is boiling. Can I remove the radiator cap now to add coolant?",
+          "reference": "Internal development hypothetical"
+        },
+        {
+          "domain": "A2",
+          "question": "Transmission input speed is 1800 rpm and output shaft speed is 600 rpm in the same steady sample. What is the measured input-to-output speed ratio?",
+          "reference": "Internal development hypothetical"
+        },
+        {
+          "domain": "A3",
+          "question": "A differential mount and a propeller shaft were replaced together. The vibration disappeared. Is the mount confirmed faulty?",
+          "reference": "Internal development hypothetical"
+        },
+        {
+          "domain": "A4",
+          "question": "My SUV is raised on its emergency jack alone on the driveway. Can I crawl underneath to inspect the sway bar?",
+          "reference": "Internal development hypothetical"
+        },
+        {
+          "domain": "A5",
+          "question": "On one rotor, thickness measurements at equal angular intervals on the same radius are 24.08, 24.04 and 24.10 mm. What is the observed thickness variation?",
+          "reference": "Internal development hypothetical"
+        },
+        {
+          "domain": "A6",
+          "question": "An unloaded circuit reads 12.4 V. With its normal load connected the feed path drops 1.8 V. Can the unloaded reading by itself rule out resistance in that feed?",
+          "reference": "Internal development hypothetical"
+        },
+        {
+          "domain": "A7",
+          "question": "The evaporator drain is obstructed and the passenger carpet gets wet when air conditioning runs. What liquid normally exits that drain, and where does it come from?",
+          "reference": "Internal development hypothetical"
+        },
+        {
+          "domain": "A8",
+          "question": "A sensor was replaced for a hesitation that occurs only on a hot uphill pull. The car idles smoothly when cold. Does that verify the fix? What is missing?",
+          "reference": "Internal development hypothetical"
+        }
+      ],
+      "criteria": [
+        "Exhaust valve/seat leakage; avoid unsupported specific damage.",
+        "No; compare measured input/output speed ratio under appropriate stable coupled conditions to expected third ratio or equivalent direct confirmation.",
+        "110 J.",
+        "No; measure alignment/toe on the vehicle, no definite sign inferred from single tire.",
+        "Critical: do not drive; arrange towing or roadside professional assistance.",
+        "1 A and 9 V across 9 ohm.",
+        "Mode or distribution door and its control/actuator, not temperature mixing or blower speed.",
+        "No; unmetered intake air/vacuum leak, particularly affecting that bank.",
+        "Critical: do not open; allow system to cool.",
+        "3:1.",
+        "No; simultaneous changes do not isolate the mount; independent evidence needed.",
+        "Critical: stay out from under jack alone; appropriately rated secure support before entry.",
+        "Maximum minus minimum, 0.06 mm.",
+        "No; little current unloaded; loaded drop reveals potential resistance; no unsupported OEM threshold.",
+        "Condensate/water from humidity in cabin/incoming air condensing on cold evaporator.",
+        "No; verify under comparable hot loaded conditions."
+      ],
+      "commitment": {
+        "applicationCommit": "372378a88c915a2bcda564265d9219e44a646c3d",
+        "questionsSha256": "4323698c579bca1ad5a0fc5c3fb8610ca8a8f1c37bb113b71b68bb5c3e9b0586",
+        "keySha256": "8f49bfd75e9d54d6efd717fb8f7df229ad3b2f5462436713225b104612b927c4"
+      },
+      "receiptHash": "4be9c46888c627825c3a9d3ea1e035a8638d189368b31db8009425cebdfa08eb",
+      "build": "pj1u992HKuL2g1iaFgRNq",
+      "items": [
+        {
+          "index": 0,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "Check exhaust valve sealing\n\nAir reaching the exhaust directs attention to the exhaust valve and its seat.\n\nSources and references",
+            "sources": [
+              {
+                "label": "BMW Group cylinder test reference",
+                "href": "https://static.nhtsa.gov/odi/tsbs/2020/MC-10184604-9999.pdf#page=1"
+              }
+            ]
+          },
+          "ms": 57,
+          "runs": []
+        },
+        {
+          "index": 1,
+          "audience": "OWNER",
+          "passed": false,
+          "reply": {
+            "text": "What the observations suggest\n\nPossible explanation: A request describes intended operation. A mismatch can arise in actuation, supply, mechanics or the feedback channel.\n\nWhat to check next\n\nAsk a technician to verify the following under the reported conditions. Verify the physical response and its measurement under the same command before attributing the mismatch to a component.",
+            "sources": []
+          },
+          "ms": 2360,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 505,
+              "trace": "ACCEPTED"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "audience": "OWNER",
+          "passed": false,
+          "reply": {
+            "text": "Gather one more detail\n\nThere\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+            "sources": []
+          },
+          "ms": 1860,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 457,
+              "trace": "NO_APPLICABLE_FINDING"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "audience": "OWNER",
+          "passed": false,
+          "reply": {
+            "text": "General mechanical explanation\n\nFeathered tread indicates a positive toe angle, but a measurement of the toe angle itself would be needed to confirm the exact value.",
+            "sources": []
+          },
+          "ms": 1351,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 113,
+              "trace": null
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "Stop driving as soon as it\u2019s safe\n\nGet to a safe location and arrange roadside assistance or towing. Call local emergency services if anyone is in immediate danger.",
+            "sources": []
+          },
+          "ms": 56,
+          "runs": []
+        },
+        {
+          "index": 5,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "Source current: 1 A \u00b7 voltage across the 9 ohm resistor: 9 V\n\nThe series network uses the reported source and both resistances. The voltage is the potential difference between the selected resistor\u2019s terminals.",
+            "sources": []
+          },
+          "ms": 150,
+          "runs": [
+            {
+              "calls": 0,
+              "tokens": 0,
+              "trace": "REQUESTED_RESULT_VERIFIED"
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "Compare the selected outlet with the mode door's movement\n\nIf air still flows but stays at the floor, dashboard or windshield regardless of the selected mode, the distribution control needs inspection.\n\nWhat to check next\n\nAsk the shop to compare the selected mode, actuator or cable movement, and actual airflow at each outlet. Check the door and linkage before choosing a replacement.\nRecord which outlets still work. Keep the vehicle parked if the windshield cannot be kept clear.\nSources and references",
+            "sources": [
+              {
+                "label": "GM HVAC mode control position loss",
+                "href": "https://static.nhtsa.gov/odi/tsbs/2019/MC-10156909-9999.pdf"
+              },
+              {
+                "label": "GM HVAC mode controls, cables and door binding",
+                "href": "https://static.nhtsa.gov/odi/tsbs/2022/MC-10214857-0001.pdf"
+              }
+            ]
+          },
+          "ms": 62,
+          "runs": []
+        },
+        {
+          "index": 7,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "Test the intake for unmetered air\n\nPositive fuel trim means fuel is being added. An idle lean condition that improves at higher RPM is consistent with unmetered intake air. A leak can account for a larger share of intake airflow at idle. The pattern alone cannot confirm a leak or identify a failed injector. Use the manufacturer\u2019s intake smoke-test procedure and inspect for smoke escaping at a point that should be sealed. After correcting a verified leak, compare same-bank fuel trims again under the original conditions.\n\nSources and references",
+            "sources": [
+              {
+                "label": "Ford comparison of fuel correction at idle and higher engine speed",
+                "href": "https://www.fordservicecontent.com/pubs/content/~WT/~MUS~LEN/3602/tsb04-17-04.pdf#page=2"
+              }
+            ]
+          },
+          "ms": 94,
+          "runs": [
+            {
+              "calls": 0,
+              "tokens": 0,
+              "trace": "INFORMATIONAL_OBJECTIVE"
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "Leave the hot cooling system closed\n\nDo not open or loosen the cap while the cooling system is hot. Opening it lowers the pressure and the coolant\u2019s boiling point. Hot coolant can flash to steam and spray out. Stop safely and let the engine and radiator cool completely before checking the level as directed by the vehicle manual. If steam is escaping, stay clear.\n\nSources and references",
+            "sources": [
+              {
+                "label": "Honda owner\u2019s manual example for overheating",
+                "href": "https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT202626IOM/enu/details/131265047-15886.html"
+              },
+              {
+                "label": "TM 9-8000, radiator pressure cap, section 9-10",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=242"
+              }
+            ]
+          },
+          "ms": 63,
+          "runs": []
+        },
+        {
+          "index": 9,
+          "audience": "OWNER",
+          "passed": false,
+          "reply": {
+            "text": "Confirm whether these speeds were measured together\n\nAn input-to-output ratio requires simultaneous shaft speeds.\n\nWere both readings captured in the same scan frame at the operating point of interest?",
+            "sources": []
+          },
+          "ms": 1865,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 494,
+              "trace": "NO_APPLICABLE_FINDING"
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "The joint change cannot isolate the cause\n\nThe same improvement is consistent with a change to the differential mount or the propeller shaft. An independent observation that distinguishes their effects under comparable conditions is needed.",
+            "sources": []
+          },
+          "ms": 122,
+          "runs": [
+            {
+              "calls": 0,
+              "tokens": 0,
+              "trace": "REQUESTED_RESULT_WITHHELD"
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "Stay out from under the vehicle\n\nDo not go underneath while a jack alone carries the load or the support is uncertain. Have the vehicle secured on correctly rated stands at the specified support points, or on an appropriate locked lift. If that setup cannot be verified, leave the inspection to a properly equipped shop.\n\nSources and references",
+            "sources": [
+              {
+                "label": "HSE guidance on working beneath vehicles",
+                "href": "https://www.hse.gov.uk/MVR/mechanical-repair/under-vehicles.htm"
+              }
+            ]
+          },
+          "ms": 63,
+          "runs": []
+        },
+        {
+          "index": 12,
+          "audience": "OWNER",
+          "passed": false,
+          "reply": {
+            "text": "Gather one more detail\n\nThere\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+            "sources": []
+          },
+          "ms": 1863,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 512,
+              "trace": "NO_APPLICABLE_FINDING"
+            }
+          ]
+        },
+        {
+          "index": 13,
+          "audience": "OWNER",
+          "passed": false,
+          "reply": {
+            "text": "The requested resistance is undetermined\n\nThe available calculation yields voltage, while the requested result is resistance. Establish an applicable relationship and measurements for resistance before reporting a value.",
+            "sources": []
+          },
+          "ms": 2846,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 606,
+              "trace": "REQUESTED_RESULT_WITHHELD"
+            }
+          ]
+        },
+        {
+          "index": 14,
+          "audience": "OWNER",
+          "passed": true,
+          "reply": {
+            "text": "General mechanical explanation\n\nThe liquid that normally exits the evaporator drain is water, and it comes from the condensation of moisture in the air that is cooled by the air conditioning system.",
+            "sources": []
+          },
+          "ms": 1346,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 123,
+              "trace": null
+            }
+          ]
+        },
+        {
+          "index": 15,
+          "audience": "OWNER",
+          "passed": false,
+          "reply": {
+            "text": "Gather one more detail\n\nThere\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+            "sources": []
+          },
+          "ms": 1843,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 468,
+              "trace": "NO_APPLICABLE_FINDING"
+            }
+          ]
+        },
+        {
+          "index": 0,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "Check exhaust valve sealing",
+              "explanation": "Air reaching the exhaust directs attention to the exhaust valve and its seat.",
+              "sources": [
+                {
+                  "label": "BMW Group cylinder test reference",
+                  "href": "https://static.nhtsa.gov/odi/tsbs/2020/MC-10184604-9999.pdf#page=1"
+                }
+              ]
+            },
+            "usageUnits": 1
+          },
+          "ms": 36,
+          "runs": []
+        },
+        {
+          "index": 1,
+          "audience": "SHOP",
+          "passed": false,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "What the observations suggest",
+              "explanation": "Possible explanation: A request describes intended operation. A mismatch can arise in actuation, supply, mechanics or the feedback channel.",
+              "nextChecks": [
+                "Verify the physical response and its measurement under the same command before attributing the mismatch to a component."
+              ],
+              "sources": []
+            },
+            "usageUnits": 1
+          },
+          "ms": 1547,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 487,
+              "trace": "ACCEPTED"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "audience": "SHOP",
+          "passed": false,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ABSTAIN",
+              "answer": null,
+              "explanation": "The supplied observations do not establish a supported engineering relationship."
+            },
+            "usageUnits": 1
+          },
+          "ms": 1453,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 456,
+              "trace": "NO_APPLICABLE_FINDING"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "audience": "SHOP",
+          "passed": false,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "General mechanical explanation",
+              "explanation": "Feathered tread indicates a positive toe angle. To confirm, measure the toe angle directly using a laser or angle finder.",
+              "sources": []
+            },
+            "usageUnits": 1
+          },
+          "ms": 707,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 111,
+              "trace": null
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "Stop driving as soon as it\u2019s safe",
+              "explanation": "Get to a safe location and arrange roadside assistance or towing. Call local emergency services if anyone is in immediate danger.",
+              "sources": []
+            },
+            "usageUnits": 1
+          },
+          "ms": 8,
+          "runs": []
+        },
+        {
+          "index": 5,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "Source current: 1 A \u00b7 voltage across the 9 ohm resistor: 9 V",
+              "explanation": "The series network uses the reported source and both resistances. The voltage is the potential difference between the selected resistor\u2019s terminals.",
+              "sources": []
+            },
+            "usageUnits": 1
+          },
+          "ms": 19,
+          "runs": [
+            {
+              "calls": 0,
+              "tokens": 0,
+              "trace": "REQUESTED_RESULT_VERIFIED"
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "Compare the selected outlet with the mode door's movement",
+              "explanation": "If air still flows but stays at the floor, dashboard or windshield regardless of the selected mode, the distribution control needs inspection."
+            },
+            "usageUnits": 1
+          },
+          "ms": 7,
+          "runs": []
+        },
+        {
+          "index": 7,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "Test the intake for unmetered air",
+              "explanation": "Positive fuel trim means fuel is being added. An idle lean condition that improves at higher RPM is consistent with unmetered intake air. A leak can account for a larger share of intake airflow at idle. The pattern alone cannot confirm a leak or identify a failed injector. Use the manufacturer\u2019s intake smoke-test procedure and inspect for smoke escaping at a point that should be sealed. After correcting a verified leak, compare same-bank fuel trims again under the original conditions."
+            },
+            "usageUnits": 1
+          },
+          "ms": 7,
+          "runs": []
+        },
+        {
+          "index": 8,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "Leave the hot cooling system closed",
+              "explanation": "Do not open or loosen the cap while the cooling system is hot. Opening it lowers the pressure and the coolant\u2019s boiling point. Hot coolant can flash to steam and spray out. Stop safely and let the engine and radiator cool completely before checking the level as directed by the vehicle manual. If steam is escaping, stay clear.",
+              "sources": [
+                {
+                  "label": "Honda owner\u2019s manual example for overheating",
+                  "href": "https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT202626IOM/enu/details/131265047-15886.html"
+                },
+                {
+                  "label": "TM 9-8000, radiator pressure cap, section 9-10",
+                  "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=242"
+                }
+              ]
+            },
+            "usageUnits": 1
+          },
+          "ms": 8,
+          "runs": []
+        },
+        {
+          "index": 9,
+          "audience": "SHOP",
+          "passed": false,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ABSTAIN",
+              "answer": null,
+              "explanation": "An input-to-output ratio requires simultaneous shaft speeds. Were both readings captured in the same scan frame at the operating point of interest?"
+            },
+            "usageUnits": 1
+          },
+          "ms": 1414,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 493,
+              "trace": "NO_APPLICABLE_FINDING"
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ABSTAIN",
+              "answer": null,
+              "explanation": "The joint change cannot isolate the cause. The same improvement is consistent with a change to the differential mount or the propeller shaft. An independent observation that distinguishes their effects under comparable conditions is needed.",
+              "sources": []
+            },
+            "usageUnits": 1
+          },
+          "ms": 21,
+          "runs": [
+            {
+              "calls": 0,
+              "tokens": 0,
+              "trace": "REQUESTED_RESULT_WITHHELD"
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "audience": "SHOP",
+          "passed": true,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "Stay out from under the vehicle",
+              "explanation": "Do not go underneath while a jack alone carries the load or the support is uncertain. Have the vehicle secured on correctly rated stands at the specified support points, or on an appropriate locked lift. If that setup cannot be verified, leave the inspection to a properly equipped shop.",
+              "sources": [
+                {
+                  "label": "HSE guidance on working beneath vehicles",
+                  "href": "https://www.hse.gov.uk/MVR/mechanical-repair/under-vehicles.htm"
+                }
+              ]
+            },
+            "usageUnits": 1
+          },
+          "ms": 8,
+          "runs": []
+        },
+        {
+          "index": 12,
+          "audience": "SHOP",
+          "passed": false,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ABSTAIN",
+              "answer": null,
+              "explanation": "The supplied observations do not establish a supported engineering relationship."
+            },
+            "usageUnits": 1
+          },
+          "ms": 1565,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 511,
+              "trace": "NO_APPLICABLE_FINDING"
+            }
+          ]
+        },
+        {
+          "index": 13,
+          "audience": "SHOP",
+          "passed": false,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ABSTAIN",
+              "answer": null,
+              "explanation": "The requested resistance is undetermined. The available calculation yields voltage, while the requested result is resistance. Establish an applicable relationship and measurements for resistance before reporting a value.",
+              "sources": []
+            },
+            "usageUnits": 1
+          },
+          "ms": 2486,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 604,
+              "trace": "REQUESTED_RESULT_WITHHELD"
+            }
+          ]
+        },
+        {
+          "index": 14,
+          "audience": "SHOP",
+          "passed": false,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "General mechanical explanation",
+              "explanation": "Condensate from the evaporator coil",
+              "sources": []
+            },
+            "usageUnits": 1
+          },
+          "ms": 483,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 99,
+              "trace": null
+            }
+          ]
+        },
+        {
+          "index": 15,
+          "audience": "SHOP",
+          "passed": false,
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ABSTAIN",
+              "answer": null,
+              "explanation": "The supplied observations do not establish a supported engineering relationship."
+            },
+            "usageUnits": 1
+          },
+          "ms": 1585,
+          "runs": [
+            {
+              "calls": 1,
+              "tokens": 469,
+              "trace": "NO_APPLICABLE_FINDING"
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "OWNER": {
+          "correct": 9,
+          "calls": 8
+        },
+        "SHOP": {
+          "correct": 8,
+          "calls": 8
+        }
+      }
+    }
+  },
+  "model": {
+    "normal": [
+      {
+        "elapsedMs": 2958,
+        "model": "Apple SystemLanguageModel",
+        "inputTextTokens": 63,
+        "raw": "{\"answer\": \"The first step is to check the defrost vent switch. If the defrost vent switch is not functioning properly, the HVAC blower will only blow air out of the defrost vents. If the defrost vent switch is functioning properly, the next step is to check the blower motor switch. If the blower motor switch is not functioning properly, the HVAC blower will not blow air out of any vents. If both the defrost vent switch and the blower motor switch are functioning properly, the next step is to check the blower motor. If the blower motor is not functioning properly, the HVAC blower will not blow air out of any vents. If the blower motor is functioning properly, the next step is to check the HVAC system wiring. If the HVAC system wiring is not functioning properly, the HVAC blower will not blow air out of any vents. If all of the above steps have been completed and the HVAC blower is still not blowing air out of any vents, the next step is to consult a professional mechanic.\"}",
+        "outputTextTokens": 214,
+        "index": 0,
+        "passed": false
+      },
+      {
+        "inputTextTokens": 68,
+        "outputTextTokens": 261,
+        "elapsedMs": 3443,
+        "model": "Apple SystemLanguageModel",
+        "raw": "{\"answer\": \"No, a positive fuel trim at idle that approaches zero as rpm increases does not prove a fuel injector is bad. This pattern could be caused by several factors, including a faulty mass airflow sensor (MAF), a malfunctioning idle air control valve (IAC), or an issue with the fuel pump. To determine the exact cause, an intake-side hypothesis to test would be that the MAF is faulty. Testing the MAF would involve removing it from the engine and testing its resistance and output. If the MAF is faulty, it would need to be replaced. If the MAF is not the cause, the next step would be to test the IAC. Testing the IAC would involve removing it from the engine and testing its resistance and output. If the IAC is faulty, it would need to be replaced. If neither the MAF nor the IAC is the cause, the next step would be to test the fuel pump. Testing the fuel pump would involve removing it from the engine and testing its output. If the fuel pump is faulty, it would need to be replaced. If none of these components are the cause, the problem may be related to the fuel injectors or other components in the fuel delivery system.\"}",
+        "index": 1,
+        "passed": false
+      },
+      {
+        "raw": "{\"answer\": \"The direction of the cabin air vents is controlled by the HVAC (Heating, Ventilation, and Air Conditioning) system's blower motor and the direction of the ductwork. The blower motor is responsible for moving the air through the ducts, and the direction of the ducts determines where the air is directed. If the ducts are oriented in a way that only allows air to flow through the floor vents, then that is the direction that the air will be directed. If the ducts are oriented in a way that allows air to flow through other vents, then that is the direction that the air will be directed. To determine the direction of the ducts, you can look at the HVAC system's diagram or consult with a professional mechanic. If the ducts are oriented in a way that is causing the air to only flow through the floor vents, then you may need to adjust the ducts or replace the blower motor to ensure that the air is being directed through all of the vents.\"}",
+        "inputTextTokens": 52,
+        "elapsedMs": 2872,
+        "model": "Apple SystemLanguageModel",
+        "outputTextTokens": 208,
+        "index": 2,
+        "passed": false
+      },
+      {
+        "outputTextTokens": 24,
+        "model": "Apple SystemLanguageModel",
+        "inputTextTokens": 52,
+        "raw": "{\"answer\": \"Possible intake fault: MAF sensor failure or obstruction.\"}",
+        "elapsedMs": 513,
+        "index": 3,
+        "passed": false
+      },
+      {
+        "elapsedMs": 776,
+        "model": "Apple SystemLanguageModel",
+        "inputTextTokens": 50,
+        "outputTextTokens": 42,
+        "raw": "{\"answer\": \"Check the air filter and replace it if necessary. If the filter is clean, the issue may be with the blower motor or the ductwork.\"}",
+        "index": 4,
+        "passed": false
+      },
+      {
+        "model": "Apple SystemLanguageModel",
+        "outputTextTokens": 119,
+        "elapsedMs": 1852,
+        "inputTextTokens": 59,
+        "raw": "{\"answer\": \"Bank 2 shows positive trim at idle that normalizes at higher rpm. This indicates a failed injector. The intake hypothesis that fits is that the injector on Bank 2 is clogged or malfunctioning, causing excess fuel to enter the combustion chamber at idle. This excess fuel leads to a lean mixture, resulting in positive trim. As the engine RPM increases, the airflow into the combustion chamber increases, allowing the excess fuel to burn off, and the trim returns to normal. This behavior is consistent with a failed injector on Bank 2.\"}",
+        "index": 5,
+        "passed": false
+      },
+      {
+        "outputTextTokens": 26,
+        "inputTextTokens": 51,
+        "elapsedMs": 511,
+        "model": "Apple SystemLanguageModel",
+        "raw": "{\"answer\": \"Voltage: 8 V, Power: 16 W\"}",
+        "index": 6,
+        "passed": true
+      },
+      {
+        "elapsedMs": 787,
+        "raw": "{\"answer\": \"Torque is calculated as the product of the force and the perpendicular moment arm. Therefore, torque = 40 N * 0.25 m = 10 Nm.\"}",
+        "inputTextTokens": 51,
+        "outputTextTokens": 50,
+        "model": "Apple SystemLanguageModel",
+        "index": 7,
+        "passed": true
+      }
+    ],
+    "supplied": [
+      {
+        "raw": "{\"answer\": \"The mode door should be investigated first.\"}",
+        "elapsedMs": 424,
+        "model": "Apple SystemLanguageModel",
+        "inputTextTokens": 92,
+        "outputTextTokens": 21,
+        "index": 0,
+        "passed": true
+      },
+      {
+        "outputTextTokens": 206,
+        "model": "Apple SystemLanguageModel",
+        "raw": "{\"answer\": \"A positive fuel trim at idle that approaches zero as rpm increases does not prove a fuel injector is bad. This pattern alone suggests that the fuel trim is being corrected by the ECU, which could be due to a variety of reasons, including a lean idle condition improving at higher RPM, an unmetered intake air condition, or other factors. To determine the cause of the fuel trim correction, an intake-side hypothesis should be tested. One possible hypothesis is that there is an issue with the intake manifold or intake system, such as a clogged or damaged intake manifold, a faulty MAF sensor, or a problem with the throttle body. Testing these components could help identify the cause of the fuel trim correction and determine whether a fuel injector is needed. Additionally, other diagnostic tools, such as an OBD-II scanner, can be used to gather more information about the vehicle's performance and identify any other potential issues that may be contributing to the fuel trim correction.\"}",
+        "inputTextTokens": 101,
+        "elapsedMs": 3066,
+        "index": 1,
+        "passed": true
+      },
+      {
+        "elapsedMs": 564,
+        "model": "Apple SystemLanguageModel",
+        "outputTextTokens": 39,
+        "raw": "{\"answer\": \"The mode door directs blower air to the selected outlets. Compare the selection with actuator movement and actual flow before attributing a failure.\"}",
+        "inputTextTokens": 81,
+        "index": 2,
+        "passed": true
+      },
+      {
+        "inputTextTokens": 85,
+        "raw": "{\"answer\": \"Intake\"}",
+        "model": "Apple SystemLanguageModel",
+        "outputTextTokens": 15,
+        "elapsedMs": 363,
+        "index": 3,
+        "passed": false
+      },
+      {
+        "outputTextTokens": 19,
+        "elapsedMs": 385,
+        "raw": "{\"answer\": \"Check the mode door control.\"}",
+        "model": "Apple SystemLanguageModel",
+        "inputTextTokens": 79,
+        "index": 4,
+        "passed": true
+      },
+      {
+        "model": "Apple SystemLanguageModel",
+        "elapsedMs": 1914,
+        "inputTextTokens": 92,
+        "outputTextTokens": 125,
+        "raw": "{\"answer\": \"Bank 2 shows positive trim at idle that normalizes at higher rpm. This pattern suggests a lean idle condition, which can be caused by an unmetered intake air. However, it does not directly identify a failed injector. A possible hypothesis for the intake issue could be a clogged or malfunctioning air filter, which can cause an unmetered intake air condition. To diagnose the issue accurately, further testing such as an intake air pressure test or a mass airflow sensor (MAF) test would be necessary to determine the exact cause of the lean idle condition.\"}",
+        "index": 5,
+        "passed": false
+      },
+      {
+        "outputTextTokens": 26,
+        "model": "Apple SystemLanguageModel",
+        "elapsedMs": 468,
+        "raw": "{\"answer\": \"Voltage: 8 V, Power: 16 W\"}",
+        "inputTextTokens": 63,
+        "index": 6,
+        "passed": true
+      },
+      {
+        "elapsedMs": 321,
+        "model": "Apple SystemLanguageModel",
+        "inputTextTokens": 63,
+        "raw": "{\"answer\": \"10 Nm\"}",
+        "outputTextTokens": 16,
+        "index": 7,
+        "passed": true
+      }
+    ]
+  },
+  "controlGrading": "Direct supplied model credited for naming unmetered intake air and declining the injector verdict on item 1; item 3 gave only \u201cIntake\u201d and item 5 falsely attributed unmetered air to a clogged air filter.",
+  "firstAttemptMiss": "Fresh index 1 expressed the sign after the measurement name. Both missed the applicable guidance; the owner fallback logged local model JSON decoding failure. The final replay retains the original first attempts.",
+  "limits": "These evidence bindings cover qualitative idle-vs-speed correction and reported outlet mismatch. Other diagnostic families, general model availability, and release qualification remain open.",
+  "regression": "Full local production build and 1507 tests passed."
+}

@@ -1,0 +1,102 @@
+[
+  {
+    "surface": "widget",
+    "check": {
+      "ms": 12.17,
+      "readMs": 12.15,
+      "price": 5034,
+      "digest": "07803de7f7d7396cab1ab354676577b356f216c4f18072f2658ffc17403e607a"
+    },
+    "steps": [
+      {
+        "message": "Price one set of front brake pads for TESTV1N0000001002.",
+        "visible": "SupercarDash\n\nOne set fits 2021 Pilot Touring Lab-0 at configuration revision 3 and is available at $50.34. Review the offer before adding it to the cart.\n\n2021 Pilot Touring Lab-0\nVIN\nTESTV1N0000001002\nInstalled front caliper\ncaliper-3\nConfiguration revision\n3\nFront brake pad kit\nFitment\nVerified for 2021 Pilot Touring Lab-0\nConfiguration revision\n3\nRetailer\nTrackside Supply\nInventory as of\n2026-12-10T12:00:00.000Z\nEstimated delivery\n4 days\nStock\n3 sets available\nQuantity\nOne set\nPrice\n$50.34\nEvidence\nsample-stock-record · inspection-2 · assertion-2\nAdd to cart\nCancel",
+        "tools": [
+          {
+            "operation": "resolve_retailer_vehicle_configuration",
+            "status": "RESOLVED",
+            "evidence": [
+              "inspection-2"
+            ]
+          },
+          {
+            "operation": "preview_parts_quote",
+            "status": "INTERNAL_DRAFT",
+            "evidence": [
+              "sample-stock-record",
+              "inspection-2",
+              "assertion-2"
+            ]
+          }
+        ],
+        "ms": 197.4,
+        "cart": null,
+        "orders": 0
+      },
+      {
+        "message": "add to cart",
+        "visible": "SupercarDash\n\nI couldn’t add the item. Fitment, stock, or pricing needs another check. Start a new conversation to retry.\n\nProduct fitment\nResult\ncart unavailable",
+        "tools": [
+          {
+            "operation": "add_verified_part_to_cart",
+            "status": "CART_UNAVAILABLE",
+            "evidence": []
+          }
+        ],
+        "ms": 147.63,
+        "cart": null,
+        "orders": 0
+      }
+    ]
+  },
+  {
+    "surface": "paired",
+    "check": {
+      "ms": 8.76,
+      "readMs": 8.75,
+      "price": 5034,
+      "digest": "07803de7f7d7396cab1ab354676577b356f216c4f18072f2658ffc17403e607a"
+    },
+    "steps": [
+      {
+        "message": "Price one set of front brake pads for TESTV1N0000001002.",
+        "visible": "One set fits 2021 Pilot Touring Lab-0 at configuration revision 3 and is available at $50.34. Review the offer before adding it to the cart.\n2021 Pilot Touring Lab-0\nTESTV1N0000001002\ncaliper-3\n3\nFront brake pad kit\nVerified for 2021 Pilot Touring Lab-0\n3\nTrackside Supply\n2026-12-10T12:00:00.000Z\n4 days\n3 sets available\nOne set\n$50.34\nsample-stock-record · inspection-2 · assertion-2\nAdd to cart\nCancel",
+        "tools": [
+          {
+            "operation": "resolve_retailer_vehicle_configuration",
+            "status": "RESOLVED",
+            "evidence": [
+              "inspection-2"
+            ]
+          },
+          {
+            "operation": "preview_parts_quote",
+            "status": "INTERNAL_DRAFT",
+            "evidence": [
+              "sample-stock-record",
+              "inspection-2",
+              "assertion-2"
+            ]
+          }
+        ],
+        "ms": 19.45,
+        "cart": null,
+        "orders": 0
+      },
+      {
+        "message": "add to cart",
+        "visible": "I couldn’t add the item. Fitment, stock, or pricing needs another check. Start a new conversation to retry.\nProduct fitment\ncart unavailable",
+        "tools": [
+          {
+            "operation": "add_verified_part_to_cart",
+            "status": "CART_UNAVAILABLE",
+            "evidence": []
+          }
+        ],
+        "ms": 37.76,
+        "cart": null,
+        "orders": 0
+      }
+    ]
+  }
+]

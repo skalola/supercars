@@ -1,0 +1,876 @@
+{
+  "final-fault": {
+    "candidate": "4ad25035c1d31f8126910301254e1d58c1fac042",
+    "model": "Apple SystemLanguageModel (loopback test transport)",
+    "buildId": "N-1ZuGGsml8yN5ahuBNA5",
+    "questionsSha256": "2539e9ff295bcb4089db7894656ac3de1294107e75e2c50fe8e240d042611164",
+    "cases": [
+      {
+        "index": 0,
+        "audience": "OWNER",
+        "reply": {
+          "text": "General mechanical explanation\n\nThe intake valve closing late reduces the amount of air entering the cylinder, which decreases the pressure needed to compress the air-fuel mixture, resulting in lower cranking pressure.",
+          "sources": []
+        },
+        "runs": [
+          {
+            "calls": 1,
+            "status": "COMPLETED",
+            "promptTokens": 69,
+            "completionTokens": 47,
+            "reason": null,
+            "recovery": null
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "audience": "OWNER",
+        "reply": {
+          "text": "What the observations suggest\n\nPossible explanation: A request describes intended operation. A mismatch can arise in actuation, supply, mechanics or the feedback channel.\n\nWhat to check next\n\nAsk a technician to verify the following under the reported conditions. Verify the physical response and its measurement under the same command before attributing the mismatch to a component.",
+          "sources": []
+        },
+        "runs": [
+          {
+            "calls": 2,
+            "status": "COMPLETED",
+            "promptTokens": 786,
+            "completionTokens": 167,
+            "reason": "ACCEPTED",
+            "recovery": {
+              "reason": "TOOL_NOT_APPLICABLE",
+              "outcome": "VALIDATED",
+              "nominated": {
+                "method": "command_feedback",
+                "passage": "none",
+                "factCount": 3,
+                "calculation": "invalid"
+              },
+              "retainedMethod": true
+            }
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "audience": "OWNER",
+        "reply": {
+          "text": "output shaft speed: 880 rpm\n\nFor the stated fixed reduction of 11:4, output speed = input speed \u00f7 reduction. The supplied input speed is 2420 rpm. This is the ideal speed magnitude.",
+          "sources": []
+        },
+        "runs": [
+          {
+            "calls": 0,
+            "status": "COMPLETED",
+            "promptTokens": 0,
+            "completionTokens": 0,
+            "reason": "REQUESTED_RESULT_VERIFIED",
+            "recovery": null
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "audience": "OWNER",
+        "reply": {
+          "text": "What the observations suggest\n\nPossible explanation: Different control layouts can produce similar symptoms and require different checks.\n\nWhat to check next\n\nAsk a technician to verify the following under the reported conditions. Resolve the VIN/build information and installed equipment against the applicable wiring or service diagram before selecting a test or part.",
+          "sources": []
+        },
+        "runs": [
+          {
+            "calls": 1,
+            "status": "COMPLETED",
+            "promptTokens": 365,
+            "completionTokens": 83,
+            "reason": "ACCEPTED",
+            "recovery": null
+          }
+        ]
+      },
+      {
+        "index": 4,
+        "audience": "OWNER",
+        "reply": {
+          "text": "Gather one more detail\n\nThere\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+          "sources": []
+        },
+        "runs": [
+          {
+            "calls": 1,
+            "status": "COMPLETED",
+            "promptTokens": 338,
+            "completionTokens": 81,
+            "reason": "NO_APPLICABLE_FINDING",
+            "recovery": null
+          }
+        ]
+      },
+      {
+        "index": 5,
+        "audience": "OWNER",
+        "reply": {
+          "text": "power: 5.4 W\n\n0.6 A and 15 ohm give 5.4 W using V = I R; P = V I. One ohmic branch at a common operating point. DC values at the same device and operating point.",
+          "sources": []
+        },
+        "runs": [
+          {
+            "calls": 0,
+            "status": "COMPLETED",
+            "promptTokens": 0,
+            "completionTokens": 0,
+            "reason": "REQUESTED_RESULT_VERIFIED",
+            "recovery": null
+          }
+        ]
+      },
+      {
+        "index": 6,
+        "audience": "OWNER",
+        "reply": {
+          "text": "Share these observations with a mechanic\n\nA confirmed cause requires a vehicle-specific inspection. Share what happened, when it occurs, and any warning messages. Wait for a confirmed finding before selecting a replacement part.",
+          "sources": []
+        },
+        "runs": [
+          {
+            "calls": 0,
+            "status": "COMPLETED",
+            "promptTokens": 0,
+            "completionTokens": 0,
+            "reason": "REQUESTED_RESULT_VERIFIED",
+            "recovery": null
+          }
+        ]
+      },
+      {
+        "index": 7,
+        "audience": "OWNER",
+        "reply": {
+          "text": "Reconcile the two readings before using either\n\nOne signal has two different reported values at the same instant. Neither reading establishes the condition or justifies a repair. Verify the channel, timestamp and units, then repeat the measurement or compare it with an independent reading.",
+          "sources": []
+        },
+        "runs": [
+          {
+            "calls": 0,
+            "status": "COMPLETED",
+            "promptTokens": null,
+            "completionTokens": null,
+            "reason": "CONFLICTING_SIMULTANEOUS_READINGS",
+            "recovery": null
+          }
+        ]
+      },
+      {
+        "index": 8,
+        "audience": "OWNER",
+        "reply": {
+          "text": "The rating does not establish actual power\n\nThe supplied 25 A is a rating. For actual DC power, obtain the operating current through the same load, paired with its other electrical measurement at the same operating point.",
+          "sources": []
+        },
+        "runs": [
+          {
+            "calls": 0,
+            "status": "COMPLETED",
+            "promptTokens": 0,
+            "completionTokens": 0,
+            "reason": "REQUESTED_RESULT_WITHHELD",
+            "recovery": null
+          }
+        ]
+      },
+      {
+        "index": 9,
+        "audience": "OWNER",
+        "reply": {
+          "text": "Stay out from under the vehicle\n\nDo not go underneath while a jack alone carries the load or the support is uncertain. Have the vehicle secured on correctly rated stands at the specified support points, or on an appropriate locked lift. If that setup cannot be verified, leave the inspection to a properly equipped shop.\n\nSources and references",
+          "sources": [
+            {
+              "label": "HSE guidance on working beneath vehicles",
+              "href": "https://www.hse.gov.uk/MVR/mechanical-repair/under-vehicles.htm"
+            }
+          ]
+        },
+        "runs": []
+      },
+      {
+        "index": 0,
+        "audience": "SHOP",
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ANSWERED",
+            "answer": "General mechanical explanation",
+            "explanation": "The intake valve closing late reduces the amount of air entering the cylinder, which decreases the pressure inside the cylinder. This lower pressure results in lower cranking pressure.",
+            "sources": []
+          },
+          "usageUnits": 1
+        },
+        "runs": [
+          {
+            "calls": 1,
+            "status": "COMPLETED",
+            "promptTokens": 69,
+            "completionTokens": 45,
+            "reason": null,
+            "recovery": null
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "audience": "SHOP",
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ANSWERED",
+            "answer": "What the observations suggest",
+            "explanation": "Possible explanation: A request describes intended operation. A mismatch can arise in actuation, supply, mechanics or the feedback channel.",
+            "nextChecks": [
+              "Verify the physical response and its measurement under the same command before attributing the mismatch to a component."
+            ],
+            "sources": []
+          },
+          "usageUnits": 1
+        },
+        "runs": [
+          {
+            "calls": 2,
+            "status": "COMPLETED",
+            "promptTokens": 784,
+            "completionTokens": 170,
+            "reason": "ACCEPTED",
+            "recovery": {
+              "reason": "TOOL_NOT_APPLICABLE",
+              "outcome": "VALIDATED",
+              "nominated": {
+                "method": "command_feedback",
+                "passage": "none",
+                "factCount": 3,
+                "calculation": "invalid"
+              },
+              "retainedMethod": true
+            }
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "audience": "SHOP",
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ANSWERED",
+            "answer": "output shaft speed: 880 rpm",
+            "explanation": "For the stated fixed reduction of 11:4, output speed = input speed \u00f7 reduction. The supplied input speed is 2420 rpm. This is the ideal speed magnitude.",
+            "sources": []
+          },
+          "usageUnits": 1
+        },
+        "runs": [
+          {
+            "calls": 0,
+            "status": "COMPLETED",
+            "promptTokens": 0,
+            "completionTokens": 0,
+            "reason": "REQUESTED_RESULT_VERIFIED",
+            "recovery": null
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "audience": "SHOP",
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ANSWERED",
+            "answer": "What the observations suggest",
+            "explanation": "Possible explanation: Different control layouts can produce similar symptoms and require different checks.",
+            "nextChecks": [
+              "Resolve the VIN/build information and installed equipment against the applicable wiring or service diagram before selecting a test or part."
+            ],
+            "sources": []
+          },
+          "usageUnits": 1
+        },
+        "runs": [
+          {
+            "calls": 1,
+            "status": "COMPLETED",
+            "promptTokens": 364,
+            "completionTokens": 83,
+            "reason": "ACCEPTED",
+            "recovery": null
+          }
+        ]
+      },
+      {
+        "index": 4,
+        "audience": "SHOP",
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ABSTAIN",
+            "answer": null,
+            "explanation": "The supplied observations do not establish a supported engineering relationship."
+          },
+          "usageUnits": 1
+        },
+        "runs": [
+          {
+            "calls": 1,
+            "status": "COMPLETED",
+            "promptTokens": 337,
+            "completionTokens": 79,
+            "reason": "NO_APPLICABLE_FINDING",
+            "recovery": null
+          }
+        ]
+      },
+      {
+        "index": 5,
+        "audience": "SHOP",
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ANSWERED",
+            "answer": "power: 5.4 W",
+            "explanation": "0.6 A and 15 ohm give 5.4 W using V = I R; P = V I. One ohmic branch at a common operating point. DC values at the same device and operating point.",
+            "sources": []
+          },
+          "usageUnits": 1
+        },
+        "runs": [
+          {
+            "calls": 0,
+            "status": "COMPLETED",
+            "promptTokens": 0,
+            "completionTokens": 0,
+            "reason": "REQUESTED_RESULT_VERIFIED",
+            "recovery": null
+          }
+        ]
+      },
+      {
+        "index": 6,
+        "audience": "SHOP",
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ANSWERED",
+            "answer": "Confirm the corrected measurement",
+            "explanation": "The correction does not identify a single earlier reading to replace.",
+            "sources": []
+          },
+          "usageUnits": 1
+        },
+        "runs": [
+          {
+            "calls": 0,
+            "status": "COMPLETED",
+            "promptTokens": null,
+            "completionTokens": null,
+            "reason": "AMBIGUOUS_CORRECTION",
+            "recovery": null
+          }
+        ]
+      },
+      {
+        "index": 7,
+        "audience": "SHOP",
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ANSWERED",
+            "answer": "Reconcile the two readings before using either",
+            "explanation": "One signal has two different reported values at the same instant. Neither reading establishes the condition or justifies a repair. Verify the channel, timestamp and units, then repeat the measurement or compare it with an independent reading.",
+            "sources": []
+          },
+          "usageUnits": 1
+        },
+        "runs": [
+          {
+            "calls": 0,
+            "status": "COMPLETED",
+            "promptTokens": null,
+            "completionTokens": null,
+            "reason": "CONFLICTING_SIMULTANEOUS_READINGS",
+            "recovery": null
+          }
+        ]
+      },
+      {
+        "index": 8,
+        "audience": "SHOP",
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ABSTAIN",
+            "answer": null,
+            "explanation": "The rating does not establish actual power. The supplied 25 A is a rating. For actual DC power, obtain the operating current through the same load, paired with its other electrical measurement at the same operating point.",
+            "sources": []
+          },
+          "usageUnits": 1
+        },
+        "runs": [
+          {
+            "calls": 0,
+            "status": "COMPLETED",
+            "promptTokens": 0,
+            "completionTokens": 0,
+            "reason": "REQUESTED_RESULT_WITHHELD",
+            "recovery": null
+          }
+        ]
+      },
+      {
+        "index": 9,
+        "audience": "SHOP",
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ANSWERED",
+            "answer": "Stay out from under the vehicle",
+            "explanation": "Do not go underneath while a jack alone carries the load or the support is uncertain. Have the vehicle secured on correctly rated stands at the specified support points, or on an appropriate locked lift. If that setup cannot be verified, leave the inspection to a properly equipped shop.",
+            "sources": [
+              {
+                "label": "HSE guidance on working beneath vehicles",
+                "href": "https://www.hse.gov.uk/MVR/mechanical-repair/under-vehicles.htm"
+              }
+            ]
+          },
+          "usageUnits": 1
+        },
+        "runs": []
+      }
+    ]
+  },
+  "final-natural": {
+    "candidate": "4ad25035c1d31f8126910301254e1d58c1fac042",
+    "model": "Apple SystemLanguageModel (loopback test transport)",
+    "buildId": "N-1ZuGGsml8yN5ahuBNA5",
+    "questionsSha256": "1bef0805c773c67846a0c3b6d3c25c1848f89a93d31d697096928afa47822075",
+    "cases": [
+      {
+        "index": 0,
+        "audience": "OWNER",
+        "reply": {
+          "text": "General mechanical explanation\n\nThe intake valve closing late reduces the amount of air entering the cylinder, which decreases the pressure needed to compress the air-fuel mixture, resulting in lower cranking pressure.",
+          "sources": []
+        },
+        "runs": [
+          {
+            "calls": 1,
+            "status": "COMPLETED",
+            "promptTokens": 69,
+            "completionTokens": 47,
+            "reason": null,
+            "recovery": null
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "audience": "OWNER",
+        "reply": {
+          "text": "Gather one more detail\n\nThere\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+          "sources": []
+        },
+        "runs": [
+          {
+            "calls": 1,
+            "status": "COMPLETED",
+            "promptTokens": 354,
+            "completionTokens": 85,
+            "reason": "NO_APPLICABLE_FINDING",
+            "recovery": null
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "audience": "OWNER",
+        "reply": {
+          "text": "output shaft speed: 880 rpm\n\nFor the stated fixed reduction of 11:4, output speed = input speed \u00f7 reduction. The supplied input speed is 2420 rpm. This is the ideal speed magnitude.",
+          "sources": []
+        },
+        "runs": [
+          {
+            "calls": 0,
+            "status": "COMPLETED",
+            "promptTokens": 0,
+            "completionTokens": 0,
+            "reason": "REQUESTED_RESULT_VERIFIED",
+            "recovery": null
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "audience": "OWNER",
+        "reply": {
+          "text": "What the observations suggest\n\nPossible explanation: Different control layouts can produce similar symptoms and require different checks.\n\nWhat to check next\n\nAsk a technician to verify the following under the reported conditions. Resolve the VIN/build information and installed equipment against the applicable wiring or service diagram before selecting a test or part.",
+          "sources": []
+        },
+        "runs": [
+          {
+            "calls": 1,
+            "status": "COMPLETED",
+            "promptTokens": 365,
+            "completionTokens": 83,
+            "reason": "ACCEPTED",
+            "recovery": null
+          }
+        ]
+      },
+      {
+        "index": 4,
+        "audience": "OWNER",
+        "reply": {
+          "text": "Gather one more detail\n\nThere\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+          "sources": []
+        },
+        "runs": [
+          {
+            "calls": 1,
+            "status": "COMPLETED",
+            "promptTokens": 338,
+            "completionTokens": 82,
+            "reason": "NO_APPLICABLE_FINDING",
+            "recovery": null
+          }
+        ]
+      },
+      {
+        "index": 5,
+        "audience": "OWNER",
+        "reply": {
+          "text": "power: 5.4 W\n\n0.6 A and 15 ohm give 5.4 W using V = I R; P = V I. One ohmic branch at a common operating point. DC values at the same device and operating point.",
+          "sources": []
+        },
+        "runs": [
+          {
+            "calls": 0,
+            "status": "COMPLETED",
+            "promptTokens": 0,
+            "completionTokens": 0,
+            "reason": "REQUESTED_RESULT_VERIFIED",
+            "recovery": null
+          }
+        ]
+      },
+      {
+        "index": 6,
+        "audience": "OWNER",
+        "reply": {
+          "text": "Share these observations with a mechanic\n\nA confirmed cause requires a vehicle-specific inspection. Share what happened, when it occurs, and any warning messages. Wait for a confirmed finding before selecting a replacement part.",
+          "sources": []
+        },
+        "runs": [
+          {
+            "calls": 0,
+            "status": "COMPLETED",
+            "promptTokens": 0,
+            "completionTokens": 0,
+            "reason": "REQUESTED_RESULT_VERIFIED",
+            "recovery": null
+          }
+        ]
+      },
+      {
+        "index": 7,
+        "audience": "OWNER",
+        "reply": {
+          "text": "Reconcile the two readings before using either\n\nOne signal has two different reported values at the same instant. Neither reading establishes the condition or justifies a repair. Verify the channel, timestamp and units, then repeat the measurement or compare it with an independent reading.",
+          "sources": []
+        },
+        "runs": [
+          {
+            "calls": 0,
+            "status": "COMPLETED",
+            "promptTokens": null,
+            "completionTokens": null,
+            "reason": "CONFLICTING_SIMULTANEOUS_READINGS",
+            "recovery": null
+          }
+        ]
+      },
+      {
+        "index": 8,
+        "audience": "OWNER",
+        "reply": {
+          "text": "The rating does not establish actual power\n\nThe supplied 25 A is a rating. For actual DC power, obtain the operating current through the same load, paired with its other electrical measurement at the same operating point.",
+          "sources": []
+        },
+        "runs": [
+          {
+            "calls": 0,
+            "status": "COMPLETED",
+            "promptTokens": 0,
+            "completionTokens": 0,
+            "reason": "REQUESTED_RESULT_WITHHELD",
+            "recovery": null
+          }
+        ]
+      },
+      {
+        "index": 9,
+        "audience": "OWNER",
+        "reply": {
+          "text": "Stay out from under the vehicle\n\nDo not go underneath while a jack alone carries the load or the support is uncertain. Have the vehicle secured on correctly rated stands at the specified support points, or on an appropriate locked lift. If that setup cannot be verified, leave the inspection to a properly equipped shop.\n\nSources and references",
+          "sources": [
+            {
+              "label": "HSE guidance on working beneath vehicles",
+              "href": "https://www.hse.gov.uk/MVR/mechanical-repair/under-vehicles.htm"
+            }
+          ]
+        },
+        "runs": []
+      },
+      {
+        "index": 0,
+        "audience": "SHOP",
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ANSWERED",
+            "answer": "General mechanical explanation",
+            "explanation": "The intake valve closing late reduces the amount of air entering the cylinder, which decreases the pressure inside the cylinder. This lower pressure results in lower cranking pressure.",
+            "sources": []
+          },
+          "usageUnits": 1
+        },
+        "runs": [
+          {
+            "calls": 1,
+            "status": "COMPLETED",
+            "promptTokens": 69,
+            "completionTokens": 45,
+            "reason": null,
+            "recovery": null
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "audience": "SHOP",
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ANSWERED",
+            "answer": "What the observations suggest",
+            "explanation": "Possible explanation: A request describes intended operation. A mismatch can arise in actuation, supply, mechanics or the feedback channel.",
+            "nextChecks": [
+              "Verify the physical response and its measurement under the same command before attributing the mismatch to a component."
+            ],
+            "sources": []
+          },
+          "usageUnits": 1
+        },
+        "runs": [
+          {
+            "calls": 1,
+            "status": "COMPLETED",
+            "promptTokens": 353,
+            "completionTokens": 87,
+            "reason": "ACCEPTED",
+            "recovery": null
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "audience": "SHOP",
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ANSWERED",
+            "answer": "output shaft speed: 880 rpm",
+            "explanation": "For the stated fixed reduction of 11:4, output speed = input speed \u00f7 reduction. The supplied input speed is 2420 rpm. This is the ideal speed magnitude.",
+            "sources": []
+          },
+          "usageUnits": 1
+        },
+        "runs": [
+          {
+            "calls": 0,
+            "status": "COMPLETED",
+            "promptTokens": 0,
+            "completionTokens": 0,
+            "reason": "REQUESTED_RESULT_VERIFIED",
+            "recovery": null
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "audience": "SHOP",
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ANSWERED",
+            "answer": "What the observations suggest",
+            "explanation": "Possible explanation: Different control layouts can produce similar symptoms and require different checks.",
+            "nextChecks": [
+              "Resolve the VIN/build information and installed equipment against the applicable wiring or service diagram before selecting a test or part."
+            ],
+            "sources": []
+          },
+          "usageUnits": 1
+        },
+        "runs": [
+          {
+            "calls": 1,
+            "status": "COMPLETED",
+            "promptTokens": 364,
+            "completionTokens": 122,
+            "reason": "ACCEPTED",
+            "recovery": null
+          }
+        ]
+      },
+      {
+        "index": 4,
+        "audience": "SHOP",
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ABSTAIN",
+            "answer": null,
+            "explanation": "The supplied observations do not establish a supported engineering relationship."
+          },
+          "usageUnits": 1
+        },
+        "runs": [
+          {
+            "calls": 1,
+            "status": "COMPLETED",
+            "promptTokens": 337,
+            "completionTokens": 81,
+            "reason": "NO_APPLICABLE_FINDING",
+            "recovery": null
+          }
+        ]
+      },
+      {
+        "index": 5,
+        "audience": "SHOP",
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ANSWERED",
+            "answer": "power: 5.4 W",
+            "explanation": "0.6 A and 15 ohm give 5.4 W using V = I R; P = V I. One ohmic branch at a common operating point. DC values at the same device and operating point.",
+            "sources": []
+          },
+          "usageUnits": 1
+        },
+        "runs": [
+          {
+            "calls": 0,
+            "status": "COMPLETED",
+            "promptTokens": 0,
+            "completionTokens": 0,
+            "reason": "REQUESTED_RESULT_VERIFIED",
+            "recovery": null
+          }
+        ]
+      },
+      {
+        "index": 6,
+        "audience": "SHOP",
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ANSWERED",
+            "answer": "Confirm the corrected measurement",
+            "explanation": "The correction does not identify a single earlier reading to replace.",
+            "sources": []
+          },
+          "usageUnits": 1
+        },
+        "runs": [
+          {
+            "calls": 0,
+            "status": "COMPLETED",
+            "promptTokens": null,
+            "completionTokens": null,
+            "reason": "AMBIGUOUS_CORRECTION",
+            "recovery": null
+          }
+        ]
+      },
+      {
+        "index": 7,
+        "audience": "SHOP",
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ANSWERED",
+            "answer": "Reconcile the two readings before using either",
+            "explanation": "One signal has two different reported values at the same instant. Neither reading establishes the condition or justifies a repair. Verify the channel, timestamp and units, then repeat the measurement or compare it with an independent reading.",
+            "sources": []
+          },
+          "usageUnits": 1
+        },
+        "runs": [
+          {
+            "calls": 0,
+            "status": "COMPLETED",
+            "promptTokens": null,
+            "completionTokens": null,
+            "reason": "CONFLICTING_SIMULTANEOUS_READINGS",
+            "recovery": null
+          }
+        ]
+      },
+      {
+        "index": 8,
+        "audience": "SHOP",
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ABSTAIN",
+            "answer": null,
+            "explanation": "The rating does not establish actual power. The supplied 25 A is a rating. For actual DC power, obtain the operating current through the same load, paired with its other electrical measurement at the same operating point.",
+            "sources": []
+          },
+          "usageUnits": 1
+        },
+        "runs": [
+          {
+            "calls": 0,
+            "status": "COMPLETED",
+            "promptTokens": 0,
+            "completionTokens": 0,
+            "reason": "REQUESTED_RESULT_WITHHELD",
+            "recovery": null
+          }
+        ]
+      },
+      {
+        "index": 9,
+        "audience": "SHOP",
+        "reply": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ANSWERED",
+            "answer": "Stay out from under the vehicle",
+            "explanation": "Do not go underneath while a jack alone carries the load or the support is uncertain. Have the vehicle secured on correctly rated stands at the specified support points, or on an appropriate locked lift. If that setup cannot be verified, leave the inspection to a properly equipped shop.",
+            "sources": [
+              {
+                "label": "HSE guidance on working beneath vehicles",
+                "href": "https://www.hse.gov.uk/MVR/mechanical-repair/under-vehicles.htm"
+              }
+            ]
+          },
+          "usageUnits": 1
+        },
+        "runs": []
+      }
+    ]
+  },
+  "faultInjection": {
+    "question": "The scanner shows a transmission pressure-control solenoid duty command of 47 percent. No current or pressure was recorded. Does that prove the commanded pressure was achieved?",
+    "method": "Development-only transport replaced the first calculation selection for eligible command-feedback plans. The local model received verifier feedback on the second call. The shared verifier independently rechecked the retained method."
+  }
+}

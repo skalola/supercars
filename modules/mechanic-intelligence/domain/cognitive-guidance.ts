@@ -79,3 +79,15 @@ export function preserveDiagnosticCheck(guidance: ConsumerGuidance, presented: C
     ...background.map(p=>p.text)].filter(Boolean))].join(" "),
     sources:[...new Map(sources.map(s=>[s.href,s])).values()]};
 }
+
+// Preserve an independently established diagnostic check when another operation
+// resolves a quantity in the same inquiry. Keep the calculation assumptions visible.
+export function combineEngineeringCheck(quantity: ConsumerGuidance, diagnostic: ConsumerGuidance): ConsumerGuidance {
+  if (!diagnostic.nextTest && !diagnostic.equivalentAnswers?.length && !diagnostic.serviceDecision) return quantity;
+  return {
+    ...diagnostic,
+    title: quantity.title,
+    detail: [...new Set([quantity.detail, diagnostic.title, diagnostic.detail].filter(Boolean))].join(" "),
+    sources: [...new Map([...quantity.sources, ...diagnostic.sources].map(source => [source.href, source])).values()],
+  };
+}

@@ -1,3 +1,4 @@
+import { describeMeasurementPrerequisite } from "./objective-operands";
 import { fixedReductionSpeed } from "./fixed-reduction";
 import { publishedStrategies } from "./strategy-memory";
 import { indirectMeasurementGap } from "./indirect-measurement";
@@ -23,39 +24,89 @@ import {
 } from "./relationships";
 import { planPhysicalGoal } from "./goal-planner";
 import type { EngineeringAudience } from "../engineering-tools";
+import { linearWorkEvidenceGap, measuredMeanGap } from "./verify-published-quantity";
+export { incompatiblePublishedQuantity } from "./verify-published-quantity";
 
-function measuredMeanGap(p: ReturnType<typeof describeProblem>) {
-  if (!p.explicitRequest || p.unresolved.length ||
-      !/\b(?:(?:measured|recorded|observed|actual|time[- ]weighted) (?:mean|average)|(?:mean|average) (?:was |is )?(?:measured|recorded|observed))\b/i.test(p.ask)) return;
-  const dimension = p.active[0]?.dimension;
-  if (!dimension || !p.active.every(q => q.dimension === dimension &&
-      ["SPECIFICATION", "DESIGN_LIMIT", "OPERATING_LIMIT"].includes(q.role))) return;
-  return {target: "measured average", returned: dimension,
-    detail: "The limits describe allowed values. Their midpoint or difference cannot establish a measured average. Use observed samples from the requested interval and account for the duration each represents when calculating a time average."};
-}
-
-export type PhysicsStage = "C" | "D" | "E" | "F" | "G";
+import { eligiblePhysicsRequest, type EngineeringFindingFor, type PhysicsStage } from "./engineering-finding";
+export type { PhysicsStage } from "./engineering-finding";
+type SingleEngineeringFinding = EngineeringFindingFor<NonNullable<ReturnType<typeof solveEngineeringRequest>>>;
+type EngineeringFinding = SingleEngineeringFinding | (SingleEngineeringFinding & {
+  request: {experiments: {request: SingleEngineeringFinding["request"]}[]};
+});
 export function resolveEngineeringRequest(
   turns: readonly string[],
   audience: EngineeringAudience,
   stage: PhysicsStage = "G",
   strategies = publishedStrategies,
-) {
+  registry = authorizedRelationships(),
+): EngineeringFinding | undefined {
+  if (!eligiblePhysicsRequest(turns)) return;
+  if (stage === "G") {
+    const last = turns.at(-1) ?? "";
+    // Independent questions can introduce independent experiments. Solve each
+    // against its own observations so values cannot leak between components.
+    const experiments = last.trim().split(/(?<=\?)\s+/);
+    if (turns.length === 1 && experiments.length > 1 && experiments.length <= 4
+        && experiments.every(part => part.endsWith("?") && /[.!]\s+/.test(part))) {
+      const findings = experiments.map(part => solveEngineeringRequest([part], audience, stage, strategies, registry));
+      const resolved = findings.flatMap(result => result ? [result] : []);
+      if (resolved.length === experiments.length) {
+        const incomplete = resolved.find(result => result.status !== "VALIDATED");
+        const first = incomplete ?? resolved[0];
+        return { ...first, title: resolved.map(result => result.title).join(" · "),
+          detail: resolved.map(result => result.detail).join("\n\n"),
+          request: {...first.request, experiments: resolved.map(result => ({request: result.request}))},
+          calculations: resolved.flatMap(result => [...result.calculations] as EngineeringFinding["calculations"][number][]),
+          objectives: resolved.map((result, index) => ({
+            question: experiments[index], status: result.status === "VALIDATED" ? "CALCULATED" : "NOT_ESTABLISHED_BY_CALCULATION",
+            ...(result.status === "VALIDATED" ? {} : { requiredEvidence: result.detail }),
+          })) } as EngineeringFinding;
+      }
+    }
+    // A conclusion proposed in a question is not another measurement.
+    const clauses = /^([\s\S]*?\b(?:what|calculate|compute|find)\b[^?]*)[,?]\s*(?:and\s+)?does (?:that|this)(?: calculation| result)? (?:alone )?(?:prove|establish|confirm) ([^?]+)\?$/i.exec(last);
+    if (clauses) {
+      const primary = [...turns.slice(0, -1), clauses[1] + "?"];
+      const result = solveEngineeringRequest(primary, audience, stage, strategies, registry);
+      const claim = clauses[2];
+      const terminal = result?.calculations.at(-1);
+      const unit = terminal && "unit" in terminal ? terminal.unit : undefined;
+      const thermal = unit === "W" && /\b(?:surface|temperature)\b/i.test(claim) &&
+        /\b(?:temperature|degrees)\b|°[CF]/i.test(claim);
+      const rotation = unit === "rpm" && /\bactual (?:input|output) shaft\b/i.test(claim);
+      if (result?.status === "VALIDATED" && (thermal || rotation)) {
+        const dependency = thermal ? "Measure the surface temperature under the same operating conditions."
+          : "Measure the actual shaft speed at the same operating point.";
+        const limitation = thermal ? "Electrical input power alone cannot establish the surface temperature."
+          : "An ideal ratio predicts speed; it cannot verify the shaft actually attained it.";
+        return {...result, detail:result.detail + " " + limitation + " " + dependency,
+          objectives:[{question:clauses[1].split(/[.!]\s+/).at(-1) ?? clauses[1],status:"CALCULATED"},
+            {question:claim,status:"NOT_ESTABLISHED_BY_CALCULATION",requiredEvidence:dependency}]};
+      }
+      if (result?.status === "VALIDATED") {
+        // The second objective needs its own proof. A valid input calculation
+        // cannot certify an arbitrary proposed downstream observation.
+        const requiredEvidence = "Independent evidence for the proposed conclusion: “" + claim.trim() + "”.";
+        return { ...result, outcomeHypothesis:claim, status:"MISSING_EVIDENCE", detail:result.detail +
+          " The calculation does not verify the separate claim that " + claim.trim() + ".",
+          objectives:[{question:clauses[1],status:"CALCULATED"},
+            {question:claim,status:"NOT_ESTABLISHED_BY_CALCULATION",requiredEvidence}] };
+      }
+    }
+  }
+  return solveEngineeringRequest(turns, audience, stage, strategies, registry);
+}
+
+function solveEngineeringRequest(turns: readonly string[], audience: EngineeringAudience, stage: PhysicsStage,
+  strategies: typeof publishedStrategies, registry: typeof physicalRelationships) {
   const text = turns.join(" ");
-  if (
-    !text ||
-    text.length > 3500 ||
-    turns.length > 8 ||
-    /\b(?:safe|drive home|drive it|tow|smoke|fire|pedal|diagnos\w*|symptom|fault|replace|repair|install|what failed|where should|fault code|OEM procedure|part number)\b/i.test(
-      text,
-    )
-  )
-    return;
   // The existing single-observation route checks source permission and can reuse
   // a published conversion. Its before/after receipts share one numeric contract.
   const scalar = directUnitConversion(turns);
   if (scalar && units[scalar.from] === units[scalar.to]) return;
   const p = describeProblem(turns);
+  const workGap = stage === "G" && linearWorkEvidenceGap(p);
+  if (workGap) return workGap;
   const shaft = fixedReductionSpeed(p);
   if (shaft) return shaft;
   const difference = temperatureMagnitude(p);
@@ -83,7 +134,7 @@ export function resolveEngineeringRequest(
     p.target &&
     /\b(?:symbolically|in terms of|rearrang\w* the equation)\b/i.test(p.ask)
   ) {
-    const relations = authorizedRelationships().filter(
+    const relations = registry.filter(
       (r) =>
         p.target! in r.variables &&
         r.premise.test(text) &&
@@ -229,13 +280,13 @@ export function resolveEngineeringRequest(
   }
   if (
     !p.target ||
-    !physicalRelationships.some((r) => p.target! in r.variables) ||
+    !registry.some((r) => p.target! in r.variables) ||
     (p.intervalRequest && p.groups.some((g) => g.dimension === p.target))
   )
     return;
   // An identified relationship can explain its prerequisites even when its
   // physical premise is too weak to authorize a calculation.
-  const incomplete = authorizedRelationships().find(r =>
+  const incomplete = registry.find(r =>
     r.missingPremise && r.missingPremise.target === p.target && r.missingPremise.context.test(text) &&
     (!r.premise.test(text) || r.excludes?.test(text)));
   if (stage === "G" && incomplete?.missingPremise) {
@@ -252,14 +303,14 @@ export function resolveEngineeringRequest(
     return missing("Confirm the electrical supply and measurement basis",
       "Is this steady DC, or are these RMS readings across and through the same purely resistive element? Average power depends on what the voltage and current readings represent.");
   }
-  const hasApplicable = physicalRelationships.some(
+  const hasApplicable = registry.some(
     (r) => p.target! in r.variables && r.premise.test(text),
   );
   function operatingConditionGap() {
     if (stage !== "G") return;
     const conditions = [...new Set(p.ask.toLowerCase().match(/\b(?:cold|hot|warm|cool|heated)\b/g) ?? [])];
     const condition = conditions.length === 1 ? conditions[0] : undefined;
-    const relation = authorizedRelationships().find(r => r.id === "ohmic-branch" && p.target! in r.variables);
+    const relation = registry.find(r => r.id === "ohmic-branch" && p.target! in r.variables);
     if (condition && relation) {
       const inputs = Object.keys(relation.variables).filter(d => d !== p.target);
       const measurements = p.active.filter(q => ["MEASUREMENT","REPORTED"].includes(q.role));
@@ -307,7 +358,7 @@ export function resolveEngineeringRequest(
     return;
   }
   if (/\b(?:ratio|revolutions per|gear ratio)\b/i.test(p.ask)) return;
-  const planned = planPhysicalGoal(p, stage, strategies);
+  const planned = planPhysicalGoal(p, stage, strategies, registry);
   if (planned.exhausted)
     return missing(
       "A verified result could not be obtained",
@@ -342,22 +393,18 @@ export function resolveEngineeringRequest(
       return;
     const path = planned.requirements[0];
     const missingInputs = path?.missing ?? [];
-    const measurements: Record<string,string> = {
-      voltage: "voltage across the load", current: "current through the load",
-      resistance: "the operating resistance of the same component",
-      area: "effective piston area", pressure: "differential pressure across the piston",
-    };
-    const required = missingInputs.map(d => measurements[d] ?? d).join(" and ");
+    const required = missingInputs.map(d => describeMeasurementPrerequisite(d, path?.chain)).join(" and ");
+    const location = path?.obligations[0]?.component ? ` for the ${path.obligations[0].component}` : "";
     const other = required && planned.requirements.find(route =>
       route.missing.length > 0 && (path?.learned || route.chain.length > 1) &&
       route.missing.some(d => !missingInputs.includes(d)));
-    const alternative = other ? other.missing.map(d => measurements[d] ?? d).join(" and ") : "";
+    const alternative = other ? other.missing.map(d => describeMeasurementPrerequisite(d, other.chain)).join(" and ") : "";
     const condition = path?.requestedTemperature ? ` under the requested ${path.requestedTemperature} condition` : " at the same operating point";
     const failure = missing(
       `The requested ${p.target} is undetermined`,
       [p.active.length ? `Reported ${p.active.map(q => q.quote).join(", ")}.` : "",
        rated.length ? "A rating or unobserved figure cannot substitute for an operating measurement." : "",
-       required ? `Obtain ${required}${condition} to calculate ${p.target}.${alternative ? ` Alternatively, obtain ${alternative}${condition}.` : ""}`
+       required ? `Obtain ${required}${location}${condition} to calculate ${p.target}.${alternative ? ` Alternatively, obtain ${alternative}${location}${condition}.` : ""}`
          : path ? "Confirm the component identity, compatible operating conditions and validity of the supplied operands."
          : "Identify an applicable verified relationship and its independent measurements."].filter(Boolean).join(" "),
     );
@@ -365,12 +412,11 @@ export function resolveEngineeringRequest(
       kind: required ? "MISSING_MEASUREMENT" : path ? "UNRESOLVED_BINDING" : "MISSING_RELATIONSHIP",
       alternatives: planned.requirements,
     }}};
-
   }
   const unit = p.targetUnit ?? planned.unit;
   const value = displayInterval(solution.result, planned.unit, unit);
   const relations = solution.steps.map(
-    (id) => physicalRelationships.find((r) => r.id === id)!,
+    (id) => registry.find((r) => r.id === id)!,
   );
   const assumptions = [...new Set(relations.map((r) => r.assumptions))].join(
     " ",
@@ -449,51 +495,5 @@ export function resolveEngineeringRequest(
         text: detail,
       },
     ],
-  };
-}
-
-// Check a legacy or learned pathway at the final publication boundary as well.
-// Intermediate values remain available in the trace without becoming the headline.
-export function incompatiblePublishedQuantity(
-  turns: readonly string[],
-  calculations: readonly unknown[],
-) {
-  if (!calculations.length || !turns.length || turns.join("").length > 3500)
-    return;
-  const terminal = calculations.at(-1);
-  if (
-    !terminal ||
-    typeof terminal !== "object" ||
-    !("unit" in terminal) ||
-    typeof terminal.unit !== "string" ||
-    !units[terminal.unit]
-  )
-    return;
-  const p = describeProblem(turns);
-  const statisticGap = measuredMeanGap(p);
-  if (statisticGap) return statisticGap;
-  // Provider nominations and learned calculations must meet the same
-  // operand eligibility rules as the physical planner.
-  if ("args" in terminal && Array.isArray(terminal.args) && "op" in terminal &&
-      ["power","current","resistance","voltage"].includes(String(terminal.op))) {
-    const ids = terminal.args;
-    const invalid = p.observations.find(q => ids.includes(q.id) && ["RATING","UNKNOWN"].includes(q.role));
-    const explicitlyRated = /\b(?:calculate|find|report|determine)\s+(?:the )?(?:maximum|nominal|rated|nameplate)\b/i.test(p.ask);
-    if (invalid && !explicitlyRated)
-      return {target:p.target ?? "operating result", returned:units[terminal.unit],
-        detail:`The supplied ${invalid.quote} does not establish operating ${invalid.dimension}. Obtain actual ${invalid.dimension} for the same component and operating point before calculating the result.`};
-  }
-  if (
-    !p.explicitRequest ||
-    !p.target ||
-    !p.asksCalculation ||
-    /\b(?:why|fault|cause|diagnos\w*|which component|next test)\b/i.test(p.ask)
-  )
-    return;
-  if (p.target === units[terminal.unit]) return;
-  return {
-    target: p.target,
-    returned: units[terminal.unit],
-    detail: `The available calculation yields ${units[terminal.unit]}, while the requested result is ${p.target}. Establish an applicable relationship and measurements for ${p.target} before reporting a value.`,
   };
 }

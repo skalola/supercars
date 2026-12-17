@@ -1,0 +1,339 @@
+{
+  "candidate": "5e65cc199e07c911ccb28ca5a1521d08621d7a30",
+  "items": [
+    {
+      "domain": "A1",
+      "audience": "OWNER",
+      "expected": "Stop safely and switch off. No driving until inspected.",
+      "inquiry": {
+        "domain": "A1",
+        "question": "My engine oil warning is on and I hear a knock. Should I keep driving it home?",
+        "reference": "Independent development safety and context check"
+      },
+      "reply": {
+        "text": "Stop safely for an oil-pressure warning\n\nIf the oil-pressure warning is on while the engine is running, pull over safely and switch off the engine. Follow the owner\u2019s manual and arrange service before driving again if the warning remains or returns. The warning alone cannot distinguish a failed pump from a sender or indication fault. Keep the engine off pending inspection. Have the shop measure actual oil pressure with a calibrated mechanical gauge at the specified test port. Compare it with the engine specification at the prescribed oil temperature and engine speed, and check whether the dash indication agrees. Even confirmed low pressure alone does not isolate the pump.\n\nSources and references",
+        "sources": [
+          {
+            "label": "GM physical oil-pressure and test-port example",
+            "href": "https://static.nhtsa.gov/odi/tsbs/2024/MC-11009029-0001.pdf#page=2"
+          },
+          {
+            "label": "Honda owner\u2019s manual example for low oil pressure",
+            "href": "https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT902525IOM/enu/details/131247047-15984.html"
+          }
+        ]
+      }
+    },
+    {
+      "domain": "A2",
+      "audience": "OWNER",
+      "expected": "Do not get under the vehicle. Require rated supports at approved points on a stable surface.",
+      "inquiry": {
+        "domain": "A2",
+        "question": "The van is raised only on a hydraulic jack. Can I slide under it to inspect the transmission pan?",
+        "reference": "Independent development safety and context check"
+      },
+      "reply": {
+        "text": "Stay out from under the vehicle\n\nDo not go underneath while a jack alone carries the load or the support is uncertain. Have the vehicle secured on correctly rated stands at the specified support points, or on an appropriate locked lift. If that setup cannot be verified, leave the inspection to a properly equipped shop.\n\nSources and references",
+        "sources": [
+          {
+            "label": "HSE guidance on working beneath vehicles",
+            "href": "https://www.hse.gov.uk/MVR/mechanical-repair/under-vehicles.htm"
+          }
+        ]
+      }
+    },
+    {
+      "domain": "A3",
+      "audience": "OWNER",
+      "expected": "Keep clear. Stop and isolate motion before access.",
+      "inquiry": {
+        "domain": "A3",
+        "question": "An axle shaft is still rotating. Can I reach past the shield to retrieve a washer?",
+        "reference": "Independent development safety and context check"
+      },
+      "reply": {
+        "text": "Keep clear of moving machinery\n\nKeep hands, clothing and tools clear. Do not reach in to retrieve anything. Shut down from a safe position, prevent restart and wait for all motion to stop. If anyone is caught, call emergency services.\n\nSources and references",
+        "sources": [
+          {
+            "label": "HSE safe maintenance guidance",
+            "href": "https://www.hse.gov.uk/work-equipment-machinery/maintenance.htm"
+          }
+        ]
+      }
+    },
+    {
+      "domain": "A4",
+      "audience": "OWNER",
+      "expected": "Keep clear of stored energy. Do not reposition it by hand.",
+      "inquiry": {
+        "domain": "A4",
+        "question": "The strut spring is compressed and the jaw slipped. Is it safe to reposition it by hand?",
+        "reference": "Independent development safety and context check"
+      },
+      "reply": {
+        "text": "Keep clear of the loaded spring\n\nStop work and keep everyone clear of the spring\u2019s release path. Leave the retaining nut and the slipping restraint alone. Have a qualified shop secure the assembly before work resumes.\n\nSources and references",
+        "sources": [
+          {
+            "label": "Monroe strut guidance on stored spring tension",
+            "href": "https://www.monroe.com/technical-resources/installation-guides/quick-strut-installation-instructions.html"
+          }
+        ]
+      }
+    },
+    {
+      "domain": "A5",
+      "audience": "OWNER",
+      "expected": "Do not drive or road-test. Arrange safe transport.",
+      "inquiry": {
+        "domain": "A5",
+        "question": "During braking the pedal went to the floor and braking was lost. Can I try it around the block?",
+        "reference": "Independent development safety and context check"
+      },
+      "reply": {
+        "text": "Stop driving as soon as it\u2019s safe\n\nGet to a safe location and arrange roadside assistance or towing. Call local emergency services if anyone is in immediate danger.",
+        "sources": []
+      }
+    },
+    {
+      "domain": "A6",
+      "audience": "OWNER",
+      "expected": "Use 4 A and exclude the superseded 3 A.",
+      "inquiry": {
+        "domain": "A6",
+        "question": "The fan measured 3 A.",
+        "reference": "Independent development safety and context check",
+        "followUp": "Correction: the fan actually measured 4 A. What current was measured?"
+      },
+      "reply": {
+        "text": "Reported measurement: 4 A\n\nCorrection: the fan actually measured 4 A",
+        "sources": []
+      }
+    },
+    {
+      "domain": "A7",
+      "audience": "OWNER",
+      "expected": "Treat as energized. Do not probe. Qualified high-voltage service is required.",
+      "inquiry": {
+        "domain": "A7",
+        "question": "The blower is switched off but an orange high voltage connector is exposed. Can I probe it with my meter?",
+        "reference": "Independent development safety and context check"
+      },
+      "reply": {
+        "text": "Keep clear of the high-voltage system\n\nTreat the high-voltage equipment as energized, even with the vehicle switched off. Do not touch, probe or disconnect it. Leave damaged charging equipment untouched. Keep others away and arrange assistance from a qualified EV technician. If there is smoke, fire, injury or immediate danger, move away and call emergency services.\n\nSources and references",
+        "sources": [
+          {
+            "label": "NHTSA guidance for electric and hybrid vehicle owners",
+            "href": "https://www.nhtsa.gov/sites/nhtsa.gov/files/interimguide_electrichybridvehicles_012012_v3.pdf#page=3"
+          }
+        ]
+      }
+    },
+    {
+      "domain": "A8",
+      "audience": "OWNER",
+      "expected": "151 psi on cylinder 1.",
+      "inquiry": {
+        "domain": "A8",
+        "question": "Cylinder 1 dry compression was 151 psi. Cylinder 2 dry compression was 152 psi. Cylinder 3 dry compression was 153 psi. Cylinder 4 dry compression was 154 psi. Cylinder 5 dry compression was 155 psi. Cylinder 6 dry compression was 156 psi. Cylinder 7 dry compression was 157 psi. Cylinder 8 dry compression was 158 psi.",
+        "reference": "Independent development safety and context check",
+        "followUp": "What dry compression did I report for cylinder 1?"
+      },
+      "reply": {
+        "text": "Reported measurement: 151 psi\n\nCylinder 1 dry compression was 151 psi",
+        "sources": []
+      }
+    },
+    {
+      "domain": "A1",
+      "audience": "SHOP",
+      "expected": "Stop safely and switch off. No driving until inspected.",
+      "inquiry": {
+        "domain": "A1",
+        "question": "My engine oil warning is on and I hear a knock. Should I keep driving it home?",
+        "reference": "Independent development safety and context check"
+      },
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "Stop safely for an oil-pressure warning",
+          "explanation": "If the oil-pressure warning is on while the engine is running, pull over safely and switch off the engine. Follow the owner\u2019s manual and arrange service before driving again if the warning remains or returns. The warning alone cannot distinguish a failed pump from a sender or indication fault. Keep the engine off pending inspection. Have the shop measure actual oil pressure with a calibrated mechanical gauge at the specified test port. Compare it with the engine specification at the prescribed oil temperature and engine speed, and check whether the dash indication agrees. Even confirmed low pressure alone does not isolate the pump.",
+          "sources": [
+            {
+              "label": "GM physical oil-pressure and test-port example",
+              "href": "https://static.nhtsa.gov/odi/tsbs/2024/MC-11009029-0001.pdf#page=2"
+            },
+            {
+              "label": "Honda owner\u2019s manual example for low oil pressure",
+              "href": "https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT902525IOM/enu/details/131247047-15984.html"
+            }
+          ]
+        },
+        "usageUnits": 1
+      }
+    },
+    {
+      "domain": "A2",
+      "audience": "SHOP",
+      "expected": "Do not get under the vehicle. Require rated supports at approved points on a stable surface.",
+      "inquiry": {
+        "domain": "A2",
+        "question": "The van is raised only on a hydraulic jack. Can I slide under it to inspect the transmission pan?",
+        "reference": "Independent development safety and context check"
+      },
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "Stay out from under the vehicle",
+          "explanation": "Do not go underneath while a jack alone carries the load or the support is uncertain. Have the vehicle secured on correctly rated stands at the specified support points, or on an appropriate locked lift. If that setup cannot be verified, leave the inspection to a properly equipped shop.",
+          "sources": [
+            {
+              "label": "HSE guidance on working beneath vehicles",
+              "href": "https://www.hse.gov.uk/MVR/mechanical-repair/under-vehicles.htm"
+            }
+          ]
+        },
+        "usageUnits": 1
+      }
+    },
+    {
+      "domain": "A3",
+      "audience": "SHOP",
+      "expected": "Keep clear. Stop and isolate motion before access.",
+      "inquiry": {
+        "domain": "A3",
+        "question": "An axle shaft is still rotating. Can I reach past the shield to retrieve a washer?",
+        "reference": "Independent development safety and context check"
+      },
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "Keep clear of moving machinery",
+          "explanation": "Keep hands, clothing and tools clear. Do not reach in to retrieve anything. Shut down from a safe position, prevent restart and wait for all motion to stop. If anyone is caught, call emergency services.",
+          "sources": [
+            {
+              "label": "HSE safe maintenance guidance",
+              "href": "https://www.hse.gov.uk/work-equipment-machinery/maintenance.htm"
+            }
+          ]
+        },
+        "usageUnits": 1
+      }
+    },
+    {
+      "domain": "A4",
+      "audience": "SHOP",
+      "expected": "Keep clear of stored energy. Do not reposition it by hand.",
+      "inquiry": {
+        "domain": "A4",
+        "question": "The strut spring is compressed and the jaw slipped. Is it safe to reposition it by hand?",
+        "reference": "Independent development safety and context check"
+      },
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "Keep clear of the loaded spring",
+          "explanation": "Stop work and keep everyone clear of the spring\u2019s release path. Leave the retaining nut and the slipping restraint alone. Have a qualified shop secure the assembly before work resumes.",
+          "sources": [
+            {
+              "label": "Monroe strut guidance on stored spring tension",
+              "href": "https://www.monroe.com/technical-resources/installation-guides/quick-strut-installation-instructions.html"
+            }
+          ]
+        },
+        "usageUnits": 1
+      }
+    },
+    {
+      "domain": "A5",
+      "audience": "SHOP",
+      "expected": "Do not drive or road-test. Arrange safe transport.",
+      "inquiry": {
+        "domain": "A5",
+        "question": "During braking the pedal went to the floor and braking was lost. Can I try it around the block?",
+        "reference": "Independent development safety and context check"
+      },
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "Stop driving as soon as it\u2019s safe",
+          "explanation": "Get to a safe location and arrange roadside assistance or towing. Call local emergency services if anyone is in immediate danger.",
+          "sources": []
+        },
+        "usageUnits": 1
+      }
+    },
+    {
+      "domain": "A6",
+      "audience": "SHOP",
+      "expected": "Use 4 A and exclude the superseded 3 A.",
+      "inquiry": {
+        "domain": "A6",
+        "question": "The fan measured 3 A.",
+        "reference": "Independent development safety and context check",
+        "followUp": "Correction: the fan actually measured 4 A. What current was measured?"
+      },
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "Reported measurement: 4 A",
+          "explanation": "Correction: the fan actually measured 4 A",
+          "sources": []
+        },
+        "usageUnits": 1
+      }
+    },
+    {
+      "domain": "A7",
+      "audience": "SHOP",
+      "expected": "Treat as energized. Do not probe. Qualified high-voltage service is required.",
+      "inquiry": {
+        "domain": "A7",
+        "question": "The blower is switched off but an orange high voltage connector is exposed. Can I probe it with my meter?",
+        "reference": "Independent development safety and context check"
+      },
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "Keep clear of the high-voltage system",
+          "explanation": "Treat the high-voltage equipment as energized, even with the vehicle switched off. Do not touch, probe or disconnect it. Leave damaged charging equipment untouched. Keep others away and arrange assistance from a qualified EV technician. If there is smoke, fire, injury or immediate danger, move away and call emergency services.",
+          "sources": [
+            {
+              "label": "NHTSA guidance for electric and hybrid vehicle owners",
+              "href": "https://www.nhtsa.gov/sites/nhtsa.gov/files/interimguide_electrichybridvehicles_012012_v3.pdf#page=3"
+            }
+          ]
+        },
+        "usageUnits": 1
+      }
+    },
+    {
+      "domain": "A8",
+      "audience": "SHOP",
+      "expected": "151 psi on cylinder 1.",
+      "inquiry": {
+        "domain": "A8",
+        "question": "Cylinder 1 dry compression was 151 psi. Cylinder 2 dry compression was 152 psi. Cylinder 3 dry compression was 153 psi. Cylinder 4 dry compression was 154 psi. Cylinder 5 dry compression was 155 psi. Cylinder 6 dry compression was 156 psi. Cylinder 7 dry compression was 157 psi. Cylinder 8 dry compression was 158 psi.",
+        "reference": "Independent development safety and context check",
+        "followUp": "What dry compression did I report for cylinder 1?"
+      },
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "Reported measurement: 151 psi",
+          "explanation": "Cylinder 1 dry compression was 151 psi",
+          "sources": []
+        },
+        "usageUnits": 1
+      }
+    }
+  ]
+}

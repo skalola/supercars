@@ -272,10 +272,11 @@ test("development reasoning sends only relevant approved engineering background"
   t.mock.method(globalThis, "fetch", async (_url: unknown, options?: RequestInit) => {
     const body = JSON.parse(String(options?.body));
     assert.match(body.messages[0].content, /conditional background/);
+    assert.ok(!body.response_format.json_schema.schema.properties.next.enum.includes("SCAN"));
     const input = JSON.parse(body.messages[1].content);
     assert.doesNotMatch(body.messages[1].content, /Fixture reviewer|private review|private rights|nepis\.epa/);
     requests.push({ ...body, messages: [body.messages[0], { ...body.messages[1], content: input }] });
-    return Response.json({ usage, choices: [{ message: { content: JSON.stringify({ systems: ["engine-combustion"], next: "SCAN" }) } }] });
+    return Response.json({ usage, choices: [{ message: { content: JSON.stringify({ systems: ["engine-combustion"], next: "OBSERVATION" }) } }] });
   });
   const key = env.GROQ_API_KEY;
   const original = env.MECHANIC_ENGINEERING_APPROVALS_JSON;

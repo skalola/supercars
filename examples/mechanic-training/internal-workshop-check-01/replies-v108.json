@@ -1,0 +1,131 @@
+{
+  "revision": "consumer-investigation-routing-v108",
+  "formSha256": "bfb32bc90b051b7ba3889791eeb68242f83e385078933d8b216522bdefff1b15",
+  "capturedAt": "2026-12-05T19:00:15.576Z",
+  "results": [
+    {
+      "subject": "A1",
+      "inquiry": "I've got a piston and bore measured at the service manual's gauge points, both cold. The bore is 82.046 mm and the piston skirt is 81.998 mm. The manual allows 0.025 to 0.055 mm diametral clearance. Where does this pair land?",
+      "owner": {
+        "text": "0.048 mm diametral clearance\nBore diameter 82.046 minus piston skirt diameter 81.998 gives 0.048 mm. This is within the supplied 0.025 to 0.055 mm range.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "0.048 mm diametral clearance\nBore diameter 82.046 minus piston skirt diameter 81.998 gives 0.048 mm. This is within the supplied 0.025 to 0.055 mm range.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A2",
+      "inquiry": "A shop note just says line pressure was 610 kPa at idle with the fluid at 80 C. The service table for that temperature lists 550-650 kPa in Drive and 850-950 kPa in Reverse. What detail is missing before I can grade that reading?",
+      "owner": {
+        "text": "Confirm the selected transmission range\nThe service chart lists different limits for drive or reverse at the recorded temperature.\nWhich range was selected (drive or reverse) when the pressure was measured at idle?",
+        "questions": [
+          "Which range was selected (drive or reverse) when the pressure was measured at idle?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The service chart lists different limits for drive or reverse at the recorded temperature. Which range was selected (drive or reverse) when the pressure was measured at idle?",
+        "questions": [
+          "Which range was selected (drive or reverse) when the pressure was measured at idle?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A3",
+      "inquiry": "On a steady run the propshaft turns 2,400 rpm. My vibration analyzer shows a 40 Hz peak. How many vibration cycles is that per propshaft revolution?",
+      "owner": {
+        "text": "1 cycle per shaft revolution\nAt 2400 rpm the shaft makes 40 revolutions per second. Dividing the 40 Hz peak by that speed gives vibration order 1. This identifies a frequency relationship only.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "1 cycle per shaft revolution\nAt 2400 rpm the shaft makes 40 revolutions per second. Dividing the 40 Hz peak by that speed gives vibration order 1. This identifies a frequency relationship only.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A4",
+      "inquiry": "My rear alignment sheet calls toe-in positive on both wheels. Driver's left rear reads +0.09 degrees and the right rear reads -0.16 degrees. Which way is the pair pointing overall, and by how much?",
+      "owner": {
+        "text": "0.07 degrees toe-out\nThe rear left reads 0.09° and the rear right reads -0.16°. Their signed sum is -0.07°.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "0.07 degrees toe-out\nThe rear left reads 0.09° and the rear right reads -0.16°. Their signed sum is -0.07°.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A5",
+      "inquiry": "The service sheet allows a maximum drum inside diameter of 230.00 mm. The three valid diameters on this drum are 229.91, 230.08 and 229.96 mm. Does the drum meet this size limit? Tell me the margin.",
+      "owner": {
+        "text": "Above maximum by 0.08 mm\nThe largest measured point is 230.08 mm against a maximum of 230 mm. This comparison covers the sampled points only.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Above maximum by 0.08 mm\nThe largest measured point is 230.08 mm against a maximum of 230 mm. This comparison covers the sampled points only.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A6",
+      "inquiry": "My horn is sounding while I measure. Black meter lead stays on battery negative. I get 12.4 V on the supply side of its closed relay contacts and 11.6 V on the horn side at the same instant. How many volts are being lost in those contacts?",
+      "owner": {
+        "text": "Signed relay drop: 0.8 V\nFrom the relay input to its output, 12.4 V minus 11.6 V gives 0.8 V under the reported load.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Signed relay drop: 0.8 V\nFrom the relay input to its output, 12.4 V minus 11.6 V gives 0.8 V under the reported load.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A7",
+      "inquiry": "The A/C test chart allows a maximum center-vent reading of 11 C at 24 C outside or 14 C at 32 C outside. I followed the chart setup, measured 32 C outside and got 15 C at the vent. How far from the applicable limit am I?",
+      "owner": {
+        "text": "Misses the applicable maximum by 1 C\nAt 32 °C ambient, the chart permits up to 14 °C. The vent measured 15 °C. This checks outlet temperature only. Refrigerant charge and component condition require separate evidence.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Misses the applicable maximum by 1 C\nAt 32 °C ambient, the chart permits up to 14 °C. The vent measured 15 °C. This checks outlet temperature only. Refrigerant charge and component condition require separate evidence.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A8",
+      "inquiry": "One cylinder logged 4 misses over 400 crank revolutions before an adjustment, then 3 over 150 at the same speed and load. Did its misfire rate improve? Quantify the change.",
+      "owner": {
+        "text": "Doubled\nThe first window recorded 4/400 = 0.01 misfires per revolution. The second recorded 3/150 = 0.02. These rates describe the two observed windows.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Doubled\nThe first window recorded 4/400 = 0.01 misfires per revolution. The second recorded 3/150 = 0.02. These rates describe the two observed windows.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    }
+  ]
+}

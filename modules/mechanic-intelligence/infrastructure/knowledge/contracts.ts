@@ -4,7 +4,9 @@ import { z } from "zod";
 export const grants = [
   "STORE",
   "INTERNAL_KNOWLEDGE_REVIEW",
+  "NONCOMMERCIAL_EVALUATION",
   "AI_EXTRACTION",
+  "COMPUTE",
   "PROVIDER_CONTEXT",
   "CONSUMER_DISPLAY",
   "B2B_API",
@@ -21,6 +23,10 @@ const key = z
 const https = z
   .url()
   .refine((s) => new URL(s).protocol === "https:" && !new URL(s).username && !new URL(s).password);
+const restrictedEvaluationGrants = new Set<string>(["PROVIDER_CONTEXT", "CONSUMER_DISPLAY", "B2B_API", "TRAINING", "SHARED_LEARNING"]);
+const conflictingEvaluationGrants = (uses: readonly string[]) =>
+  uses.includes("NONCOMMERCIAL_EVALUATION") && uses.some(grant => restrictedEvaluationGrants.has(grant));
+
 export const sourceContract = z.strictObject({
   code: key,
   revision: label,
@@ -30,7 +36,10 @@ export const sourceContract = z.strictObject({
   rightsReference: label,
   organizationId: key.nullable(),
   approvedUses: z.array(use).min(1).max(grants.length),
-});
+}).refine(
+  ({ approvedUses }) => !conflictingEvaluationGrants(approvedUses),
+  { path: ["approvedUses"], message: "Noncommercial evaluation sources cannot receive serving, provider, training or shared learning grants" },
+);
 export const relations = {
   VALIDATED_PATHWAY: ["family", "skill"],
   REPAIR_AFTER: ["operation", "failure"],
@@ -68,6 +77,13 @@ const base = z.strictObject({
   uses: z.array(use).min(1).max(grants.length),
 });
 export const assertionContract = base.superRefine((v, ctx) => {
+  if (conflictingEvaluationGrants(v.uses)) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["uses"],
+      message: "Noncommercial evaluation assertions cannot receive serving, provider, training or shared learning grants",
+    });
+  }
   const [left, right] = relations[v.predicate];
   if (
     !left.split("|").includes(v.subject.split(":")[0]) ||
@@ -113,6 +129,7 @@ export const reportContract = z.strictObject({
   object: reportEntity,
 });
 export function assertGrants(source: { active: boolean; approvedUses: string[] }, ...required: string[]) {
-  if (!source.active || required.some((g) => !source.approvedUses.includes(g)))
+  const evaluationOnly = source.approvedUses.includes("NONCOMMERCIAL_EVALUATION");
+  if (!source.active || required.some(g => !source.approvedUses.includes(g) || (evaluationOnly && restrictedEvaluationGrants.has(g))))
     throw Error("Source rights do not permit this operation");
 }

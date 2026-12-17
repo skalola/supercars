@@ -1,3 +1,5 @@
+import { followsDiagnosticComparison } from "./conversation-routing";
+import { reviewDiagnosticEvidence, type DiagnosticEvidenceReviewInput } from "./diagnostic-evidence-review";
 import { referencesEngineeringHistory } from "./engineering-perception";
 import { continuedWorkshopComparison } from "./workshop-comparison-pair";
 import { roadNoiseComparison } from "./road-noise-comparison";
@@ -44,6 +46,7 @@ function deferClarification(message: string, guidance: ConsumerGuidance, prompt:
 
 export function advanceDiagnosticInvestigation(message: string, identity: DiagnosticVehicleIdentity, previous?: DiagnosticInvestigation, catalog?: DiagnosticCatalogEntries) {
   const submitted = withoutTopicMarker(message);
+  const explicitBoundary = submitted !== message;
   const inquiry = readInquiryMessage(submitted);
   message = inquiry.stem;
   const oldVehicle = previous?.state.vehicle;
@@ -57,8 +60,9 @@ export function advanceDiagnosticInvestigation(message: string, identity: Diagno
   const newHeavyDutyQuestion = previous?.guidance.question && startsNewHeavyDutyScan(message, previous.observations.join(". "));
   const newCodeQuestion = (newObdQuestion || newHeavyDutyQuestion)
     && !/\b(?:also|alongside|along with|as well|too)\b/i.test(message);
+  const comparisonContinuation = previous && !explicitBoundary && followsDiagnosticComparison(previous, submitted);
   const relatedObservation = previous && !previous.guidance.showParts
-    && (referencesEngineeringHistory(message, previous.state.reports.map(report => report.text)) || continuedWorkshopComparison(previous.observations.at(-1), message) || reportsBrakeLoss(message, previous.observations.join(". ")) || observationFollowUp.test(message.trim()) || (previous.guidance.topic === "MEASUREMENT" && (revisesCircuitReading(message) || isCylinderOrderReport(message))) || Boolean(measurementRevision(message))
+    && (comparisonContinuation || referencesEngineeringHistory(message, previous.state.reports.map(report => report.text)) || continuedWorkshopComparison(previous.observations.at(-1), message) || reportsBrakeLoss(message, previous.observations.join(". ")) || observationFollowUp.test(message.trim()) || (previous.guidance.topic === "MEASUREMENT" && (revisesCircuitReading(message) || isCylinderOrderReport(message))) || Boolean(measurementRevision(message))
       || (previous.guidance.topic === "MEASUREMENT" && roadNoiseComparison([...previous.observations, message]))
       || Boolean(previousEvidenceForFollowUp(previous.observations.at(-1), message)));
   const continuing = previous && !newCodeQuestion && (previous.guidance.question || previous.guidance.topic === "DIAGNOSTIC_CODE"
@@ -66,8 +70,8 @@ export function advanceDiagnosticInvestigation(message: string, identity: Diagno
   const before = continuing?.state.reports ?? [];
   const clarified = continuing?.guidance.question ? clarifyOwnerObservation(continuing.guidance.ownerPrompt, message) : undefined;
   const latest = recordInvestigationReport(message, (before.at(-1)?.ordinal ?? 0) + 1, reportedCheck ? previous?.guidance.pendingCheck : undefined, clarified, inquiry.references.length ? submitted : undefined);
-  const reports = appendInvestigationReport(before, latest);
-  const scoped = continuing && referencesEngineeringHistory(message, before.map(report => report.text))
+  const reports = appendInvestigationReport(before, latest, continuing?.guidance.pendingCheck);
+  const scoped = comparisonContinuation && continuing ? reports.slice(-1 - continuing.observations.length) : continuing && referencesEngineeringHistory(message, before.map(report => report.text))
     ? reports : scopeInvestigationReports(reports, continuing?.guidance.pendingCheck);
   const observations = scoped.map(({ text }) => text);
   const followUp = observations.slice(1).join(". ") || undefined;
@@ -103,4 +107,25 @@ export function getInvestigationCatalogCodes(report: string, urgency: ConsumerGu
   if (urgency === "IMMEDIATE") return [];
   return extractDiagnosticCodes(report).filter((code) => !getDiagnosticCodeReference(code) && !isModuleScopedCode(code)
     && !(code === "P2560" && omitPairedCoolantCodeFromLookup(report)));
+}
+
+/** Re-evaluate the current investigation against server-reviewed records only.
+ * A reported observation can raise a conflict but cannot eliminate a candidate.
+ */
+export function reviewInvestigationTests(
+  investigation: DiagnosticInvestigation,
+  records: Omit<DiagnosticEvidenceReviewInput, "state"> & {
+    vehicle: DiagnosticVehicleIdentity;
+    configurationRevision: number;
+  },
+  currentRevision: number,
+) {
+  const { state } = investigation;
+  const vehicle = state.vehicle;
+  if (!Number.isSafeInteger(currentRevision) || currentRevision < 1 ||
+      records.configurationRevision !== currentRevision || !vehicle.vin?.trim() ||
+      (["vin", "makeSlug", "modelSlug", "year"] as const).some(key => records.vehicle[key] !== vehicle[key])) {
+    return { status: "CONFIGURATION_UNCONFIRMED" as const };
+  }
+  return reviewDiagnosticEvidence({ ...records, state });
 }

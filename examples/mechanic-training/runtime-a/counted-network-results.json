@@ -1,0 +1,60 @@
+{
+  "count-cross": {
+    "manifest": {
+      "applicationCommit": "6f1ffb2706e4d60de2db985ac2f9a119c9880ec0",
+      "questionsSha256": "3f41c2fb960e5b00ca25e5bf424d944f8cde76d7a1fa74fc2386518568920816",
+      "keySha256": "fffea00b318f09b4977659f1a3bc3efdb7956954365449548460e2510bdcb21b"
+    },
+    "unchangedReplies": 30,
+    "question": {
+      "domain": "A6",
+      "question": "Two 6 ohm resistors are wired in parallel across 12 volts. What total current does the source supply?",
+      "reference": "Original cross-system development inquiry"
+    },
+    "changedReplies": {
+      "OWNER": {
+        "text": "Network input: 4 A\n\nAll branches share the same two nodes, so their conductances add. Each of the 2 branches carries 2 A. Between input and return, solving the branch conductance equations gives Network input: 4 A. Node currents and power balance agree within the numerical tolerance. This assumes ideal linear DC resistors.",
+        "sources": []
+      },
+      "SHOP": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "Network input: 4 A",
+          "explanation": "All branches share the same two nodes, so their conductances add. Each of the 2 branches carries 2 A. Between input and return, solving the branch conductance equations gives Network input: 4 A. Node currents and power balance agree within the numerical tolerance. This assumes ideal linear DC resistors.",
+          "sources": []
+        },
+        "usageUnits": 1
+      }
+    }
+  },
+  "count-transfer": {
+    "manifest": {
+      "applicationCommit": "6f1ffb2706e4d60de2db985ac2f9a119c9880ec0",
+      "questionsSha256": "acec4c2ed7b014287bfe8116735d1087c172a15643a1de05a9abbcd7489eed63",
+      "keySha256": "5657531a8ca0d685fdee700c04d1516a67d331d46636ae3234c4437719e7cc95"
+    },
+    "unchangedReplies": 14,
+    "question": {
+      "domain": "A6",
+      "question": "Three 8 ohm resistors are connected in series across 24 volts. What total current does the source supply?",
+      "reference": "Original internal development inquiry"
+    },
+    "changedReplies": {
+      "OWNER": {
+        "text": "Network input: 1 A\n\nThe single unbranched path carries the same current through each resistor, so their resistances add. Between input and return, solving the branch conductance equations gives Network input: 1 A. Node currents and power balance agree within the numerical tolerance. This assumes ideal linear DC resistors.",
+        "sources": []
+      },
+      "SHOP": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "Network input: 1 A",
+          "explanation": "The single unbranched path carries the same current through each resistor, so their resistances add. Between input and return, solving the branch conductance equations gives Network input: 1 A. Node currents and power balance agree within the numerical tolerance. This assumes ideal linear DC resistors.",
+          "sources": []
+        },
+        "usageUnits": 1
+      }
+    }
+  }
+}

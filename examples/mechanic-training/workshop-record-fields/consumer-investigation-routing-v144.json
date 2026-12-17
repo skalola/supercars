@@ -1,0 +1,74 @@
+{
+  "revision": "consumer-investigation-routing-v144",
+  "sha256": "cdd40cf0586fa221dd89aa7f9e094d78bc954195d1b9791ae3aa0062cb83838b",
+  "results": [
+    {
+      "id": "scope",
+      "inquiry": "Fan on at steady speed. Simultaneous DMM snapshot: ground cable drop 0.8 V; battery 12.7 V; positive cable drop 400 mV. What voltage reached the fan?",
+      "owner": {
+        "text": "Confirm the cable measurement endpoints\nIf the losses cover the complete feed and return paths, 12.7 V minus 0.4 V and 0.8 V would leave 11.5 V at the fan. A measurement across just one connection cannot establish total path loss.\nDid the cable measurements span fan ground to battery negative and battery positive to fan positive under that load?",
+        "questions": [
+          "Did the cable measurements span fan ground to battery negative and battery positive to fan positive under that load?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "If the losses cover the complete feed and return paths, 12.7 V minus 0.4 V and 0.8 V would leave 11.5 V at the fan. A measurement across just one connection cannot establish total path loss. Did the cable measurements span fan ground to battery negative and battery positive to fan positive under that load?",
+        "questions": [
+          "Did the cable measurements span fan ground to battery negative and battery positive to fan positive under that load?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "explicit",
+      "inquiry": "The pump is running. Same instant, meter log: B+ post -> pump+ 150 mV; battery 13.4 V; pump- -> B- post 250 mV. Which side lost more voltage?",
+      "owner": {
+        "text": "13 V across the pump\nThe return (ground) side loses more voltage. The battery supplied 13.4 V. Subtracting 0.15 V on the feed and 0.25 V on the return leaves 13 V at the pump under this load. Compare the losses with the vehicle's limits before judging a connection or the pump.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "13 V across the pump\nThe return (ground) side loses more voltage. The battery supplied 13.4 V. Subtracting 0.15 V on the feed and 0.25 V on the return leaves 13 V at the pump under this load. Compare the losses with the vehicle's limits before judging a connection or the pump.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "reordered",
+      "inquiry": "Air con recovery sheet: all refrigerant recovered; recovered from car 0.62 kg; spec 580 g. How far off was the charge?",
+      "owner": {
+        "text": "40 g above the label\nWith complete recovery, compare the measured 620 g with the specified 580 g. The system held more refrigerant than specified. Mass alone cannot locate a leak or establish compressor performance.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "40 g above the label\nWith complete recovery, compare the measured 620 g with the specified 580 g. The system held more refrigerant than specified. Mass alone cannot locate a leak or establish compressor performance.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "missing-status",
+      "inquiry": "A/C recovery sheet: recovered refrigerant from vehicle 460 g, specified charge 0.60 kg. Was the original charge 140 g short?",
+      "owner": {
+        "text": "Confirm recovery was complete\nThe shop recovered 460 g against a label value of 600 g. A partial recovery cannot establish the charge that was in the vehicle.\nDid the shop document complete refrigerant recovery?",
+        "questions": [
+          "Did the shop document complete refrigerant recovery?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The shop recovered 460 g against a label value of 600 g. A partial recovery cannot establish the charge that was in the vehicle. Did the shop document complete refrigerant recovery?",
+        "questions": [
+          "Did the shop document complete refrigerant recovery?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    }
+  ]
+}

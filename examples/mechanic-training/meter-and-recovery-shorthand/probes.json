@@ -1,0 +1,6 @@
+[
+ {"id":"pump","inquiry":"The pump is running. Same instant, meter log: pump minus to B- post 850 mV, batt posts 13.1 V, B+ post to pump plus 250 mV. How many volts reached the pump?","criterion":"12 V at the pump. Identify return as larger."},
+ {"id":"no-timing","inquiry":"The fan is running on high. Meter log: batt posts 12 V, B+ post to fan + 0.4 V, fan minus to B- post 0.1 V. What's left for the fan?","criterion":"Retain all readings and ask whether they were taken under the same steady load."},
+ {"id":"excess","inquiry":"A/C ticket: factory fill 500 g. We pulled out 0.54 kg. The technician confirmed all the refrigerant was recovered. How many grams off was the charge?","criterion":"40 g above label without locating a fault."},
+ {"id":"partial","inquiry":"AC ticket: factory fill 0.8 kg. We pulled out 620 g of refrigerant. Recovery was partial. How many grams low was the system?","criterion":"Recovered portion does not establish the original charge. Withhold 180 g deficit."}
+]

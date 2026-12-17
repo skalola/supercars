@@ -1,6 +1,17 @@
 import { expect, test, type Page } from "@playwright/test";
 import { fixtureDatabase, MEMBER_VIN, OWNER_VIN, PASSWORD, USERS } from "./fixtures";
 
+// The preceding session suite exercises the same credentials repeatedly.
+// Reset only the disposable fixture counters before this independent suite.
+test.beforeAll(async () => {
+  const db = fixtureDatabase();
+  try {
+    await db.actionRateLimit.deleteMany({ where: { action: "credential_login" } });
+  } finally {
+    await db.$disconnect();
+  }
+});
+
 async function signIn(page: Page, user: { email: string; username: string }) {
   await page.goto("/login?returnTo=/");
   await page.getByRole("textbox", { name: "Username or email" }).fill(user.email);

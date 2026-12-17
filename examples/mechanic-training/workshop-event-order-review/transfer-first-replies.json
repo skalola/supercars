@@ -1,0 +1,106 @@
+{
+  "revision": "consumer-investigation-routing-v120",
+  "formSha256": "7cc3e4b798a47bcc2dfdc9cb6b4c079d7a5930ffe88b74e6eb083a90ca6a4ac1",
+  "results": [
+    {
+      "id": "invoice-first",
+      "inquiry": "The wagon pulled left going in and right coming out. Before both checks, we printed the invoice for a front wheel exchange. Can I blame the right front tire?",
+      "owner": {
+        "text": "Confirm the timing of the wheel exchange\nThe paperwork was prepared before both observations. The timing of the physical wheel exchange is still unknown.\nDid the front wheels actually exchange positions between those two observations?",
+        "questions": [
+          "Did the front wheels actually exchange positions between those two observations?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The paperwork was prepared before both observations. The timing of the physical wheel exchange is still unknown. Did the front wheels actually exchange positions between those two observations?",
+        "questions": [
+          "Did the front wheels actually exchange positions between those two observations?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "action-last",
+      "inquiry": "Pull after L / before R. Both passes used the same flat lane. The service note states that both passes had ended before the front tyres switched positions. Does this isolate a tire?",
+      "owner": {
+        "text": "The readings cannot isolate the front pair\nThe shop exchanged the wheels after both runs. The pull directions alone cannot identify a tire.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "The readings cannot isolate the front pair\nThe shop exchanged the wheels after both runs. The pull directions alone cannot identify a tire.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "partial-ac-bound",
+      "inquiry": "High-side pressure fell. The vent air got cooler. Before the final reading we pointed a floor fan at the condenser. What can we conclude?",
+      "owner": {
+        "text": "Establish when airflow changed\nHigh-side pressure fell. Vent temperature fell. Airflow was added before the second reading. Its timing relative to the first reading is unclear.\nWas the fan applied between the two readings?",
+        "questions": [
+          "Was the fan applied between the two readings?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "High-side pressure fell. Vent temperature fell. Airflow was added before the second reading. Its timing relative to the first reading is unclear. Was the fan applied between the two readings?",
+        "questions": [
+          "Was the fan applied between the two readings?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "ac-after-start",
+      "inquiry": "I wrote down two vent temperatures and two head pressures. The extra condenser fan was already blowing for both samples. Does the change prove poor airflow?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "circuit-reconnected",
+      "inquiry": "I measured zero volts across the fan return wire with the fan disconnected. Once I removed the meter, the fan was plugged back in. Does that clear the return wire under load?",
+      "owner": {
+        "text": "Repeat the voltage-drop test under load\nThe fan was reconnected after the measurement. A zero reading across the return wire without operating current cannot establish its current-carrying capacity. Measure voltage drop across the same return wire while the circuit carries its prescribed operating load and compare with the applicable limit.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Repeat the voltage-drop test under load\nThe fan was reconnected after the measurement. A zero reading across the return wire without operating current cannot establish its current-carrying capacity. Measure voltage drop across the same return wire while the circuit carries its prescribed operating load and compare with the applicable limit.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "bounded-comparison",
+      "inquiry": "Pull R before and L after. We used the same level road. We crossed FR and FL after the first run and before the last run. What does the swap tell us?",
+      "owner": {
+        "text": "The pull follows the front tire positions\nIt pulled right before the exchange and left afterward on the same level surface. That implicates the front tire/wheel pair. Both moved, so this test alone cannot identify which one. A shop can isolate the individual assembly with a permitted comparison against a known-good one.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "The pull follows the front tire positions\nIt pulled right before the exchange and left afterward on the same level surface. That implicates the front tire/wheel pair. Both moved, so this test alone cannot identify which one. A shop can isolate the individual assembly with a permitted comparison against a known-good one.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    }
+  ]
+}

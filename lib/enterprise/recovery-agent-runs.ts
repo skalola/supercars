@@ -1,3 +1,7 @@
+import { extraSafetyFingerprintParts } from "./recovery-safety-fingerprint";
+import { planChoices } from "@/modules/mechanic-intelligence/domain/engineering-plan-options";
+import { authorizedRelationships } from "@/modules/mechanic-intelligence/domain/physics/relationships";
+import { controlInvestigationInput, parallelInvestigationInput } from "@/modules/mechanic-intelligence/domain/control-investigation-strategy";
 import { publicPathExercises } from "@/modules/mechanic-intelligence/domain/loaded-path-experience";
 import { cognitiveRevision } from "@/modules/mechanic-intelligence/domain/cognitive-contract";
 import { directUnitConversion } from "@/modules/mechanic-intelligence/domain/engineering-perception";
@@ -101,7 +105,7 @@ export async function runConsumerMechanicReasoning(input: MechanicRunAdmission, 
   const source = { version: `consumer-mechanic-reasoning-v5:${cognitiveRevision}:${DIAGNOSTIC_RETRIEVAL_REVISION}`, records: [] };
   return runMeteredMechanic({ ...input, source, model,
     idempotencyKey: `consumer-mechanic:${fingerprint([input.actorUserId, input.idempotencyKey])}`,
-    inputHash: fingerprint([source.version, model, trial.input, configuration ?? null]),
+    inputHash: fingerprint([source.version, model, trial.input, configuration ?? null, ...extraSafetyFingerprintParts(trial)]),
   }, { mode: "REASONING", trial, retrieval: { configuration } });
 }
 
@@ -116,7 +120,7 @@ export async function runAdaptiveProviderPilot(admission: MechanicRunAdmission, 
   const model = configuredGroqModel();
   return runMeteredMechanic({ ...admission, model, source, adminEvaluation: true,
     idempotencyKey: "adaptive-pilot:" + fingerprint([admission.actorUserId, admission.idempotencyKey]),
-    inputHash: fingerprint([source, audience, model, trial.input]) },
+    inputHash: fingerprint([source, audience, model, trial.input, ...extraSafetyFingerprintParts(trial)]) },
     { mode: "REASONING", trial });
 }
 
@@ -129,21 +133,62 @@ export async function runShopEngineeringInquiry(principal: import("@/modules/ent
   if (!trial.input?.cognitive) return null;
   const model=configuredGroqModel();
   const source={version:"shop-cognitive-v1",records:[]};
-  const run = await runMeteredMechanic({ organizationId:principal.tenantId, actorUserId:null, credential:{id:principal.id,environment:principal.environment},
-    idempotencyKey:"shop-cognitive:"+fingerprint([principal.id,requestKey]), source,model,inputHash:fingerprint([source.version,trial.input,model,modelId]) },
+  return runMeteredMechanic({ organizationId:principal.tenantId, actorUserId:null, credential:{id:principal.id,environment:principal.environment},
+    idempotencyKey:"shop-cognitive:"+fingerprint([principal.id,requestKey]), source,model,
+    inputHash:fingerprint([source.version,trial.input,model,modelId,...extraSafetyFingerprintParts(trial)]) },
     {mode:"REASONING",trial});
-  const result = run.result;
-  const trace = isRecord(result) ? result.reasoningTrace : undefined;
-  if (run.replayed && isRecord(trace) && trace.mode === "VALIDATED_PROCEDURE") {
-    const { reuseObjectiveSkill } = await import("@/modules/mechanic-intelligence/infrastructure/knowledge/procedural-consolidation");
-    const current = process.env.MECHANIC_PROCEDURAL_REUSE === "1"
-      ? await reuseObjectiveSkill(trial.input.observations, trial.input.passages ?? [], "SHOP", undefined, principal.tenantId)
-      : null;
-    if (!current || current.skillId !== trace.skillId || current.skillRevision !== trace.skillRevision) {
-      throw new RecoveryAgentRunError("REVIEW_PROCEDURE_WITHDRAWN", 409);
-    }
+}
+
+async function procedureStillAvailable(trial: ReturnType<typeof prepareMechanicReasoningTrial>, trace: Record<string, unknown>, tenant: string) {
+  const input = trial.input;
+  if (!input?.cognitive || process.env.MECHANIC_PROCEDURAL_REUSE !== "1") return false;
+  if (trace.reason === "VERIFIED_CONTROL_STRATEGY") {
+    const signals = controlInvestigationInput(input.observations);
+    if (!signals) return false;
+    const { investigateWithPublishedControl } = await import("@/modules/mechanic-intelligence/infrastructure/knowledge/control-strategy-publication");
+    const current = await investigateWithPublishedControl(signals, input.cognitive, tenant);
+    return Boolean(current && current.id === trace.skillId && current.revision === trace.skillRevision);
   }
-  return run;
+  if (trace.reason === "VERIFIED_PARALLEL_STRATEGY") {
+    const signals = parallelInvestigationInput(input.observations);
+    if (!signals) return false;
+    const { investigateWithPublishedParallel } = await import("@/modules/mechanic-intelligence/infrastructure/knowledge/control-strategy-publication");
+    const current = await investigateWithPublishedParallel(signals, input.cognitive, tenant);
+    return Boolean(current && current.id === trace.skillId && current.revision === trace.skillRevision);
+  }
+  const { reuseObjectiveSkill } = await import("@/modules/mechanic-intelligence/infrastructure/knowledge/procedural-consolidation");
+  const current = await reuseObjectiveSkill(input.observations, input.passages ?? [], input.cognitive, undefined, tenant);
+  return Boolean(current && current.skillId === trace.skillId && current.skillRevision === trace.skillRevision);
+}
+
+function recordedRelationshipSources(request: unknown, remainingDepth = 4): Record<string, unknown>[] {
+  if (!isRecord(request) || remainingDepth === 0) return [];
+  const sources = Array.isArray(request.sources) ? request.sources.filter(row => isRecord(row) && isRecord(row.source)) : [];
+  const goals = Array.isArray(request.goals) ? request.goals : [];
+  const experiments = Array.isArray(request.experiments) ? request.experiments : [];
+  return [
+    ...sources as Record<string, unknown>[],
+    ...goals.flatMap(goal => isRecord(goal) ? recordedRelationshipSources(goal.evidence, remainingDepth - 1) : []),
+    ...experiments.flatMap(run => isRecord(run) ? recordedRelationshipSources(run.request, remainingDepth - 1) : []),
+  ];
+}
+
+async function executableEvidenceStillAvailable(trace: Record<string, unknown>, audience: "OWNER" | "SHOP" | undefined, tenant: string) {
+  const recorded = recordedRelationshipSources(trace.request);
+  if (!recorded.length) return true;
+  function includesEvidence(rows: ReturnType<typeof authorizedRelationships>, receipt: Record<string, unknown>) {
+    const source = receipt.source;
+    return isRecord(source) && rows.some(row =>
+      row.id === receipt.id && row.version === receipt.version && row.source.id === source.id &&
+      row.source.revision === source.revision && row.source.href === source.href);
+  }
+  const builtins = authorizedRelationships();
+  const external = recorded.filter(receipt => !includesEvidence(builtins, receipt));
+  if (!external.length) return true;
+  if (!audience || process.env.MECHANIC_EXECUTABLE_KNOWLEDGE !== "1") return false;
+  const { executableRegistry } = await import("@/modules/mechanic-intelligence/infrastructure/knowledge/executable-relationships");
+  const current = await executableRegistry(audience === "OWNER" ? "CONSUMER_DISPLAY" : "B2B_API", tenant);
+  return external.every(receipt => includesEvidence(current, receipt));
 }
 
 async function runMeteredMechanic(execution: RecoveryRunInput & { source: Source; inputHash: string; model: string },
@@ -151,16 +196,30 @@ async function runMeteredMechanic(execution: RecoveryRunInput & { source: Source
   const run = await reserveRun({ ...execution, provider: "GROQ" });
   if (run.replayed && prepared.mode === "REASONING" && isRecord(run.value.result) && isRecord(run.value.result.reasoningTrace)) {
     const trace = run.value.result.reasoningTrace;
-    if (trace.mode === "VERIFIED_INTERPRETATION" && Array.isArray(trace.knowledge)) {
-      const available = new Set(prepared.trial.input?.passages?.flatMap(p=>p.assertionIds ?? []));
-      if (trace.knowledge.some(id=>typeof id !== "string" || !available.has(id))) throw new RecoveryAgentRunError("REVIEW_EVIDENCE_WITHDRAWN",409);
+    if (trace.mode === "VALIDATED_PROCEDURE" && !await procedureStillAvailable(prepared.trial, trace, execution.organizationId)) {
+      throw new RecoveryAgentRunError("REVIEW_PROCEDURE_WITHDRAWN", 409);
+    }
+    if (trace.mode === "VERIFIED_INTERPRETATION") {
+      const input = prepared.trial.input;
+      const available = new Set(input?.passages?.flatMap(p => p.assertionIds ?? []));
+      if (input?.cognitive && input.retrieveObjectiveEvidence && typeof trace.objectiveEvidenceSpan === "string") {
+        const span = planChoices(input.observations, input.cognitive).spans.find(item => item.id === trace.objectiveEvidenceSpan);
+        const current = span ? await input.retrieveObjectiveEvidence(span) : undefined;
+        if (current && current.status !== "UNRESOLVED") {
+          for (const item of current.evidence) available.add(item.assertionId);
+        }
+      }
+      if ((Array.isArray(trace.knowledge) && trace.knowledge.some(id => typeof id !== "string" || !available.has(id))) ||
+          !await executableEvidenceStillAvailable(trace, input?.cognitive, execution.organizationId)) {
+        throw new RecoveryAgentRunError("REVIEW_EVIDENCE_WITHDRAWN", 409);
+      }
     }
   }
   if (run.replayed) return { runId:run.value.id,result: run.value.result, status: run.value.status, replayed: true, providerRequests: run.value.providerRequests, promptTokens: run.value.promptTokens, completionTokens: run.value.completionTokens, totalTokens: run.value.totalTokens, durationMs: run.value.durationMs };
   const started = performance.now();
   let reserved = 0;
   const reservation = {
-    reserve: async (tokens: number) => { await reserveProviderCall(run.value.id, tokens); reserved = tokens; },
+    reserve: async (tokens: number, prior?: { calls: number; consumed: number }) => { reserved = await reserveProviderCall(run.value.id, tokens, prior); },
   };
   const evaluation = prepared.mode === "REASONING"
     ? await evaluateMechanicReasoningTrial(prepared.trial, reservation, Boolean(comparison), prepared.retrieval, execution.organizationId)
@@ -168,7 +227,7 @@ async function runMeteredMechanic(execution: RecoveryRunInput & { source: Source
   const {guidance,decision,usage,issue,retryAt}=evaluation;
   const result = { guidance, decision, ...("trace" in evaluation && evaluation.trace ? {reasoningTrace:{...evaluation.trace,executionClass:execution.adminEvaluation?"EVALUATION":execution.credential?.environment==="test"?"SANDBOX":execution.credential?"PARTNER_INQUIRY":"OWNER_INQUIRY"}} : {}), ...(issue ? { issue } : {}), ...(comparison ? { comparison } : {}) } as unknown as Prisma.InputJsonObject;
   const localMode = "trace" in evaluation ? evaluation.trace?.mode : undefined;
-  const localProcedure = localMode === "VALIDATED_PROCEDURE" || localMode === "VERIFIED_INTERPRETATION";
+  const localProcedure = !usage && (localMode === "VALIDATED_PROCEDURE" || localMode === "VERIFIED_INTERPRETATION");
   const accounting = localProcedure ? {provider:"NONE", model:localMode!, providerRequests:0, promptTokens:0,
     completionTokens:0, totalTokens:0, reservedTokens:0, estimatedCostMicros:0, durationMs:Math.round(performance.now()-started)} : settleUsage(usage, reserved);
   const completed = await finishRun(run.value, execution, { status: "COMPLETED", result, lastErrorCode: issue, retryAt,
@@ -213,7 +272,7 @@ export async function runRecoveryAgent(input: RecoveryRunInput) {
         const evidence = await retrievePartsToolEvidence(source, request, { ...toolRequest, ...grounded, toolPlan: plan }, !input.turn);
         return { ...evidence, grounded };
       }, recoveryAiLimits().runTokens, {
-        reserve: async (tokens) => { await reserveProviderCall(run.value.id, tokens); reserved = tokens; },
+        reserve: async (tokens, prior) => { reserved = await reserveProviderCall(run.value.id, tokens, prior); },
       });
     providerUsage = providerResult;
     // For conversations, provider-extracted configuration is a hint. Application conditions

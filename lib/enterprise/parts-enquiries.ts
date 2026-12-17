@@ -1,4 +1,6 @@
 import "server-only";
+import type { PartnerExperienceSlug } from "@/modules/enterprise/domain/partner-experiences";
+import { provisionPilotWorkspace, type PilotSelection } from "./pilot-workspace";
 import { enquiryResult } from "./enquiry-result";
 import { continueEnquirySolution, prepareEnquirySolution, solutionSnapshot, unsupportedMaintenanceSnapshot } from "./enquiry-solutions";
 import { AUTOMOTIVE_DEMO_SOURCE, automotiveDemoRecords, isAutomotiveDemoSource } from "@/modules/demand-recovery/domain/automotive-demo";
@@ -27,25 +29,13 @@ export const PARTS_ENQUIRY_OPERATION = "parts.enquiry.execute";
 const datasetSummary = { id: true, name: true, classification: true, sourceReference: true, checksum: true, recordCount: true, importedAt: true } as const;
 const catalogActivation = "ASSISTANT_COMPANY_CATALOG_ACTIVATED";
 
-export function enquiryPilotSlug(userId: string) {
-  return `parts-pilot-${digest(userId).slice(0, 32)}`;
+export function enquiryPilotSlug(userId: string, profile: PartnerExperienceSlug = "parts-retailers") {
+  const base = `parts-pilot-${digest(userId).slice(0, 32)}`;
+  return profile === "parts-retailers" ? base : `${base}-${profile}`;
 }
 
-export async function startEnquiryPilot(actorUserId: string) {
-  const slug = enquiryPilotSlug(actorUserId);
-  return prisma.$transaction(async (tx) => {
-    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${slug}))`;
-    const existing = await tx.enterpriseOrganization.findUnique({ where: { slug }, select: { id: true } });
-    if (existing) return existing;
-    return tx.enterpriseOrganization.create({
-      data: {
-        slug, name: "Parts pilot workspace", partnerType: "PARTS_RESELLER",
-        memberships: { create: { userId: actorUserId, role: "DEVELOPER" } },
-        enquiryDatasetRevisions: { create: sampleDataset() },
-      },
-      select: { id: true },
-    });
-  });
+export function startEnquiryPilot(actorUserId: string, selection?: PilotSelection) {
+  return provisionPilotWorkspace(actorUserId, selection, enquiryPilotSlug, sampleDataset);
 }
 
 function sampleDataset() {

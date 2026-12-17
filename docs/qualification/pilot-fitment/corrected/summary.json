@@ -1,0 +1,37 @@
+{
+  "auth": {
+    "feed": 401,
+    "origin": 403,
+    "bearer": 401,
+    "tenant": 403
+  },
+  "workflowCount": 100,
+  "results": {
+    "widget": {
+      "complete": 100,
+      "unsupported": 0,
+      "critical": 0,
+      "quotes": 30,
+      "cart": 5,
+      "medianMs": 94.9,
+      "p95Ms": 218.38
+    },
+    "paired": {
+      "complete": 100,
+      "unsupported": 0,
+      "critical": 0,
+      "quotes": 30,
+      "cart": 5,
+      "medianMs": 16.35,
+      "p95Ms": 28.53
+    }
+  },
+  "staffWorksheetMachineMedianMs": 8.34,
+  "readOnlyNonSafety": {
+    "cases": 90,
+    "manualWorksheetMachineMs": 8.325,
+    "widgetInitialMs": 91.465,
+    "pairedInitialMs": 15.955
+  },
+  "passingBoth": 100
+}

@@ -1,0 +1,99 @@
+{
+  "tire-cross": {
+    "manifest": {
+      "applicationCommit": "a494a2377e5f965d98203f2638c5a69a3688870b",
+      "questionsSha256": "3f41c2fb960e5b00ca25e5bf424d944f8cde76d7a1fa74fc2386518568920816",
+      "keySha256": "fffea00b318f09b4977659f1a3bc3efdb7956954365449548460e2510bdcb21b"
+    },
+    "unchangedReplies": 30,
+    "question": {
+      "domain": "A4",
+      "question": "After rotating the front tires left to right, the steering pull reversed. Does this isolate which individual tire causes it?",
+      "reference": "Original cross-system development inquiry"
+    },
+    "changedReplies": {
+      "OWNER": {
+        "text": "The exchange cannot isolate an individual tire\n\nThe pull changed direction after the exchange. This supports a possible tire-related pull, but both assemblies moved. It cannot identify which one. To isolate the individual assembly, a shop can compare one at a time against a compatible known-good assembly under matched conditions. Road slope can also change steering pull. Confirm both runs used the same level stretch before attributing the change to tire position.\n\nSources and references",
+        "sources": [
+          {
+            "label": "Toyota road crown and steering pull example",
+            "href": "https://static.nhtsa.gov/odi/tsbs/2020/MC-10177781-9999.pdf#page=7"
+          }
+        ]
+      },
+      "SHOP": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "The exchange cannot isolate an individual tire",
+          "explanation": "The pull changed direction after the exchange. This supports a possible tire-related pull, but both assemblies moved. It cannot identify which one. To isolate the individual assembly, a shop can compare one at a time against a compatible known-good assembly under matched conditions. Road slope can also change steering pull. Confirm both runs used the same level stretch before attributing the change to tire position.",
+          "sources": [
+            {
+              "label": "Toyota road crown and steering pull example",
+              "href": "https://static.nhtsa.gov/odi/tsbs/2020/MC-10177781-9999.pdf#page=7"
+            }
+          ]
+        },
+        "usageUnits": 1
+      }
+    }
+  },
+  "tire-transfer": {
+    "manifest": {
+      "applicationCommit": "a494a2377e5f965d98203f2638c5a69a3688870b",
+      "questionsSha256": "62799da21a7299b4bacbed52180c00eaeb8030368a569e09b8b1bcc485e5e307",
+      "keySha256": "64747a49d9d28f747531705f8a08c8b1303f49f12a1ad92da8570bbd3dccda44"
+    },
+    "unchangedReplies": 14,
+    "question": {
+      "domain": "A4",
+      "question": "My steering pull changed direction after exchanging both front tyres side to side. Can I blame the right tyre?",
+      "reference": "Original internal development inquiry"
+    },
+    "changedReplies": {
+      "OWNER": {
+        "text": "The exchange cannot isolate an individual tire\n\nThe pull changed direction after the exchange. This supports a possible tire-related pull, but both assemblies moved. It cannot identify which one. To isolate the individual assembly, a shop can compare one at a time against a compatible known-good assembly under matched conditions. Road slope can also change steering pull. Confirm both runs used the same level stretch before attributing the change to tire position.\n\nSources and references",
+        "sources": [
+          {
+            "label": "Toyota road crown and steering pull example",
+            "href": "https://static.nhtsa.gov/odi/tsbs/2020/MC-10177781-9999.pdf#page=7"
+          }
+        ]
+      },
+      "SHOP": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "The exchange cannot isolate an individual tire",
+          "explanation": "The pull changed direction after the exchange. This supports a possible tire-related pull, but both assemblies moved. It cannot identify which one. To isolate the individual assembly, a shop can compare one at a time against a compatible known-good assembly under matched conditions. Road slope can also change steering pull. Confirm both runs used the same level stretch before attributing the change to tire position.",
+          "sources": [
+            {
+              "label": "Toyota road crown and steering pull example",
+              "href": "https://static.nhtsa.gov/odi/tsbs/2020/MC-10177781-9999.pdf#page=7"
+            }
+          ]
+        },
+        "usageUnits": 1
+      }
+    }
+  },
+  "firstAttempt": {
+    "candidate": "b213169181948129775221bfcddad1fb23a44a2c",
+    "parserOnlyReplies": {
+      "OWNER": {
+        "text": "General mechanical explanation\n\nYes, the steering pull reverses when the front tires are rotated left to right, indicating that the front left tire is the cause of the steering pull.",
+        "sources": []
+      },
+      "SHOP": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "General mechanical explanation",
+          "explanation": "Yes, the steering pull reverses when the front tires are rotated left to right, indicating that the issue is with the left tire.",
+          "sources": []
+        },
+        "usageUnits": 1
+      }
+    }
+  }
+}

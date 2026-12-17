@@ -1,0 +1,147 @@
+{
+  "revision": "consumer-investigation-routing-v133",
+  "formSha256": "608d52da7cd35a29577d226742730a75d97c4d67ea056325ce35077cba01ff1f",
+  "capturedAt": "2026-12-05T19:55:45.750Z",
+  "results": [
+    {
+      "subject": "A1",
+      "inquiry": "Cylinder 2 was held at compression TDC for a leak-down test. Air was loudest at the tailpipe. Which sealing path would you investigate first?",
+      "owner": {
+        "text": "Localize the cylinder leakage\nUse the limit for this tester and engine, or compare cylinders under the same conditions. A percentage alone does not identify a leaking part.\nWhere did the air escape during this test?",
+        "questions": [
+          "Where did the air escape during this test?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "Use the limit for this tester and engine, or compare cylinders under the same conditions. A percentage alone does not identify a leaking part. Where did the air escape during this test?",
+        "questions": [
+          "Where did the air escape during this test?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A2",
+      "inquiry": "Customer says the 2–3 shift flares. The scan log shows the 2–3 shift command but contains no turbine or output-speed data. Does that command alone verify that the transmission actually reached third gear?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A3",
+      "inquiry": "Manual gearbox selects every gear with the engine off. With it idling, reverse grinds and the car creeps with the clutch pedal fully down. What would you check before opening the gearbox?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A4",
+      "inquiry": "The car pulled left on a level road. We exchanged the front wheels side to side. On the second pass it pulled right, but that pass was on the opposite road crown. Can we blame one tire from those passes?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A5",
+      "inquiry": "ABS intervenes just before the car stops on dry pavement. At that instant only the right rear speed trace drops to zero while the other three still read 6 km/h. Where would you check first?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A6",
+      "inquiry": "Across the headlamp, the scope saved raw voltage samples every 1 ms. The capture started after the symptom. Could this recording exclude a 5 ms dropout?",
+      "owner": {
+        "text": "The recording missed the symptom window\nThe headlamp recording did not cover the symptom. Its sampling speed cannot establish the voltage during that event.\nCan you capture the voltage across the headlamp through the symptom?",
+        "questions": [
+          "Can you capture the voltage across the headlamp through the symptom?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The headlamp recording did not cover the symptom. Its sampling speed cannot establish the voltage during that event. Can you capture the voltage across the headlamp through the symptom?",
+        "questions": [
+          "Can you capture the voltage across the headlamp through the symptom?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A7",
+      "inquiry": "At idle the A/C vent was warm. With engine speed and controls fixed, the shop blew a fan through the condenser. High-side pressure dropped and the vent got cooler. Which system should we check first?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A8",
+      "inquiry": "Warm gasoline engine, closed loop: combined trim on bank 1 is +22% at idle, then +3% at steady 2500 rpm. What would you investigate first and why?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    }
+  ]
+}

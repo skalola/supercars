@@ -1,6 +1,6 @@
 import { calculateEngineering, convertPhysicalUnit, engineeringBasis } from "../engineering-tools";
 import { convertEndpoint } from "./interval-units";
-import { bounds, compareBounds, type Bounds } from "./interval";
+import { bounds, compareBounds, intervalOperation, type Bounds } from "./interval";
 import type { PhysicsProblem, QuantityGroup } from "./problem";
 
 export function displayInterval(v: Bounds, from: string, to: string) {
@@ -70,12 +70,30 @@ export function resolveBounds(p: PhysicsProblem) {
         unit,
       ),
       limit = displayInterval(l.interval, engineeringBasis[dimension], unit);
-    const title =
+    let title =
       verdict === "WITHIN"
         ? "The entire measured interval meets the supplied limit"
         : verdict === "OUTSIDE"
           ? "The entire measured interval is outside the supplied limit"
           : "The measurement cannot guarantee a pass";
+    // Keep the original interval verdict. A point and a single closed
+    // threshold also have an unambiguous margin in the reported units.
+    const minimum = l.interval.high === Infinity && !l.interval.openLow;
+    const maximum = l.interval.low === -Infinity && !l.interval.openHigh;
+    if (m.shape === "SCALAR" && m.interval.low === m.interval.high && (minimum || maximum)) {
+      const threshold = minimum ? l.interval.low : l.interval.high;
+      const point = m.interval.low;
+      const gap = Number.isFinite(point - threshold) && intervalOperation(
+        "subtract", bounds(Math.max(point, threshold)), bounds(Math.min(point, threshold)));
+      if (gap && Number.isFinite(gap.high)) {
+        const margin = displayInterval(gap, dimension === "temperature" ? "ΔK" : engineeringBasis[dimension],
+          dimension === "temperature" ? "Δ" + unit : unit);
+        const relation = point === threshold ? "equals" : "is " + margin + (point > threshold ? " above" : " below");
+        const label = minimum ? "minimum" : "maximum";
+        title = "The measurement " + relation + " the supplied " + label + ". It " +
+          (verdict === "WITHIN" ? "meets" : "does not meet") + " the supplied " + label + ".";
+      }
+    }
     const detail = `Measured ${value}; allowed ${limit}. ${verdict === "OVERLAPS" ? "The possible values overlap the acceptance boundary. A tighter measurement is needed for a definite verdict." : "The comparison includes the supplied endpoint restrictions."}`;
     return {
       title,

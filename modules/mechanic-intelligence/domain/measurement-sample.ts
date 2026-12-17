@@ -69,7 +69,7 @@ export function separateSamples(a: ReturnType<typeof measurementSample>, b: Retu
 export function shaftPairingConfirmed(turns: readonly string[], first: NumericObservation, second: NumericObservation) {
   // Scope pairing evidence to the sentences containing these two readings.
   // A proposed recheck or a different pair in the conversation cannot supply it.
-  const pairing = /\b(?:simultaneous(?:ly)?|(?:same|one|single) (?:(?:captured |scan )?frame|sample|snapshot|instant|operating point|steady hold)|(?:captured|logged|recorded|measured) (?:them |both )?together|at the same time)\b/;
+  const pairing = /\b(?:simultaneous(?:ly)?|(?:same|one|single) (?:(?:captured |scan )?frame|(?:steady )?sample|snapshot|instant|operating point|steady hold)|(?:captured|logged|recorded|measured) (?:them |both )?together|at the same time)\b/;
   // A scan list qualifies only the readings inside it. Do not borrow a shaft
   // from a different list or from a previously reported operating point.
   if (first.turn !== second.turn) return false;
@@ -128,14 +128,45 @@ function differentTrimBanks(first: string, second: string) {
 
 export function unmatchedOperatingPoint(report: string, question: string) {
   const substituted = /\b(?:exchanged|swapped|interchanged)\b/i.test(report);
-  const jointChange = /\b(?:both )?(?:its |the )?([a-z]+) and (?:its |the )?([a-z]+) were (?:exchanged|swapped|interchanged) together\b/i.exec(report);
-  if (jointChange && jointChange[1] !== jointChange[2] && !/\b(?:separately|individually|then|later|without|never|not)\b/i.test(report)
-    && /\b(?:which|isolate|distinguish)\b/i.test(question) && /\b(?:moved|followed|shifted) to (?:(?:the )?other|(?:cylinder )?#?\d+)\b/i.test(report)) {
-    const changed = jointChange.slice(1, 3);
-    const attribution = interventionResult(["original", "other"], changed, {location:"other", changed:true});
-    if (attribution === "multiple-changes") return { topic:"MEASUREMENT" as const, urgency:"UNDETERMINED" as const,
-      title:"The exchange does not isolate an individual component",
-      detail:`The symptom moved after both the ${changed[0]} and ${changed[1]} were exchanged. Change one variable at a time under comparable conditions and track the symptom location before attributing it to either component.`, sources:[] };
+  const jointChange = /(?:^|[.;]\s*|\bboth\s+)(?:both )?(?:its |the )?([a-z][a-z-]*(?: [a-z][a-z-]*){0,2}?) and (?:its |the )?([a-z][a-z-]*(?: [a-z][a-z-]*){0,2}?) were (?:moved|exchanged|swapped|interchanged) together\b/i.exec(report);
+  if (jointChange && jointChange[1].toLowerCase() !== jointChange[2].toLowerCase() &&
+      /\b(?:which|isolate|distinguish)\b/i.test(question) &&
+      !/\b(?:separately|individually|then|later|without|never|not|didn't|didn’t|no longer)\b/i.test(report) &&
+      workshopReport(report).every(statement => statement.role === "observation")) {
+    const afterMove = report.slice(jointChange.index + jointChange[0].length);
+    const outcome = /\b(?:symptom|noise|vibration|misfire|fault|problem|rattle|knock)\s+(?:followed (?:them|both|the pair)|(?:moved|followed|shifted) to (?:(?:the )?(?:other|opposite)|(?:cylinder )?#?\d+))\b/i;
+    if (outcome.test(afterMove)) {
+      const changed = jointChange.slice(1, 3);
+      const attribution = interventionResult(["original", "other"], changed, {location:"other", changed:true});
+      if (attribution === "multiple-changes") return { topic:"MEASUREMENT" as const, urgency:"UNDETERMINED" as const,
+        testComparisonStatus:"INCOMPARABLE" as const,
+        title:"The exchange does not isolate an individual component",
+        detail:`The symptom followed the ${changed[0]} and ${changed[1]} together. Neither item is isolated. Have the shop vary one item at a time using an approved test under comparable conditions, and record whether the symptom follows it.`, sources:[] };
+    }
+  }
+
+  // Two services preceding a single observed improvement provide one joint
+  // outcome. An intermediate retest would be different evidence.
+  if (/\b(?:which (?:change|service|repair|adjustment|one)|credit|attribute)\b/i.test(question) &&
+      !/\b(?:before|between|separately|individually|first|retested|never|not|didn't|only)\b/i.test(report)) {
+    const statements = workshopReport(report);
+    let actions: string[] = [];
+    if (statements.length === 2 && statements.every(row => row.role === "observation")
+        && /^(?:the |a )?(?:lean code|fault code|code|symptom|misfire|noise|rattle|vibration) (?:vanished|disappeared|stopped|went away)$/.test(statements[1].text)) {
+      const paired = /^both (?:the )?([a-z-]+(?: [a-z-]+){0,2}) and (?:the )?([a-z-]+(?: [a-z-]+){0,2}) were (?:changed|replaced|repaired|adjusted) together$/.exec(statements[0].text);
+      if (paired) actions = paired.slice(1);
+    } else if (statements.length === 1 && statements[0].role === "observation") {
+      const changed = /\b(?:vibration|noise|symptom|rattle|misfire|knock) (?:disappeared|stopped|improved|went away) after (.+?) and (.+?) (?:during|at|on|in) (?:the same|one) (?:visit|appointment|session)$/.exec(statements[0].text);
+      const completedService = /^(?:the |a |an )?[a-z-]+(?: [a-z-]+){0,3} (?:was|were) (?:balanced|adjusted|aligned|replaced|cleaned|repaired|performed|done)$/;
+      if (changed && changed.slice(1).every(action => completedService.test(action))) actions = changed.slice(1);
+    }
+    if (actions.length === 2 && actions[0] !== actions[1] &&
+        interventionResult(["vehicle"], actions, {location:"vehicle", changed:true}) === "multiple-changes") {
+        return {topic:"MEASUREMENT" as const, urgency:"UNDETERMINED" as const, testComparisonStatus:"INCOMPARABLE" as const,
+          title:"The visit does not isolate which service helped",
+          detail:"Both services were completed before the improvement was observed. Either change, or their combined effect, could explain it. An observation under comparable conditions after the first change and before the second would help distinguish them.",
+          sources:[], ...(statements.length === 2 ? {informationalObjective:true as const} : {})};
+    }
   }
 
   // Bind the observed operating state to the measurement assertion, independently

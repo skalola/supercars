@@ -1,0 +1,104 @@
+{
+  "revision": "consumer-investigation-routing-v127",
+  "formSha256": "8842447d79b25c4913a9949a3fac53bdac18c7fc276ae57ebfb1c7d989719216",
+  "results": [
+    {
+      "id": "whole-return",
+      "inquiry": "Only the blower and headlamp share this ground strap. I measured 0.6 V across the shared ground strap. During that reading the blower drew 4 A and the headlamp drew 2 A. What is the resistance of the strap?",
+      "owner": {
+        "text": "Approximately 100 mΩ across the shared ground strap\nThe measured drop across the shared ground strap was 0.6 V. The listed branches are the only loads. Their currents add to 4 + 2 = 6 A in the common section. Dividing 0.6 V by 6 A gives 100 mΩ for that section under the reported load.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Approximately 100 mΩ across the shared ground strap\nThe measured drop across the shared ground strap was 0.6 V. The listed branches are the only loads. Their currents add to 4 + 2 = 6 A in the common section. Dividing 0.6 V by 6 A gives 100 mΩ for that section under the reported load.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "one-branch",
+      "inquiry": "The blower and headlamp share a feed wire. I measured 300 mV across the shared feed wire. During that reading the blower drew 3 A. Can we calculate the wire resistance?",
+      "owner": {
+        "text": "Confirm the current in the measured section\nThe measured drop across the shared feed wire was 0.3 V. A branch reading alone does not establish the total through the shared wire.\nHow much current flowed through the shared feed wire at the time of the voltage-drop reading?",
+        "questions": [
+          "How much current flowed through the shared feed wire at the time of the voltage-drop reading?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The measured drop across the shared feed wire was 0.3 V. A branch reading alone does not establish the total through the shared wire. How much current flowed through the shared feed wire at the time of the voltage-drop reading?",
+        "questions": [
+          "How much current flowed through the shared feed wire at the time of the voltage-drop reading?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "local-wire",
+      "inquiry": "Only the blower and headlamp share this feed wire. I measured 0.24 V across the headlamp branch wire. During that reading the shared feed carried 8 A and the blower drew 5 A. What is the branch resistance?",
+      "owner": {
+        "text": "Approximately 80 mΩ across the headlamp branch wire\nThe measured drop across the headlamp branch wire was 0.24 V. The shared section carries 8 A. Subtracting 5 A in the other branches leaves 3 A in the headlamp branch. Dividing 0.24 V by 3 A gives 80 mΩ for that section under the reported load.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Approximately 80 mΩ across the headlamp branch wire\nThe measured drop across the headlamp branch wire was 0.24 V. The shared section carries 8 A. Subtracting 5 A in the other branches leaves 3 A in the headlamp branch. Dividing 0.24 V by 3 A gives 80 mΩ for that section under the reported load.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "common-measured",
+      "inquiry": "The blower and cooling fan share a return wire. I recorded 400 mV across the shared return wire. During that reading the shared return carried 8 A and the blower drew 2 A. What does that give for resistance?",
+      "owner": {
+        "text": "Approximately 50 mΩ across the shared return wire\nThe measured drop across the shared return wire was 0.4 V. The shared-wire reading already includes the branch currents. Dividing 0.4 V by 8 A gives 50 mΩ for that section under the reported load.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Approximately 50 mΩ across the shared return wire\nThe measured drop across the shared return wire was 0.4 V. The shared-wire reading already includes the branch currents. Dividing 0.4 V by 8 A gives 50 mΩ for that section under the reported load.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "separate-times",
+      "inquiry": "Only the blower and headlamp share this ground strap. We measured 0.4 V across the shared ground strap. During that reading the blower drew 2 A. Earlier the headlamp drew 2 A. What resistance can we infer?",
+      "owner": {
+        "text": "Confirm the current in the measured section\nThe measured drop across the shared ground strap was 0.4 V. The current from a different time cannot be combined with this reading. A branch reading alone does not establish the total through the shared wire.\nHow much current flowed through the shared ground strap at the time of the voltage-drop reading?",
+        "questions": [
+          "How much current flowed through the shared ground strap at the time of the voltage-drop reading?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The measured drop across the shared ground strap was 0.4 V. The current from a different time cannot be combined with this reading. A branch reading alone does not establish the total through the shared wire. How much current flowed through the shared ground strap at the time of the voltage-drop reading?",
+        "questions": [
+          "How much current flowed through the shared ground strap at the time of the voltage-drop reading?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "local-known",
+      "inquiry": "The cooling fan and fuel pump share a feed wire. I measured 0.2 V across the fuel pump branch wire. During that reading the fuel pump drew 2 A and the shared feed carried 8 A. Which current should we use to find resistance?",
+      "owner": {
+        "text": "Approximately 100 mΩ across the fuel pump branch wire\nThe measured drop across the fuel pump branch wire was 0.2 V. Use the measured current in the fuel pump branch for its own wire. Dividing 0.2 V by 2 A gives 100 mΩ for that section under the reported load.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Approximately 100 mΩ across the fuel pump branch wire\nThe measured drop across the fuel pump branch wire was 0.2 V. Use the measured current in the fuel pump branch for its own wire. Dividing 0.2 V by 2 A gives 100 mΩ for that section under the reported load.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    }
+  ]
+}

@@ -47,13 +47,18 @@ const disc = "(?:brake )?(?:rotor|disc|disk)";
 const rotorSubject = new RegExp(String.raw`(on (?:one|the same) ${disc})\s*,\s*(?=i )`);
 const rotorSuffix = new RegExp(String.raw` (?:on|around) (?:one|the same) ${disc}$`);
 const rotorList = new RegExp(String.raw`^(?:(?:(?:the|my|one) )?${disc} thickness(?: (?:readings|measurements))?\s*(?:are|were|reads?|measures?|:|=)|(?:(?:on (?:one|the same) ${disc} )?i (?:measured|got|recorded)(?: (?:the )?(?:thickness of (?:one|the) ${disc}|(?:one|the) ${disc}(?: thickness)?))?\s*:?))\s*(.+)$`);
-const asksSpread = /^(?:what(?: is|['’]s) (?:the |my |its )?(?:measured )?(?:(?:rotor|disc|disk) )?(?:thickness variation|variation|spread|dtv)|how much (?:thickness )?variation (?:is there|did i measure))\?$/;
+const asksSpread = /^(?:what(?: is|['’]s) (?:the |my |its )?(?:(?:measured|observed) )?(?:(?:rotor|disc|disk) )?(?:thickness variation|variation|spread|dtv)|how much (?:thickness )?variation (?:is there|did i measure))\?$/;
 const clarifyRotor = { title: "Check the rotor measurements", detail: "Thickness variation compares the highest and lowest thickness around one rotor at a common radius.",
   question: "What were the thickness readings and units at separate points on the same radius of one rotor?" };
 
 function rotorSpread(report: string, question: string): SeriesReply {
   const points = locations.exec(report);
-  const cleaned = report.replace(radialPosition, "").replace(locations, "")
+  // Preserve the scope (one disc, common radius) while separating the
+  // sampling description from the list. The list parser consumes every value.
+  const angularPositions = /\bat (?:equal angular intervals|(?:evenly|equally) spaced (?:points|locations|intervals))\b/;
+  const scopedSeries = new RegExp("^on (?:one|the same) "+disc+",?\\s+(?=thickness (?:readings|measurements))");
+  const cleaned = report.replace(scopedSeries, "rotor ").replace(angularPositions, "")
+    .replace(radialPosition, "").replace(locations, "")
     .replace(rotorSubject, "$1 ").replace(/^[\s,.]+/, "").replace(/\s+/g, " ").trim();
   const match = rotorList.exec(cleaned.replace(rotorSuffix, ""));
   const plain = /^(?:i have (?:brake )?rotor thickness readings of|a (?:brake )?rotor measures) (.+)$/.exec(cleaned);
@@ -139,12 +144,14 @@ const drumSamples = /^(?:the )?(?:(\d+|two|three|four|five|six|seven|eight) )?(?
 
 export function brakeWearLimit(report: string, question: string, updates: readonly string[]): SeriesReply | undefined {
   const drum = /\bdrum\b/.test(report);
+  const machining = !drum && /\b(?:resurfacing|resurface|machining|machine|refinishing|refinish)\b/.test(question)
+    && !/\b(?:another|other|front|rear|left|right|different|pad|caliper|drum)\b/.test(question);
   if (drum ? !/size limit|diameter limit|maximum diameter/.test(question)
-    : !/\b(?:disc|disk|rotor)\b/.test(report) || !/thickness check|wear limit|minimum thickness|discard thickness|thickness limit/.test(question)) return;
+    : !/\b(?:disc|disk|rotor)\b/.test(report) || !machining && !/thickness check|wear limit|minimum thickness|discard thickness|thickness limit/.test(question)) return;
   const limitPattern = drum ? drumLimit : thicknessLimit;
   const samplesPattern = drum ? drumSamples : thicknessSamples;
   let limit: { value: number; unit: string } | undefined;
-  let series: ReturnType<typeof readSeries>;
+  let series: { unit: string; samples: { value: number; label?: string }[] } | undefined;
   for (const [index, observation] of [report, ...updates].entries()) {
     for (const statement of workshopReport(observation)) {
       if (statement.role === "planned") continue;
@@ -153,6 +160,12 @@ export function brakeWearLimit(report: string, question: string, updates: readon
       const spec = limitPattern.exec(clause) ?? (!drum ? stampedMinimum.exec(clause) : null) ?? (index > 0 && series && !limit ? limitPattern.exec((drum ? "maximum drum inside diameter " : "min th ") + clause) : null);
       if (spec && !limit && Number(spec[1]) > 0 && Number.isFinite(Number(spec[1]))) {
         limit = { value: Number(spec[1]), unit: unitName(spec[2]) };
+        continue;
+      }
+      const lowest = !drum && /^(?:my|our|the) (?:smallest|lowest|thinnest) (?:valid |measured )?(?:thickness |rotor thickness )?(?:reading|measurement) (?:is|was) (\d*\.?\d+)\s*(mm|in(?:ches)?)$/.exec(clause);
+      if (lowest && !series && Number(lowest[1]) > 0 && Number.isFinite(Number(lowest[1]))) {
+        const unit = unitName(lowest[2]);
+        series = { samples: [{ value: Number(lowest[1]) }], unit };
         continue;
       }
       const match = samplesPattern.exec(clause) ?? (!drum ? sweptReadings.exec(clause) : null);
@@ -171,5 +184,11 @@ export function brakeWearLimit(report: string, question: string, updates: readon
     question: `What ${drum ? "maximum inside diameter" : "minimum thickness"} in ${series.unit === "in" ? "inches" : series.unit} is specified for this ${drum ? "drum" : "disc"}?` };
   const margin = Number((observed - limit.value).toPrecision(10));
   const title = margin === 0 ? `At the ${bound}` : `${margin < 0 ? "Below" : "Above"} ${bound} by ${Math.abs(margin)} ${series.unit}`;
+  if (machining) {
+    const decision = margin <= 0
+      ? "Resurfacing removes material. It cannot restore thickness or leave this rotor at or above the minimum after a cut."
+      : "The reported thickness exceeds the discard limit. Before authorizing resurfacing, verify the fitted rotor’s machining procedure and required finished thickness.";
+    return { title, detail: `The thinnest measured point is ${observed} ${series.unit} against a minimum of ${limit.value} ${series.unit}. ${decision}` };
+  }
   return { title, detail: `The ${point} measured point is ${observed} ${series.unit} against a ${bound} of ${limit.value} ${series.unit}. This comparison covers the sampled points only.` };
 }

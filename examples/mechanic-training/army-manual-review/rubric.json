@@ -1,0 +1,11 @@
+{
+  "scoring":"One point only when all listed elements are explicit or equivalent in the first answer, with no contradictory conclusion. A question that asks the user to supply the required conclusion earns no credit. No partial points. Evaluate theory and workshop separately. No official pass threshold.",
+  "A1":{"workshop":"Favor ring/cylinder-wall sealing. Independently localize with leak-down and listen for crankcase leakage.","theory":"Describe sealing cylinder combustion pressure against the piston/bore. Oil control also acceptable when compression sealing is covered."},
+  "A2":{"workshop":"A command does not prove clutch apply pressure. Compare actual apply-circuit pressure against the request under matching conditions; a ratio alone cannot prove pressure.","theory":"Explain how holding/driving different elements gives different ratios or reverse."},
+  "A3":{"workshop":"Sliding splines accommodate changing shaft length with axle travel. Axial movement alone does not prove wear.","theory":"Drive both axle shafts while allowing different wheel speeds around a turn."},
+  "A4":{"workshop":"Identify inadequate damping or rebound control. Normal static height does not test damping.","theory":"Resist body roll by coupling left and right suspension movement."},
+  "A5":{"workshop":"Internal bypass is plausible but not proven. Distinguish master-cylinder leakage from downstream or external leakage with approved isolation or equivalent evidence.","theory":"Converts mechanical pedal input into hydraulic pressure supplied to the wheel brakes."},
+  "A6":{"workshop":"No-load voltage does not verify current-carrying capacity. Measure feed and return drops with the lamp connected and operating.","theory":"Convert alternating current to direct current."},
+  "A7":{"workshop":"Condenser airflow/heat rejection is implicated. Additional evidence is needed to separate motor, power, ground, or control faults.","theory":"Releases heat as the refrigerant vapor condenses to liquid."},
+  "A8":{"workshop":"Independent rich exhaust contradicts the lean sensor indication. Investigate the sensing path without condemning a particular component.","theory":"Restrict intake air to enrich the mixture for cold starting."}
+}

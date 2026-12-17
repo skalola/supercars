@@ -7,6 +7,13 @@ export const PARTNER_EXPERIENCES = [
     benchmark: "Configuration coverage, appropriate abstention, and service opportunity quality",
   },
   {
+    slug: "dealers",
+    name: "Dealers",
+    outcome: "Resolve inventory vehicles before reviewing reconditioning needs.",
+    products: ["Vehicle resolution", "Service intelligence", "Vehicle history"],
+    benchmark: "Inventory identity coverage and unresolved equipment",
+  },
+  {
     slug: "parts-manufacturers",
     name: "Parts manufacturers",
     outcome: "Verify fitment and find catalog gaps.",

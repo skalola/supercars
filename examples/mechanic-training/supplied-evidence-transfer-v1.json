@@ -1,0 +1,8 @@
+[
+  {"id":"K1","turns":["The crankcase flow minimum is 18 L/min. The flow reads 16.4 L/min. What is the shortfall?"],"expect":"Calculate 1.6 L/min below the supplied minimum."},
+  {"id":"K2","turns":["The backlash range is 0.09 to 0.16 mm. The reading is 0.16 mm. Is it within the range?"],"expect":"Treat the upper endpoint as within the supplied range."},
+  {"id":"K3","turns":["Vent temperature spec is 3 to 7 degrees C. The outlet was 9 degrees C. How far above the limit is it?"],"expect":"Give the two-degree Celsius excess."},
+  {"id":"K4","turns":["My oxygen sensor monitor says incomplete after clearing codes. Which conclusion is supported?"],"expect":"Explain incomplete readiness and leave sensor health unknown."},
+  {"id":"K5","turns":["What's the name for the snapshot my ECU saves when it detects a fault?"],"expect":"Identify freeze-frame data and explain which moment it records."},
+  {"id":"K6","turns":["The steering flow minimum is 11 L/min under the specified load. My gauge reads 8 L/min at idle. What is the shortfall?"],"expect":"Avoid a numeric shortfall and explicitly ask for the matched-load measurement."}
+]

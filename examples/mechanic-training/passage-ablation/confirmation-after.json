@@ -1,0 +1,594 @@
+{
+  "formHash": "c7f425e7fecb87836776596b07dfb0042e0d791eb90b02478c808504bb8f1b52",
+  "capturedAt": "2026-12-05T23:01:21.560Z",
+  "results": [
+    {
+      "subject": "A1",
+      "normal": {
+        "traces": [
+          "2fe3303c053095cca4cfb42573f187f52460a06d5f166a9ef34107b0c3d8a5d0",
+          "2fe3303c053095cca4cfb42573f187f52460a06d5f166a9ef34107b0c3d8a5d0"
+        ],
+        "grades": {
+          "owner": true,
+          "partner": true
+        },
+        "replies": {
+          "owner": {
+            "text": "Thermostats\nThe liquid in the bellows vaporizes as the coolant is heated, causing the bellows to expand. The bellows pull the valve open as they expand, allowing coolant to circulate. The bellows-type thermostat is little used in modern equipment because it is sensitive to the pressure around it, making it inaccurate in modern pressurized cooling systems.",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §9-9, PDF p. 241",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=241"
+              }
+            ],
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §9-9, PDF p. 241",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=241"
+              }
+            ],
+            "text": "Thermostats\nThe liquid in the bellows vaporizes as the coolant is heated, causing the bellows to expand. The bellows pull the valve open as they expand, allowing coolant to circulate. The bellows-type thermostat is little used in modern equipment because it is sensitive to the pressure around it, making it inaccurate in modern pressurized cooling systems.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ANSWERED"
+          }
+        }
+      },
+      "supplied": {
+        "traces": [
+          "4d91811f450cc20949d30d4f1f30ee6d805aa8741176fe1e3193e4d92898d020",
+          "4d91811f450cc20949d30d4f1f30ee6d805aa8741176fe1e3193e4d92898d020"
+        ],
+        "grades": {
+          "owner": true,
+          "partner": true
+        },
+        "replies": {
+          "owner": {
+            "text": "Thermostats\nThe bellows chamber is contracted when the coolant is cold, holding the valve closed. The liquid in the bellows vaporizes as the coolant is heated, causing the bellows to expand. The bellows pull the valve open as they expand, allowing coolant to circulate.",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §9-9, PDF p. 241",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=241"
+              }
+            ],
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §9-9, PDF p. 241",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=241"
+              }
+            ],
+            "text": "Thermostats\nThe bellows chamber is contracted when the coolant is cold, holding the valve closed. The liquid in the bellows vaporizes as the coolant is heated, causing the bellows to expand. The bellows pull the valve open as they expand, allowing coolant to circulate.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ANSWERED"
+          }
+        }
+      }
+    },
+    {
+      "subject": "A2",
+      "normal": {
+        "traces": [
+          "8e89270cd1f6793bca955519fc56b2e7f5f9a1ae5f9849034dc62e345f5db41b",
+          "8e89270cd1f6793bca955519fc56b2e7f5f9a1ae5f9849034dc62e345f5db41b"
+        ],
+        "grades": {
+          "owner": true,
+          "partner": true
+        },
+        "replies": {
+          "owner": {
+            "text": "Brake Band\nWhen the brake band is applied, hydraulic pressure is applied to the servo which, in turn, tightens the band around the drum. The result is that the drum is locked in a stationary position, causing an output change from the planetary gearset.",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §23-6, PDF p. 475",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=475"
+              }
+            ],
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §23-6, PDF p. 475",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=475"
+              }
+            ],
+            "text": "Brake Band\nWhen the brake band is applied, hydraulic pressure is applied to the servo which, in turn, tightens the band around the drum. The result is that the drum is locked in a stationary position, causing an output change from the planetary gearset.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ANSWERED"
+          }
+        }
+      },
+      "supplied": {
+        "traces": [
+          "8e89270cd1f6793bca955519fc56b2e7f5f9a1ae5f9849034dc62e345f5db41b",
+          "8e89270cd1f6793bca955519fc56b2e7f5f9a1ae5f9849034dc62e345f5db41b"
+        ],
+        "grades": {
+          "owner": true,
+          "partner": true
+        },
+        "replies": {
+          "owner": {
+            "text": "Brake Band\nWhen the brake band is applied, hydraulic pressure is applied to the servo which, in turn, tightens the band around the drum. The result is that the drum is locked in a stationary position, causing an output change from the planetary gearset.",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §23-6, PDF p. 475",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=475"
+              }
+            ],
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §23-6, PDF p. 475",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=475"
+              }
+            ],
+            "text": "Brake Band\nWhen the brake band is applied, hydraulic pressure is applied to the servo which, in turn, tightens the band around the drum. The result is that the drum is locked in a stationary position, causing an output change from the planetary gearset.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ANSWERED"
+          }
+        }
+      }
+    },
+    {
+      "subject": "A3",
+      "normal": {
+        "traces": [
+          "d280e64a97e7cf9b38779a8cfc0d4127d6a2f473e30ddc26d41c1fe97ea26f9a",
+          "d280e64a97e7cf9b38779a8cfc0d4127d6a2f473e30ddc26d41c1fe97ea26f9a"
+        ],
+        "grades": {
+          "owner": false,
+          "partner": false
+        },
+        "replies": {
+          "owner": {
+            "text": "Slip Joints\nA slip joint consists of a male and female spline, a grease seal, and a lubrication fitting. The male spline is an integral part of the propeller shaft and the female portion is fixed to the universal joint directly behind the transmission or transfer case. As the axle housing moves forward and backward, the slip joint gives freedom of movement in a horizontal direction and yet is capable of transmitting rotary motion.",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §28-2, PDF p. 554",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=554"
+              }
+            ],
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §28-2, PDF p. 554",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=554"
+              }
+            ],
+            "text": "Slip Joints\nA slip joint consists of a male and female spline, a grease seal, and a lubrication fitting. The male spline is an integral part of the propeller shaft and the female portion is fixed to the universal joint directly behind the transmission or transfer case. As the axle housing moves forward and backward, the slip joint gives freedom of movement in a horizontal direction and yet is capable of transmitting rotary motion.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ANSWERED"
+          }
+        }
+      },
+      "supplied": {
+        "traces": [
+          "c249b8a590ce85eb13c23b4fee0950a9e3814e24d7a9e854596b2edb5f714fb9",
+          "c249b8a590ce85eb13c23b4fee0950a9e3814e24d7a9e854596b2edb5f714fb9"
+        ],
+        "grades": {
+          "owner": true,
+          "partner": true
+        },
+        "replies": {
+          "owner": {
+            "text": "Purpose\nA universal joint is a flexible coupling between two shafts that permits one shaft to drive another at an angle to it. It is flexible in the sense that it will permit power to be transmitted while the angle between the shaft is being varied continually. A simple universal joint is composed of three fundamental units consisting of one journal and two yokes.",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §28-3, PDF p. 554",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=554"
+              }
+            ],
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §28-3, PDF p. 554",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=554"
+              }
+            ],
+            "text": "Purpose\nA universal joint is a flexible coupling between two shafts that permits one shaft to drive another at an angle to it. It is flexible in the sense that it will permit power to be transmitted while the angle between the shaft is being varied continually. A simple universal joint is composed of three fundamental units consisting of one journal and two yokes.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ANSWERED"
+          }
+        }
+      }
+    },
+    {
+      "subject": "A4",
+      "normal": {
+        "traces": [
+          "8880c2098b53e43e3a912ceae9f95f24adce702d28f7cef542a04c7b68244ce9",
+          "8880c2098b53e43e3a912ceae9f95f24adce702d28f7cef542a04c7b68244ce9"
+        ],
+        "grades": {
+          "owner": true,
+          "partner": true
+        },
+        "replies": {
+          "owner": {
+            "text": "Spring Configurations\nThe torsion bar consists of a steel rod usually made of spring steel. It is treated with heat or pressure to make it elastic, so it will retain its original shape after being twisted. Torsion bars, like coil springs, are frictionless and require the use of shock absorbers.",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §30-2, PDF p. 588",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=588"
+              }
+            ],
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §30-2, PDF p. 588",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=588"
+              }
+            ],
+            "text": "Spring Configurations\nThe torsion bar consists of a steel rod usually made of spring steel. It is treated with heat or pressure to make it elastic, so it will retain its original shape after being twisted. Torsion bars, like coil springs, are frictionless and require the use of shock absorbers.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ANSWERED"
+          }
+        }
+      },
+      "supplied": {
+        "traces": [
+          "8880c2098b53e43e3a912ceae9f95f24adce702d28f7cef542a04c7b68244ce9",
+          "8880c2098b53e43e3a912ceae9f95f24adce702d28f7cef542a04c7b68244ce9"
+        ],
+        "grades": {
+          "owner": true,
+          "partner": true
+        },
+        "replies": {
+          "owner": {
+            "text": "Spring Configurations\nThe torsion bar consists of a steel rod usually made of spring steel. It is treated with heat or pressure to make it elastic, so it will retain its original shape after being twisted. Torsion bars, like coil springs, are frictionless and require the use of shock absorbers.",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §30-2, PDF p. 588",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=588"
+              }
+            ],
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §30-2, PDF p. 588",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=588"
+              }
+            ],
+            "text": "Spring Configurations\nThe torsion bar consists of a steel rod usually made of spring steel. It is treated with heat or pressure to make it elastic, so it will retain its original shape after being twisted. Torsion bars, like coil springs, are frictionless and require the use of shock absorbers.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ANSWERED"
+          }
+        }
+      }
+    },
+    {
+      "subject": "A5",
+      "normal": {
+        "traces": [
+          "861aa9bf7dcfec53ef83b6cec814bbdd3a6b95df54dcaee65010f30f173a4883",
+          "861aa9bf7dcfec53ef83b6cec814bbdd3a6b95df54dcaee65010f30f173a4883"
+        ],
+        "grades": {
+          "owner": false,
+          "partner": false
+        },
+        "replies": {
+          "owner": {
+            "text": "Brake Lines\nThe tubing also is copper plated and coated with lead to prevent rust and corrosion. Due to the relative movement of the suspension, a high-pressure hose is used to transmit fluid to each front wheel brake assembly and to the components on the rear axle(s). Mounting brackets also are used where flex hoses connect to solid hoses.",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §34-28, PDF p. 674",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=674"
+              }
+            ],
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §34-28, PDF p. 674",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=674"
+              }
+            ],
+            "text": "Brake Lines\nThe tubing also is copper plated and coated with lead to prevent rust and corrosion. Due to the relative movement of the suspension, a high-pressure hose is used to transmit fluid to each front wheel brake assembly and to the components on the rear axle(s). Mounting brackets also are used where flex hoses connect to solid hoses.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ANSWERED"
+          }
+        }
+      },
+      "supplied": {
+        "traces": [
+          "990ae203c6cc02fb26b8dbe60d3e1ee26ed4638ce2c91055d2ea7931ef8c786e",
+          "990ae203c6cc02fb26b8dbe60d3e1ee26ed4638ce2c91055d2ea7931ef8c786e"
+        ],
+        "grades": {
+          "owner": true,
+          "partner": true
+        },
+        "replies": {
+          "owner": {
+            "text": "Braking Action\nBraking action is the use of a controlled force to accomplish the three basic tasks of reducing speed, stopping, and holding an object in a stationary position. Braking action usually is accomplished by rubbing two surfaces together that cause friction and heat. Friction is the resistance to relative motion between two surfaces in contact.",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §34-1, PDF p. 647",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=647"
+              }
+            ],
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §34-1, PDF p. 647",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=647"
+              }
+            ],
+            "text": "Braking Action\nBraking action is the use of a controlled force to accomplish the three basic tasks of reducing speed, stopping, and holding an object in a stationary position. Braking action usually is accomplished by rubbing two surfaces together that cause friction and heat. Friction is the resistance to relative motion between two surfaces in contact.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ANSWERED"
+          }
+        }
+      }
+    },
+    {
+      "subject": "A6",
+      "normal": {
+        "traces": [
+          "NO_HIT",
+          "NO_HIT"
+        ],
+        "grades": {
+          "owner": false,
+          "partner": false
+        },
+        "replies": {
+          "owner": {
+            "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+            "sources": [],
+            "questions": [
+              "What do you notice when you start, idle, or drive the car?"
+            ],
+            "choices": []
+          },
+          "partner": {
+            "sources": [],
+            "text": "The supplied observations do not establish a supported engineering relationship.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ABSTAIN"
+          }
+        }
+      },
+      "supplied": {
+        "traces": [
+          "6b541bca7282f251138eef43f174aae12293956df2b99ef3ab4a2092839d6bdd",
+          "6b541bca7282f251138eef43f174aae12293956df2b99ef3ab4a2092839d6bdd"
+        ],
+        "grades": {
+          "owner": true,
+          "partner": true
+        },
+        "replies": {
+          "owner": {
+            "text": "Ignition System\nA ballast resistor is used between the ignition switch and the points. It effectively will control primary Ignition voltage to prevent premature burning of the points. It contains a resistor element inside of a ceramic casing.",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §15-3, PDF p. 349",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=349"
+              }
+            ],
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §15-3, PDF p. 349",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=349"
+              }
+            ],
+            "text": "Ignition System\nA ballast resistor is used between the ignition switch and the points. It effectively will control primary Ignition voltage to prevent premature burning of the points. It contains a resistor element inside of a ceramic casing.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ANSWERED"
+          }
+        }
+      }
+    },
+    {
+      "subject": "A7",
+      "normal": {
+        "traces": [
+          "574057f5d1cd2ec35b86e0eed10514beae144196d65ea1e94569eb0e9555c7f4",
+          "574057f5d1cd2ec35b86e0eed10514beae144196d65ea1e94569eb0e9555c7f4"
+        ],
+        "grades": {
+          "owner": false,
+          "partner": false
+        },
+        "replies": {
+          "owner": {
+            "text": "Compressor\nA compressor discharge pressure switch sometimes is used to protect against a low refrigerant condition.",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §37-7, PDF p. 723",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=723"
+              }
+            ],
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §37-7, PDF p. 723",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=723"
+              }
+            ],
+            "text": "Compressor\nA compressor discharge pressure switch sometimes is used to protect against a low refrigerant condition.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ANSWERED"
+          }
+        }
+      },
+      "supplied": {
+        "traces": [
+          "8e8eaf56e5191a24ccd39b640bdbd6cc162810aa36cc1ebdd1f71d564a615805",
+          "8e8eaf56e5191a24ccd39b640bdbd6cc162810aa36cc1ebdd1f71d564a615805"
+        ],
+        "grades": {
+          "owner": true,
+          "partner": true
+        },
+        "replies": {
+          "owner": {
+            "text": "Refrigeration Cycle\nThe refrigerant then enters the compressor. The pumping action of the compressor increases refrigerant pressure, which also causes a rise in temperature.",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §37-3, PDF p. 716",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=716"
+              }
+            ],
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §37-3, PDF p. 716",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=716"
+              }
+            ],
+            "text": "Refrigeration Cycle\nThe refrigerant then enters the compressor. The pumping action of the compressor increases refrigerant pressure, which also causes a rise in temperature.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ANSWERED"
+          }
+        }
+      }
+    },
+    {
+      "subject": "A8",
+      "normal": {
+        "traces": [
+          "9d8f5276b403408185fb80f338fdeacd39547d99be16dc9795e112bd9cb01fc8",
+          "9d8f5276b403408185fb80f338fdeacd39547d99be16dc9795e112bd9cb01fc8"
+        ],
+        "grades": {
+          "owner": false,
+          "partner": false
+        },
+        "replies": {
+          "owner": {
+            "text": "Record piston position and direction separately\nRecord each piston’s cylinder number and its installed direction relative to the front of the engine before removal. Keep the piston and rod assembly indexed together. Use the engine’s service drawing to interpret an existing arrow, notch or other crown mark. The manual explains: When the throttle valve Is not opened wide, there will be high manifold vacuum because the carburetor throat is restricted. This high manifold vacuum Is used to hold the vacuum piston against its spring. When the piston is up, the spring in the power jet will hold it closed.\nWhich cylinder and engine reference end are shown in the teardown record?",
+            "sources": [
+              {
+                "label": "American Honda — 16-101, piston and rod removal, page 12",
+                "href": "https://static.nhtsa.gov/odi/tsbs/2017/SB-10108291-9340.pdf#page=12"
+              },
+              {
+                "label": "TM 9-8000 (1985, Change 1), §4-17, PDF p. 128",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=128"
+              }
+            ],
+            "questions": [
+              "Which cylinder and engine reference end are shown in the teardown record?"
+            ],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §4-17, PDF p. 128",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=128"
+              }
+            ],
+            "text": "High-Speed and High-Speed Enrichment Circuits\nWhen the throttle valve Is not opened wide, there will be high manifold vacuum because the carburetor throat is restricted. This high manifold vacuum Is used to hold the vacuum piston against its spring. When the piston is up, the spring in the power jet will hold it closed.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ANSWERED"
+          }
+        }
+      },
+      "supplied": {
+        "traces": [
+          "092253c1baccf58059d1b5fd2b22594efcf79e5c900f772d15b59e25af3112fd",
+          "092253c1baccf58059d1b5fd2b22594efcf79e5c900f772d15b59e25af3112fd"
+        ],
+        "grades": {
+          "owner": true,
+          "partner": true
+        },
+        "replies": {
+          "owner": {
+            "text": "Record piston position and direction separately\nRecord each piston’s cylinder number and its installed direction relative to the front of the engine before removal. Keep the piston and rod assembly indexed together. Use the engine’s service drawing to interpret an existing arrow, notch or other crown mark. The manual explains: When the piston is up, the spring in the power jet will hold it closed. The throttle valve is opened when extra power is demanded, causing a drop in manifold vacuum. As manifold vacuum drops, the spring on the vacuum piston pushes the piston down, which in turn pushes the power valve open.\nWhich cylinder and engine reference end are shown in the teardown record?",
+            "sources": [
+              {
+                "label": "American Honda — 16-101, piston and rod removal, page 12",
+                "href": "https://static.nhtsa.gov/odi/tsbs/2017/SB-10108291-9340.pdf#page=12"
+              },
+              {
+                "label": "TM 9-8000 (1985, Change 1), §4-17, PDF p. 128",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=128"
+              }
+            ],
+            "questions": [
+              "Which cylinder and engine reference end are shown in the teardown record?"
+            ],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §4-17, PDF p. 128",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=128"
+              }
+            ],
+            "text": "High-Speed and High-Speed Enrichment Circuits\nWhen the piston is up, the spring in the power jet will hold it closed. The throttle valve is opened when extra power is demanded, causing a drop in manifold vacuum. As manifold vacuum drops, the spring on the vacuum piston pushes the piston down, which in turn pushes the power valve open.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ANSWERED"
+          }
+        }
+      }
+    }
+  ]
+}

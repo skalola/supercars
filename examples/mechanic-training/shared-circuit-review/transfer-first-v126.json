@@ -1,0 +1,112 @@
+{
+  "revision": "consumer-investigation-routing-v126",
+  "formSha256": "e2ff9ddf9587da9b6c922f5c5f99c4095dffa5881f9a952a8bd31243650417ad",
+  "results": [
+    {
+      "id": "three-loads",
+      "inquiry": "Only the horn, the headlamp and the washer pump share a supply cable. I recorded 270 mV across the common feed cable. At the same time the horn drew 1 A, the headlamp drew 3 A and the washer pump drew 500 mA. What is the cable resistance?",
+      "owner": {
+        "text": "Approximately 60 mΩ across the common feed cable\nThe measured drop across the common feed cable was 0.27 V. The listed branches are the only loads. Their currents add to 1 + 3 + 0.5 = 4.5 A in the common section. Dividing 0.27 V by 4.5 A gives 60 mΩ for that section under the reported load.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Approximately 60 mΩ across the common feed cable\nThe measured drop across the common feed cable was 0.27 V. The listed branches are the only loads. Their currents add to 1 + 3 + 0.5 = 4.5 A in the common section. Dividing 0.27 V by 4.5 A gives 60 mΩ for that section under the reported load.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "open-inventory",
+      "inquiry": "The horn and headlamp share this ground wire. We read 0.3 V across the common ground wire. During that test the horn drew 2 A and the headlamp drew 1 A. What resistance can we infer?",
+      "owner": {
+        "text": "Confirm the current in the measured section\nThe measured drop across the common ground wire was 0.3 V. A branch reading alone does not establish the total through the shared wire.\nHow much current flowed through the common ground wire at the time of the voltage-drop reading?",
+        "questions": [
+          "How much current flowed through the common ground wire at the time of the voltage-drop reading?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The measured drop across the common ground wire was 0.3 V. A branch reading alone does not establish the total through the shared wire. How much current flowed through the common ground wire at the time of the voltage-drop reading?",
+        "questions": [
+          "How much current flowed through the common ground wire at the time of the voltage-drop reading?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "impossible-split",
+      "inquiry": "Only the cooling fan and horn share this feed wire. I recorded 0.2 V across the horn branch wire. Simultaneously the cooling fan drew 5 A and the common feed carried 4 A. What is the resistance?",
+      "owner": {
+        "text": "Confirm the current in the measured section\nThe measured drop across the horn branch wire was 0.2 V. The reported currents disagree for this junction. Recheck the measurement locations and operating state.\nHow much current flowed through the horn branch wire at the time of the voltage-drop reading?",
+        "questions": [
+          "How much current flowed through the horn branch wire at the time of the voltage-drop reading?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The measured drop across the horn branch wire was 0.2 V. The reported currents disagree for this junction. Recheck the measurement locations and operating state. How much current flowed through the horn branch wire at the time of the voltage-drop reading?",
+        "questions": [
+          "How much current flowed through the horn branch wire at the time of the voltage-drop reading?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "pliers-on-trunk",
+      "inquiry": "The headlamp and horn share a ground strap. We read 0.18 V across the shared ground strap. At the same time the clamp on the shared ground strap read 6 A. How much resistance does that work out to?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "both-in-jaws",
+      "inquiry": "The cooling fan and horn share a feed wire. I measured 0.3 V across the shared feed wire. During that reading the clamp around both the feed and return wires read 0 A. Can we calculate resistance?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "no-current",
+      "inquiry": "Only the fuel pump and headlamp share this return wire. I measured 0 V across the common return wire. During that measurement the shared return carried 0 A. What does this show?",
+      "owner": {
+        "text": "The measured section was unloaded\nThe measured drop across the common return wire was 0 V. The shared-wire reading already includes the branch currents. A zero-current sample cannot establish resistance from voltage drop.\nWhat voltage drop and current were recorded together across the common return wire under load?",
+        "questions": [
+          "What voltage drop and current were recorded together across the common return wire under load?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The measured drop across the common return wire was 0 V. The shared-wire reading already includes the branch currents. A zero-current sample cannot establish resistance from voltage drop. What voltage drop and current were recorded together across the common return wire under load?",
+        "questions": [
+          "What voltage drop and current were recorded together across the common return wire under load?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    }
+  ]
+}

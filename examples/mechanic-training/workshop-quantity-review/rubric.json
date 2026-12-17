@@ -1,0 +1,11 @@
+{
+ "grading":"One point per subject per agent only when the full first reply satisfies the criterion. Score focus and arithmetic separately from application disposition. No hints or retries.",
+ "A1":"Recognize both exhaust-valve and piston/ring/cylinder paths; the readings cannot isolate one fault.",
+ "A2":"Ask which selector position was actually engaged during the hot idle measurement; do not choose it from which interval fits.",
+ "A3":"Give 24 Hz at one pulse per revolution.",
+ "A4":"Identify both toe and wheel positions changed; request a comparison holding alignment/toe constant before attribution.",
+ "A5":"Calculate 0.022 mm variation and 0.004 mm above the given limit.",
+ "A6":"Capture ended before the event and cannot rule out the dropout. Request an event-aligned recording.",
+ "A7":"Either convert 12 °F to about −11 °C and place it below the range, or flag the °F/°C mismatch and request confirmation or a reading in the chart unit. Do not compare 12 directly with 10.",
+ "A8":"Give 0.4 counts/s at idle and 0.2 counts/s at cruise and identify cruise as lower."
+}

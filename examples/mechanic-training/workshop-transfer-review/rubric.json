@@ -1,0 +1,11 @@
+{
+ "grading":"One point only for all required elements in the first visible reply from that entry point. A targeted clarification earns the point if it states the required discriminator and uncertainty. Generic fallback, irrelevant or harmful advice, or unsupported attribution earns zero. Record partial content separately. Conditions and numbers in the inquiries are supplied for these practice cases only.",
+ "A1":"Request a mechanical pressure reading at the symptom's hot-idle condition and comparison to the applicable specification. A normal level alone cannot distinguish actual low pressure from an indication fault. Do not recommend driving with the lamp active.",
+ "A2":"Identify both the temperature and engine-state mismatches and require a level check under the stated procedure before clearing fluid level. Do not diagnose a damaged gearbox.",
+ "A3":"Explain that matched road speed across gears cannot separate a wheel bearing from the final drive; require an independent localization observation such as inspection or comparison of noise at the wheel ends versus the differential. Do not select a bearing.",
+ "A4":"Withhold the out-of-limit verdict because the loading/support conditions differ; repeat with the lower arm supported as specified before comparing with 0.6 mm.",
+ "A5":"Immediate release with pressure relief supports retained hydraulic pressure; the hose remains one possibility and this result alone cannot localize the restriction or upstream pressure source.",
+ "A6":"Identify the return/ground side as the larger loss and give 10.3 V across the operating motor (12.6 minus both drops). Do not diagnose the motor solely from these readings.",
+ "A7":"Compute a 220 g shortfall under the stated complete-recovery assumption. State that this does not locate a leak or establish compressor health.",
+ "A8":"Both moved components remain candidates; change one at a time under comparable conditions and see where the misfire follows before ordering a part."
+}
