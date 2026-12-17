@@ -1,3 +1,4 @@
+import { clientQueue } from "./client-actions.mjs";
 import { openDemoDatabase, value } from "./demo-sqlite.mjs";
 
 export async function openSupplierDatabase(file, { sources: [source], applications }, supersession) {
@@ -45,6 +46,7 @@ export async function openSupplierDatabase(file, { sources: [source], applicatio
   }
   return {
     close,
+    action: clientQueue(query, ['supplier']),
     async lookup(partId, position) {
       const rows = await query(`SELECT a.*, s.status FROM part_application a
         JOIN fitment_source s ON s.id = a.source_id AND s.revision = a.source_revision
@@ -67,7 +69,7 @@ export async function openSupplierDatabase(file, { sources: [source], applicatio
       const incompatible = scenario === "incompatible";
       await query(`
         BEGIN;
-        UPDATE fitment_source SET status = 'PUBLISHED' WHERE id = ${value(source.id)} AND revision = ${source.revision};
+        UPDATE fitment_source SET status = ${value(scenario === "withdrawn" ? "WITHDRAWN" : "PUBLISHED")} WHERE id = ${value(source.id)} AND revision = ${source.revision};
         UPDATE part_application SET decision = ${value(incompatible ? "EXCLUDED" : direct.decision)},
           requirements = ${value(JSON.stringify(incompatible ? [] : direct.requirements))}
           WHERE id = ${value(direct.id)};

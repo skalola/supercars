@@ -128,7 +128,7 @@ The operator harness exposes `await sandbox.feeds.select(client, scenario)` for 
 
 ## Browser walkthrough
 
-Start the sandbox and use the directory's **Separate-origin mock site** link for each client. Use Tab to reach the embedded controls and Enter to submit. The result stays inside the iframe.
+Start the sandbox and use the directory's **Separate-origin mock site** link for each client. Select **Chat with SupercarDash** in the bottom-right corner. For the structured-button checks below, select **Connector test controls** in the chat panel, then use Tab and Enter. The result stays inside the iframe.
 
 | Mock client | Browser flow | Expected result |
 | --- | --- | --- |

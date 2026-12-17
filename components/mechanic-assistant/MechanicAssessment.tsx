@@ -1,6 +1,7 @@
 import type { ConsumerGuidance } from "@/modules/mechanic-intelligence/domain/consumer-guidance";
 import type { DiagnosticBulletinLink } from "@/modules/mechanic-intelligence/domain/vehicle-diagnostic-references";
 import { useId, type ReactNode } from "react";
+import { AgentReply } from "@/components/agent-experience/AgentReply";
 import styles from "./mechanic-assistant.module.css";
 
 const detailList = new Intl.ListFormat("en", { style: "long", type: "conjunction" });
@@ -17,7 +18,7 @@ export function MechanicAssessment({ guidance, children }: { guidance: ConsumerG
   return (
     <section className={styles.assessment} data-urgency={guidance.urgency} aria-label="Mechanic guidance">
       <h2>{guidance.title}</h2>
-      <p>{guidance.detail}</p>
+      <AgentReply reply={{ text: guidance.detail }} />
       {Boolean(guidance.nextChecks?.length) && <div className={styles.answerSection}>
         <p id={`${sectionId}-checks`} className={styles.answerLabel}>What to check next</p>
         <ol className={styles.checks} aria-labelledby={`${sectionId}-checks`}>

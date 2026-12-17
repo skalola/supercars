@@ -15,7 +15,8 @@ const stock = [
 ];
 
 const vehicleId = "sandbox-vehicle";
-const vin = "TESTV1N0000000001";
+export const retailerSampleVin = "TESTV1N0000000001";
+const vin = retailerSampleVin;
 const catalogEvidence = { id: "sample-catalog", kind: "CATALOG", provider: "Sandbox fixture", providerVersion: "1", usageRights: "PERMITTED_PUBLIC" };
 const catalog = {
   evidence: catalogEvidence,
@@ -73,10 +74,14 @@ export const mockFeeds = {
   },
   supplier: {
     nominal: { sources: [source], applications: supplierApplications },
+    withdrawn: { sources: [{ ...source, status: "WITHDRAWN" }], applications: supplierApplications },
     incompatible: { sources: [source], applications: [{ ...supplierApplications[0], decision: "EXCLUDED", requirements: [] }] },
   },
   retailer: {
-    nominal: { stockCheckedAt, offers: stock, product: { id: "sample-pad-kit", name: "Front brake pad kit", unit: "set" } },
+    nominal: { stockCheckedAt, offers: stock,
+      vehicles: [{ vin, identity: decodedIdentity, configuration, evidenceId: "retailer-reviewed-installation-v2" }],
+      fitmentCatalog: { sources: [source], assertions: supplierApplications },
+      product: { id: "sample-pad-kit", name: "Front brake pad kit", unit: "set" } },
     soldOut: { stockCheckedAt, offers: stock.map(offer => ({ ...offer, available: 0 })) },
   },
   shop: {
@@ -108,7 +113,8 @@ export const clients = {
   supplier: { name: "Precision Components · Catalog Desk", action: "Look up sample application", operation: "lookup_application",
     resource: "FITMENT_EVALUATION", scope: "fitment:evaluate", accent: "#f5be80",
     run(feed = mockFeeds.supplier.nominal) {
-      return application(configuration, feed.sources, feed.applications);
+      const result = application(configuration, feed.sources, feed.applications);
+      return result.status === "VERIFIED_DIRECT_FIT" ? { ...result, companion: configuration.installed[0].part.catalogId } : result;
     } },
   retailer: { name: "Trackside Supply · Parts Desk", action: "Find sample front brake pads", operation: "find_parts",
     resource: "PARTS_ENQUIRY_EXECUTION", scope: "parts:enquiry:execute", accent: "#a4d2a2",
@@ -158,9 +164,9 @@ export const followups = {
       const fitment = application();
       const available = fitment.status === "VERIFIED_DIRECT_FIT"
         ? feed.offers.filter(offer => offer.partId === "sample-pad-kit" && offer.available > 0)
-          .map(({ retailer, partId, available, evidenceId }) => ({ retailer, partId, available, evidenceId })) : [];
+          .map(({ retailer, partId, available, evidenceId, deliveryDays }) => ({ retailer, partId, available, evidenceId, deliveryDays })) : [];
       return { status: available.length ? "AVAILABLE_IN_SAMPLE_STOCK" : "AVAILABILITY_UNRESOLVED",
-        asOf: feed.stockCheckedAt, offers: available, configurationRevision: fitment.configurationRevision };
+        soldOut: feed.offers.length>0 && feed.offers.every(o=>o.available===0), asOf: feed.stockCheckedAt, offers: available, configurationRevision: fitment.configurationRevision };
     } },
   shop: { action: "Preview requirements for a confirmed job", operation: "preview_job_requirements",
     resource: "MECHANIC_INTELLIGENCE", scope: "mechanic:read",

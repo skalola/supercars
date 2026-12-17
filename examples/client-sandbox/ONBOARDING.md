@@ -2,13 +2,23 @@
 
 Run these examples from the repository root with its existing Node dependencies installed. The kit uses synthetic data and loopback servers.
 
+## Install and verify a connection from scratch
+
+```sh
+node --import tsx examples/client-sandbox/server.mjs --integrations
+```
+
+Open **Integrations** in the developer portal and select **Open sandbox integrations**. For each client, approve the exact dummy site origin, copy the widget snippet, and paste it into the installer on that dummy site. Open the widget and choose **Verify widget connection**. Return to Integrations and select **Pair and verify mock agent**. The independent agent discovers and calls one read-only capability.
+
+The default settings file is `~/.supercardash-sandbox-connections.json`. To start fresh without changing a previous run, set `SCD_SANDBOX_CONNECTIONS_FILE` to a new file path in a private directory. Reuse the same sandbox and partner ports to keep settings valid between restarts. The file contains connection settings and last verified results. Test secrets are generated in memory.
+
 ## Start and qualify the four mock clients
 
 ```sh
 node --import tsx examples/client-sandbox/server.mjs
 ```
 
-Open [the sandbox directory](http://127.0.0.1:4180/) and choose a **Separate-origin mock site**. Each client’s integration guide has the iframe snippet and capability discovery URL. Follow the [browser walkthrough](README.md#browser-walkthrough) to reach a result or simulated receipt.
+Open [the sandbox directory](http://127.0.0.1:4180/) and choose a **Separate-origin mock site**. Each client’s integration guide has the iframe snippet and capability discovery URL. Open **Chat with SupercarDash** in the bottom-right corner and try the [conversation walkthrough](#chat-widget-walkthrough).
 
 In a separate command, run acceptance from a blank instance, including four first workflows through both surfaces and the safeguard regression suite:
 
@@ -16,6 +26,20 @@ In a separate command, run acceptance from a blank instance, including four firs
 node --import tsx examples/client-sandbox/qualify-partners.mjs --blank
 node --import tsx --test examples/client-sandbox/server.test.mjs
 ```
+
+## Rehearse one runtime on all surfaces
+
+The first-party pages can mount the exact same loopback conversation runtime as the client widgets. Start the sandbox with `SCD_SANDBOX_FIRST_PARTY_ORIGIN` set to the exact HTTP loopback origin of the app. Start the app with `SCD_LOCAL_AGENT_RUNTIME_ORIGIN` set to the exact HTTP loopback origin of the sandbox. Open `/mechanic?scenario=retailer` and `/developers?scenario=retailer#pilot-demo`. Choose the retailer mock site from the sandbox directory for the embed. The same scenario is available via its paired agent's advertised conversation endpoint. Other available scenario values are `automaker`, `supplier`, and `shop`.
+
+The shared-runtime browser test starts its own blank runtime. With the app running and the runtime port free, set the same `SCD_LOCAL_AGENT_RUNTIME_ORIGIN` and set `E2E_BASE_URL` to the app's origin, then run `node --import tsx --test examples/client-sandbox/unified-runtime.test.mjs`. The test compares turns, cards, action values, tools and evidence before checking the other client workflows on that instance.
+
+## Render rich agent replies
+
+Widget conversations and authorized paired-agent conversations use the same reply shape. Render `reply.text`, then `reply.cards` with their labeled facts, and `reply.actions` as buttons. Keep the optional message composer available.
+
+For a sandbox pairing that advertises `conversation` in discovery, GET the advertised path for the opening reply. POST a URL-encoded `action` from the reply or a typed `message`. For the next turn include the returned `conversation` and `turn`. Use the pairing credential on the client server. The single-capability Integrations rehearsal key returns a rich reply with its read result and does not advertise conversational execution.
+
+The automaker mock site's fleet actions pass the selected unit to the widget as initial context. The connector still resolves the unit from the mock database. The widget asks for explicit approval before adding to the cart or requesting an appointment.
 
 ## Pair an independently running agent
 
@@ -154,3 +178,27 @@ Open each **Separate-origin mock site** from the directory.
 - **Repair shop** shows the confirmed repair report, required parts and quantities, and appointment requests. After simulated confirmation, refresh the workspace to see the persisted appointment.
 
 All records are synthetic. Embedded actions still use the scoped sandbox connector, and the paired-agent links open each client's own integration controls.
+
+## Chat widget walkthrough
+
+| Client | Try saying | Follow-up and result |
+| --- | --- | --- |
+| Dealer or manufacturer | Which service is due? | Provide DM-101. The assistant explains the demo fleet score and overdue service. |
+| Parts supplier | Do these brake pads fit? | Provide sample-pad-kit and Touring Sport. The assistant checks the reviewed application. |
+| Retailer | I need front brake pads | Choose **Use sample VIN**, then **One set**. Review installed equipment, verified fitment, stock and price, then choose **Add to cart**. The mock cart retains the VIN and reviewed configuration revision. |
+| Repair shop | Book an appointment for brake work | Provide sample-pad-service. Review the parts and appointment, then reply “confirm booking” to create a simulated booking. |
+
+Conversations use existing deterministic checks against the client-owned demo databases. The chat accepts the documented sample references and retains state only for the sandbox run. Cart and booking actions are explicit. Select **Connector test controls** to open the original structured-button interface.
+
+### Specialist conversations
+
+In local Integrations, select Vehicle manufacturer or Dealer for the same vehicle site.
+Only one profile is active on that mock host. Approving a different profile retires
+the prior pairing and requires a fresh installation. The other sites provide supplier
+application checks, retailer fitment and cart, and shop job and appointment workflows.
+
+Select **Enable specialist conversation and simulated client workflows** when pairing
+to enable the conversation endpoint advertised by discovery. Without that grant
+the managed pairing stays lookup-only. Direct follow-up operations remain restricted.
+The mock site and paired client use synthetic records. Fleet priorities reflect recorded
+service timing, not a warranty finding, mechanical inspection or resale certification.

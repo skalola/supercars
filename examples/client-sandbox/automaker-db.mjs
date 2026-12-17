@@ -1,3 +1,4 @@
+import { clientQueue } from "./client-actions.mjs";
 import { openDemoDatabase, value } from "./demo-sqlite.mjs";
 
 export async function openAutomakerDatabase(file, scenarios) {
@@ -43,13 +44,19 @@ export async function openAutomakerDatabase(file, scenarios) {
   }
   return {
     close,
+    action: clientQueue(query, ['dealer', 'automaker']),
     async fleet() {
       return query("SELECT * FROM demo_fleet ORDER BY unit;");
     },
+    async fleetUnit(unit) {
+      const [row] = await query(`SELECT * FROM demo_fleet WHERE unit = ${value(unit)};`);
+      return row ?? null;
+    },
     async history() {
-      const imported = await query("SELECT id FROM lifetime_service ORDER BY id;");
+      const imported = await query("SELECT id, unit, service_date AS date, mileage, service FROM lifetime_service ORDER BY service_date,id;");
       const importedIds = new Set(imported.map(row => row.id));
-      return { records: lifetimeBatch.map(record => ({ ...record, imported: importedIds.has(record.id) })) };
+      return { records: [...imported.map(record=>({...record,imported:true})),
+        ...lifetimeBatch.filter(record=>!importedIds.has(record.id)).map(record=>({...record,imported:false}))] };
     },
     async importArchive() {
       await query(`INSERT INTO lifetime_service (id, unit, service_date, mileage, service) VALUES ${lifetimeBatch.map(row =>

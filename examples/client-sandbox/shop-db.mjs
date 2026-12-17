@@ -1,3 +1,4 @@
+import { clientQueue } from "./client-actions.mjs";
 import { randomBytes } from "node:crypto";
 import { openDemoDatabase, value } from "./demo-sqlite.mjs";
 
@@ -41,6 +42,7 @@ export async function openShopDatabase(file, { definition, confirmation, mainten
   }
   return {
     close,
+    action: clientQueue(query, ['shop']),
     async lookup(serviceId) {
       const [row] = await query(`
         SELECT service.maintenance, job.definition, confirmation.evidence,

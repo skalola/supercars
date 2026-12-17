@@ -97,8 +97,8 @@ async function checkPartner(sandbox, id, workflow) {
   const frame = `${origin}/embed/${id}`;
   const site = await request(partner);
   assert.equal(site.status, 200);
-  assert.ok((await site.text()).includes(`src="${frame}"`), "Partner site does not host the expected iframe");
-  const embed = await request(frame);
+  assert.ok((await site.text()).includes(`src="${frame}/chat"`), "Partner site does not host the expected iframe");
+  const embed = await request(frame + "/chat");
   assert.equal(embed.status, 200);
   const policy = embed.headers.get("content-security-policy") ?? "";
   assert.ok(policy.split(";").map(value => value.trim()).includes(`frame-ancestors 'self' ${partner}`));

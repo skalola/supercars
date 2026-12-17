@@ -234,7 +234,7 @@ test("integration guides and authenticated discovery match all four pairings", a
     const guide = await fetch(sandbox.origin + `/sites/${id}/integration`);
     assert.equal(guide.status, 200);
     const html = await guide.text();
-    assert.ok(html.includes(`src=&quot;${sandbox.origin}/embed/${id}&quot;`));
+    assert.ok(html.includes(`src=&quot;${sandbox.origin}/embed/${id}/chat&quot;`));
     assert.ok(html.includes(`GET /agents/${id}/capabilities`));
     assert.doesNotMatch(html, /scd_test\./);
     assert.match(guide.headers.get("content-security-policy"), /frame-ancestors 'self'/);
@@ -315,7 +315,7 @@ test("each separate partner origin is authorized to frame only its own embed", a
     const site = await fetch(partner);
     assert.equal(site.status, 200);
     const siteBody = await site.text();
-    assert.ok(siteBody.includes(`src="${origin}/embed/${id}"`));
+    assert.ok(siteBody.includes(`src="${origin}/embed/${id}/chat"`));
     assert.ok(siteBody.includes(`href="${origin}/sites/${id}"`));
     assert.doesNotMatch(siteBody, /scd_test\./);
     const embed = await fetch(origin + `/embed/${id}`);
@@ -352,7 +352,7 @@ test("a blank sandbox provisions only the mock client explicitly onboarded", asy
     assert.equal(manifest.status, 200);
     assert.equal((await manifest.json()).client, id);
     assert.equal((await fetch(discoveryUrl)).status, 401);
-    const embedded = await fetch(embedUrl + "/lookup", { method: "POST", headers: { Origin: origin } });
+    const embedded = await fetch(`${origin}/embed/${id}/lookup`, { method: "POST", headers: { Origin: origin } });
     const agent = await fetch(`${origin}/agents/${id}/lookup`, { method: "POST", headers: { Authorization: agentAuthorization } });
     assert.equal(embedded.status, 200);
     assert.equal(agent.status, 200);
@@ -635,7 +635,7 @@ test("four isolated client databases preserve corrections, withdrawals and recei
   const ownerTables = {
     automaker: ["demo_fleet", "factory_build", "lifetime_service"],
     supplier: ["catalog_part", "fitment_source", "part_application"],
-    retailer: ["demo_cart", "retailer_product", "retailer_stock", "simulated_order"],
+    retailer: ["demo_cart", "retailer_fitment_catalog", "retailer_product", "retailer_stock", "retailer_vehicle", "simulated_order"],
     shop: ["appointment_slot", "shop_confirmation", "shop_job", "shop_service", "simulated_booking"],
   };
   for (const [id, expected] of Object.entries(ownerTables)) {
@@ -736,4 +736,181 @@ test("mock client workspaces show the right data and reflect client-side actions
   await shop.lookup("shop", "handoff");
   await shop.lookup("shop", "confirm");
   assert.match(await page("shop"), /Simulated appointment confirmed/);
+});
+
+test("floating chat conversations clarify and complete the four client tasks", async t => {
+  const sandbox = await startSandbox();
+  t.after(sandbox.close);
+  const { origin, partnerOrigins } = sandbox;
+  function chat(client) {
+    let conversation, turn;
+    return async message => {
+      const form = new URLSearchParams({ message });
+      if (conversation) {
+        form.set("conversation", conversation);
+        form.set("turn", turn);
+      }
+      const response = await fetch(`${origin}/embed/${client}/chat`, { method: "POST", headers: { Origin: origin }, body: form });
+      assert.equal(response.status, 200);
+      const html = await response.text();
+      conversation = html.match(/name="conversation" value="([^"]+)"/)?.[1];
+      turn = html.match(/name="turn" value="([^"]+)"/)?.[1];
+      return html;
+    };
+  }
+
+  for (const [client, url] of Object.entries(partnerOrigins)) {
+    const site = await (await fetch(url)).text();
+    assert.match(site, /<header>/);
+    assert.match(site, /<aside/);
+    assert.doesNotMatch(site.match(/<footer>[\s\S]*?<\/footer>/)?.[0] ?? "", /<iframe/);
+    assert.match(site, /class="chat-launch" popovertarget="agent-tools" popovertargetaction="show"/);
+    assert.match(site, /class="chat-panel" popover="auto" role="dialog"/);
+    assert.match(site, /popovertargetaction="hide">Close chat/);
+    assert.ok(site.includes(`src="${origin}/embed/${client}/chat"`));
+  }
+
+  const fleet = chat("automaker");
+  assert.match(await fleet("Which service is due?"), /Which fleet unit should I check/);
+  assert.match(await fleet("DM-101"), /Engine oil and filter, 1,000 miles overdue/);
+
+  const supplier = chat("supplier");
+  assert.match(await supplier("Do these brake pads fit?"), /Which application/);
+  assert.match(await supplier("sample-pad-kit"), /Which vehicle/);
+  assert.match(await supplier("Touring Sport"), /configuration revision 2/);
+
+  const retailer = chat("retailer");
+  assert.match(await retailer("I need front brake pads"), /Which VIN should I check/);
+  assert.match(await retailer("TESTV1N0000000001"), /How many sets/);
+  assert.match(await retailer("two sets"), /This demo can add one set/);
+  assert.match(await retailer("one set"), /available at \$72\.00/);
+  assert.match(await (await fetch(partnerOrigins.retailer)).text(), /Cart is empty/);
+  assert.match(await retailer("add to cart"), /I added one front brake pad kit/);
+  assert.match(await (await fetch(partnerOrigins.retailer)).text(), /1 × Front brake pad kit/);
+
+  const shop = chat("shop");
+  assert.match(await shop("I need an appointment for brake work"), /What is the confirmed job reference/);
+  assert.match(await shop("sample-pad-service"), /1 set of sample-pad-kit.*West Lane Garage has a slot/);
+  assert.match(await chat("shop")("confirm booking"), /How|What do you need|confirmed job reference/);
+  assert.match(await (await fetch(partnerOrigins.shop)).text(), /Slot available/);
+  assert.match(await shop("yes"), /Reply “confirm booking”/);
+  assert.match(await shop("confirm booking"), /The simulated booking is confirmed/);
+  assert.match(await (await fetch(partnerOrigins.shop)).text(), /Simulated appointment confirmed/);
+});
+
+test("conversation approval is isolated and current availability is required", async t => {
+  const sandbox = await startSandbox();
+  t.after(sandbox.close);
+  const { origin, partnerOrigins } = sandbox;
+  const send = (client, body, requestOrigin = origin) => fetch(`${origin}/embed/${client}/chat`,
+    { method: "POST", headers: { Origin: requestOrigin }, body: new URLSearchParams(body) });
+  assert.equal((await send("shop", { message: "sample-pad-service" }, partnerOrigins.shop)).status, 403);
+  const offer = await (await send("shop", { message: "Book sample-pad-service" })).text();
+  const conversation = offer.match(/name="conversation" value="([^"]+)"/)?.[1];
+  const turn = offer.match(/name="turn" value="([^"]+)"/)?.[1];
+  assert.ok(conversation && turn);
+  assert.equal((await send("retailer", { conversation, turn, message: "add to cart" })).status, 409);
+  const oldSurface = await fetch(origin + "/embed/shop/lookup/confirm", { method: "POST", headers: { Origin: origin } });
+  assert.equal(oldSurface.status, 409);
+  await sandbox.feeds.select("shop", "taken");
+  const blocked = await send("shop", { conversation, turn, message: "confirm booking" });
+  assert.match(await blocked.text(), /couldn’t confirm that slot/);
+  assert.equal((await send("shop", { conversation, turn, message: "confirm booking" })).status, 409);
+  assert.match(await (await fetch(partnerOrigins.shop)).text(), /No eligible slot available/);
+});
+
+test("paired agents receive the same rich product and explicit actions as the embed", async t => {
+  const sandbox = await startSandbox(0, { blank: true });
+  t.after(sandbox.close);
+  const { agentAuthorization } = sandbox.onboarding.register("retailer", sandbox.partnerOrigins.retailer);
+  const endpoint = sandbox.origin + "/agents/retailer/chat";
+  const headers = { Authorization: agentAuthorization };
+  assert.equal((await fetch(endpoint)).status, 401);
+  const greeting = await (await fetch(endpoint, { headers })).json();
+  assert.equal(greeting.reply.actions[0].label, "Check pad kit and stock");
+  const submit = async (action, prior) => {
+    const form = new URLSearchParams({ action });
+    if (prior) {
+      form.set("conversation", prior.conversation);
+      form.set("turn", String(prior.turn));
+    }
+    const response = await fetch(endpoint, { method: "POST", headers, body: form });
+    assert.equal(response.status, 200);
+    return response.json();
+  };
+  const vin = await submit(greeting.reply.actions[0].message);
+  const quantity = await submit(vin.reply.actions[0].message, vin);
+  const quote = await submit(quantity.reply.actions[0].message, quantity);
+  assert.equal(quote.reply.cards[0].title, "Front brake pad kit");
+  assert.deepEqual(quote.reply.actions.map(action => action.label), ["Add to cart", "Cancel"]);
+  const cancelled = await submit(quote.reply.actions[1].message, quote);
+  assert.match(cancelled.reply.text, /left the cart as it was/);
+  assert.deepEqual(cancelled.reply.actions, []);
+});
+
+test("the retailer conversation requires a reviewed VIN binding and rechecks configuration and stock at approval", async t => {
+  const dir = await mkdtemp(join(tmpdir(), "scd-retailer-vin-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const database = join(dir, "retailer.db");
+  const sandbox = await startSandbox(0, { blank: true, retailerDatabasePath: database });
+  t.after(sandbox.close);
+  const pairing = sandbox.onboarding.register("retailer", sandbox.partnerOrigins.retailer);
+  const headers = { Authorization: pairing.agentAuthorization };
+  const endpoint = sandbox.origin + "/agents/retailer/chat";
+  const sql = async statement => (await promisify(execFile)("sqlite3", [database, statement])).stdout.trim();
+  const sampleVin = "TESTV1N0000000001";
+  const submit = async (message, prior) => {
+    const response = await fetch(endpoint, { method: "POST", headers, body: new URLSearchParams({
+      message, ...(prior ? { conversation: prior.conversation, turn: String(prior.turn) } : {}),
+    }) });
+    assert.equal(response.status, 200);
+    return response.json();
+  };
+  const start = () => submit("I need front brake pads");
+  const resolve = async () => submit(sampleVin, await start());
+  const quote = async () => submit("one set", await resolve());
+  const empty = async () => assert.equal(await sql("SELECT count(*) FROM demo_cart"), "0");
+
+  const noVin = await submit("It is a Touring Sport", await start());
+  assert.deepEqual(noVin.reply.tools, []);
+  assert.match(noVin.reply.text, /Which VIN/);
+  const unknown = await submit("TESTV1N0000000099", noVin);
+  assert.equal(unknown.reply.tools[0].status, "VIN_NOT_FOUND");
+  assert.match(unknown.reply.text, /couldn’t find that VIN/);
+  await empty();
+
+  await sql("UPDATE retailer_vehicle SET record = json_set(record, '$.configuration.installed[0].status', 'DISPUTED')");
+  const disputed = await resolve();
+  assert.equal(disputed.reply.tools[0].status, "INSTALLED_CONFIGURATION_REQUIRED");
+  assert.match(disputed.reply.text, /reviewed front caliper/);
+  await empty();
+
+  await sql("UPDATE retailer_vehicle SET record = json_set(record, '$.configuration.installed[0].status', 'REVIEWED', '$.configuration.installed[0].part.catalogId', 'different-caliper')");
+  const incompatible = await quote();
+  assert.equal(incompatible.reply.tools[0].status, "INCOMPATIBLE");
+  assert.deepEqual(incompatible.reply.actions, []);
+  await empty();
+
+  await sql("UPDATE retailer_vehicle SET record = json_set(record, '$.configuration.installed[0].part.catalogId', 'sample-caliper')");
+  const beforeWithdrawal = await quote();
+  assert.equal(beforeWithdrawal.reply.tools[0].status, "INTERNAL_DRAFT");
+  await empty();
+  await sql("UPDATE retailer_fitment_catalog SET record = json_set(record, '$.sources[0].status', 'WITHDRAWN')");
+  const withdrawn = await submit("add to cart", beforeWithdrawal);
+  assert.equal(withdrawn.reply.tools[0].status, "CART_UNAVAILABLE");
+  await empty();
+
+  await sql("UPDATE retailer_fitment_catalog SET record = json_set(record, '$.sources[0].status', 'PUBLISHED')");
+  const beforeStockChange = await quote();
+  await sandbox.feeds.select("retailer", "soldOut");
+  const soldOut = await submit("add to cart", beforeStockChange);
+  assert.equal(soldOut.reply.tools[0].status, "CART_UNAVAILABLE");
+  await empty();
+
+  await sandbox.feeds.select("retailer", "nominal");
+  const beforeRevision = await quote();
+  await sql("UPDATE retailer_vehicle SET record = json_set(record, '$.configuration.revision', 3)");
+  const changed = await submit("add to cart", beforeRevision);
+  assert.equal(changed.reply.tools[0].status, "CART_UNAVAILABLE");
+  await empty();
 });

@@ -3,7 +3,7 @@ import { openDemoDatabase, value } from "./demo-sqlite.mjs";
 
 const fixtureOrder = "sample-pad-kit-order";
 
-export async function openRetailerDatabase(file, { stockCheckedAt, offers }) {
+export async function openRetailerDatabase(file, { stockCheckedAt, offers, vehicles, fitmentCatalog }) {
   const { query, close } = await openDemoDatabase(file, "retailer");
   const [product] = offers;
   try {
@@ -18,6 +18,13 @@ export async function openRetailerDatabase(file, { stockCheckedAt, offers }) {
         amount_minor INTEGER CHECK (amount_minor > 0), currency TEXT, delivery_days INTEGER,
         checked_at TEXT NOT NULL
       ) STRICT;
+      CREATE TABLE IF NOT EXISTS retailer_vehicle (
+        vin TEXT PRIMARY KEY, record TEXT NOT NULL CHECK (json_valid(record))
+      ) STRICT;
+      CREATE TABLE IF NOT EXISTS retailer_fitment_catalog (
+        part_id TEXT PRIMARY KEY REFERENCES retailer_product(id),
+        record TEXT NOT NULL CHECK (json_valid(record))
+      ) STRICT;
       CREATE TABLE IF NOT EXISTS demo_cart (
         part_id TEXT PRIMARY KEY REFERENCES retailer_product(id),
         quote TEXT NOT NULL CHECK (json_valid(quote))
@@ -30,6 +37,10 @@ export async function openRetailerDatabase(file, { stockCheckedAt, offers }) {
       ) STRICT;
       INSERT INTO retailer_product VALUES (${value(product.partId)}, 'Front brake pad kit', 'set')
         ON CONFLICT(id) DO NOTHING;
+      INSERT INTO retailer_vehicle VALUES ${vehicles.map(record => `(${value(record.vin)}, ${value(JSON.stringify(record))})`).join(", ")}
+        ON CONFLICT(vin) DO NOTHING;
+      INSERT INTO retailer_fitment_catalog VALUES (${value(product.partId)}, ${value(JSON.stringify(fitmentCatalog))})
+        ON CONFLICT(part_id) DO NOTHING;
       INSERT INTO retailer_stock VALUES ${offers.map(row =>
         `(${value(row.evidenceId)}, ${value(row.partId)}, ${value(row.retailer)}, ${row.available}, ${row.amountMinor ?? "NULL"},
           ${value(row.currency)}, ${row.deliveryDays ?? "NULL"}, ${value(new Date(stockCheckedAt).toISOString())})`).join(", ")}
@@ -43,11 +54,15 @@ export async function openRetailerDatabase(file, { stockCheckedAt, offers }) {
 
   return {
     close,
-    async lookup(partId) {
+    async lookup(partId, vin) {
       const rows = await query(`SELECT p.id, p.name, p.unit, s.* FROM retailer_product p
         LEFT JOIN retailer_stock s ON s.part_id = p.id WHERE p.id = ${value(partId)} ORDER BY s.evidence_id;`);
       const [row] = rows;
+      const context = vin ? (await query(`
+        SELECT (SELECT record FROM retailer_vehicle WHERE vin = ${value(vin)}) AS vehicle,
+          (SELECT record FROM retailer_fitment_catalog WHERE part_id = ${value(partId)}) AS catalog;`))[0] : undefined;
       return {
+        ...(context && { vehicle: JSON.parse(context.vehicle), fitmentCatalog: JSON.parse(context.catalog) }),
         product: row ? { id: row.id, name: row.name, unit: row.unit } : null,
         offers: rows.filter(row => row.evidence_id).map(row => ({
           retailer: row.retailer, partId, available: row.available, evidenceId: row.evidence_id,
@@ -70,13 +85,22 @@ export async function openRetailerDatabase(file, { stockCheckedAt, offers }) {
           quote.quantity !== 1 || !Number.isSafeInteger(quote.unitPriceMinor) || typeof quote.currency !== "string" ||
           typeof quote.inventoryCheckedAt !== "string" || !Array.isArray(quote.evidenceReferences) ||
           !quote.evidenceReferences.includes(product.evidenceId)) return false;
-      const snapshot = JSON.stringify(quote);
+      const binding = preview.vehicleBinding;
+      if (binding && (!binding.vehicle?.vin || !binding.catalog
+        || (quote.deliveryDays !== null && !Number.isSafeInteger(quote.deliveryDays)))) return false;
+      const snapshot = JSON.stringify(binding ? { ...quote, vehicleBinding: binding } : quote);
+      const currentBinding = binding ? `
+          AND delivery_days IS ${quote.deliveryDays ?? "NULL"}
+          AND EXISTS (SELECT 1 FROM retailer_vehicle WHERE vin = ${value(binding.vehicle.vin)}
+            AND json(record) = json(${value(JSON.stringify(binding.vehicle))}))
+          AND EXISTS (SELECT 1 FROM retailer_fitment_catalog WHERE part_id = ${value(quote.productReference)}
+            AND json(record) = json(${value(JSON.stringify(binding.catalog))}))` : "";
       const [change] = await query(`
         INSERT INTO demo_cart (part_id, quote)
         SELECT part_id, ${value(snapshot)} FROM retailer_stock
         WHERE evidence_id = ${value(product.evidenceId)} AND part_id = ${value(quote.productReference)}
           AND available >= 1 AND amount_minor = ${quote.unitPriceMinor} AND currency = ${value(quote.currency)}
-          AND checked_at = ${value(quote.inventoryCheckedAt)}
+          AND checked_at = ${value(quote.inventoryCheckedAt)} ${currentBinding}
         ON CONFLICT(part_id) DO UPDATE SET quote = excluded.quote
         RETURNING part_id;
       `);
