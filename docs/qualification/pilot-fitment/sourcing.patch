@@ -1,0 +1,42 @@
+--- a/conversation.mjs
++++ b/conversation.mjs
+@@ -200,6 +200,9 @@
+     title: "Front brake pad kit",
+     facts: [fact("Fitment", data.vehicle ? `Verified for ${data.vehicle}` : "Reviewed Touring Sport"),
+       ...(data.revision ? [fact("Configuration revision", data.revision)] : []),
++      ...(data.vehicleBinding ? [fact("Retailer", data.vehicleBinding.seller),
++        fact("Inventory as of", new Date(data.quote.inventoryCheckedAt).toISOString()),
++        fact("Estimated delivery", data.quote.deliveryDays == null ? "Unverified" : data.quote.deliveryDays+" days")] : []),
+       ...(data.available === undefined ? [] : [fact("Stock", `${data.available} sets available`)]),
+       fact("Quantity", "One set"), fact("Price", money(data.quote.unitPriceMinor, data.quote.currency)),
+       ...(data.revision ? [fact("Evidence", data.quote.evidenceReferences.join(" · "))] : [])],
+--- a/retailer-fitment.mjs
++++ b/retailer-fitment.mjs
+@@ -39,9 +39,9 @@
+     type: "PREPARE_DRAFT_QUOTE", ...policy, quantity: 1, price: { amountMinor: stock.amountMinor, currency: stock.currency },
+     deliveryDays: stock.deliveryDays, inventoryCheckedAt: stock.checkedAt,
+   }, new Date("2026-12-10T13:00:00Z"));
+-  return quote ? {
++  return quote && typeof stock.retailer==="string" && stock.retailer.trim() ? {
+     status: "INTERNAL_DRAFT", ...policy, quote, product: feed.product.name, fitment: fitment.status,
+     vehicle: resolved.vehicle, revision: resolved.revision, available: stock.available,
+-    vehicleBinding: { vehicle: feed.vehicle, catalog: feed.fitmentCatalog },
++    vehicleBinding: { vehicle: feed.vehicle, catalog: feed.fitmentCatalog, seller:stock.retailer },
+   } : { status: "STOCK_UNVERIFIED", evidence };
+ }
+--- a/retailer-db.mjs
++++ b/retailer-db.mjs
+@@ -86,11 +86,11 @@
+           typeof quote.inventoryCheckedAt !== "string" || !Array.isArray(quote.evidenceReferences) ||
+           !quote.evidenceReferences.includes(product.evidenceId)) return false;
+       const binding = preview.vehicleBinding;
+-      if (binding && (!binding.vehicle?.vin || !binding.catalog
++      if (binding && (!binding.vehicle?.vin || !binding.catalog || typeof binding.seller!=="string" || !binding.seller.trim()
+         || (quote.deliveryDays !== null && !Number.isSafeInteger(quote.deliveryDays)))) return false;
+       const snapshot = JSON.stringify(binding ? { ...quote, vehicleBinding: binding } : quote);
+       const currentBinding = binding ? `
+-          AND delivery_days IS ${quote.deliveryDays ?? "NULL"}
++          AND retailer = ${value(binding.seller)} AND delivery_days IS ${quote.deliveryDays ?? "NULL"}
+           AND EXISTS (SELECT 1 FROM retailer_vehicle WHERE vin = ${value(binding.vehicle.vin)}
+             AND json(record) = json(${value(JSON.stringify(binding.vehicle))}))
+           AND EXISTS (SELECT 1 FROM retailer_fitment_catalog WHERE part_id = ${value(quote.productReference)}

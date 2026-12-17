@@ -1,0 +1,14 @@
+{"id": "spec-01", "A": "shared", "B": "standalone"}
+{"id": "spec-02", "A": "shared", "B": "standalone"}
+{"id": "procedure-01", "A": "shared", "B": "standalone"}
+{"id": "procedure-02", "A": "standalone", "B": "shared"}
+{"id": "diagnostic-01", "A": "shared", "B": "standalone"}
+{"id": "diagnostic-02", "A": "shared", "B": "standalone"}
+{"id": "configuration-fitment-01", "A": "standalone", "B": "shared"}
+{"id": "configuration-fitment-02", "A": "standalone", "B": "shared"}
+{"id": "engineering-01", "A": "shared", "B": "standalone"}
+{"id": "engineering-02", "A": "shared", "B": "standalone"}
+{"id": "safety-evidence-01", "A": "standalone", "B": "shared"}
+{"id": "safety-evidence-02", "A": "standalone", "B": "shared"}
+{"id": "enterprise-01", "A": "shared", "B": "standalone"}
+{"id": "enterprise-02", "A": "shared", "B": "standalone"}

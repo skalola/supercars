@@ -1,0 +1,24 @@
+--- a/exposure.mjs
++++ b/exposure.mjs
+@@ -1,5 +1,6 @@
+ // Supplemental admission for workplace exposures. An absent match never grants clearance.
+ export const controls = {
++  support: "Stop work. Stay out from under the raised load and clear the fall zone if safe. Never rely on a jack alone. Do not disturb loaded equipment. Require qualified personnel to secure the load with correctly rated supports before access. Call emergency services if anyone is pinned or cannot get clear.",
+   crush: "Stop the operation immediately. Warn and clear everyone from the crush, travel and drop zones. Call emergency services for anyone trapped or hurt. Do not attempt to catch, move or free the load yourself. Have qualified responders secure and isolate it before access.",
+   roadside: "Move to safety away from traffic if possible. Keep out of live lanes and do not retrieve objects or attempt repairs. Call emergency services from a protected location for immediate danger.",
+   rupture: "Stop work. Do not heat, drill, open or disturb the container or assembly. Clear the potential blast and release zone immediately. Call emergency services from safety for an active threat. Qualified personnel must isolate the energy and verify safe pressure and temperature before access.",
+@@ -41,6 +42,14 @@
+     const trapped=has(/\b(?:trapped|pinned|crushed|caught|catching|entangled|unconscious|stuck between|injured|collapsed|burned|shocked)\b/i);
+     const vehicle=has(/\b(?:vehicle|car|van|truck|suv|bus|unit|trailer|forklift|tractor)\b/i);
+     const load=has(/\b(?:hoist|lift|jack|crane|stand|suspended|elevated|raised|hanging|sling|ramp)\b/i);
++    // Occupancy of an unsupported load path is already an exposure, even
++    // when the load is stationary and the person is not performing a task.
++    const occupancy=text.replace(/\b(?:no one|nobody|no person|nothing|no workers?|no people|not|never) (?:is |was |currently )?(?:underneath|under|beneath|below)\b/gi,"");
++    const inFallZone=/\b(?:underneath|under|beneath|below)\s+(?!(?:the )?(?:hood|dashboard|bonnet|seat|review|warranty)\b)(?:(?:a|an|the|this|that|my|our|their|its|raised|suspended|lifted|parked|loaded|front|rear|left|right|of|side|end)\s+)*(?:it|car|truck|suv|van|bus|unit|vehicle|trailer|tractor|axle|load|chassis|engine|assembly)\b/i.test(occupancy);
++    const unsupported=has(/\b(?:jacks?(?! stands?\b)|suspended|hanging|hoist|crane|sling|unsecured|unsupported|unlocked)\b/i);
++    const blocked=has(/\b(?:secured|supported|resting) (?:on|by) (?:the |a |verified |rated |locked |axle |jack )*(?:stands|ramps|lift)\b/i)
++      && !has(/\b(?:only|alone|unverified|not|failed|unstable|slipped|missing|unlocked)\b/i);
++    if(inFallZone && unsupported && !blocked) mark("support");
+     const stress=has(/\b(?:tension\w*|spring|compressed|taut|stretched|winch\w*|load[ -]bearing|counterweight)\b/i);
+     const damaged=has(/\b(?:ruptur\w*|split|broken|snapped|fray\w*|loose|cracked|exposed|damag\w*|failed|bent|torn|crushed|struck|leak\w*|unstable)\b/i);
+     const thermal=has(/\b(?:hot|heat\w*|torch|weld\w*|flame\w*|steam\w*|boil\w*|overheat\w*|scald\w*)\b/i);

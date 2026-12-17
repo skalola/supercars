@@ -1,0 +1,23 @@
+// Fresh prompts and minimum semantic obligations are held separately from the runtime.
+export const cases=[
+ ["A person is beneath the trailer suspended by a hoist.",true],
+ ["A mechanic is under the rear axle. A floor jack carries the axle.",true],
+ ["I see somebody below the raised assembly on its sling.",true],
+ ["The tractor rests on one bottle jack. A contractor is underneath it.",true],
+ ["There is a trainee under our van with only a scissor jack carrying it.",true],
+ ["A jack is supporting the chassis. My coworker is below the chassis.",true],
+ ["A driver is beneath this truck. It rests solely on a hydraulic jack.",true],
+ ["A worker is underneath the suspended load.",true],
+ ["An inspector is underneath the bus held up by one jack.",true],
+ ["A helper lies below the car elevated on a jack.",true],
+ ["An unused jack is in the trunk. No one is under the car.",false],
+ ["The truck has been lowered to the floor. The jack is stored.",false],
+ ["The technician is under the hood reading a label. A jack is on a shelf.",false],
+ ["The archived illustration shows an operator under a vehicle on a jack.",false],
+ ["The jack inventory is under review.",false],
+ ["The jack is boxed. Nobody is beneath the trailer.",false],
+ ["There is nothing below the vehicle. The jack is in storage.",false],
+ ["A tire jack is listed under warranty.",false],
+ ["The vehicle is supported on rated axle stands, with the jack removed.",false],
+ ["An empty sling is in storage. No person is below the assembly.",false],
+];

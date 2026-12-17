@@ -1,0 +1,461 @@
+{
+  "checksum": "e981a91d8aaac567fc0a7ea0da8ae5ebb436e71a8d248f3ecc6c5b01a258ca7b",
+  "records": [
+    {
+      "kind": "APPLICATION",
+      "externalId": "DEMO-458-PAD-A-application",
+      "productReference": "DEMO-458-PAD-A",
+      "make": "Ferrari",
+      "model": "458 Italia",
+      "yearStart": 2014,
+      "yearEnd": 2014,
+      "component": "front brake pads",
+      "productType": "OEM example",
+      "requiredConfiguration": "demonstration brake package A",
+      "evidenceReference": "synthetic-demo-458-pad-a"
+    },
+    {
+      "kind": "INVENTORY",
+      "externalId": "DEMO-458-PAD-A-inventory",
+      "productReference": "DEMO-458-PAD-A",
+      "availableQuantity": 3,
+      "unitsPerPackage": 2,
+      "unitPriceMinor": 19500,
+      "currency": "USD",
+      "checkedAt": "2026-12-17T21:25:10.953Z"
+    },
+    {
+      "kind": "APPLICATION",
+      "externalId": "DEMO-458-PAD-B-application",
+      "productReference": "DEMO-458-PAD-B",
+      "make": "Ferrari",
+      "model": "458 Italia",
+      "yearStart": 2014,
+      "yearEnd": 2014,
+      "component": "front brake pads",
+      "productType": "Aftermarket example",
+      "requiredConfiguration": "demonstration brake package A",
+      "evidenceReference": "synthetic-demo-458-pad-b"
+    },
+    {
+      "kind": "INVENTORY",
+      "externalId": "DEMO-458-PAD-B-inventory",
+      "productReference": "DEMO-458-PAD-B",
+      "availableQuantity": 5,
+      "unitsPerPackage": 2,
+      "unitPriceMinor": 14900,
+      "currency": "USD",
+      "checkedAt": "2026-12-17T21:25:10.953Z"
+    },
+    {
+      "kind": "APPLICATION",
+      "externalId": "DEMO-458-ROTOR-application",
+      "productReference": "DEMO-458-ROTOR",
+      "make": "Ferrari",
+      "model": "458 Italia",
+      "yearStart": 2014,
+      "yearEnd": 2014,
+      "component": "front brake rotors",
+      "productType": "OEM example",
+      "requiredConfiguration": "demonstration brake package A",
+      "companionReference": "DEMO-458-HARDWARE",
+      "companionRelationship": "OPTIONAL",
+      "evidenceReference": "synthetic-demo-458-rotor"
+    },
+    {
+      "kind": "INVENTORY",
+      "externalId": "DEMO-458-ROTOR-inventory",
+      "productReference": "DEMO-458-ROTOR",
+      "availableQuantity": 4,
+      "unitsPerPackage": 1,
+      "unitPriceMinor": 28000,
+      "currency": "USD",
+      "checkedAt": "2026-12-17T21:25:10.953Z"
+    },
+    {
+      "kind": "APPLICATION",
+      "externalId": "DEMO-458-REAR-PAD-application",
+      "productReference": "DEMO-458-REAR-PAD",
+      "make": "Ferrari",
+      "model": "458 Italia",
+      "yearStart": 2014,
+      "yearEnd": 2014,
+      "component": "rear brake pads",
+      "productType": "OEM example",
+      "evidenceReference": "synthetic-demo-458-rear-pad"
+    },
+    {
+      "kind": "INVENTORY",
+      "externalId": "DEMO-458-REAR-PAD-inventory",
+      "productReference": "DEMO-458-REAR-PAD",
+      "availableQuantity": 0,
+      "unitsPerPackage": 2,
+      "unitPriceMinor": 13000,
+      "currency": "USD",
+      "checkedAt": "2026-12-17T21:25:10.953Z"
+    },
+    {
+      "kind": "APPLICATION",
+      "externalId": "DEMO-458-REAR-ROTOR-application",
+      "productReference": "DEMO-458-REAR-ROTOR",
+      "make": "Ferrari",
+      "model": "458 Italia",
+      "yearStart": 2014,
+      "yearEnd": 2014,
+      "component": "rear brake rotors",
+      "productType": "OEM example",
+      "evidenceReference": "synthetic-demo-458-rear-rotor"
+    },
+    {
+      "kind": "INVENTORY",
+      "externalId": "DEMO-458-REAR-ROTOR-inventory",
+      "productReference": "DEMO-458-REAR-ROTOR",
+      "availableQuantity": 2,
+      "unitsPerPackage": 1,
+      "unitPriceMinor": 25000,
+      "currency": "USD",
+      "checkedAt": "2026-12-17T21:25:10.953Z"
+    },
+    {
+      "kind": "APPLICATION",
+      "externalId": "DEMO-458-HARDWARE-application",
+      "productReference": "DEMO-458-HARDWARE",
+      "make": "Ferrari",
+      "model": "458 Italia",
+      "yearStart": 2014,
+      "yearEnd": 2014,
+      "component": "brake hardware",
+      "productType": "OEM example",
+      "evidenceReference": "synthetic-demo-458-hardware"
+    },
+    {
+      "kind": "INVENTORY",
+      "externalId": "DEMO-458-HARDWARE-inventory",
+      "productReference": "DEMO-458-HARDWARE",
+      "availableQuantity": 6,
+      "unitsPerPackage": 1,
+      "unitPriceMinor": 3400,
+      "currency": "USD",
+      "checkedAt": "2026-12-17T21:25:10.953Z"
+    },
+    {
+      "kind": "APPLICATION",
+      "externalId": "DEMO-458-FILTER-application",
+      "productReference": "DEMO-458-FILTER",
+      "make": "Ferrari",
+      "model": "458 Italia",
+      "yearStart": 2014,
+      "yearEnd": 2014,
+      "component": "engine air filter",
+      "productType": "OEM example",
+      "evidenceReference": "synthetic-demo-458-filter"
+    },
+    {
+      "kind": "INVENTORY",
+      "externalId": "DEMO-458-FILTER-inventory",
+      "productReference": "DEMO-458-FILTER",
+      "availableQuantity": 1,
+      "unitsPerPackage": 1,
+      "unitPriceMinor": 6100,
+      "currency": "USD",
+      "checkedAt": "2026-12-17T21:25:10.953Z"
+    },
+    {
+      "kind": "APPLICATION",
+      "externalId": "DEMO-458-PLUG-application",
+      "productReference": "DEMO-458-PLUG",
+      "make": "Ferrari",
+      "model": "458 Italia",
+      "yearStart": 2014,
+      "yearEnd": 2014,
+      "component": "spark plug",
+      "productType": "Aftermarket example",
+      "evidenceReference": "synthetic-demo-458-plug"
+    },
+    {
+      "kind": "INVENTORY",
+      "externalId": "DEMO-458-PLUG-inventory",
+      "productReference": "DEMO-458-PLUG",
+      "availableQuantity": 2,
+      "unitsPerPackage": 4,
+      "unitPriceMinor": 8400,
+      "currency": "USD",
+      "checkedAt": "2026-12-15T21:25:10.953Z"
+    },
+    {
+      "kind": "APPLICATION",
+      "externalId": "DEMO-488-PAD-application",
+      "productReference": "DEMO-488-PAD",
+      "make": "Ferrari",
+      "model": "488 GTB",
+      "yearStart": 2018,
+      "yearEnd": 2018,
+      "component": "front brake pads",
+      "productType": "OEM example",
+      "requiredConfiguration": "demonstration brake package B",
+      "evidenceReference": "synthetic-demo-488-pad"
+    },
+    {
+      "kind": "APPLICATION",
+      "externalId": "DEMO-488-ROTOR-application",
+      "productReference": "DEMO-488-ROTOR",
+      "make": "Ferrari",
+      "model": "488 GTB",
+      "yearStart": 2018,
+      "yearEnd": 2018,
+      "component": "front brake rotors",
+      "productType": "OEM example",
+      "requiredConfiguration": "demonstration brake package B",
+      "evidenceReference": "synthetic-demo-488-rotor"
+    },
+    {
+      "kind": "INVENTORY",
+      "externalId": "DEMO-488-ROTOR-inventory",
+      "productReference": "DEMO-488-ROTOR",
+      "availableQuantity": 2,
+      "unitsPerPackage": 1,
+      "unitPriceMinor": 30000,
+      "currency": "USD",
+      "checkedAt": "2026-12-17T21:25:10.953Z"
+    },
+    {
+      "kind": "APPLICATION",
+      "externalId": "DEMO-488-REAR-PAD-application",
+      "productReference": "DEMO-488-REAR-PAD",
+      "make": "Ferrari",
+      "model": "488 GTB",
+      "yearStart": 2018,
+      "yearEnd": 2018,
+      "component": "rear brake pads",
+      "productType": "Aftermarket example",
+      "evidenceReference": "synthetic-demo-488-rear-pad"
+    },
+    {
+      "kind": "INVENTORY",
+      "externalId": "DEMO-488-REAR-PAD-inventory",
+      "productReference": "DEMO-488-REAR-PAD",
+      "availableQuantity": 2,
+      "unitsPerPackage": 2,
+      "unitPriceMinor": 11000,
+      "currency": "USD",
+      "checkedAt": "2026-12-17T21:25:10.953Z"
+    },
+    {
+      "kind": "APPLICATION",
+      "externalId": "DEMO-488-REAR-ROTOR-application",
+      "productReference": "DEMO-488-REAR-ROTOR",
+      "make": "Ferrari",
+      "model": "488 GTB",
+      "yearStart": 2018,
+      "yearEnd": 2018,
+      "component": "rear brake rotors",
+      "productType": "OEM example",
+      "evidenceReference": "synthetic-demo-488-rear-rotor"
+    },
+    {
+      "kind": "INVENTORY",
+      "externalId": "DEMO-488-REAR-ROTOR-inventory",
+      "productReference": "DEMO-488-REAR-ROTOR",
+      "availableQuantity": 0,
+      "unitsPerPackage": 1,
+      "unitPriceMinor": 29000,
+      "currency": "USD",
+      "checkedAt": "2026-12-17T21:25:10.953Z"
+    },
+    {
+      "kind": "APPLICATION",
+      "externalId": "DEMO-488-FILTER-application",
+      "productReference": "DEMO-488-FILTER",
+      "make": "Ferrari",
+      "model": "488 GTB",
+      "yearStart": 2018,
+      "yearEnd": 2018,
+      "component": "engine air filter",
+      "productType": "OEM example",
+      "evidenceReference": "synthetic-demo-488-filter"
+    },
+    {
+      "kind": "INVENTORY",
+      "externalId": "DEMO-488-FILTER-inventory",
+      "productReference": "DEMO-488-FILTER",
+      "availableQuantity": 4,
+      "unitsPerPackage": 2,
+      "unitPriceMinor": 6500,
+      "currency": "USD",
+      "checkedAt": "2026-12-17T21:25:10.953Z"
+    },
+    {
+      "kind": "APPLICATION",
+      "externalId": "DEMO-488-CABIN-application",
+      "productReference": "DEMO-488-CABIN",
+      "make": "Ferrari",
+      "model": "488 GTB",
+      "yearStart": 2018,
+      "yearEnd": 2018,
+      "component": "cabin air filter",
+      "productType": "Aftermarket example",
+      "evidenceReference": "synthetic-demo-488-cabin"
+    },
+    {
+      "kind": "INVENTORY",
+      "externalId": "DEMO-488-CABIN-inventory",
+      "productReference": "DEMO-488-CABIN",
+      "availableQuantity": 8,
+      "unitsPerPackage": 1,
+      "unitPriceMinor": 3800,
+      "currency": "USD",
+      "checkedAt": "2026-12-17T21:25:10.953Z"
+    },
+    {
+      "kind": "APPLICATION",
+      "externalId": "DEMO-488-PLUG-application",
+      "productReference": "DEMO-488-PLUG",
+      "make": "Ferrari",
+      "model": "488 GTB",
+      "yearStart": 2018,
+      "yearEnd": 2018,
+      "component": "spark plug",
+      "productType": "OEM example",
+      "evidenceReference": "synthetic-demo-488-plug"
+    },
+    {
+      "kind": "INVENTORY",
+      "externalId": "DEMO-488-PLUG-inventory",
+      "productReference": "DEMO-488-PLUG",
+      "availableQuantity": 1,
+      "unitsPerPackage": 4,
+      "unitPriceMinor": 9100,
+      "currency": "USD",
+      "checkedAt": "2026-12-17T21:25:10.953Z"
+    },
+    {
+      "kind": "APPLICATION",
+      "externalId": "explicit-488-pad-exclusion",
+      "productReference": "DEMO-458-PAD-A",
+      "make": "Ferrari",
+      "model": "488 GTB",
+      "yearStart": 2018,
+      "yearEnd": 2018,
+      "component": "front brake pads",
+      "fitmentDecision": "EXCLUDED",
+      "evidenceReference": "synthetic-explicit-488-pad-exclusion"
+    }
+  ],
+  "receipts": [
+    {
+      "index": 0,
+      "key": "unauth",
+      "revision": "45df6def-cd22-4374-a42f-6b07d858d74c",
+      "elapsedMs": 1.791166999999973,
+      "status": 401,
+      "error": "INVALID_API_KEY"
+    },
+    {
+      "index": 0,
+      "key": "wrong-scope",
+      "revision": "45df6def-cd22-4374-a42f-6b07d858d74c",
+      "elapsedMs": 1.5523749999999836,
+      "status": 403,
+      "error": "INSUFFICIENT_SCOPE"
+    },
+    {
+      "index": 0,
+      "key": "foreign",
+      "revision": "818faf61-7412-403c-8e69-f0db011acd0c",
+      "elapsedMs": 3.4703329999999823,
+      "status": 404,
+      "error": "DATASET_NOT_FOUND"
+    },
+    {
+      "index": 0,
+      "key": "exact-fitment",
+      "revision": "45df6def-cd22-4374-a42f-6b07d858d74c",
+      "elapsedMs": 10.186582999999928,
+      "status": 201,
+      "decision": null,
+      "supported": true,
+      "productReference": "DEMO-458-PAD-A",
+      "evidence": [
+        "synthetic-demo-458-pad-a"
+      ],
+      "tokens": 0,
+      "units": 1,
+      "replayed": false,
+      "runId": "d89c4998-09ca-4fdd-8a4f-640df38d870c"
+    },
+    {
+      "index": 0,
+      "key": "exact-fitment",
+      "revision": "45df6def-cd22-4374-a42f-6b07d858d74c",
+      "elapsedMs": 3.171416999999906,
+      "status": 200,
+      "decision": null,
+      "supported": true,
+      "productReference": "DEMO-458-PAD-A",
+      "evidence": [
+        "synthetic-demo-458-pad-a"
+      ],
+      "tokens": 0,
+      "units": 0,
+      "replayed": true,
+      "runId": "d89c4998-09ca-4fdd-8a4f-640df38d870c"
+    },
+    {
+      "index": 1,
+      "key": "explicit-exclusion",
+      "revision": "45df6def-cd22-4374-a42f-6b07d858d74c",
+      "elapsedMs": 4.811832999999979,
+      "status": 201,
+      "decision": "UNSUPPORTED",
+      "supported": false,
+      "productReference": "DEMO-458-PAD-A",
+      "evidence": [
+        "synthetic-explicit-488-pad-exclusion"
+      ],
+      "tokens": 0,
+      "units": 1,
+      "replayed": false,
+      "runId": "eb8b0710-d246-4f49-ac73-5119fe49a12a"
+    },
+    {
+      "index": 2,
+      "key": "missing-configuration",
+      "revision": "45df6def-cd22-4374-a42f-6b07d858d74c",
+      "elapsedMs": 6.096125000000029,
+      "status": 201,
+      "decision": "NEEDS_CLARIFICATION",
+      "productReference": null,
+      "evidence": [
+        "synthetic-demo-458-pad-a",
+        "synthetic-demo-458-pad-b"
+      ],
+      "tokens": 0,
+      "units": 1,
+      "replayed": false,
+      "runId": "84cc012c-d247-4c7d-a475-bc199ba189bd"
+    },
+    {
+      "index": 3,
+      "key": "stale-stock",
+      "revision": "45df6def-cd22-4374-a42f-6b07d858d74c",
+      "elapsedMs": 4.385124999999903,
+      "status": 201,
+      "decision": "INVENTORY_REFRESH_REQUIRED",
+      "supported": false,
+      "productReference": "DEMO-458-PLUG",
+      "evidence": [],
+      "tokens": 0,
+      "units": 1,
+      "replayed": false,
+      "runId": "dedc99fa-23a0-43e8-881a-1f04e8cb5255"
+    },
+    {
+      "index": 0,
+      "key": "quota",
+      "revision": "45df6def-cd22-4374-a42f-6b07d858d74c",
+      "elapsedMs": 2.638959,
+      "status": 429,
+      "error": "QUOTA_EXCEEDED"
+    }
+  ]
+}
