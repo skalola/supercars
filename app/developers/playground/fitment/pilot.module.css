@@ -1,0 +1,12 @@
+.grid {display:grid;grid-template-columns:minmax(200px,1fr) 2fr;gap:24px;max-width:960px;align-items:start}
+.grid nav {display:grid;gap:6px}
+.grid a {padding:14px 16px;border-radius:10px;color:inherit;text-decoration:none;font-weight:600;border:1px solid #8494a758}
+.grid a:hover,.grid a[aria-current] {background:#182535;color:white}
+.grid section {padding:clamp(18px,3vw,32px);border-radius:16px;background:white;border:1px solid #dae1e8;color:#182535}
+.grid small,.grid dt {color:#526575}
+.grid h2 {font-size:1.65rem;margin:12px 0}
+.grid p {line-height:1.6}
+.grid dl {margin:24px 0 0}
+.grid dl div {display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid #dae1e8;padding:12px 0}
+.grid dd {margin:0;font-weight:600;overflow-wrap:anywhere}
+@media(max-width:680px){.grid{grid-template-columns:1fr}.grid nav{grid-template-columns:1fr 1fr}.grid a{font-size:.85rem;padding:10px}}
